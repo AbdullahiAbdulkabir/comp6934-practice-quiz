@@ -1,0 +1,3270 @@
+[
+ {
+  "lecture": "L1",
+  "topic": "Learning goals",
+  "type": "mc",
+  "stem": "According to the learning goals presented in Lecture 1, students will build standard visualizations in Python/Jupyter by matching the chart type to what?",
+  "code": null,
+  "options": [
+   "The data type",
+   "The plotting library",
+   "The screen size",
+   "The colour palette"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The third learning goal reads 'Build standard visualizations in Python/Jupyter, matching chart type to data type'. The library, screen size and palette are implementation choices; the goal ties the choice of chart to the kind of data being shown.",
+  "source": "Lecture 1 slides p.26"
+ },
+ {
+  "lecture": "L1",
+  "topic": "Course tools",
+  "type": "ms",
+  "stem": "Which of these libraries appear on the Lecture 1 'Learning Goals' slide as tools used in this course? Select all that apply.",
+  "code": null,
+  "options": [
+   "d3.js",
+   "seaborn",
+   "plotly",
+   "bokeh",
+   "matplotlib",
+   "pandas"
+  ],
+  "answer": [
+   1,
+   2,
+   4,
+   5
+  ],
+  "explanation": "The slide shows the logos of Python, Jupyter, matplotlib, seaborn, plotly and pandas. Bokeh and d3.js appear later on the Lecture 2 map of plotting libraries, but they are not among the tools the course uses.",
+  "source": "Lecture 1 slides p.26"
+ },
+ {
+  "lecture": "L1",
+  "topic": "1D scatter plot",
+  "type": "mc",
+  "stem": "A Lecture 1 figure titled 'Age and Sex Distribution' places one marker per study participant along a single horizontal Age axis (red circles and blue plus signs), with no variable on the vertical axis. What did the lecturer call this chart?",
+  "code": null,
+  "options": [
+   "A histogram",
+   "A stacked bar plot",
+   "A 1D scatter plot",
+   "A line plot"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Each marker is positioned by one variable only (age), and the lecturer labelled it a '1D scatter plot'. A histogram would bin the ages and draw bars for the counts, and a line plot would join the points; neither is done here.",
+  "source": "Lecture 1 slides p.5"
+ },
+ {
+  "lecture": "L1",
+  "topic": "Coefficient of variation",
+  "type": "mc",
+  "stem": "The Lecture 1 scatter plots have a y-axis labelled 'Coefficient of Variation (%)'. How did the lecturer define the coefficient of variation (CV)?",
+  "code": null,
+  "options": [
+   "(value − mean) / standard deviation",
+   "(standard deviation / mean) × 100",
+   "(maximum − minimum) / mean × 100",
+   "(mean / standard deviation) × 100"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The handwritten note next to the axis reads CV = STD. DEV / MEAN × 100. (value − mean) / standard deviation is the z-score used in Lecture 3, and inverting the fraction would make the number fall as variability rises.",
+  "source": "Lecture 1 slides p.6"
+ },
+ {
+  "lecture": "L1",
+  "topic": "Coefficient of variation",
+  "type": "mc",
+  "stem": "In the Lecture 1 precision study, 30 individuals were each scanned 3 to 6 times with low-dose CT in a single day, and the coefficient of variation (CV) of each tissue volume was computed per individual. What does a small CV for a tissue indicate?",
+  "code": null,
+  "options": [
+   "The tissue volume is strongly correlated with the participant's age",
+   "The tissue has a small volume compared with the other tissues measured",
+   "The tissue volume changed a great deal between the repeated scans",
+   "The repeated measurements of that tissue agreed closely relative to their mean"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "CV is the standard deviation of the repeated measurements divided by their mean, times 100, so a small CV means the repeat scans gave nearly the same volume. It says nothing by itself about how large the tissue is or how it relates to age; a large CV is what signals poor repeatability.",
+  "source": "Lecture 1 slides p.5-6"
+ },
+ {
+  "lecture": "L1",
+  "topic": "2D scatter plot",
+  "type": "ms",
+  "stem": "A Lecture 1 figure titled 'ALLSKM_NOARMS - Volume CV vs. Baseline Volume' shows blue and red x markers, a legend with 'M - Volume CV' and 'F - Volume CV', an x-axis of baseline volume (cm³) and a y-axis of coefficient of variation (%). Which statements about this figure are correct? Select all that apply.",
+  "code": null,
+  "options": [
+   "The x-axis shows the time at which each scan was taken",
+   "Marker colour separates male and female participants",
+   "It is a 2D scatter plot of two quantitative variables",
+   "The y-axis expresses variability as a percentage of the mean",
+   "The points are joined by a line to show a trend over time"
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "The lecturer labelled the figure a '2D scatterplot'; the legend separates M (blue) from F (red), and the y-axis is the CV, i.e. standard deviation relative to the mean in percent. The x-axis is baseline volume in cm³, not time, and no line joins the points.",
+  "source": "Lecture 1 slides p.6"
+ },
+ {
+  "lecture": "L1",
+  "topic": "Reading scatter plots",
+  "type": "mc",
+  "stem": "In the Lecture 1 precision-study scatter plots, the y-axis (CV, %) reaches about 2% for subcutaneous adipose tissue (SAT), about 8% for visceral adipose tissue (VAT) and about 11% for intermuscular adipose tissue (IMAT). What did the lecturer note about this comparison?",
+  "code": null,
+  "options": [
+   "SAT is the least repeatable of the three tissue measurements",
+   "The CV is higher for IMAT, so its volume is measured less repeatably",
+   "All three tissues are measured with about the same precision",
+   "IMAT has the largest baseline volume of the three tissue types"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The lecturer wrote 'CV is higher for IMAT' beside the three adipose-tissue panels. A higher CV means the repeat scans of one person disagreed more; the y-axis range says nothing about which tissue has the largest volume (that is on the x-axis).",
+  "source": "Lecture 1 slides p.8"
+ },
+ {
+  "lecture": "L1",
+  "topic": "Regression line on a scatter plot",
+  "type": "mc",
+  "stem": "A Lecture 1 scatter plot shows whole-body muscle volume (y) against the muscle cross-sectional area of a single 2D slice at the middle of the L3 vertebra (x). A grey straight line labelled 'Global Regression', with the equation y = 135.06x + 2370.54, runs through the cloud of points. What does this line represent?",
+  "code": null,
+  "options": [
+   "A moving average of muscle volume over the period of the study",
+   "The mean whole-body muscle volume of all of the participants",
+   "A line that joins the repeat scans of one single participant",
+   "A linear fit to all the points, summarising how volume rises with area"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The legend calls the line 'Global Regression' and the box gives its equation, so it is a straight-line fit across all points relating slice area to whole-body volume. The short dashed coloured segments, not the grey line, join repeat scans of the same person, and a mean would be a horizontal line.",
+  "source": "Lecture 1 slides p.10"
+ },
+ {
+  "lecture": "L1",
+  "topic": "Line plots",
+  "type": "mc",
+  "stem": "In Lecture 1, the percent change in volume from baseline of eleven tissue types was shown for one patient at five ordered timepoints (baseline, 3 months, 6 months, 1 year, 2 years). Which chart type did the lecture use for this, and why does it fit?",
+  "code": null,
+  "options": [
+   "Heatmaps, because colour is the most precise way to read a change in value",
+   "Line plots, because each tissue's trend across ordered timepoints is the message",
+   "Scatter plots, because the timepoints on the x-axis have no meaningful order",
+   "Bar plots, because the tissue types are categories that need to be ranked"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The lecturer labelled the figure 'line plots'. The timepoints have a meaningful order, so joining each tissue's values shows its trend; a scatter plot is for x-values that need not be ordered, and bars or a heatmap would hide the path each tissue follows.",
+  "source": "Lecture 1 slides p.13"
+ },
+ {
+  "lecture": "L1",
+  "topic": "Line plots",
+  "type": "ms",
+  "stem": "A Lecture 1 line chart is titled 'Percent change in volume over time of multiple tissue types'. Its y-axis is 'Percent change in volume from baseline', its x-axis is timepoints 1 to 5, and each coloured line carries a text label such as 'SAT' or 'Liver' in the same colour. Which statements are correct? Select all that apply.",
+  "code": null,
+  "options": [
+   "The coloured text labels identify each line directly on the chart",
+   "Every line starts at 0% at timepoint 1 because change is measured from baseline",
+   "The y-axis shows each tissue's absolute volume in cm³",
+   "A line that stays below the 0% line shows a tissue that lost volume",
+   "The timepoints could be reordered freely without changing the message"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Values are percent change from baseline, so every tissue is at 0% at timepoint 1 and a line below zero means the volume fell. Each line has its own coloured label (SAT, Liver, ...). The y-axis is percent change, not cm³, and the timepoints are ordered, so they cannot be shuffled.",
+  "source": "Lecture 1 slides p.13"
+ },
+ {
+  "lecture": "L1",
+  "topic": "Histograms",
+  "type": "mc",
+  "stem": "In a Lecture 1 figure, the x-axis is a score binned from 0 to 1, the y-axis is 'Fraction of images', and within each bin the coloured segments for five diagnostic groups are placed on top of one another. What did the lecturer call this chart?",
+  "code": null,
+  "options": [
+   "A stacked histogram",
+   "A diverging bar plot",
+   "A correlation plot",
+   "A heatmap"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The lecturer labelled this panel 'stacked histogram': within each score bin the groups' bars are stacked. A diverging bar plot extends in two directions from a centre line, and a heatmap uses colour rather than bar height for the value.",
+  "source": "Lecture 1 slides p.22"
+ },
+ {
+  "lecture": "L1",
+  "topic": "Histograms",
+  "type": "mc",
+  "stem": "Beside a Lecture 1 chart showing the fraction of images in each score bin for two groups, the lecturer wrote 'HISTOGRAM ≡ ...'. Which basic plot type completed the note?",
+  "code": null,
+  "options": [
+   "Heatmap",
+   "Scatter plot",
+   "Bar plot",
+   "Line plot"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The annotation reads 'histogram ≡ bar plot': a histogram is drawn with bars whose heights give the count or fraction in each bin. This anticipates Lecture 3's point that many other plots are derived from line, scatter and bar plots.",
+  "source": "Lecture 1 slides p.22"
+ },
+ {
+  "lecture": "L1",
+  "topic": "Heatmaps",
+  "type": "ms",
+  "stem": "A Lecture 1 figure is a grid whose rows are age ranges (55-60 up to 90-95) and whose columns are diagnostic groups. Each cell is filled with a colour taken from a colourbar running from 0 to 1 and has a number printed in it; adding the numbers down a column gives that group's size. Which statements are correct? Select all that apply.",
+  "code": null,
+  "options": [
+   "Cell colour encodes the value of the measure, such as a score or accuracy",
+   "A blank white cell means the measure there is exactly zero",
+   "The lecturer identified this chart type as a heatmap",
+   "The printed number is the count of images that fall in that cell",
+   "Cell area encodes the number of images that fall in that cell"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "The lecturer labelled these panels 'heatmaps'. The colourbar (0 to 1) gives the measure named under each panel, while the printed number is how many images fall in the cell, which is why a column adds up to the group size. All cells are the same size, and blank cells are age and group combinations with no images, not a value of zero.",
+  "source": "Lecture 1 slides p.23"
+ },
+ {
+  "lecture": "L1",
+  "topic": "Heatmaps",
+  "type": "ms",
+  "stem": "The Lecture 1 'Z-scape' figure is a large heatmap with brain regions of interest (ROIs) listed down the left side, patients arranged along the horizontal axis in diagnostic groups (sNC, uNC, sMCI, ...), and a colourbar from -5 to 5. Which statements are correct? Select all that apply.",
+  "code": null,
+  "options": [
+   "Colour shows the number of patients in each group",
+   "Each column is one patient",
+   "Each row is one brain region (ROI)",
+   "Colour shows a z-score on a scale from -5 to 5",
+   "Each cell's size shows the volume of the region"
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "The lecturer annotated the axes 'ROIs' (rows) and 'patients' (columns), and the colourbar runs from -5 to 5, the z-score that gives the figure its name. Counts and volumes are not encoded: every cell is the same size and colour carries the z-score.",
+  "source": "Lecture 1 slides p.20"
+ },
+ {
+  "lecture": "L1",
+  "topic": "Correlation plots",
+  "type": "mc",
+  "stem": "Lecture 1 showed several 'correlation plots': scatter plots with a fitted line, each annotated with a correlation coefficient r. Four of the values were r = 0.0771, r = 0.1300, r = 0.2526 and r = 0.3005. Which did the lecturer mark as the best correlation, and why?",
+  "code": null,
+  "options": [
+   "r = 0.3005, because it is the largest r",
+   "r = 0.0771, because it is the smallest r",
+   "r = 0.1300, because it has the most points",
+   "r = 0.2526, because its line is the longest"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The lecturer circled r = 0.3005 and wrote 'best correlation': it is the largest correlation coefficient among the panels, so the strongest linear relationship shown. A smaller r means a weaker relationship, and neither the number of points nor the length of the line was the criterion.",
+  "source": "Lecture 1 slides p.24-25"
+ },
+ {
+  "lecture": "L1",
+  "topic": "Project requirements",
+  "type": "ms",
+  "stem": "According to the project requirements shown in Lecture 1, which statements describe what the plots in the final report must do? Select all that apply.",
+  "code": null,
+  "options": [
+   "Each plot must support a specific point, investigation or inference",
+   "Together the plots must cover at least five distinct plot types",
+   "All plots must be of one type so that the report is consistent",
+   "Plots may be added purely for decoration if they look polished",
+   "Each plot needs a caption or accompanying text saying what it shows and supports"
+  ],
+  "answer": [
+   0,
+   1,
+   4
+  ],
+  "explanation": "The project slide asks for 'story-driven plots': every plot must serve the narrative and needs a caption or accompanying text. It also requires at least five distinct plot types. Decorative plots that make no point are ruled out, and a single plot type would break the five-types rule.",
+  "source": "Lecture 1 slides p.30"
+ },
+ {
+  "lecture": "L1",
+  "topic": "Why visualize medical data",
+  "type": "mc",
+  "stem": "Lecture 1 grouped the questions a clinician asks of medical images into diagnosis, prognosis, treatment planning and monitoring. Under which heading did 'is the patient improving or worsening, and at what rate?' fall?",
+  "code": null,
+  "options": [
+   "Treatment planning",
+   "Monitoring",
+   "Prognosis",
+   "Diagnosis"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The slide lists 'improve/worsen?' and 'rate of progress/decline?' under Monitoring. Diagnosis covers which disease or stage, prognosis covers survivability and recovery time, and treatment planning covers choices such as surgery or chemo/radiotherapy.",
+  "source": "Lecture 1 slides p.2"
+ },
+ {
+  "lecture": "L1",
+  "topic": "Course materials",
+  "type": "mc",
+  "stem": "Which textbook is listed on the Lecture 1 course-materials slide?",
+  "code": null,
+  "options": [
+   "Tamara Munzner, Visualization Analysis and Design",
+   "Claus Wilke, Fundamentals of Data Visualization: A Primer",
+   "Edward Tufte, The Visual Display of Quantitative Information",
+   "Andy Kirk, Data Visualisation: A Handbook for Data Driven Design"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The slide shows the cover of Andy Kirk's 'Data Visualisation: A Handbook for Data Driven Design' (3rd edition). The other three are well-known visualization books, but they are not the one listed for this course.",
+  "source": "Lecture 1 slides p.28"
+ },
+ {
+  "lecture": "L1",
+  "topic": "Chart types in the research examples",
+  "type": "ms",
+  "stem": "Which of the following chart types did the lecturer name while annotating the research figures in Lecture 1? Select all that apply.",
+  "code": null,
+  "options": [
+   "Line plots",
+   "Pie charts",
+   "Treemaps",
+   "Stacked histogram",
+   "2D scatter plot",
+   "Heatmaps"
+  ],
+  "answer": [
+   0,
+   3,
+   4,
+   5
+  ],
+  "explanation": "The handwritten notes name a 1D scatter plot, a 2D scatterplot, line plots, a histogram and stacked histogram, heatmaps and a correlation plot. Pie charts and treemaps do not appear in the Lecture 1 examples.",
+  "source": "Lecture 1 slides p.5-24"
+ },
+ {
+  "lecture": "L1",
+  "topic": "Comparing panels",
+  "type": "ms",
+  "stem": "A Lecture 1 slide shows four line-chart panels, one per patient, each plotting percent change in volume for the same tissue types. The y-axes run from about -60% to 160%, -50% to 250%, -20% to 80% and -100% to 350%. Which statements are correct? Select all that apply.",
+  "code": null,
+  "options": [
+   "Each panel repeats the same chart design for a different patient",
+   "Line heights cannot be compared directly across panels because the y-ranges differ",
+   "Within one panel, the tissues can be compared with each other on a common scale",
+   "The same height on the page means the same percent change in every panel"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "The four panels share one design, but each has its own y-range, so the same height on the page stands for a different percent change in each panel. Within a panel all tissues share one axis and can be compared directly.",
+  "source": "Lecture 1 slides p.16"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Importing pyplot",
+  "type": "mc",
+  "stem": "Which import follows the convention that the Lecture 2 notebook says should be adopted for Matplotlib's plotting submodule?",
+  "code": null,
+  "options": [
+   "from matplotlib import plot as plt",
+   "import matplotlib.plotting as plt",
+   "import matplotlib as plt",
+   "import matplotlib.pyplot as plt"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The notebook says the pyplot submodule 'is almost universally loaded as plt' and that this convention should be adopted. 'import matplotlib as plt' would bind the top-level package rather than pyplot, and matplotlib.plotting does not exist.",
+  "source": "Lecture 2 notebook, 'Load Matplotlib library'"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Functional API",
+  "type": "mc",
+  "stem": "How does Lecture 2 describe Matplotlib's functional API?",
+  "code": null,
+  "options": [
+   "The modern way of plotting: methods called on Figure and Axes objects",
+   "A separate add-on library that has to be installed next to Matplotlib",
+   "The legacy way of plotting: a set of global functions such as plt.plot()",
+   "An interface that is used only for saving finished figures to a file"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The notebook calls the functional API 'the legacy way of plotting' and 'a set of global functions', which many online resources still use. Methods called on Figure and Axes objects describe the object-oriented API instead.",
+  "source": "Lecture 2 notebook, 'Plotting with the Functional API'"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Functional API",
+  "type": "mc",
+  "stem": "The Lecture 2 slide comparing the two APIs shows plt.plot(...), plt.title(...) and plt.xlabel(...) as a chain of global functions. What do these calls act on?",
+  "code": null,
+  "options": [
+   "A brand-new Figure that every single call creates afresh",
+   "A hidden Figure and Axes that Matplotlib manages for you",
+   "The DataFrame itself, which stores the plot as a column",
+   "A Figure object that you must pass in as the first argument"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The slide draws a box labelled 'hidden Figure + Axis' under the functional calls: the Figure and Axes exist but are handled behind the scenes. In the object-oriented API you hold them yourself as fig and ax.",
+  "source": "Lecture 2 slides p.8"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Object-oriented API",
+  "type": "ms",
+  "stem": "Which statements about Matplotlib's object-oriented API match Lecture 2? Select all that apply.",
+  "code": null,
+  "options": [
+   "Most functional plotting functions are mirrored one-to-one by object methods",
+   "You explicitly create the Figure and Axes objects yourself",
+   "It is described as the legacy interface kept for old code",
+   "It has all the same capability as the functional interface",
+   "It can draw only one Axes in each Figure"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "The notebook says the object-oriented interface 'has all the same capability', that the difference is that you explicitly create Figure and Axes objects, and that there is a direct 1-to-1 correspondence between the two. The legacy interface is the functional one, and a Figure can hold several Axes.",
+  "source": "Lecture 2 notebook, 'Matplotlib's Object-Oriented API'"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Figure and Axes",
+  "type": "ms",
+  "stem": "Which statements about Figure and Axes match the Lecture 2 'anatomy of a Matplotlib plot' slide and notebook? Select all that apply.",
+  "code": null,
+  "options": [
+   "An Axes holds the elements of one plot",
+   "A Figure exists only when the object-oriented API is used",
+   "One Figure can contain multiple Axes",
+   "One Axes can contain multiple Figures",
+   "The Figure is a container for everything in the image"
+  ],
+  "answer": [
+   0,
+   2,
+   4
+  ],
+  "explanation": "The slide labels the Figure as a 'container' for everything in the plot and each Axes as holding all plot elements, with multiple plots possible in one figure. The nesting never goes the other way, and the functional API also has a Figure and Axes, just hidden ones.",
+  "source": "Lecture 2 slides p.7-8"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Figure size",
+  "type": "mc",
+  "stem": "According to the Lecture 2 notebook, what figure size does Matplotlib use by default?",
+  "code": null,
+  "options": [
+   "4.8 inches wide by 6.4 inches high",
+   "8 inches wide by 6 inches high",
+   "6 inches wide by 4 inches high",
+   "6.4 inches wide by 4.8 inches high"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The notebook states that by default Matplotlib uses a width of 6.4 inches and a height of 4.8 inches, a 4:3 ratio. figsize is always given as (width, height), so 4.8 by 6.4 has the two reversed.",
+  "source": "Lecture 2 notebook, 'Figure Size'"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Figure size",
+  "type": "mc",
+  "stem": "What does the figsize argument do in this snippet?",
+  "code": "plt.figure(figsize=(6,3))\nplt.plot(df['views'], df['likes'])",
+  "options": [
+   "Sets the figure to 6 by 3 centimetres on the page",
+   "Sets the figure to 6 inches wide and 3 inches high",
+   "Creates a grid of 6 rows and 3 columns of Axes",
+   "Sets the figure to 6 inches high and 3 inches wide"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "figsize is a tuple of (width, height) in inches, so (6, 3) is a wide, short figure. The order is width first, the unit is inches, and a grid of Axes comes from plt.subplots(rows, columns), not from figsize.",
+  "source": "Lecture 2 notebook, 'Figure Size'"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Figure size",
+  "type": "ms",
+  "stem": "According to the Lecture 2 notebook, which factors should guide the choice of figure size? Select all that apply.",
+  "code": null,
+  "options": [
+   "The medium the image is designed for and where users will view it",
+   "Whether the data or plot type works better at a particular aspect ratio",
+   "Other elements around the image, such as text, that it must fit with",
+   "The version of Python that is used to run the notebook",
+   "The number of rows in the DataFrame that is being plotted"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "The notebook lists three questions: does the image work better at a particular aspect ratio, what medium are you designing for, and are there surrounding elements such as text to coordinate with. The amount of data and the Python version are not among them.",
+  "source": "Lecture 2 notebook, 'Figure Size'"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Figure size",
+  "type": "mc",
+  "stem": "The Lecture 2 notebook gives examples of how the display medium affects the shape of a figure. Which pairing matches those examples?",
+  "code": null,
+  "options": [
+   "Social media: square only; PowerPoint: square only",
+   "Social media: portrait (tall); PowerPoint: widescreen (landscape)",
+   "Social media: any shape at all; PowerPoint: portrait (tall)",
+   "Social media: widescreen (landscape); PowerPoint: portrait (tall)"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The notebook says social media may prefer portrait-style (tall) orientations, while embedding in a PowerPoint presentation often works well in widescreen (landscape). The other pairings reverse or invent these examples.",
+  "source": "Lecture 2 notebook, 'Figure Size'"
+ },
+ {
+  "lecture": "L2",
+  "topic": "add_axes",
+  "type": "ms",
+  "stem": "Which statements about this snippet are correct? Select all that apply.",
+  "code": "fig = plt.figure(figsize=(6,4))\nax1 = fig.add_axes([0, 0.5, 1, 0.5])\nax2 = fig.add_axes([0, 0, 1, 0.5])",
+  "options": [
+   "The list passed to add_axes() is [left, bottom, width, height]",
+   "ax1 occupies the top half of the figure and ax2 the bottom half",
+   "The four numbers are fractions of the figure's width and height",
+   "The four numbers are measured in inches, like figsize",
+   "ax1 and ax2 sit side by side, each taking half of the width"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "add_axes() takes [left, bottom, width, height], all as fractions of the figure. ax1 starts at bottom = 0.5 with height 0.5, so it is the top half; ax2 starts at bottom = 0 and is the bottom half. Both have width 1, so they are stacked, not side by side.",
+  "source": "Lecture 2 notebook, 'Multiple Axes in one Figure'"
+ },
+ {
+  "lecture": "L2",
+  "topic": "add_axes",
+  "type": "mc",
+  "stem": "Where is the new Axes placed by this snippet?",
+  "code": "fig = plt.figure()\nax = fig.add_axes([0.0, 0.0, 1.0, 1.0])",
+  "options": [
+   "In the centre of the figure, at half of the figure's width and height",
+   "Nowhere yet: add_axes() reserves a name and draws nothing until later",
+   "At the bottom-left corner, filling 100% of the figure's width and height",
+   "At the top-right corner, with a width and height of exactly one inch"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The list is [left, bottom, width, height] in fractions of the figure, so [0, 0, 1, 1] starts at the bottom-left corner and spans the full width and height. The numbers are fractions, not inches, and the Axes is created immediately (it is just empty until something is plotted).",
+  "source": "Lecture 2 notebook, 'Figure and Axes'"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Functional vs object-oriented equivalents",
+  "type": "ms",
+  "stem": "Which pairs correctly match a functional-API call with its object-oriented counterpart as used in Lecture 2? Select all that apply.",
+  "code": null,
+  "options": [
+   "plt.savefig('p.pdf') and fig.savefig('p.pdf')",
+   "plt.legend(loc='upper left') and ax.set_legend(loc='upper left')",
+   "plt.plot(x, y) and ax.set_plot(x, y)",
+   "plt.title('T') and ax.set_title('T')",
+   "plt.xlim((0, 10)) and ax.set_xlim((0, 10))",
+   "plt.xlabel('Views') and ax.set_xlabel('Views')"
+  ],
+  "answer": [
+   0,
+   3,
+   4,
+   5
+  ],
+  "explanation": "xlabel, title and xlim become set_xlabel, set_title and set_xlim on the Axes, and plt.savefig() has the counterpart fig.savefig() on the Figure. legend and plot keep their names (ax.legend(), ax.plot()); there is no set_legend() or set_plot().",
+  "source": "Lecture 2 notebook, 'Customizing Plot Objects'"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Functional vs object-oriented equivalents",
+  "type": "mc",
+  "stem": "One line of this object-oriented snippet uses a functional-API name that does not exist on an Axes. Which line is it?",
+  "code": "fig, ax = plt.subplots()\nax.plot(df['views'], df['likes'], label='Likes')\nax.xlabel('Views')\nax.set_title('Trending Videos')\nax.legend(loc='upper left')",
+  "options": [
+   "ax.xlabel('Views')",
+   "ax.plot(df['views'], df['likes'], label='Likes')",
+   "ax.legend(loc='upper left')",
+   "ax.set_title('Trending Videos')"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "On an Axes the label setters are set_xlabel() and set_ylabel(); xlabel() is the name of the global function plt.xlabel(), so ax.xlabel() raises an AttributeError. plot() and legend() keep the same name in both APIs, and set_title() is the correct Axes method.",
+  "source": "Lecture 2 notebook, 'Customizing Plot Objects'"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Functional vs object-oriented equivalents",
+  "type": "mc",
+  "stem": "Which object-oriented snippet reproduces this functional-API code on an Axes ax?",
+  "code": "plt.ylabel('Number')\nplt.ylim((0, 650000))",
+  "options": [
+   "ax.set_label('Number') followed by ax.set_lim((0, 650000))",
+   "fig.set_ylabel('Number') followed by fig.set_ylim((0, 650000))",
+   "ax.ylabel('Number') followed by ax.ylim((0, 650000))",
+   "ax.set_ylabel('Number') followed by ax.set_ylim((0, 650000))"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The notebook rewrites plt.ylabel() and plt.ylim() as ax.set_ylabel() and ax.set_ylim(). The un-prefixed names belong to plt only, set_lim() does not exist, and labels and limits belong to the Axes rather than the Figure.",
+  "source": "Lecture 2 notebook, 'Customizing Plot Objects'"
+ },
+ {
+  "lecture": "L2",
+  "topic": "plt.subplots",
+  "type": "mc",
+  "stem": "What does this line create?",
+  "code": "fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(6,4))",
+  "options": [
+   "One Figure with two Axes stacked in two rows",
+   "Two separate Figures, each holding a single Axes",
+   "One Figure with two Axes side by side in one row",
+   "One Figure with one Axes of twice the usual height"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "plt.subplots(2, 1) divides the figure into a grid of 2 rows and 1 column and returns the Figure together with the two Axes, unpacked here as ax1 (top) and ax2 (bottom). A side-by-side layout would be plt.subplots(1, 2).",
+  "source": "Lecture 2 notebook, 'Multiple Axes in one Figure'"
+ },
+ {
+  "lecture": "L2",
+  "topic": "plt.subplots",
+  "type": "mc",
+  "stem": "What does this snippet draw?",
+  "code": "fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(6,4))\nax1.plot(df['views'], df['likes'], color='red', linewidth=2, linestyle='dashed')\nax2.plot(df['views'], df['comment_count'], color='purple', linewidth=2, linestyle='dotted')\nax1.set_ylabel('Likes')\nax2.set_xlabel('Views')\nax2.set_ylabel('Comments')",
+  "options": [
+   "Two side-by-side panels: red likes points on the left and purple comment points on the right",
+   "One panel that contains both a dashed red likes line and a dotted purple comments line",
+   "Two stacked panels: a dashed red likes line on top and a dotted purple comments line below",
+   "Two stacked panels: a dotted purple comments line on top and a dashed red likes line below"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "plt.subplots(2, 1) gives two rows; ax1 is the upper Axes and ax2 the lower one. Each plot() call draws a line (not points) on the Axes it is called on, with the colour and linestyle given.",
+  "source": "Lecture 2 notebook, 'Multiple Axes in one Figure'"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Benefits of the object-oriented API",
+  "type": "ms",
+  "stem": "Which of these are benefits of the object-oriented approach given in Lecture 2? Select all that apply.",
+  "code": null,
+  "options": [
+   "A plot can be built up over several notebook cells because fig and ax are variables",
+   "It renders figures noticeably faster than the functional interface",
+   "Figures and Axes can be passed to and returned from functions for reusable code",
+   "The objects persist in the notebook's memory when they are held in variables",
+   "It offers plot types that the functional interface cannot draw"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "The notebook gives two benefits: objects can be built up over multiple cells, and objects can be passed around, for example by functions that return fig and ax. The summary adds that Figure and Axes persist in the notebook's memory. Capability is the same in both APIs, and speed is never claimed.",
+  "source": "Lecture 2 notebook, 'Benefits of the Object-Oriented Approach'"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Benefits of the object-oriented API",
+  "type": "mc",
+  "stem": "Which benefit of the object-oriented API does this function illustrate, according to Lecture 2?",
+  "code": "def create_my_plot(df, color):\n    fig = plt.Figure(figsize=(6,4))\n    ax = fig.add_axes([0, 0, 1, 1])\n    ax.plot(df['views'], df['likes'], color=color)\n    ax.set_xlabel('Views')\n    return fig, ax\n\nfig, ax = create_my_plot(df, color='red')",
+  "options": [
+   "Objects are drawn faster than plots made with the global plt functions",
+   "Objects let a single Axes be shared between two different Figures",
+   "Objects can be passed around, so plotting code becomes reusable and modular",
+   "Objects remove the need to give lines a colour, width or line style"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The notebook's 'Benefit #2' is that you can pass objects around: a function can build a plot and return the Figure and Axes, which makes code more reusable, concise and modular. The caller can keep customising fig and ax afterwards.",
+  "source": "Lecture 2 notebook, 'Benefit #2: You can pass objects around'"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Functional API across cells",
+  "type": "mc",
+  "stem": "In a Jupyter notebook, cell 1 runs plt.plot(df['views'], df['likes']), cell 2 runs plt.xlabel('Views') and plt.ylabel('Likes'), and cell 3 runs plt.title('Trending Videos'). According to Lecture 2, what happens?",
+  "code": null,
+  "options": [
+   "Matplotlib raises an error in cell 2 because plt.xlabel() needs a Figure as an argument",
+   "The three cells are merged into one finished figure at the moment the notebook is saved",
+   "The plot from cell 1 does not gain the labels or title; each cell's changes are lost outside it",
+   "The plot from cell 1 is redrawn after each cell with the new labels and title added to it"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The notebook shows that the functional interface 'will not work as you might expect' when code is split over cells: the customisations are lost outside the scope of the cell. With fig and ax stored in variables, the same split works.",
+  "source": "Lecture 2 notebook, 'Benefit #1: Objects can be built up over multiple cells'"
+ },
+ {
+  "lecture": "L2",
+  "topic": "plt.gcf and plt.gca",
+  "type": "ms",
+  "stem": "Which statements about plt.gcf() and plt.gca() match Lecture 2? Select all that apply.",
+  "code": null,
+  "options": [
+   "They are the only way to create Figure and Axes objects",
+   "plt.gca() returns the current Axes used by the functional API",
+   "plt.gca() returns the list of Line2D objects on the plot",
+   "They retrieve the plot only when called in the same cell as the plotting calls",
+   "plt.gcf() returns the current Figure used by the functional API"
+  ],
+  "answer": [
+   1,
+   3,
+   4
+  ],
+  "explanation": "gcf and gca stand for 'get current figure' and 'get current axes': they expose the objects the functional API created under the hood. The notebook notes this only works inside the current cell. The list of lines comes from ax.get_lines(), and Figures and Axes are normally created with plt.subplots().",
+  "source": "Lecture 2 notebook, 'Obtaining the Figure and Axes from the Functional API'"
+ },
+ {
+  "lecture": "L2",
+  "topic": "tight_layout and saving",
+  "type": "ms",
+  "stem": "Which statements about fig.tight_layout() match the Lecture 2 notebook? Select all that apply.",
+  "code": null,
+  "options": [
+   "It writes the figure to a file with tight margins",
+   "It readjusts the size and position of Axes so their content fits inside the Figure",
+   "It changes figsize to the smallest size that fits the data",
+   "Axes added with fig.add_axes() are not moved; Matplotlib only issues a warning",
+   "Axes created with plt.subplots() can be repositioned by it"
+  ],
+  "answer": [
+   1,
+   3,
+   4
+  ],
+  "explanation": "tight_layout() readjusts the sizing and positioning of Axes so that all their content is within the frame of the Figure. Axes from subplots() are specially extended so Matplotlib can adjust them, whereas explicitly added Axes keep the position you gave and only trigger a warning. Saving is done by savefig(), and figsize is unchanged.",
+  "source": "Lecture 2 notebook, 'Saving to File'"
+ },
+ {
+  "lecture": "L2",
+  "topic": "tight_layout and saving",
+  "type": "mc",
+  "stem": "A Figure has one Axes added with fig.add_axes([0, 0, 1, 1]). In Jupyter the axis labels and title are visible, but they are missing from the PDF written by fig.savefig('my_plot.pdf'). What explanation does Lecture 2 give?",
+  "code": null,
+  "options": [
+   "The savefig() method never writes text elements unless a text option is switched on",
+   "The PDF format cannot store Matplotlib axis labels, tick labels or plot titles",
+   "The Axes box fills the whole canvas, so the labels lie outside the area that is saved",
+   "The labels were set with the functional API and were lost when the cell ended"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "With the Axes defined from 0 to 100% of the figure, the plotting box takes the whole canvas and the labels fall outside it. Jupyter still displays them, but they are not in the canvas that is saved. The fix is to position the Axes to leave room, or to use subplots() with tight_layout().",
+  "source": "Lecture 2 notebook, 'Saving to File'"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Saving to file",
+  "type": "mc",
+  "stem": "Which line saves the Figure created here to a PDF using the object-oriented API, as in Lecture 2?",
+  "code": "fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(6,4))\nax1.plot(df['views'], df['likes'])\nax2.plot(df['views'], df['comment_count'])",
+  "options": [
+   "plt.subplots('my_plot.pdf')",
+   "fig.save('my_plot.pdf')",
+   "ax1.savefig('my_plot.pdf')",
+   "fig.savefig('my_plot.pdf')"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Figure objects have a savefig() method, the counterpart of the global plt.savefig(). Saving belongs to the Figure (the whole image), not to an individual Axes, and there is no Figure.save() method.",
+  "source": "Lecture 2 notebook, 'Saving to File'"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Line2D objects",
+  "type": "ms",
+  "stem": "Which statements about this snippet are correct? Select all that apply.",
+  "code": "fig, ax = plt.subplots(1, 1, figsize=(6,4))\nax.plot(df['views'], df['likes'], color='red')\nax.plot(df['views'], df['comment_count'], color='purple')\nlines = ax.get_lines()\nlines[0].set_color('orange')",
+  "options": [
+   "ax.get_lines() returns a list of two Line2D objects",
+   "The comments line stays purple",
+   "The likes line is recoloured orange",
+   "set_color() fails because the line is already drawn",
+   "Both lines are recoloured orange"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "Lines are their own object type (Line2D), and get_lines() returns the lines on the Axes in the order they were plotted, so lines[0] is the likes line. Its setter changes only that line; the second line keeps its colour.",
+  "source": "Lecture 2 notebook, 'Beyond Figure and Axes'"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Tick marks",
+  "type": "mc",
+  "stem": "According to the Lecture 2 notebook, how are an Axes' tick marks represented when you call get_xticks() and get_xticklabels()?",
+  "code": null,
+  "options": [
+   "As a dictionary that maps each label string to a colour",
+   "As a Line2D object, the same type used for plotted lines",
+   "As lists of tick locations (floats) and tick labels (strings)",
+   "As one Tick object that owns both the positions and the text"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The notebook says not everything has a dedicated object type: tick marks are stored as lists of tick locations (floats) and tick labels (strings). Line2D is the type used for the plotted lines, not for ticks.",
+  "source": "Lecture 2 notebook, 'Beyond Figure and Axes'"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Tick marks",
+  "type": "mc",
+  "stem": "The x-axis shows views running up to about 20 million. What is the effect of these four lines?",
+  "code": "new_xticks = [0, 0.5e7, 1e7, 1.5e7, 2e7]\nnew_xticklabels = ['0', '5M', '10M', '15M', '20M']\nax.set_xticks(new_xticks)\nax.set_xticklabels(new_xticklabels)",
+  "options": [
+   "Ticks sit at the five listed positions and show the short labels '0' to '20M'",
+   "The limits of the x-axis are changed so that it runs from 0 to 20",
+   "The view counts are divided by one million before the line is redrawn",
+   "Five vertical lines are drawn on the plot at the listed x positions"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "set_xticks() chooses where the ticks go and set_xticklabels() chooses the text shown at each one, replacing the default scientific notation with labels such as '5M'. The data and the axis limits are not changed, and nothing new is drawn inside the plot.",
+  "source": "Lecture 2 notebook, 'Beyond Figure and Axes'"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Tick marks",
+  "type": "mc",
+  "stem": "The y-axis of ax1 shows likes up to about 600,000. Which pair of lines makes the y-axis read '0', '200K', '400K', '600K', as in the Lecture 2 summary plot?",
+  "code": null,
+  "options": [
+   "ax1.get_yticks([0, 200000, 400000, 600000]) then ax1.get_yticklabels(['0', '200K', '400K', '600K'])",
+   "ax1.set_ylim([0, 200000, 400000, 600000]) then ax1.set_ylabel(['0', '200K', '400K', '600K'])",
+   "ax1.set_yticks([0, 200000, 400000, 600000]) then ax1.set_yticklabels(['0', '200K', '400K', '600K'])",
+   "ax1.set_yticklabels([0, 200000, 400000, 600000]) then ax1.set_yticks(['0', '200K', '400K', '600K'])"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "set_yticks() takes the numeric tick locations and set_yticklabels() the strings to display there. set_ylim() and set_ylabel() set the axis range and the axis title, the swapped version gives text where numbers are needed, and the get_ methods only read the current ticks.",
+  "source": "Lecture 2 notebook, 'Summary'"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Styling lines",
+  "type": "ms",
+  "stem": "Which keyword arguments did the Lecture 2 notebook pass to plot() to style or label a line? Select all that apply.",
+  "code": null,
+  "options": [
+   "linestyle=",
+   "linewidth=",
+   "s=",
+   "label=",
+   "color="
+  ],
+  "answer": [
+   0,
+   1,
+   3,
+   4
+  ],
+  "explanation": "The notebook uses color= for the line colour, linewidth= for its thickness, linestyle= for solid, dashed or dotted lines and label= for the legend text. s= sets marker size in scatter() (Lecture 3), not a property of a line.",
+  "source": "Lecture 2 notebook, 'Plotting with the Functional API'"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Styling lines",
+  "type": "mc",
+  "stem": "Which call draws likes against views as a thick, dotted, purple line?",
+  "code": null,
+  "options": [
+   "plt.plot(df['views'], df['likes'], label='purple', linewidth=2, linestyle='solid')",
+   "plt.plot(df['views'], df['likes'], color='purple', linewidth=2, linestyle='dotted')",
+   "plt.plot(df['likes'], df['views'], color='purple', linewidth=2, linestyle='dotted')",
+   "plt.plot(df['views'], df['likes'], color='purple', linewidth='dotted', linestyle=2)"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "plot(x, y) takes the x-data first, color= sets the colour, linewidth= takes a number and linestyle= takes a style name such as 'dotted'. The other options swap x and y, swap the two style values, or pass the colour as a legend label.",
+  "source": "Lecture 2 notebook, 'Plotting with the Functional API'"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Legends",
+  "type": "mc",
+  "stem": "Where does the text shown in the legend come from, and where is the legend drawn?",
+  "code": "plt.plot(df['views'], df['likes'], color='red', label='Likes')\nplt.plot(df['views'], df['comment_count'], color='purple', label='Comments')\nplt.legend(loc='upper left')",
+  "options": [
+   "From the color= of each plot() call; drawn in the upper-left corner",
+   "From the text of plt.title(); drawn above the top of the plot",
+   "From the label= of each plot() call; drawn in the upper-left corner",
+   "From the column names of df; drawn underneath the x-axis"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Each plot() call names its line with label=, and plt.legend() collects those labels; loc='upper left' positions the box. Colours appear as the sample lines in the legend, but they are not its text.",
+  "source": "Lecture 2 notebook, 'Plotting with the Functional API'"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Multiple lines",
+  "type": "mc",
+  "stem": "Both lines are run in the same notebook cell. What does the second call do?",
+  "code": "plt.plot(df['views'], df['likes'], color='red', linewidth=2, linestyle='dashed')\nplt.plot(df['views'], df['comment_count'], color='purple', linewidth=2, linestyle='dotted')",
+  "options": [
+   "Opens a second figure below the first one",
+   "Replaces the first line with the comments line",
+   "Draws a second line on the same plot",
+   "Raises an error until plt.figure() is called"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The notebook says that to add a plot of comments against views 'we simply call plt.plot() a second time to draw a second line'. Both lines share the same Axes; nothing is replaced and no new figure is opened.",
+  "source": "Lecture 2 notebook, 'Plotting with the Functional API'"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Axis limits",
+  "type": "mc",
+  "stem": "What do the last two lines of this snippet do?",
+  "code": "plt.plot(df['views'], df['likes'], color='red', linewidth=2, linestyle='dashed')\nplt.xlim((0, df['views'].max()))\nplt.ylim((0, 650000))",
+  "options": [
+   "Remove every row of df whose views or likes fall outside the two ranges that are given",
+   "Set the visible x-range from 0 to the largest view count and the y-range from 0 to 650,000",
+   "Place exactly two tick marks on each axis, one at each end of the range given",
+   "Set the figure's width to the largest view count and its height to 650,000 pixels"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "plt.xlim() and plt.ylim() set the limits of the x- and y-axis as (lower, upper) tuples. They change what part of the data is visible; they do not filter the DataFrame, resize the figure or choose the tick marks.",
+  "source": "Lecture 2 notebook, 'Plotting with the Functional API'"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Pros and cons of Matplotlib",
+  "type": "mc",
+  "stem": "At the end of Lecture 2, what were given as the main pro and con of Matplotlib?",
+  "code": null,
+  "options": [
+   "Pro: it needs very little code. Con: it supports only simple line plots",
+   "Pro: everything can be customised. Con: customising can take a lot of manual effort",
+   "Pro: it is interactive by default. Con: it cannot save static image files",
+   "Pro: plots look polished by default. Con: only a few elements can be changed"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The notebook ends with 'Pro: Everything can be customized. Con: It can take a lot of manual effort to customize everything.' The slides say the same: every component is customisable, but making 'decent' plots might take a lot of effort.",
+  "source": "Lecture 2 notebook, 'Summary'; Lecture 2 slides p.4"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Python plotting landscape",
+  "type": "ms",
+  "stem": "Lecture 2 showed a map of the Python plotting-library landscape with handwritten notes. Which statements match it? Select all that apply.",
+  "code": null,
+  "options": [
+   "pandas was noted as the tool for structured/tabular data manipulation",
+   "Matplotlib was shown as being built on top of plotly",
+   "scikit-plot was noted as a library for geographic maps",
+   "The OpenGL family of libraries was labelled as low-level graphics",
+   "Many high-level libraries, seaborn among them, are built on Matplotlib"
+  ],
+  "answer": [
+   0,
+   3,
+   4
+  ],
+  "explanation": "The slides circle Matplotlib as the most used library and note that many high-level visualization libraries use it; pandas is annotated 'structured/tabular (e.g. CSVs) data manipulation' and OpenGL 'low-level graphics'. plotly belongs to the JavaScript family, and scikit-plot was annotated 'machine learning'.",
+  "source": "Lecture 2 slides p.2-3"
+ },
+ {
+  "lecture": "L2",
+  "topic": "What Matplotlib is",
+  "type": "mc",
+  "stem": "On the Lecture 2 slide introducing Matplotlib, what does the 'Mat' part of the name point to?",
+  "code": null,
+  "options": [
+   "Its mathematical typesetting",
+   "Its material-design themes",
+   "Its matrix-only data model",
+   "Its MATLAB-style API"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The lecturer split the name into 'Mat', pointing to a MATLAB-style API, and 'lib' for library. The same slide quotes Matplotlib as 'a comprehensive library for creating static, animated, and interactive visualizations in Python'.",
+  "source": "Lecture 2 slides p.4"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Anatomy of a plot",
+  "type": "ms",
+  "stem": "Which elements were labelled on the Lecture 2 'anatomy of a plot' slide (a line chart titled 'Student Interest Through the Term')? Select all that apply.",
+  "code": null,
+  "options": [
+   "x-axis and y-axis labels",
+   "x-axis and y-axis ticks",
+   "Title",
+   "Legend",
+   "Annotation arrow",
+   "Colourbar"
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "The slide circles the title, the legend, the x-axis label, the y-axis label, the x-axis ticks and the y-axis ticks. The example has no colourbar and no annotations; those come up in later lectures.",
+  "source": "Lecture 2 slides p.6"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Choosing an API",
+  "type": "mc",
+  "stem": "What does the Lecture 2 summary recommend for creating new Figure objects, and why?",
+  "code": null,
+  "options": [
+   "plt.figure() with add_axes(), because explicit positions always save correctly",
+   "plt.gcf(), because it reuses the hidden Figure that the functional API makes",
+   "plt.subplots(), because it also creates Axes that Matplotlib can position more easily",
+   "plt.plot(), because a Figure is then created only at the moment it is needed"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The summary says to create new Figure objects using plt.subplots(): it also creates the Axes, and they are specially extended Axes that Matplotlib can position more easily (for example with tight_layout()). Explicitly added Axes are the ones that caused the saving problem.",
+  "source": "Lecture 2 notebook, 'Summary'"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Choosing an API",
+  "type": "mc",
+  "stem": "According to the Lecture 2 summary, when is the functional API a reasonable choice?",
+  "code": null,
+  "options": [
+   "For tossing up a quick plot during initial data exploration",
+   "For complex figures made of several customised panels",
+   "For plots that are passed between several functions",
+   "For plots that are built up over many notebook cells"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The summary says the functional API is sufficient for simple tasks, such as tossing up a plot quickly during initial data exploration. The object-oriented API is preferred for any complex task, because Figure and Axes persist in variables and can be passed around.",
+  "source": "Lecture 2 notebook, 'Summary'"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Choosing a plot type",
+  "type": "mc",
+  "stem": "According to Lecture 3, which pairing of plot type and purpose is correct?",
+  "code": null,
+  "options": [
+   "Line: relationships; Scatter: comparison between items; Bar: trends",
+   "Line: trends; Scatter: comparison between items; Bar: relationships",
+   "Line: trends; Scatter: relationships; Bar: comparison between items",
+   "Line: comparison between items; Scatter: trends; Bar: relationships"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The notebook says line plots are great for looking at trends between two variables, scatter plots are useful for the relationship between two variables, and bar plots allow comparison between multiple items.",
+  "source": "Lecture 3 notebook, section headings; Lecture 3 slides p.3, 8, 14"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Why line, scatter and bar",
+  "type": "mc",
+  "stem": "Why does Lecture 3 single out line, scatter and bar plots?",
+  "code": null,
+  "options": [
+   "They are the only plot types that can be used with categorical data",
+   "Many other plots derive from them and they cover most visualization needs",
+   "They are the only three plot types that Matplotlib is able to draw",
+   "They are the only plot types that never need axis labels or legends"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The lecturer wrote that many other plots are derived from these three and that they will do the 'heavy lifting' for most data visualization needs. Matplotlib supports many more plot types, and all of them need labels.",
+  "source": "Lecture 3 slides p.2"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Line plots",
+  "type": "ms",
+  "stem": "Which statements about line plots match the Lecture 3 slides? Select all that apply.",
+  "code": null,
+  "options": [
+   "The x variable needs to have a meaningful order",
+   "The x variable may be an unordered set of categories",
+   "Colours or linestyles can distinguish multiple lines",
+   "They show the trend of y with regard to x",
+   "Points are sometimes joined with curved lines"
+  ],
+  "answer": [
+   0,
+   2,
+   3,
+   4
+  ],
+  "explanation": "The slide notes that a line plot shows the trend of y with regards to x, that x needs to have a meaningful order, that colours or linestyles distinguish multiple lines, and that curved lines are sometimes used to connect the points. Joining unordered categories would imply a trend that does not exist.",
+  "source": "Lecture 3 slides p.3"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Scatter plots",
+  "type": "ms",
+  "stem": "Which statements about scatter plots match the Lecture 3 slides? Select all that apply.",
+  "code": null,
+  "options": [
+   "The length of a bar encodes each value",
+   "Consecutive points are joined to show the trend",
+   "Colours or marker styles can distinguish categories or groups",
+   "The x variable need not be ordered",
+   "They show the relationship between x and y"
+  ],
+  "answer": [
+   2,
+   3,
+   4
+  ],
+  "explanation": "The slide says a scatter plot shows the x vs y relationship, that x need not be ordered, and that colours or marker styles distinguish different categories or groups. Joining points belongs to line plots and bar length to bar plots.",
+  "source": "Lecture 3 slides p.8"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Aspect ratio",
+  "type": "ms",
+  "stem": "On a Lecture 3 slide the same straight line from (1, 1) to (5, 5) is drawn three times: in a tall, narrow frame, in a square frame and in a wide frame. Which statements are correct? Select all that apply.",
+  "code": null,
+  "options": [
+   "In the narrow frame the slope appears steeper",
+   "Changing the aspect ratio changes the plotted data values",
+   "In the wide frame the slope appears flatter",
+   "The plotted data are identical in all three frames"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "The slide's heading is that aspect ratio can greatly influence the line plot visualization: the narrow version makes the slope look steeper and the wide one flatter, although the data are the same. Only the square version was marked with a tick.",
+  "source": "Lecture 3 slides p.6"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Line plots in the wild",
+  "type": "ms",
+  "stem": "A Financial Times line chart shown in Lecture 3 is titled 'Alastair Cook towers above all other English test batsmen'. It plots cumulative runs by date for all English batsmen: a few players are drawn as thick coloured lines with their names beside them, and the rest as thin grey lines. Which statements are correct? Select all that apply.",
+  "code": null,
+  "options": [
+   "The grey lines give context while attention stays on the highlighted players",
+   "The highlighted lines are labelled directly on the chart",
+   "The date axis has no meaningful order, so a line plot is a poor choice",
+   "A player's line can fall as well as rise because runs are cumulative",
+   "The title states the message that the chart visually supports"
+  ],
+  "answer": [
+   0,
+   1,
+   4
+  ],
+  "explanation": "The lecturer noted that Cook visually 'towers' above the rest, matching the title, and that the grey lines are the other, less well-known players. Names sit next to the coloured lines. Dates are ordered, which is what makes a line plot suitable, and a cumulative total can never decrease.",
+  "source": "Lecture 3 slides p.4"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Line plots in the wild",
+  "type": "ms",
+  "stem": "A line chart from The Economist shown in Lecture 3 plots Antarctic sea-ice extent through the year in 'standard deviations relative to 1991-2020'. Earlier years are faint lines clustered around 0, and the highlighted 2023 line falls to about -6 in July. Which statements are correct? Select all that apply.",
+  "code": null,
+  "options": [
+   "At its lowest, 2023 was about 6 percent below the 1991-2020 mean",
+   "The y-axis is a z-score: how many standard deviations a value lies from the mean",
+   "Data from 1991-2020 were used to compute the mean and standard deviation",
+   "At its lowest, 2023 was about 6 standard deviations below the 1991-2020 mean",
+   "The faint lines show other regions of the world in the year 2023"
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "The lecturer annotated the chart with z = (x − μ) / σ, 'how many σ away from μ', and noted that data from 1991-2020 were used to compute μ and σ. So -6 means six standard deviations below normal, not six percent. The faint lines are the other years (1979-2020).",
+  "source": "Lecture 3 slides p.5"
+ },
+ {
+  "lecture": "L3",
+  "topic": "z-scores",
+  "type": "mc",
+  "stem": "In Lecture 3 the lecturer annotated the sea-ice chart with the formula for a z-score. Which is it?",
+  "code": null,
+  "options": [
+   "z = (x − σ) / μ",
+   "z = (μ − σ) / x",
+   "z = (x − μ) / σ",
+   "z = σ / μ × 100"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "A z-score subtracts the mean μ from the value and divides by the standard deviation σ, answering 'how many σ away from μ?'. σ / μ × 100 is the coefficient of variation from Lecture 1, a different quantity.",
+  "source": "Lecture 3 slides p.5"
+ },
+ {
+  "lecture": "L3",
+  "topic": "z-scores",
+  "type": "mc",
+  "stem": "The Lecture 3 sea-ice slide includes a Gaussian (normal) curve. Roughly what share of values lies within ±2 standard deviations of the mean?",
+  "code": null,
+  "options": [
+   "95.45%",
+   "68.27%",
+   "99.73%",
+   "50.00%"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The curve on the slide is marked 68.27% within ±1σ, 95.45% within ±2σ and 99.73% within ±3σ. This is why a value near -6σ, as for 2023 sea ice, is so extreme.",
+  "source": "Lecture 3 slides p.5"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Line plot code",
+  "type": "mc",
+  "stem": "This code appears on a Lecture 3 slide. What does it draw?",
+  "code": "fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(6,4))\nax1.plot(df['views'], df['likes'], label=\"Likes\", color='red', linewidth=2, linestyle='solid')\nax2.plot(df['views'], df['comment_count'], label=\"Comments\", color='purple', linewidth=2, linestyle='dashed')",
+  "options": [
+   "One panel in which a solid red line of likes and a dashed purple line of comments overlap",
+   "Two side-by-side panels: a dashed red line of likes and a solid purple line of comments",
+   "Two stacked panels: a solid red line of likes on top and a dashed purple line of comments below",
+   "Two stacked panels: red circles for likes on top and purple squares for comments below"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The slide points at .plot() as the Matplotlib method for line plots. subplots(2, 1) gives two rows, ax1 on top and ax2 below, and each plot() call draws a line with the stated colour and linestyle. Markers such as circles or squares would come from scatter().",
+  "source": "Lecture 3 slides p.7"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Plot methods",
+  "type": "mc",
+  "stem": "Which Axes methods does Lecture 3 use for line plots, scatter plots, vertical bar plots and horizontal bar plots, in that order?",
+  "code": null,
+  "options": [
+   ".line(), .scatter(), .bar(), .hbar()",
+   ".plot(), .scatter(), .bar(), .barh()",
+   ".plot(), .points(), .barv(), .barh()",
+   ".line(), .dots(), .vbar(), .bar()"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The slides annotate .plot() for line plots, .scatter() for scatter plots, .bar() for vertical bar plots and .barh() for horizontal bar plots. There are no Axes methods called line(), points(), hbar() or barv().",
+  "source": "Lecture 3 slides p.7, 12, 20"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Scatter plots in the wild",
+  "type": "ms",
+  "stem": "An NPR scatter plot shown in Lecture 3 has the average income of the top 1% on the x-axis and the average income of the bottom 90% on the y-axis. Each point is one year, labelled with that year. From the 1930s to the 1970s the points climb almost straight up; after 1980 they run almost straight to the right. Which statements are correct? Select all that apply.",
+  "code": null,
+  "options": [
+   "In the horizontal stretch, mainly the top 1% saw their incomes rise",
+   "Time is on neither axis; it is carried by the labels on the points",
+   "In the vertical stretch, mainly the bottom 90% saw their incomes rise",
+   "The horizontal stretch shows the incomes of both groups falling",
+   "The x-axis of this scatter plot shows the calendar year"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "Moving up means the y-variable (bottom 90% income) grows while x stays put; moving right means only the top 1% income grows. The chart's own notes say exactly this for the two periods. Year is shown as a label on each point, not as an axis.",
+  "source": "Lecture 3 slides p.9"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Scatter plots in the wild",
+  "type": "ms",
+  "stem": "A Washington Post scatter plot shown in Lecture 3 has 'percentage of healthy years' on the x-axis and life expectancy on the y-axis. Points are coloured by continent according to a legend, and short text notes point at the United States, China and Haiti. Which statements are correct? Select all that apply.",
+  "code": null,
+  "options": [
+   "Points are connected in order of life expectancy",
+   "Annotations draw attention to individual points such as an outlier",
+   "Colour encodes a categorical grouping of the points",
+   "Each point is a country",
+   "Colour encodes life expectancy on a continuous scale"
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "The lecturer noted that each point is a country; colour separates the continents, which is the 'colours to distinguish categories/groups' idea from the scatter-plot slide. The text notes single out particular countries, such as Haiti far below the rest. Nothing is connected, and life expectancy is on the y-axis.",
+  "source": "Lecture 3 slides p.10"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Scatter plots in the wild",
+  "type": "ms",
+  "stem": "Lecture 3 showed a scatter plot of Old Faithful geyser eruptions: eruption duration in minutes on the x-axis and waiting time between eruptions on the y-axis. The points form two separate clouds, one at short durations and short waits, one at long durations and long waits. Which statements are correct? Select all that apply.",
+  "code": null,
+  "options": [
+   "Longer eruptions tend to go with longer waiting times",
+   "The lecturer noted that the dependent variable is placed on y",
+   "The plot is invalid because the x-values are not sorted",
+   "Each point represents a different geyser",
+   "The eruptions fall into two clusters"
+  ],
+  "answer": [
+   0,
+   1,
+   4
+  ],
+  "explanation": "The lecturer circled the two groups ('shorter span and more frequent' versus 'longer span and less frequent') and noted the dependent variable as y. Every point is one eruption of the same geyser, and a scatter plot does not need ordered x-values.",
+  "source": "Lecture 3 slides p.11"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Scatter code",
+  "type": "mc",
+  "stem": "df_videocounts is sorted so that the channels with the most trending videos come first. What does this snippet draw?",
+  "code": "top_channels = df_videocounts['channel_title'].head(4)\nfig, ax = plt.subplots()\nax.scatter(df[df.channel_title.isin(top_channels)].views,\n           df[df.channel_title.isin(top_channels)].comment_count)\nax.set_xlabel('Views')\nax.set_ylabel('Comments')",
+  "options": [
+   "Four separate line plots of views against comments, one for each of the top channels",
+   "A bar plot that shows the number of trending videos for each of the four top channels",
+   "A scatter of every channel's videos in which the four top channels are highlighted",
+   "One scatter of views against comments for the four top channels' videos, all in one colour"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "head(4) keeps the four channel names at the top of the sorted table, and isin() filters df to rows from those channels. A single scatter() call then draws them all in one colour; to tell the channels apart the notebook goes on to use one scatter() call per channel.",
+  "source": "Lecture 3 notebook, 'Scatter Plots'"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Scatter code",
+  "type": "mc",
+  "stem": "No colour is specified in this snippet. How do the three groups of points appear?",
+  "code": "fig, ax = plt.subplots()\nax.scatter(a.views, a.likes)\nax.scatter(b.views, b.likes)\nax.scatter(c.views, c.likes)",
+  "options": [
+   "Only the last group shows, since each call clears the Axes",
+   "Each scatter() call is drawn in a different colour automatically",
+   "Each scatter() call is drawn with a different marker shape",
+   "All three groups share one colour and cannot be told apart"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Each call to scatter() on the same Axes adds a new group, and Matplotlib gives successive groups different default colours, as in the notebook's plot of four videos. The marker shape stays the default circle unless marker= is given, and earlier groups are not cleared.",
+  "source": "Lecture 3 notebook, 'Scatter Plots Example 2'"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Scatter code",
+  "type": "mc",
+  "stem": "How do the two groups of points differ in the resulting plot?",
+  "code": "fig, ax = plt.subplots()\nax.scatter(a.views, a.likes, s=500, marker='o')\nax.scatter(b.views, b.likes, s=1, marker='s')",
+  "options": [
+   "Group a: large squares; group b: very small circles",
+   "Group a: large circles; group b: very small squares",
+   "Group a: 500 circles; group b: one single square",
+   "Group a: opaque circles; group b: see-through squares"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The keyword s= sets the size of the points and marker= their shape; 'o' is a circle and 's' is a square. So s=500 with 'o' gives large circles and s=1 with 's' gives tiny squares. s= does not control how many points are drawn.",
+  "source": "Lecture 3 notebook, 'Scatter Plots Example 2'"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Scatter code",
+  "type": "mc",
+  "stem": "In Matplotlib's scatter(), what does passing a list of numbers to s= do, according to the Lecture 3 notebook?",
+  "code": null,
+  "options": [
+   "Sets the size of each point individually",
+   "Sets the colour of each point individually",
+   "Sets how many points are drawn in each row",
+   "Sets the shape of each point individually"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The notebook says s= changes the size of points: a single number changes all points to that size, and a list of values changes the size on an individual basis. Shape is controlled by marker=.",
+  "source": "Lecture 3 notebook, 'Scatter Plots Example 2'"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Scatter code",
+  "type": "mc",
+  "stem": "According to the Lecture 3 notebook, what shape are scatter() points by default, and which keyword changes it?",
+  "code": null,
+  "options": [
+   "Squares; changed with shape=",
+   "Stars; changed with style=",
+   "Circles; changed with s=",
+   "Circles; changed with marker="
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The notebook says the marker= keyword changes the shape of the points and that they are circles by default, with triangles, squares, stars and others available. s= changes the size, not the shape.",
+  "source": "Lecture 3 notebook, 'Scatter Plots Example 2'"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Scatter code",
+  "type": "mc",
+  "stem": "This snippet is meant to draw star-shaped points of size 50, but one line raises an error. Which line, and what is the fix?",
+  "code": "fig, ax = plt.subplots()\nax.scatter(d.views, d.likes, size=50, marker='*')\nax.set_xlabel('Views')\nax.set_ylabel('Likes')",
+  "options": [
+   "The scatter() line: '*' is not one of the valid marker codes",
+   "The scatter() line: point size is set with s=50, not size=50",
+   "The set_xlabel() line: it should be ax.xlabel('Views')",
+   "The subplots() line: it must be given a number of rows"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "scatter() has no size= keyword; the notebook uses s= for the size of the points. marker='*' is the star marker used in the notebook, plt.subplots() with no arguments returns one Figure and one Axes, and set_xlabel() is the correct Axes method.",
+  "source": "Lecture 3 notebook, 'Scatter Plots Example 2'"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Scatter code",
+  "type": "mc",
+  "stem": "The plot appears, but nothing tells the reader which marker belongs to which channel. Which added line fixes this?",
+  "code": "fig, ax = plt.subplots()\nax.scatter(df[df.channel_title == 'NBA'].views,\n           df[df.channel_title == 'NBA'].comment_count, marker='.', label='NBA')\nax.scatter(df[df.channel_title == 'FORMULA 1'].views,\n           df[df.channel_title == 'FORMULA 1'].comment_count, marker='s', label='FORMULA 1')",
+  "options": [
+   "ax.legend()",
+   "fig.tight_layout()",
+   "ax.set_title('NBA', 'FORMULA 1')",
+   "ax.set_xlabel('channel_title')"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Each scatter() call already carries a label=, and ax.legend() is what draws the key from those labels, as in the notebook. A title or axis label does not map markers to channels, and tight_layout() only adjusts spacing.",
+  "source": "Lecture 3 notebook, 'Scatter Plots'"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Scatter code",
+  "type": "mc",
+  "stem": "These two lines follow the scatter() calls in the Lecture 3 plot of views against comments. What do they do?",
+  "code": "ax.set_xlim((0, 1e7))\nax.set_ylim((0, 12000))",
+  "options": [
+   "Limit the visible x-range to 0 to 10 million views and the y-range to 0 to 12,000 comments",
+   "Set the size of the figure to 10 million pixels wide and 12,000 pixels high on the screen",
+   "Put tick marks on the two axes only at 0 and at the two upper values that are given",
+   "Delete the rows of df that have more than 10 million views or more than 12,000 comments"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "set_xlim() and set_ylim() set the range of each axis as a (lower, upper) tuple; 1e7 is 10 million. Points outside the range are simply not shown; the DataFrame, figure size and tick positions are not what these calls control.",
+  "source": "Lecture 3 notebook, 'Scatter Plots'"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Combining scatter and line",
+  "type": "mc",
+  "stem": "The Lecture 3 notebook draws the same data twice on one Axes like this. What reason does it give?",
+  "code": "fig, ax = plt.subplots()\nax.scatter(d.views, d.likes)\nax.plot(d.views, d.likes)",
+  "options": [
+   "Drawing the data twice makes the colours darker and so easier to read",
+   "The second call replaces the first one, so in the end only the line remains",
+   "The line highlights the trend and the points highlight the underlying data",
+   "The points drawn by scatter() stay invisible until plot() is called as well"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The notebook says there is sometimes a lot of synergy between scatter plots and line plots: the line plot highlights the trend, and the scatter plot highlights the underlying data. Both layers stay visible on the Axes.",
+  "source": "Lecture 3 notebook, 'Scatter Plots Example 2'"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Combining scatter and line",
+  "type": "mc",
+  "stem": "A NASA chart shown in Lecture 3 plots the yearly temperature anomaly from 1880 to 2020 as pale grey circles, with a smooth thick black line running through them. What is the black line, according to the lecturer's note?",
+  "code": null,
+  "options": [
+   "The raw yearly values joined point to point",
+   "A moving average that shows the trend",
+   "The 1991-2020 mean that is used as a baseline",
+   "A straight regression line through all years"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The slide is headed 'combining scatter plot with line plot', and the lecturer labelled the black line 'moving average'. The circles are the underlying yearly values; the smooth line summarises their trend. It is curved, so it is not a straight regression line or a constant mean.",
+  "source": "Lecture 3 slides p.13"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Bar plots",
+  "type": "mc",
+  "stem": "In a bar plot, what represents each item's value, according to Lecture 3?",
+  "code": null,
+  "options": [
+   "The width (thickness) of the bar",
+   "The height or length of the bar",
+   "The position of the bar on the item axis",
+   "The colour that the bar is filled with"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The slide says the height (vertical bars) or length (horizontal bars) represents the value. The other axis is the 'item' or categorical axis, where position only says which item a bar belongs to.",
+  "source": "Lecture 3 slides p.14"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Bar plots",
+  "type": "mc",
+  "stem": "What did Lecture 3 say about horizontal versus vertical bar plots?",
+  "code": null,
+  "options": [
+   "Horizontal bars can only be used to show percentages",
+   "Horizontal bars are functionally the same as vertical ones",
+   "Horizontal bars need a log scale on their value axis",
+   "Vertical bars are required when the items are categories"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The slide notes 'horizontal is functionally same as vertical': in both, bar length encodes the value and the other axis lists the items. The choice is practical, for example horizontal bars leave room for long labels.",
+  "source": "Lecture 3 slides p.14"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Bar code",
+  "type": "mc",
+  "stem": "top10_channels has a channel_title column and a video_id column holding each channel's number of unique trending videos. Which call draws a vertical bar plot with one bar per channel whose height is that number?",
+  "code": null,
+  "options": [
+   "ax.bar(top10_channels.video_id, top10_channels.channel_title)",
+   "ax.bar(top10_channels.channel_title, top10_channels.video_id)",
+   "ax.plot(top10_channels.channel_title, top10_channels.video_id)",
+   "ax.barh(top10_channels.channel_title, top10_channels.video_id)"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The notebook gives the form .bar(labels, values) for vertical bar plots. barh() would draw the same data as horizontal bars, swapping the arguments would put the counts on the item axis, and plot() would join the values with a line.",
+  "source": "Lecture 3 notebook, 'Bar Plots'"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Bar code",
+  "type": "mc",
+  "stem": "This snippet produces a vertical bar plot whose ten channel names overlap along the x-axis and are hard to read. Which fix does the Lecture 3 notebook apply?",
+  "code": "fig, ax = plt.subplots()\nax.bar(top10_channels.channel_title, top10_channels.video_id)\nax.set_title('Unique Number of Trending Videos')",
+  "options": [
+   "Replace ax.bar() with ax.barh() so the bars are horizontal",
+   "Remove the channel names by calling ax.set_xticks([])",
+   "Sort the channels alphabetically before plotting them",
+   "Replace ax.bar() with ax.plot() so the names form a line"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The notebook notes the labels are hard to read because they overlap and that one option is to change the orientation with .barh() instead of .bar(). Removing the names loses information, a line would wrongly connect categories, and alphabetical order does not stop the overlap.",
+  "source": "Lecture 3 notebook, 'Bar Plots'"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Bar code",
+  "type": "mc",
+  "stem": "According to the Lecture 3 notebook, how do you get a bar plot ordered by value in Matplotlib?",
+  "code": null,
+  "options": [
+   "Pass the argument sort=True to ax.bar() or ax.barh()",
+   "Call the method ax.sort_bars() once the bars are drawn",
+   "Sort the data itself before plotting, e.g. with sort_values()",
+   "Do nothing: Matplotlib always orders bars by their value"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The notebook says it is often better to sort bar plots from the largest value to the smallest, 'which we can do by sorting the data itself before plotting', and uses top10_channels.sort_values(by='video_id'). Matplotlib draws bars in the order the data arrive.",
+  "source": "Lecture 3 notebook, 'Bar Plots'"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Bar code",
+  "type": "mc",
+  "stem": "sort_values() sorts in ascending order by default. Where does the channel with the most videos appear in this horizontal bar plot?",
+  "code": "top10_channels = top10_channels.sort_values(by='video_id')\nfig, ax = plt.subplots()\nax.barh(top10_channels.channel_title, top10_channels.video_id)",
+  "options": [
+   "At the top",
+   "At the bottom",
+   "In the middle",
+   "At the far left"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "barh() draws the first row at the bottom and each later row above it. After an ascending sort the largest value is the last row, so its bar ends up at the top, giving the ranked chart shown in the lecture with the largest channel first.",
+  "source": "Lecture 3 notebook, 'Bar Plots'"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Bar plot design",
+  "type": "mc",
+  "stem": "Two horizontal bar plots of the same data (days with a trending video, with values between about 155 and 182) appear side by side in Lecture 3. In the first, the value axis runs from 150 to 190 and the top bar looks several times longer than the bottom one. In the second, the axis starts at 0 and the bars look similar in length. Which is marked wrong, and why?",
+  "code": null,
+  "options": [
+   "The first, because its bars are not in alphabetical order",
+   "The second, because the bars are too similar to rank",
+   "The second, because starting at 0 hides the differences",
+   "The first, because its value axis does not start from 0"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The lecturer marked the first with a cross and wrote 'does NOT start from 0'. Bar length encodes the value, so cutting the axis at 150 makes a difference of 182 versus 155 look like a several-fold gap. The version starting at zero shows the true proportions.",
+  "source": "Lecture 3 slides p.18"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Bar plot design",
+  "type": "mc",
+  "stem": "Lecture 3 compares two versions of one horizontal bar plot of YouTube channels: one lists the channels alphabetically, the other from the largest value to the smallest. Which did the lecture prefer?",
+  "code": null,
+  "options": [
+   "Alphabetical ordering, since it implies no ranking",
+   "Either ordering, since order carries no information",
+   "Alphabetical ordering, since names are easy to find",
+   "Quantitative ('ranked') ordering, sorted by value"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The alphabetical version is marked with a cross and the quantitative or 'ranked' ordering with a tick. Sorting by value lets the reader see the ranking and compare neighbouring bars at a glance.",
+  "source": "Lecture 3 slides p.19"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Bar plot design",
+  "type": "ms",
+  "stem": "Which of these are bar-plot practices recommended in Lecture 3 (slides or notebook)? Select all that apply.",
+  "code": null,
+  "options": [
+   "Start the value axis at zero",
+   "Use horizontal bars when long category labels overlap",
+   "Start the value axis just below the smallest bar",
+   "Order the bars by value rather than alphabetically",
+   "Join the tops of the bars with a line to show the trend"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "The slides mark a value axis that does not start from 0 and alphabetical ordering as wrong, and the notebook switches to barh() when labels overlap. Joining categories with a line implies in-between values that do not exist, and a truncated axis exaggerates differences.",
+  "source": "Lecture 3 slides p.18-19; Lecture 3 notebook, 'Bar Plots'"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Bar plots in the wild",
+  "type": "ms",
+  "stem": "A chart shown in Lecture 3 has one horizontal bar per EU member state. Each bar is split into coloured segments for 'Not at all important', 'Not very important', 'Don't know', 'Fairly important' and 'Very important' that add up to 100%. The 'not important' segments extend to the left of a central 0% line and the 'important' segments to the right. Which statements are correct? Select all that apply.",
+  "code": null,
+  "options": [
+   "The lecturer called this a diverging and stacked bar plot",
+   "The length of each bar encodes the population of the country",
+   "The segments of one bar are placed end to end, not drawn as separate bars",
+   "It is a histogram, because the x-axis is a percentage",
+   "Segments left of the centre form the 'negative' side and the rest the 'positive' side"
+  ],
+  "answer": [
+   0,
+   2,
+   4
+  ],
+  "explanation": "The lecturer labelled the chart 'diverging + stacked bar plot' and marked the 'negative' side and 'positive' side of the 0% line. Each country's answer categories are stacked into one bar that adds up to 100%, so length shows shares of respondents, not population, and nothing is binned as in a histogram.",
+  "source": "Lecture 3 slides p.17"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Bar plots in the wild",
+  "type": "mc",
+  "stem": "A hand-made horizontal bar chart in Lecture 3 shows the population using each plug type. The only reference on its value axis is one dashed line marked '1 billion people'. The bar for plug type C is about twice as long as the distance to that line. Roughly how many people use type C?",
+  "code": null,
+  "options": [
+   "About 1 billion",
+   "About 2 billion",
+   "About 0.5 billion",
+   "About 4 billion"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Bar length represents the value, so a bar twice as long as the 1 billion reference stands for about 2 billion people, which is what the lecturer wrote beside it. The lecturer also pointed out that the chart has only one tick mark.",
+  "source": "Lecture 3 slides p.16"
+ },
+ {
+  "lecture": "L3",
+  "topic": "pandas for plotting",
+  "type": "ms",
+  "stem": "df has one row for each day a video was trending. Which statements about this Lecture 3 pipeline are correct? Select all that apply.",
+  "code": "df_videocounts = (df[['video_id', 'channel_title']]\n                  .drop_duplicates()\n                  .groupby('channel_title').count()\n                  .reset_index()\n                  .sort_values(by='video_id', ascending=False))",
+  "options": [
+   "reset_index() turns channel_title back into an ordinary column",
+   "The channel with the fewest trending videos ends up in the first row",
+   "After groupby().count(), video_id holds the number of videos per channel",
+   "drop_duplicates() makes each video count once, however many days it trended",
+   "The result has one row for every trending day in df"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "The notebook stresses that drop_duplicates() removes repeated entries of a video so each is represented once, giving an accurate count per channel. groupby('channel_title').count() then counts videos, reset_index() restores the column, and ascending=False puts the channel with the most videos first. The result has one row per channel.",
+  "source": "Lecture 3 notebook, 'Scatter Plots'"
+ },
+ {
+  "lecture": "L3",
+  "topic": "pandas for plotting",
+  "type": "mc",
+  "stem": "df has one row for each day a video was trending. What does this line give you?",
+  "code": "df['video_id'].value_counts()",
+  "options": [
+   "The number of different videos that are contained in the DataFrame",
+   "The total number of views that each video had collected by its last day",
+   "The number of trending videos that each channel has published",
+   "The number of rows per video, i.e. how many days each one was trending"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The notebook uses value_counts() as a simple way to determine how many days a video went trending: it counts how often each video_id occurs, and each occurrence is one trending day. It does not add up views or count per channel.",
+  "source": "Lecture 3 notebook, 'Scatter Plots Example 2'"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Choosing a plot type",
+  "type": "mc",
+  "stem": "You have the average monthly temperature for three cities over the twelve months of one year and want to show how each city's temperature moves through the year. Following Lecture 3, which chart fits best?",
+  "code": null,
+  "options": [
+   "A single stacked bar for the year",
+   "A line plot with one line per city",
+   "A bar plot with one bar per city",
+   "A scatter plot with one point per city"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Months have a meaningful order and the goal is the trend of temperature through the year, which is what line plots are for; colours or linestyles distinguish the three cities. One point or one bar per city would discard the monthly pattern.",
+  "source": "Lecture 3 slides p.3"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Choosing a plot type",
+  "type": "mc",
+  "stem": "You have the height and weight of 200 students and want to see how the two measurements relate. Following Lecture 3, which chart fits best?",
+  "code": null,
+  "options": [
+   "A scatter plot of height against weight",
+   "A bar plot with one bar for each student",
+   "A line plot of weight in order of enrolment",
+   "A stacked bar plot of height and weight"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Scatter plots show the relationship between two variables, and x need not be ordered, so each student becomes one point. A line through students in arbitrary order would suggest a trend that is not there, and 200 bars compare items rather than show a relationship.",
+  "source": "Lecture 3 slides p.8"
+ },
+ {
+  "lecture": "L4",
+  "topic": "What is data",
+  "type": "mc",
+  "stem": "How does Lecture 4 define data?",
+  "code": null,
+  "options": [
+   "Measurements made by instruments",
+   "Only numbers stored in a table",
+   "Information that has been summarised",
+   "Any sort of recorded information"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The slide reads 'data is any sort of recorded information', with examples such as exam scores, census data, medical lab results and images, sales information and anything that is stored. It is not limited to numbers, instruments or summaries.",
+  "source": "Lecture 4 slides p.3"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Working with data",
+  "type": "ms",
+  "stem": "According to the Lecture 4 'Working with data' slide, which choices are tied to the data you have? Select all that apply.",
+  "code": null,
+  "options": [
+   "The Python version to install",
+   "The plot types",
+   "The operating system to use",
+   "The stylistic details",
+   "The perspective of the story to tell",
+   "The statistical analyses to use"
+  ],
+  "answer": [
+   1,
+   3,
+   4,
+   5
+  ],
+  "explanation": "The slide places data at the centre, linked to four things: the statistical analyses to use, the plot types, the perspective of the story to tell and the stylistic details. Software versions are not part of it.",
+  "source": "Lecture 4 slides p.4"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Raw vs summarized data",
+  "type": "ms",
+  "stem": "Which properties did Lecture 4 attach to raw (underlying) data? Select all that apply.",
+  "code": null,
+  "options": [
+   "It may reduce the scope of analysis",
+   "It allows for wider exploration",
+   "It may be expensive to store",
+   "It is the most detailed, granular form",
+   "It can be rebuilt from a summary table"
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "The notes under the raw table read: most detailed/granular form, allows for wider exploration, may be expensive to store. Reducing the scope of analysis is a property of summarized data, and the slide's arrows show that raw data cannot be recovered from a summary.",
+  "source": "Lecture 4 slides p.6"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Raw vs summarized data",
+  "type": "ms",
+  "stem": "Which properties did Lecture 4 attach to summarized data? Select all that apply.",
+  "code": null,
+  "options": [
+   "It provides different data characteristics, such as counts and totals",
+   "It lets every individual record be recovered",
+   "It may reduce the scope of analysis",
+   "It is the most granular form of the data",
+   "It may provide efficient storage"
+  ],
+  "answer": [
+   0,
+   2,
+   4
+  ],
+  "explanation": "The notes under the summary table read: provides different data characteristics, may reduce scope of analysis, may provide efficient storage. Granularity belongs to raw data, and individual records cannot be recovered from a summary.",
+  "source": "Lecture 4 slides p.6"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Raw vs summarized data",
+  "type": "mc",
+  "stem": "A table has one row per film company with the columns Movie Count, Minimum Rating, Maximum Rating and Total Worldwide Gross. A colleague asks for the rating of one specific film. Following Lecture 4, what is the right answer?",
+  "code": null,
+  "options": [
+   "It can be found by melting the summary table with pandas",
+   "It can be read off directly from the Minimum Rating column",
+   "It cannot be recovered: summaries come from raw data, not the reverse",
+   "It equals the total gross divided by the movie count"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The slide marks the arrow from raw to summarized data with a tick and the reverse arrow with a cross: you can summarise raw data, but you cannot get the individual records back from a summary. Minimum and maximum only bound the ratings, and melting merely rearranges the same summary values.",
+  "source": "Lecture 4 slides p.6"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Raw vs summarized data",
+  "type": "mc",
+  "stem": "df is the Lecture 4 movie table: one row per movie with the columns Original Title, Company, Rating and Gross Worldwide. In Lecture 4's terms, what kind of data does this line produce?",
+  "code": "df.groupby('Company').count().reset_index()",
+  "options": [
+   "Tidy raw data: the same movie rows, sorted by company name",
+   "Summarized data: one row per company holding counts of its movies",
+   "Raw data: one row per movie, with Company moved to the index",
+   "Melted data: rows of company with variable and value columns"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "groupby('Company').count() collapses the movies of each company into one row of counts, the same idea as the 'Movie Count' column of the summarized table on the slide; reset_index() just turns Company back into a column. The individual movies are no longer visible in the result.",
+  "source": "Lecture 4 slides p.6; groupby().count().reset_index() as used in the Lecture 3 notebook"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Derived data",
+  "type": "ms",
+  "stem": "On the Lecture 4 'Derived Data' slide, raw data passes through a transform to give derived data. Which of these were shown as examples of derived data? Select all that apply.",
+  "code": null,
+  "options": [
+   "Percentage",
+   "Time elapsed",
+   "Distribution (mean / standard deviation)",
+   "The original raw records",
+   "Range (min to max)",
+   "The file name of the dataset"
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   4
+  ],
+  "explanation": "The slide shows raw data going through a transform to produce derived data, with the examples range (min-max), distribution (mean/std), percentage, time elapsed and tokens. The raw records are the input to the transform, not its output.",
+  "source": "Lecture 4 slides p.7"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Continuous vs categorical",
+  "type": "mc",
+  "stem": "Which description of continuous and categorical data matches Lecture 4?",
+  "code": null,
+  "options": [
+   "Continuous is qualitative with a finite set of values; categorical is quantitative with an infinite set",
+   "Continuous and categorical are both quantitative; they differ in whether zero is a meaningful value",
+   "Continuous data is the raw form and categorical data is the summarized form of the same information",
+   "Continuous is quantitative with an infinite set of values; categorical is qualitative with a finite set"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The slide equates continuous with quantitative and an infinite set of values, and categorical with qualitative and a finite set of values. Raw versus summarized is a separate property of data on the same slide.",
+  "source": "Lecture 4 slides p.5, 8"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Continuous vs categorical",
+  "type": "ms",
+  "stem": "The Lecture 4 movie table has the columns Original Title, Company (Marvel or DC), Rating (e.g. 7.6) and Gross Worldwide (e.g. 863756051). Which columns did the lecture mark as categorical? Select all that apply.",
+  "code": null,
+  "options": [
+   "Rating",
+   "Gross Worldwide",
+   "Company",
+   "Original Title"
+  ],
+  "answer": [
+   2,
+   3
+  ],
+  "explanation": "The lecturer circled Original Title and Company as categorical and Rating and Gross Worldwide as continuous. Titles and companies come from a finite set of labels, while ratings and gross are numeric quantities.",
+  "source": "Lecture 4 slides p.8"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Continuous vs categorical",
+  "type": "mc",
+  "stem": "Lecture 4 shows two charts of movie ratings. One is a horizontal bar plot with one bar per movie. The other puts the movie titles on the y-axis and rating on the x-axis, and joins the movies with a line. Why is the line version marked wrong?",
+  "code": null,
+  "options": [
+   "Ratings always have to be drawn on the vertical axis",
+   "In-between values on the categorical axis do not make sense",
+   "The rating axis of the line plot does not start at zero",
+   "A line plot cannot display more than about ten points"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The lecturer wrote that in-between values on the y-axis do not make sense: a line implies positions between two movie titles, but nothing exists between categories. Line plots need an axis with a meaningful order; bars suit categorical items.",
+  "source": "Lecture 4 slides p.9"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Continuous vs categorical",
+  "type": "mc",
+  "stem": "df is the Lecture 4 movie table, sorted by Rating. Lecture 4 marked the chart made by this snippet as wrong. Which replacement for the second line gives the version that was marked right?",
+  "code": "fig, ax = plt.subplots()\nax.plot(df['Rating'], df['Original Title'])",
+  "options": [
+   "ax.barh(df['Original Title'], df['Rating'])",
+   "ax.plot(df['Original Title'], df['Rating'])",
+   "ax.scatter(df['Rating'], df['Rating'])",
+   "ax.plot(df['Rating'], df['Original Title'], linestyle='dashed')"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Movie titles are categorical, so the slide's correct version is a horizontal bar plot with one bar per movie, which is what barh(labels, values) draws. Swapping the axes or changing the linestyle still joins categories with a line, and plotting Rating against itself drops the titles.",
+  "source": "Lecture 4 slides p.9; .barh(labels, values) from the Lecture 3 notebook"
+ },
+ {
+  "lecture": "L4",
+  "topic": "TNOIR scale",
+  "type": "mc",
+  "stem": "What does the acronym TNOIR stand for in Lecture 4?",
+  "code": null,
+  "options": [
+   "Tidy, Nominal, Ordered, Interval, Range",
+   "Textual, Numeric, Ordinal, Integer, Real",
+   "Textual, Nominal, Ordinal, Interval, Ratio",
+   "Tabular, Numeric, Ordered, Indexed, Raw"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The scale runs Textual, Nominal, Ordinal, Interval, Ratio. It adds Textual in front of the NOIR scale of nominal, ordinal, interval and ratio data.",
+  "source": "Lecture 4 slides p.10"
+ },
+ {
+  "lecture": "L4",
+  "topic": "TNOIR scale",
+  "type": "mc",
+  "stem": "According to Lecture 4, who originally developed the NOIR scale, in 1946?",
+  "code": null,
+  "options": [
+   "John Tukey",
+   "Hadley Wickham",
+   "Edward Tufte",
+   "Stanley Stevens"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The slide credits Stanley Stevens with originally developing the NOIR scale in 1946. The other names are well known in statistics and visualization but are not the person named on the slide.",
+  "source": "Lecture 4 slides p.10"
+ },
+ {
+  "lecture": "L4",
+  "topic": "TNOIR scale",
+  "type": "ms",
+  "stem": "Which of these definitions match Lecture 4's TNOIR scale? Select all that apply.",
+  "code": null,
+  "options": [
+   "Ordinal: categorical data with order",
+   "Nominal: categorical data without order",
+   "Ratio: continuous data with a true zero",
+   "Interval: continuous data with a true zero",
+   "Textual: human language, unstructured"
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   4
+  ],
+  "explanation": "The slide defines textual data as human language (unstructured), nominal as categorical without order, ordinal as categorical with order, interval as continuous without a true zero and ratio as continuous with a true zero. The presence of a true zero is what separates ratio from interval.",
+  "source": "Lecture 4 slides p.10"
+ },
+ {
+  "lecture": "L4",
+  "topic": "TNOIR scale",
+  "type": "ms",
+  "stem": "Which TNOIR types did Lecture 4 label as quantitative? Select all that apply.",
+  "code": null,
+  "options": [
+   "Interval",
+   "Textual",
+   "Ordinal",
+   "Ratio",
+   "Nominal"
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "The slides tag nominal and ordinal data as qualitative and interval and ratio data as quantitative. Textual data is unstructured human language that first has to be transformed.",
+  "source": "Lecture 4 slides p.12-15"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Textual data",
+  "type": "mc",
+  "stem": "Lecture 4 describes textual data such as newspaper articles, product descriptions and speech transcripts as unstructured. What did it say is needed before such data can be worked with?",
+  "code": null,
+  "options": [
+   "The removal of all numbers so that only words remain",
+   "A transform, e.g. to keyword frequencies or to tokens and embeddings",
+   "Nothing: the text can be placed directly on a plot axis",
+   "A conversion of every word into an ordinal rank value"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The slide shows unstructured text being transformed into key properties (e.g. keyword frequency) or relational characteristics (e.g. LLM tokenization and embeddings). Only after such a transform is there something structured to analyse or plot.",
+  "source": "Lecture 4 slides p.11"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Nominal data",
+  "type": "ms",
+  "stem": "Which of these did Lecture 4 give as examples of nominal data? Select all that apply.",
+  "code": null,
+  "options": [
+   "Meals available on a restaurant menu",
+   "Gender of a survey participant",
+   "Olympic medal type (gold, silver, bronze)",
+   "Sport events in the Olympics",
+   "Satisfaction rating from 1 to 5 stars",
+   "T-shirt colours"
+  ],
+  "answer": [
+   0,
+   1,
+   3,
+   5
+  ],
+  "explanation": "The nominal slide shows gender of a survey participant, meals on a restaurant menu, sport events in the Olympics and T-shirt colours: categories with no order. Medal types and star ratings have an order, so the lecture used them as ordinal examples.",
+  "source": "Lecture 4 slides p.12-13"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Nominal data",
+  "type": "mc",
+  "stem": "A dataset codes a game move as 1 = Rock, 2 = Paper, 3 = Scissors. Following Lecture 4, how should this column be treated?",
+  "code": null,
+  "options": [
+   "As ratio: the codes are numbers that start close to zero",
+   "As nominal: the numbers are only labels and carry no order",
+   "As ordinal: the codes can be ranked because 1 < 2 < 3",
+   "As interval: the codes are spaced one unit apart"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The lecturer used exactly this example: nominal data may use numeric labels, but there is no order to those labels. Treating the codes as ordered or measuring distances between them would invent structure that the categories do not have.",
+  "source": "Lecture 4 slides p.12"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Ordinal data",
+  "type": "mc",
+  "stem": "T-shirt sizes XS, S, M, L, XL and XXL are which type of data on Lecture 4's TNOIR scale?",
+  "code": null,
+  "options": [
+   "Ordinal",
+   "Nominal",
+   "Interval",
+   "Ratio"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Sizes are categories that are ordered from smallest to largest, which the lecture summarised as ordinal data = nominal data + a notion of order. They are not interval or ratio because the gaps between sizes are not equal measured amounts.",
+  "source": "Lecture 4 slides p.13"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Interval data",
+  "type": "mc",
+  "stem": "Forecast temperature in degrees Celsius is which TNOIR type, and why?",
+  "code": null,
+  "options": [
+   "Interval, because differences are meaningful but 0°C is not a true zero",
+   "Nominal, because the values are labels on a thermometer scale",
+   "Ordinal, because temperatures can be ranked but not subtracted",
+   "Ratio, because a forecast of 20°C is twice as hot as one of 10°C"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The lecture's interval example is temperature in °C: consecutive values are separated by equal and consistent amounts, values can be negative, and zero is not a true zero. For that reason ratios are not meaningful: 20°C is not twice as hot as 10°C.",
+  "source": "Lecture 4 slides p.14"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Interval data",
+  "type": "ms",
+  "stem": "Which statements about interval data match Lecture 4? Select all that apply.",
+  "code": null,
+  "options": [
+   "It can have negative values",
+   "Consecutive values are separated by equal, consistent amounts",
+   "Its zero is not a true zero",
+   "Ratios between values are meaningful",
+   "It is a qualitative type of data"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "The interval slide notes: can have negative values, not a true zero, and consecutive values separated by equal and consistent amounts. Ratios are not meaningful for interval data, and the slide tags it as quantitative.",
+  "source": "Lecture 4 slides p.14"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Ratio data",
+  "type": "ms",
+  "stem": "Which of these did Lecture 4 classify as ratio data? Select all that apply.",
+  "code": null,
+  "options": [
+   "Forecast amount of rainfall (mm)",
+   "Age in years",
+   "Satisfaction rating (1 to 5 stars)",
+   "Number of sales of a book",
+   "Latitude and longitude",
+   "Distance of a winning long jump (m)"
+  ],
+  "answer": [
+   0,
+   1,
+   3,
+   5
+  ],
+  "explanation": "The ratio slide shows age in years, forecast rainfall in mm, number of book sales and long-jump distance: each has a true zero meaning 'no amount', so ratios such as 'twice as much' are meaningful. Latitude and longitude were interval examples, and star ratings were ordinal.",
+  "source": "Lecture 4 slides p.13-15"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Tidy data",
+  "type": "ms",
+  "stem": "Which of these are part of the definition of tidy data used in Lecture 4? Select all that apply.",
+  "code": null,
+  "options": [
+   "Every row is an observation",
+   "Every column is numeric",
+   "Every cell is a single value",
+   "Every table is sorted by its index",
+   "Every column is a variable"
+  ],
+  "answer": [
+   0,
+   2,
+   4
+  ],
+  "explanation": "The notebook and slides define tidy data by three rules: every column is a variable, every row is an observation and every cell is a single value. Tidy data can contain text columns and can be in any row order.",
+  "source": "Lecture 4 notebook, introduction; Lecture 4 slides p.16-18"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Tidy data",
+  "type": "mc",
+  "stem": "A movie table has the columns Original Title, Marvel Rating, Marvel Gross Worldwide, DC Rating and DC Gross Worldwide. Marvel films have blanks in the DC columns and DC films have blanks in the Marvel columns. Which tidy-data problem did Lecture 4 identify here?",
+  "code": null,
+  "options": [
+   "A cell contains more than one value",
+   "Multiple variables are stored in a single column",
+   "An observation is split across multiple rows",
+   "A variable is split across multiple columns"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Rating is one variable, but here it is spread over 'Marvel Rating' and 'DC Rating' (and likewise for gross), with the company hidden in the column names. The tidy version has a single Rating column plus a Company column.",
+  "source": "Lecture 4 slides p.16"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Tidy data",
+  "type": "mc",
+  "stem": "A movie table has the columns Original Title, Company, variable and value. Each film has one row where variable is 'Rating' and another where variable is 'Gross Worldwide', with the number in value. Why did Lecture 4 mark this layout as not tidy?",
+  "code": null,
+  "options": [
+   "A variable is split across multiple columns",
+   "The table has no column that identifies a movie",
+   "A cell contains more than one value",
+   "Multiple variables are stored in a single column"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The value column mixes two different variables, ratings and gross figures, so a column is no longer a single variable. This is the layout that melt() produces; each cell still holds one value and the title still identifies the movie.",
+  "source": "Lecture 4 slides p.16"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Tidy data",
+  "type": "mc",
+  "stem": "In a movie table, every film appears on two rows: one row has its Rating filled in and Gross Worldwide blank, and the next has Gross Worldwide filled in and Rating blank. Which tidy-data problem did Lecture 4 identify here?",
+  "code": null,
+  "options": [
+   "A variable is split across multiple columns",
+   "Multiple variables share a single column",
+   "Cells contain more than one value",
+   "Observations are split across multiple rows"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "One movie is one observation and should occupy one row. Here each observation is spread over two rows, breaking the rule that every row is an observation. The columns themselves are still one variable each.",
+  "source": "Lecture 4 slides p.17"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Tidy data",
+  "type": "mc",
+  "stem": "A movie table has a column headed 'Rating / Gross Worldwide' whose entries look like '7.6 / 863756051'. Which tidy-data rule does this break?",
+  "code": null,
+  "options": [
+   "Every table has an index",
+   "Every column has a header",
+   "Every cell is a single value",
+   "Every row is an observation"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Each cell holds two values, a rating and a gross figure, so the rule that every cell is a single value is broken. Each row is still one movie; the fix is to split the column into Rating and Gross Worldwide.",
+  "source": "Lecture 4 slides p.18"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Tidy data",
+  "type": "mc",
+  "stem": "According to Lecture 4, tidy data was originally popularized by which community?",
+  "code": null,
+  "options": [
+   "The R programming language",
+   "The MATLAB plotting toolbox",
+   "The Excel pivot-table feature",
+   "The SQL database standard"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The final slide notes that tidy data was originally popularized by the R programming language, and then shows the pandas functions melt and pivot that reshape data in Python.",
+  "source": "Lecture 4 slides p.19"
+ },
+ {
+  "lecture": "L4",
+  "topic": "melt",
+  "type": "mc",
+  "stem": "What does pandas .melt() do, as described in Lecture 4?",
+  "code": null,
+  "options": [
+   "Converts column data into key-value pairs, taking a table from wide to long",
+   "Removes the rows of a table that contain missing or duplicated values",
+   "Spreads key-value pairs back out so that each key gets its own column",
+   "Aggregates the rows that share a key by taking the mean of their values"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The notebook describes melt() as a way to convert column data into key-value pairs, and the pandas documentation on the slide says it unpivots a DataFrame from wide to long format. Spreading keys back into columns is what pivot() does, and neither function aggregates.",
+  "source": "Lecture 4 notebook, 'Melt'; Lecture 4 slides p.19"
+ },
+ {
+  "lecture": "L4",
+  "topic": "melt",
+  "type": "mc",
+  "stem": "In df.melt(id_vars=[...], value_vars=[...]), what do the two arguments list?",
+  "code": null,
+  "options": [
+   "id_vars: the new names for the columns; value_vars: the old names of the same columns",
+   "id_vars: the identifier columns kept as they are; value_vars: the columns turned into key-value pairs",
+   "id_vars: the rows of the table that are kept; value_vars: the rows of the table that are dropped",
+   "id_vars: the columns turned into key-value pairs; value_vars: the identifier columns kept as they are"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The notebook says melt() takes a list of columns that act as the identifier variables and a list of columns that are converted into key-value pairs. Both arguments name columns, not rows, and nothing is renamed apart from the new 'variable' and 'value' columns.",
+  "source": "Lecture 4 notebook, 'Melt'"
+ },
+ {
+  "lecture": "L4",
+  "topic": "melt",
+  "type": "ms",
+  "stem": "df is the tidy movie table with 14 rows and the columns Original Title, Company, Rating and Gross Worldwide. Which statements about df_melt are correct? Select all that apply.",
+  "code": "df_melt = df.melt(id_vars=['Original Title'],\n                  value_vars=['Company', 'Rating', 'Gross Worldwide'])",
+  "options": [
+   "It holds the same data as df, arranged differently",
+   "Its Rating numbers are averaged per company",
+   "It has 14 rows and 5 columns",
+   "It has the columns Original Title, variable and value",
+   "It has 42 rows, three for each movie"
+  ],
+  "answer": [
+   0,
+   3,
+   4
+  ],
+  "explanation": "The three value_vars are replaced by a 'variable' (key) column and a 'value' column, so each of the 14 movies gets three rows: 42 in total. The notebook stresses that all of the same data is present, just arranged differently; melt() does not aggregate anything.",
+  "source": "Lecture 4 notebook, 'Melt'"
+ },
+ {
+  "lecture": "L4",
+  "topic": "melt",
+  "type": "mc",
+  "stem": "df is the tidy movie table with 14 rows and the columns Original Title, Company, Rating and Gross Worldwide. What does the result of this call look like?",
+  "code": "df.melt(id_vars=['Original Title', 'Company'],\n        value_vars=['Rating', 'Gross Worldwide'])",
+  "options": [
+   "14 rows with the columns Original Title, Company, Rating and Gross Worldwide",
+   "28 rows with the columns Original Title, Rating and Gross Worldwide",
+   "2 rows with the columns variable and value, one row for each melted column",
+   "28 rows with the columns Original Title, Company, variable and value"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Both id_vars are kept as columns, and the two value_vars become a 'variable' column and a 'value' column, giving two rows per movie: 28 rows. This is the 'multiple variables in a single column' table that the slides marked as not tidy.",
+  "source": "Lecture 4 notebook, 'Melt'; Lecture 4 slides p.16"
+ },
+ {
+  "lecture": "L4",
+  "topic": "melt",
+  "type": "mc",
+  "stem": "This is the first melt in the Lecture 4 notebook. Which column is kept as the identifier, and what happens to the others?",
+  "code": "df.melt(id_vars=['Gross Worldwide'],\n        value_vars=['Original Title', 'Company', 'Rating'])",
+  "options": [
+   "Gross Worldwide is dropped; the other three columns are kept as they are",
+   "Original Title is kept; the other three are replaced by 'key' and 'data' columns",
+   "Gross Worldwide is kept; the other three are replaced by 'variable' and 'value' columns",
+   "All four columns are kept, and 'variable' and 'value' columns are added to them"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "id_vars names the identifier column, here Gross Worldwide, which stays as it is. The columns in value_vars are converted into key-value pairs held in two new columns that pandas calls 'variable' and 'value'.",
+  "source": "Lecture 4 notebook, 'Melt'"
+ },
+ {
+  "lecture": "L4",
+  "topic": "melt",
+  "type": "mc",
+  "stem": "What does the sort_values() call add to the melted table df2?",
+  "code": "df2 = df.melt(id_vars=['Original Title'],\n              value_vars=['Company', 'Rating', 'Gross Worldwide']\n             ).sort_values(by='Original Title')",
+  "options": [
+   "The Original Title column becomes the index of the melted table",
+   "Rows with a repeated title are removed, leaving one row per movie",
+   "Rows are ordered by title, so each movie's three rows sit together",
+   "The value column is sorted from its smallest to its largest entry"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "melt() stacks the melted columns one after another, so a movie's Company, Rating and Gross Worldwide rows are far apart. Sorting by Original Title places them next to each other; it does not remove rows, change the index or sort the values.",
+  "source": "Lecture 4 notebook, 'Melt'"
+ },
+ {
+  "lecture": "L4",
+  "topic": "melt",
+  "type": "mc",
+  "stem": "What does the last line return?",
+  "code": "df2 = df.melt(id_vars=['Original Title'],\n              value_vars=['Company', 'Rating', 'Gross Worldwide'])\ndf2[df2.variable == 'Gross Worldwide'].value",
+  "options": [
+   "The three variable names in df2",
+   "The title of each movie in df",
+   "The worldwide gross of each movie",
+   "The mean worldwide gross"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The boolean filter keeps only the rows whose key in the 'variable' column is 'Gross Worldwide', and .value then selects their values: one gross figure per movie. Titles are in the Original Title column, and nothing is averaged.",
+  "source": "Lecture 4 notebook, 'Melt'"
+ },
+ {
+  "lecture": "L4",
+  "topic": "melt",
+  "type": "mc",
+  "stem": "df2 is the melted movie table with the columns Original Title, variable and value, where variable is one of 'Company', 'Rating' or 'Gross Worldwide'. What does this line return?",
+  "code": "df2[df2['Original Title'] == 'Joker']",
+  "options": [
+   "Three rows: Joker's Company, Rating and Gross Worldwide as variable/value pairs",
+   "Fourteen rows: all movies, with the rows that belong to Joker listed first",
+   "One row: Joker's Company, Rating and Gross Worldwide in three separate columns",
+   "Three rows: the movies whose Company, Rating or Gross Worldwide equals 'Joker'"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "In the melted table each movie has one row per melted column, so filtering on the title returns three rows, each holding a key in 'variable' and its value in 'value'. One row with three columns is the tidy layout that pivot() would give back.",
+  "source": "Lecture 4 notebook, 'Melt'"
+ },
+ {
+  "lecture": "L4",
+  "topic": "melt",
+  "type": "mc",
+  "stem": "df is the tidy movie table (Original Title, Company, Rating, Gross Worldwide). One line of this snippet fails. Which one, and why?",
+  "code": "df2 = df.melt(id_vars=['Original Title'],\n              value_vars=['Company', 'Rating', 'Gross Worldwide'])\nfig, ax = plt.subplots()\nax.scatter(df2['Rating'], df2['Gross Worldwide'])",
+  "options": [
+   "The scatter() line: df2 has no Rating or Gross Worldwide column",
+   "The melt() line: id_vars has to list at least two columns",
+   "No line fails: scatter() un-melts the data on its own first",
+   "The subplots() line: it has to be given the DataFrame df2"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "After the melt, ratings and gross figures both live in the single 'value' column, so df2['Rating'] does not exist. The notebook makes this point: the data are hard to plot in this form, while the original tidy DataFrame works because the x and y data are in separate columns.",
+  "source": "Lecture 4 notebook, 'Melt'"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Plotting tidy data",
+  "type": "mc",
+  "stem": "df is the tidy movie table. What does this snippet draw, and why is it this simple?",
+  "code": "fig, ax = plt.subplots()\nax.scatter(df['Rating'], df['Gross Worldwide'])",
+  "options": [
+   "One point per movie, rating on x and gross on y; each variable is its own column",
+   "A line joining the movies in order of rating; scatter() sorts the rows by x",
+   "Two points per movie; rating and gross are plotted as two separate series",
+   "One point per company; scatter() groups the rows of df by the Company column"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "With tidy data every row is one movie and every variable has its own column, so the x and y data can be passed straight to scatter(). The notebook contrasts this with the melted table, where both variables share one column. scatter() neither groups nor connects points.",
+  "source": "Lecture 4 notebook, 'Melt'"
+ },
+ {
+  "lecture": "L4",
+  "topic": "pivot",
+  "type": "mc",
+  "stem": "df_melt has the columns Original Title, variable and value. Which call un-melts it, as in the Lecture 4 notebook?",
+  "code": null,
+  "options": [
+   "df_melt.pivot(index=['Original Title'], columns='variable', values='value')",
+   "df_melt.melt(id_vars=['Original Title'], value_vars=['variable', 'value'])",
+   "df_melt.pivot(index=['value'], columns='Original Title', values='variable')",
+   "df_melt.pivot(index=['variable'], columns='value', values='Original Title')"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "pivot() takes the identifier variable(s) as index, the column that contains the key names as columns, and the column that contains the values as values. Melting again only makes the table longer, and the other argument orders put keys and values in the wrong roles.",
+  "source": "Lecture 4 notebook, 'Pivot (Un-melt)'"
+ },
+ {
+  "lecture": "L4",
+  "topic": "pivot",
+  "type": "mc",
+  "stem": "df_melt was made by melting Company, Rating and Gross Worldwide with Original Title as the identifier. Which columns does out have?",
+  "code": "out = df_melt.pivot(index=['Original Title'], columns='variable',\n                    values='value').reset_index()",
+  "options": [
+   "variable and value only, with one row for each of the three keys",
+   "Original Title, plus one column each for Company, Gross Worldwide and Rating",
+   "Original Title, variable and value, exactly as in the melted table",
+   "Original Title only, with everything else moved into the index"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "pivot() makes one column for each distinct key in the 'variable' column and fills it from 'value', so the melted table is un-melted. reset_index() then turns the identifier, Original Title, back into a regular column.",
+  "source": "Lecture 4 notebook, 'Pivot (Un-melt)'"
+ },
+ {
+  "lecture": "L4",
+  "topic": "pivot",
+  "type": "mc",
+  "stem": "Why does the Lecture 4 notebook chain .reset_index() after .pivot() in this line?",
+  "code": "df_melt.pivot(index=['Original Title'], columns='variable', values='value').reset_index()",
+  "options": [
+   "pivot() shuffles the order of the rows; reset_index() puts them back into their original order",
+   "pivot() makes the identifier variables the index; reset_index() turns them back into regular columns",
+   "pivot() drops the identifier variables; reset_index() reads them again from the original CSV",
+   "pivot() returns a Series object; reset_index() is what converts it into a DataFrame"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The notebook notes that pivot() will set the index of the resulting DataFrame to the identifier variables and that, just as with groupby(), applying reset_index() changes those back to regular columns.",
+  "source": "Lecture 4 notebook, 'Pivot (Un-melt)'"
+ },
+ {
+  "lecture": "L4",
+  "topic": "pivot",
+  "type": "mc",
+  "stem": "df is the tidy movie table, in which every Original Title is unique. What is the result of this chain?",
+  "code": "(df.melt(id_vars=['Original Title'],\n         value_vars=['Company', 'Rating', 'Gross Worldwide'])\n   .pivot(index=['Original Title'], columns='variable', values='value')\n   .reset_index())",
+  "options": [
+   "A table with three rows per movie, because pivot() cannot undo a melt on three columns",
+   "A table with one row per movie again, with Company, Rating and Gross Worldwide as columns",
+   "A table with one row per company, because pivot() groups the movies by their company",
+   "A table with a single row, because pivot() aggregates all of the values into totals"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Because the title uniquely identifies each movie, the melt loses nothing and pivot() can un-melt it: each key in 'variable' becomes a column again and each movie is back on one row. pivot() does not aggregate; the pandas documentation on the slide says so explicitly.",
+  "source": "Lecture 4 notebook, 'Pivot (Un-melt)'"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Dangerous melts",
+  "type": "ms",
+  "stem": "In the movie table every Original Title is unique, but Company is either Marvel or DC. Which statements about this 'dangerous melt' match Lecture 4? Select all that apply.",
+  "code": "df_melt = df.melt(id_vars=['Company'],\n                  value_vars=['Original Title', 'Rating', 'Gross Worldwide'])",
+  "options": [
+   "The Rating values are deleted from the melted table",
+   "pivot() cannot be used to un-melt the result back into the original table",
+   "Company is not a unique identifier, since many movies share one company",
+   "melt() refuses to run when id_vars is a text column",
+   "All the values are still present, but they can no longer be tied to a specific movie"
+  ],
+  "answer": [
+   1,
+   2,
+   4
+  ],
+  "explanation": "The notebook explains that melting with a non-unique identifier loses information: there is a rating of 8.7, but which movie is it? All values are still there, yet we no longer know how to associate them, so pivot() cannot un-melt the data. The melt itself runs without complaint.",
+  "source": "Lecture 4 notebook, 'Dangerous Melts'"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Dangerous melts",
+  "type": "mc",
+  "stem": "df_melt was made by melting the movie table with Company as the only identifier, so it has the columns Company, variable and value. Why can this call not rebuild the original one-row-per-movie table?",
+  "code": "df_melt.pivot(index='Company', columns='variable', values='value')",
+  "options": [
+   "Company takes only the values Marvel and DC, so it cannot identify individual movies",
+   "The columns= argument has to name Company, and index= has to name the variable column",
+   "pivot() only works on numbers, and the value column also contains the movie titles",
+   "reset_index() is missing, and without it pivot() always returns an empty table"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "pivot() needs the index to identify each observation. Two company names cannot distinguish 14 movies, so the link between a title, its rating and its gross is gone. The notebook concludes that we cannot use pivot() to un-melt this data.",
+  "source": "Lecture 4 notebook, 'Dangerous Melts'"
+ },
+ {
+  "lecture": "L4",
+  "topic": "melt and pivot",
+  "type": "ms",
+  "stem": "According to the Lecture 4 summary and slides, which statements about melt() and pivot() are correct? Select all that apply.",
+  "code": null,
+  "options": [
+   "They may help rearrange data to match the API of another library",
+   "pivot() is the tool for aggregating duplicate entries",
+   "They may help rearrange untidy data into a tidy format",
+   "melt() is used to delete columns that are not needed",
+   "They are useful for managing the shape of your data"
+  ],
+  "answer": [
+   0,
+   2,
+   4
+  ],
+  "explanation": "The notebook summary says melt() and pivot() are useful for managing the shape of your data, for making untidy data tidy, and for matching the API of another library. The pandas text on the slide states that pivot() does not support data aggregation, and melt() rearranges columns rather than deleting them.",
+  "source": "Lecture 4 notebook, 'Summary'; Lecture 4 slides p.19"
+ },
+ {
+  "lecture": "A1",
+  "topic": "Q1 scatter plot",
+  "type": "ms",
+  "stem": "Assignment 1, Question 1 asks you to re-create a scatter plot titled 'Drivers of Plastic Pollution in the Oceans'. Which statements describe the required plot? Select all that apply.",
+  "code": null,
+  "options": [
+   "The x-axis is the ratio of coastal length to area",
+   "Point size encodes the country's total plastic waste",
+   "Each point is a country that has a coastline",
+   "Points are coloured by annual rainfall, with a labelled colourbar",
+   "Both the x-axis and the y-axis use a log scale",
+   "The y-axis is the country's land area in km²"
+  ],
+  "answer": [
+   0,
+   2,
+   3,
+   4
+  ],
+  "explanation": "The assignment lists these elements: x is the ratio of coastal length to area, y is the percentage of plastic waste emitted into the oceans, points are coloured by annual rainfall with a colourbar, and both axes use a log scale. Point size is not used, and area appears only inside the x ratio.",
+  "source": "Assignment 1, Question 1"
+ },
+ {
+  "lecture": "A1",
+  "topic": "Q1 scatter plot",
+  "type": "mc",
+  "stem": "In river-plastics.csv, MPW is a country's mismanaged plastic waste (tons per year) and ME is the part of it that is emitted into the oceans (tons per year). With the file loaded as df, which expression gives the y-axis of Question 1, the percentage of plastic waste that reaches the oceans?",
+  "code": null,
+  "options": [
+   "df['MPW'] / df['ME'] * 100",
+   "df['ME'] / df['MPW'] * 100",
+   "df['ME'] / df['Area'] * 100",
+   "df['ME'] * df['MPW'] / 100"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The percentage emitted is the emitted amount divided by the total mismanaged waste, times 100. For Albania, 1565 / 69833 × 100 = 2.24, which matches the provided 'Ratio ME/MPW' column that the assignment says may be used to verify the calculation.",
+  "source": "Assignment 1, Question 1 and river-plastics.csv"
+ },
+ {
+  "lecture": "A1",
+  "topic": "Q1 scatter plot",
+  "type": "mc",
+  "stem": "What do the c= argument and the fig.colorbar() call do in this snippet?",
+  "code": "fig, ax = plt.subplots()\nsc = ax.scatter(x, y, c=df['Rainfall'])\nfig.colorbar(sc, label='Rainfall [mm / year]')",
+  "options": [
+   "c= maps each point's rainfall to a colour; colorbar() adds the labelled colour scale",
+   "c= sets each point's size from its rainfall; colorbar() adds a second y-axis",
+   "c= sorts the points by their rainfall; colorbar() draws a bar plot of rainfall",
+   "c= sets one fixed colour for all points; colorbar() adds one legend entry per country"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Passing a column of numbers to c= colours each point by its value using the default colour map ('viridis', as the assignment specifies), and fig.colorbar() draws the scale that lets readers decode the colours, here labelled 'Rainfall [mm / year]'. Size would be set with s=.",
+  "source": "Assignment 1, Question 1"
+ },
+ {
+  "lecture": "A1",
+  "topic": "Q1 scatter plot",
+  "type": "mc",
+  "stem": "Which pair of calls puts both axes of an Axes ax on a log scale, as Question 1 requires?",
+  "code": null,
+  "options": [
+   "ax.set_xlim('log') and ax.set_ylim('log')",
+   "ax.set_xscale('log') and ax.set_yscale('log')",
+   "ax.set_xticks('log') and ax.set_yticks('log')",
+   "ax.set_xlabel('log') and ax.set_ylabel('log')"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "set_xscale('log') and set_yscale('log') change the scale of each axis. set_xlim() sets the numeric range, set_xticks() the tick positions and set_xlabel() the axis title, so none of those changes the scale.",
+  "source": "Assignment 1, Question 1"
+ },
+ {
+  "lecture": "A1",
+  "topic": "Q1 scatter plot",
+  "type": "mc",
+  "stem": "In the Question 1 plot the x-values run from about 0.00001 to above 1 and the y-values from about 0.01 to above 10. What is the benefit of log-scaled axes for data like this?",
+  "code": null,
+  "options": [
+   "They convert the percentage values into plain fractions",
+   "They spread out values that span several orders of magnitude",
+   "They remove the countries that have missing rainfall",
+   "They make the range of the colourbar come out right"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The data cover five or more orders of magnitude on x and three on y. On linear axes almost every point would be crushed against the origin; a log scale gives each power of ten the same space, so the pattern across all countries is visible. The data themselves are unchanged.",
+  "source": "Assignment 1, Question 1"
+ },
+ {
+  "lecture": "A1",
+  "topic": "Q1 scatter plot",
+  "type": "mc",
+  "stem": "In the Question 1 scatter plot, points toward the upper right tend to be green or yellow on the viridis colourbar (high rainfall), while points toward the lower left are mostly dark purple (low rainfall). Which reading matches the assignment's description of the plot?",
+  "code": null,
+  "options": [
+   "A longer coastline goes with a lower annual rainfall across the countries that are plotted",
+   "A larger land area goes with a larger total amount of mismanaged plastic waste per year",
+   "A higher coast-to-area ratio and more rainfall go with a larger share of waste reaching the oceans",
+   "Rainfall shows no connection with the share of plastic waste that reaches the oceans"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The assignment states that countries with a higher ratio of coastal length to land area, and that receive higher annual rainfall, tend to have a larger percentage of their mismanaged plastic waste end up in the oceans. The plot shows shares of waste, not totals.",
+  "source": "Assignment 1, Question 1"
+ },
+ {
+  "lecture": "A1",
+  "topic": "Spines",
+  "type": "mc",
+  "stem": "According to the Assignment 1 instructions, what are 'spines' in Matplotlib?",
+  "code": null,
+  "options": [
+   "The borders around the frame of the plot",
+   "The grid lines drawn inside the plot",
+   "The lines that join connected dots",
+   "The tick marks placed along each axis"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The instructions say the borders around the frame of the plot are called 'spines'. Question 2 then asks for the left, bottom and right spines to be removed.",
+  "source": "Assignment 1, instructions"
+ },
+ {
+  "lecture": "A1",
+  "topic": "Spines",
+  "type": "mc",
+  "stem": "After this loop, which border of the plot frame is still drawn?",
+  "code": "for side in ['left', 'bottom', 'right']:\n    ax.spines[side].set_visible(False)",
+  "options": [
+   "The top spine",
+   "The right spine",
+   "The left spine",
+   "The bottom spine"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "ax.spines is indexed by side name, and set_visible(False) hides a spine. The loop hides left, bottom and right, leaving only the top one, which is what Question 2 asks for, since its x-axis ticks and labels sit above the plot.",
+  "source": "Assignment 1, Question 2"
+ },
+ {
+  "lecture": "A1",
+  "topic": "Connected dot plot",
+  "type": "mc",
+  "stem": "How does Assignment 1 describe a connected dot plot?",
+  "code": null,
+  "options": [
+   "Dots give quantitative values for items with a secondary breakdown, joined by a line per item",
+   "Bars are split into segments that are stacked so that they add up to 100% per item",
+   "Dots give individual observations of two quantitative variables, with no lines between them",
+   "One line joins the values of a single quantitative variable in the order of time"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The assignment says a connected dot plot shows quantitative values for different categories of items, with each item containing a secondary categorical breakdown; each dot is a data point and the dots are connected by a line. The other options describe a scatter plot, a stacked bar plot and a line plot.",
+  "source": "Assignment 1, Question 2"
+ },
+ {
+  "lecture": "A1",
+  "topic": "Connected dot plot",
+  "type": "ms",
+  "stem": "Which statements about connected dot plots match Assignment 1? Select all that apply.",
+  "code": null,
+  "options": [
+   "Each dot is the count of observations in a bin",
+   "More than two sub-categories per item is possible",
+   "They allow comparison across items as well as within one item",
+   "The connecting line displays the difference (delta) between an item's data points",
+   "The x-axis must be a time variable",
+   "They suit pairs such as high and low values or targeted and realized values"
+  ],
+  "answer": [
+   1,
+   2,
+   3,
+   5
+  ],
+  "explanation": "The assignment says the connection helps comparison within a single item by displaying the difference (delta) between data points, in addition to comparison across items, and that the chart is useful for high/low or targeted/realized values, with more than two sub-categories possible. Time on the x-axis and binned counts are not part of the definition.",
+  "source": "Assignment 1, Question 2"
+ },
+ {
+  "lecture": "A1",
+  "topic": "Q2 connected dot plot",
+  "type": "ms",
+  "stem": "Assignment 1, Question 2 asks you to re-create the connected dot plot 'National Sleep Foundation's recommended hours of sleep'. Which of these are stated requirements? Select all that apply.",
+  "code": null,
+  "options": [
+   "The age-group labels on the y-axis are ordered and positioned correctly",
+   "The x-axis uses a log scale",
+   "The x-axis tick marks and labels are above the plot",
+   "A colourbar shows the age of each group",
+   "The spines on the left, bottom and right are removed"
+  ],
+  "answer": [
+   0,
+   2,
+   4
+  ],
+  "explanation": "The list of requirements includes correctly coloured dots, ordered and positioned category labels on the y-axis, correct x-axis ticks placed above the plot, removal of the left, bottom and right spines, and the title. The colourbar and log scales belong to Question 1.",
+  "source": "Assignment 1, Question 2"
+ },
+ {
+  "lecture": "A1",
+  "topic": "Q2 connected dot plot",
+  "type": "mc",
+  "stem": "Question 2 requires the x-axis tick marks and labels to be above the plot instead of below. Which call does this for an Axes ax?",
+  "code": null,
+  "options": [
+   "ax.set_xscale('top')",
+   "ax.set_xlim(24, 0)",
+   "ax.invert_xaxis()",
+   "ax.xaxis.tick_top()"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "ax.xaxis.tick_top() moves the x-axis ticks and their labels to the top of the Axes. invert_xaxis() and a reversed set_xlim() flip the direction of the axis instead, and 'top' is not an axis scale.",
+  "source": "Assignment 1, Question 2"
+ },
+ {
+  "lecture": "A1",
+  "topic": "Q2 connected dot plot",
+  "type": "mc",
+  "stem": "Plotting the sleep.csv age groups in file order (Newborns first) places Newborns at the bottom of the y-axis, because the first category is drawn at the lowest position. The target figure has Newborns at the top and Older adults at the bottom. Which single call fixes the order?",
+  "code": null,
+  "options": [
+   "ax.xaxis.tick_top()",
+   "fig.tight_layout()",
+   "ax.invert_yaxis()",
+   "ax.set_yscale('log')"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "invert_yaxis() flips the direction of the y-axis, so the first category moves to the top. This is the same ordering issue as with barh() in Lecture 3, where the first row is drawn at the bottom. The other calls change the scale, the tick side or the spacing.",
+  "source": "Assignment 1, Question 2"
+ },
+ {
+  "lecture": "A1",
+  "topic": "Q2 connected dot plot",
+  "type": "ms",
+  "stem": "In the Question 2 figure, the two dots are at 14 and 17 hours for Newborns, 8 and 10 for Teenagers, 7 and 9 for both Young adults and Adults, and 7 and 8 for Older adults. Which statements are correct? Select all that apply.",
+  "code": null,
+  "options": [
+   "The recommended range moves to fewer hours as age increases",
+   "Young adults and Adults have the same recommended range",
+   "The recommended range becomes wider as age increases",
+   "Teenagers are recommended more sleep than Newborns",
+   "The recommended range is wider for Newborns than for Older adults"
+  ],
+  "answer": [
+   0,
+   1,
+   4
+  ],
+  "explanation": "Reading the dots: the range slides left from 14-17 hours for Newborns to 7-8 for Older adults, and the connecting line shortens from 3 hours to 1 hour, so the range narrows with age. Young adults and Adults share 7-9 hours. This is the pattern the written part of Question 2 asks you to describe.",
+  "source": "Assignment 1, Question 2 and sleep.csv"
+ },
+ {
+  "lecture": "A1",
+  "topic": "Data types in the assignment",
+  "type": "mc",
+  "stem": "In sleep.csv the 'Age group' column runs Newborns, Infants, Toddlers, Preschoolers, School-aged children, Teenagers, Young adults, Adults, Older adults. On Lecture 4's TNOIR scale, what type of data is this column?",
+  "code": null,
+  "options": [
+   "Nominal",
+   "Interval",
+   "Ratio",
+   "Ordinal"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The age groups are categories with a clear order from youngest to oldest, which is ordinal data: nominal data plus a notion of order. That order is why Question 2 insists the y-axis labels are ordered correctly. The groups are labels, not measured amounts, so they are not interval or ratio data.",
+  "source": "Assignment 1, Question 2; Lecture 4 slides p.13"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Reading object-oriented code",
+  "type": "ms",
+  "stem": "Which statements about the figure produced by this snippet are correct? Select all that apply.",
+  "code": "fig, ax = plt.subplots(1, 1, figsize=(6,4))\nax.plot(df['views'], df['likes'], label='Likes')\nax.plot(df['views'], df['comment_count'], label='Comments')\nax.set_xlabel('Views')\nax.legend(loc='upper left')\nfig.tight_layout()\nfig.savefig('my_plot.pdf')",
+  "options": [
+   "Two Axes are created, one for each line",
+   "The y-axis carries the label 'Likes'",
+   "A single Axes holds two lines",
+   "The figure is written to a PDF file",
+   "A legend in the upper-left corner lists 'Likes' and 'Comments'"
+  ],
+  "answer": [
+   2,
+   3,
+   4
+  ],
+  "explanation": "plt.subplots(1, 1) makes one Axes, and both plot() calls draw on it. ax.legend() builds the key from the two label= values and loc= places it; fig.savefig() writes the file. Only set_xlabel() is called, so the y-axis has no label: label='Likes' names the line in the legend, not the axis.",
+  "source": "Lecture 2 notebook, 'Customizing Plot Objects' and 'Saving to File'"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Functional vs object-oriented equivalents",
+  "type": "ms",
+  "stem": "Which of these lines use Matplotlib's object-oriented API, i.e. call a method on a Figure or Axes object held in a variable? Select all that apply.",
+  "code": null,
+  "options": [
+   "plt.ylim((0, 650000))",
+   "plt.xlabel('Views')",
+   "ax.set_xlabel('Views')",
+   "plt.legend(loc='upper left')",
+   "fig.savefig('my_plot.pdf')",
+   "ax.set_xticks(new_xticks)"
+  ],
+  "answer": [
+   2,
+   4,
+   5
+  ],
+  "explanation": "In the object-oriented API you call methods on the objects you created, such as ax.set_xlabel(), ax.set_xticks() and fig.savefig(). Lines that start with plt. are global functions of the functional API, acting on a hidden Figure and Axes.",
+  "source": "Lecture 2 notebook, 'Customizing Plot Objects'; Lecture 2 slides p.8"
+ },
+ {
+  "lecture": "L2",
+  "topic": "plt.gcf and plt.gca",
+  "type": "ms",
+  "stem": "All four lines are run in the same notebook cell. Which statements are correct? Select all that apply.",
+  "code": "plt.plot(df['views'], df['likes'])\nfig = plt.gcf()\nax = plt.gca()\nax.set_xlabel('Views')",
+  "options": [
+   "ax.set_xlabel('Views') labels the x-axis of that same plot",
+   "The same retrieval works if gcf() and gca() are run in a later cell",
+   "ax is the Axes that contains the plotted line",
+   "plt.gca() adds a second, empty Axes to the figure",
+   "fig is the Figure that plt.plot() drew on"
+  ],
+  "answer": [
+   0,
+   2,
+   4
+  ],
+  "explanation": "plt.gcf() and plt.gca() return the current Figure and current Axes that the functional API is using, so the object methods then act on the plot just drawn. The notebook warns that this only works within the current cell, and gca() fetches the existing Axes rather than adding one.",
+  "source": "Lecture 2 notebook, 'Obtaining the Figure and Axes from the Functional API'"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Tick marks",
+  "type": "ms",
+  "stem": "ax1 already shows a line plot. Which statements about these two calls match the Lecture 2 notebook? Select all that apply.",
+  "code": "ax1_xticks = ax1.get_xticks()\nax1_xticklabels = ax1.get_xticklabels()",
+  "options": [
+   "Both calls return the Line2D objects of the plot",
+   "get_xticks() returns the tick locations as numbers",
+   "get_xticklabels() returns the labels shown at the ticks",
+   "Neither call changes how the plot looks",
+   "get_xticks() resets the ticks to their default positions"
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "The notebook explains that ticks have no dedicated object: they are lists of tick locations (floats) and tick labels (strings), read with the getters get_xticks() and get_xticklabels(). Getters only read; the matching setters set_xticks() and set_xticklabels() are what change the plot. Line2D objects come from get_lines().",
+  "source": "Lecture 2 notebook, 'Beyond Figure and Axes'"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Scatter code",
+  "type": "ms",
+  "stem": "a, b, c and d are the rows of df for four different channels. Which statements about the result are correct? Select all that apply.",
+  "code": "fig, ax = plt.subplots()\nax.scatter(a.views, a.comment_count, marker='.', label='NBA')\nax.scatter(b.views, b.comment_count, marker='o', label='SPORTSNET')\nax.scatter(c.views, c.comment_count, marker='^', label='DAZN Canada')\nax.scatter(d.views, d.comment_count, marker='s', label='FORMULA 1')\nax.legend()",
+  "options": [
+   "Four separate figures are produced",
+   "The legend lists the four label= values",
+   "Each group has a different marker shape",
+   "The points of each group are joined by a line",
+   "Four groups of points are drawn on one Axes"
+  ],
+  "answer": [
+   1,
+   2,
+   4
+  ],
+  "explanation": "Each scatter() call adds a group of points to the same Axes, with the shape given by marker= (point, circle, triangle, square) and a name given by label=. ax.legend() then draws the key. scatter() never joins points; that would need plot().",
+  "source": "Lecture 3 notebook, 'Scatter Plots'"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Bar code",
+  "type": "ms",
+  "stem": "top10_channels holds ten channels (channel_title) and their number of unique trending videos (video_id). Which statements about this snippet are correct? Select all that apply.",
+  "code": "top10_channels = top10_channels.sort_values(by='video_id')\nfig, ax = plt.subplots()\nax.barh(top10_channels.channel_title, top10_channels.video_id)\nax.set_title('Unique Number of Trending Videos')",
+  "options": [
+   "barh() would have sorted the bars without sort_values()",
+   "The bars are in order of value because the data were sorted first",
+   "The bars are in alphabetical order of channel name",
+   "The channel names are listed along the y-axis",
+   "Bar length shows each channel's number of videos",
+   "The bars are horizontal"
+  ],
+  "answer": [
+   1,
+   3,
+   4,
+   5
+  ],
+  "explanation": "barh(labels, values) draws horizontal bars, so the channel names sit on the y-axis where they do not overlap, and the length of each bar is its video count. Matplotlib keeps the order of the data, which is why the notebook sorts with sort_values() before plotting.",
+  "source": "Lecture 3 notebook, 'Bar Plots'"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Scatter code",
+  "type": "ms",
+  "stem": "Which statements about keyword arguments of scatter() and plot() match the Lecture 3 notebook? Select all that apply.",
+  "code": null,
+  "options": [
+   "marker='s' in scatter() sets the size of the points",
+   "s='*' in scatter() draws star-shaped points",
+   "s=5 in scatter() makes every point small",
+   "marker='^' in scatter() draws triangular points",
+   "label='NBA' names a group so that ax.legend() can list it"
+  ],
+  "answer": [
+   2,
+   3,
+   4
+  ],
+  "explanation": "marker= controls the shape of the points ('^' triangle, 's' square, '*' star) and s= their size, either one number for all points or a list for individual sizes. label= supplies the legend text. The two wrong options swap the roles of s= and marker=.",
+  "source": "Lecture 3 notebook, 'Scatter Plots' and 'Scatter Plots Example 2'"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Line plot code",
+  "type": "ms",
+  "stem": "Which statements about this snippet are correct? Select all that apply.",
+  "code": "fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(6,4))\nax1.plot(df['views'], df['likes'], color='red')\nax2.plot(df['views'], df['comment_count'], color='purple')\nax2.set_xlabel('Views')\nfig.tight_layout()",
+  "options": [
+   "Both panels use views as their x-data",
+   "tight_layout() adjusts the two Axes so their content fits inside the Figure",
+   "Only the lower panel gets the x-axis label 'Views'",
+   "tight_layout() writes the figure to a file",
+   "ax1 and ax2 belong to two separate Figures"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "plt.subplots(2, 1) returns one Figure with two stacked Axes. Each plot() call uses df['views'] as x, set_xlabel() is called only on ax2, and fig.tight_layout() readjusts the Axes created by subplots() so labels are not cut off or overlapping. Saving needs fig.savefig().",
+  "source": "Lecture 3 slides p.7; Lecture 2 notebook, 'Saving to File'"
+ },
+ {
+  "lecture": "L4",
+  "topic": "pivot",
+  "type": "ms",
+  "stem": "Which statements about the three arguments in this call match the Lecture 4 notebook? Select all that apply.",
+  "code": "df_melt.pivot(index=['Original Title'], columns='variable', values='value')",
+  "options": [
+   "columns= lists the columns to remove from the result",
+   "index= names the identifier variable(s)",
+   "values= names the column that contains the values",
+   "values= names a function for combining duplicate rows",
+   "columns= names the column that contains the key names"
+  ],
+  "answer": [
+   1,
+   2,
+   4
+  ],
+  "explanation": "The notebook says pivot() requires three arguments: the identifier variables, the column that contains the key names and the column that contains the values. pivot() does not remove columns and, as the slide notes, does not support data aggregation.",
+  "source": "Lecture 4 notebook, 'Pivot (Un-melt)'"
+ },
+ {
+  "lecture": "L4",
+  "topic": "melt",
+  "type": "ms",
+  "stem": "df is the tidy movie table with 14 movies. Which statements about the last line are correct? Select all that apply.",
+  "code": "df2 = df.melt(id_vars=['Original Title'],\n              value_vars=['Company', 'Rating', 'Gross Worldwide'])\ndf2[df2.variable == 'Rating']",
+  "options": [
+   "It returns one number, the mean rating",
+   "Every returned row has 'Rating' in the variable column",
+   "The ratings themselves are in the value column",
+   "The result has a column named Rating",
+   "It returns 14 rows, one for each movie"
+  ],
+  "answer": [
+   1,
+   2,
+   4
+  ],
+  "explanation": "After the melt each movie has one row per melted column, so keeping the rows whose key is 'Rating' leaves 14 rows. The key sits in 'variable' and the rating in 'value'; there is no Rating column any more, and nothing is aggregated.",
+  "source": "Lecture 4 notebook, 'Melt'"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Ordinal data",
+  "type": "ms",
+  "stem": "Which of these did Lecture 4 give as examples of ordinal data? Select all that apply.",
+  "code": null,
+  "options": [
+   "T-shirt colours",
+   "Satisfaction rating (1 to 5 stars)",
+   "Olympic medals (gold, silver, bronze)",
+   "T-shirt sizes (XS to XXL)",
+   "Latitude and longitude",
+   "Age in years"
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "The ordinal slide shows T-shirt sizes, Olympic medals and a 1-to-5-star satisfaction rating: categories with a notion of order. T-shirt colours have no order (nominal), latitude and longitude were interval examples, and age in years is ratio data.",
+  "source": "Lecture 4 slides p.12-15"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Interval vs ratio",
+  "type": "ms",
+  "stem": "Following Lecture 4's distinction between interval and ratio data, which of these statements are valid? Select all that apply.",
+  "code": null,
+  "options": [
+   "The step from 10°C to 20°C is the same size as the step from 20°C to 30°C",
+   "A rainfall of 0 mm means there was no rain at all",
+   "A 40-year-old is twice as old as a 20-year-old",
+   "A temperature of 0°C means there is no temperature at all",
+   "A day at 20°C is twice as hot as a day at 10°C"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "Age and rainfall are ratio data: zero is a true zero meaning 'no amount', so ratios such as 'twice as old' are meaningful. Temperature in °C is interval data: equal steps are meaningful, but zero is not a true zero, so the lecture stresses that 20°C is not twice as hot as 10°C.",
+  "source": "Lecture 4 slides p.14-15"
+ },
+ {
+  "lecture": "A1",
+  "topic": "Q1 scatter plot",
+  "type": "ms",
+  "stem": "df holds river-plastics.csv. Which statements about the figure produced by this snippet are correct? Select all that apply.",
+  "code": "fig, ax = plt.subplots()\nsc = ax.scatter(df['Coast length'] / df['Area'],\n                df['ME'] / df['MPW'] * 100, c=df['Rainfall'])\nax.set_xscale('log')\nax.set_yscale('log')\nax.set_xlabel('Ratio of coastal length to area')\nfig.colorbar(sc, label='Rainfall [mm / year]')",
+  "options": [
+   "Point colour follows rainfall and is explained by the colourbar",
+   "Both axes are on a log scale",
+   "Each point's size follows its rainfall",
+   "The x-values are coast length divided by area",
+   "The y-axis label is set by this snippet"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "The first scatter() argument is the coast-length-to-area ratio and the second is ME / MPW as a percentage; c= colours the points by rainfall and fig.colorbar() adds the labelled scale. set_xscale('log') and set_yscale('log') make both axes logarithmic. Only set_xlabel() is called, so the y-label is still missing, and size (s=) is never set.",
+  "source": "Assignment 1, Question 1"
+ }
+]

@@ -1,0 +1,2746 @@
+[
+ {
+  "lecture": "L5",
+  "topic": "Matplotlib customization trade-offs",
+  "type": "ms",
+  "stem": "The lecture states that in Matplotlib \"everything is customizable\". Which points, including the handwritten caveats, appear on that slide? Select all that apply.",
+  "code": null,
+  "options": [
+   "You have complete control over the visualization",
+   "Really creative designs are possible, but they require trial and error",
+   "Sensible statistical summaries are computed for you by default",
+   "Only axes-level elements can be changed, not the figure itself",
+   "All elements can be modified, but the customization is manual"
+  ],
+  "answer": [
+   0,
+   1,
+   4
+  ],
+  "explanation": "The slide lists complete control, all elements modifiable and really creative designs, with the caveats that customization is MANUAL and creative designs require TRIAL AND ERROR. Automatic statistics are a Seaborn advantage from the next lecture, and figure-level elements such as the figure background can be changed too.",
+  "source": "Lecture 5 slides p.2"
+ },
+ {
+  "lecture": "L5",
+  "topic": "Marimekko / mosaic chart",
+  "type": "mc",
+  "stem": "The lecture re-creates a Reuters chart of recommended hours of sleep by age and calls it a Marimekko (or mosaic) chart. Which description does the lecture give for this chart type?",
+  "code": null,
+  "options": [
+   "A stacked area plot over time",
+   "A variable-width stacked bar plot",
+   "A mirrored, smoothed density plot",
+   "A histogram with equal-width bins"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The slide equates a Marimekko or mosaic chart with a variable-width stacked bar plot: each bar's width carries information (here the span of an age bracket) as well as its stacked heights. Histograms, violin-style densities and area plots are different chart types.",
+  "source": "Lecture 5 slides p.3"
+ },
+ {
+  "lecture": "L5",
+  "topic": "Marimekko / mosaic chart",
+  "type": "ms",
+  "stem": "In the lecture's sleep chart, each age bracket becomes a bar group. Select all that apply to how those bars are built in the notebook.",
+  "code": null,
+  "options": [
+   "All bars have equal width and the x tick spacing is varied instead",
+   "The bar width is the span of the age bracket (max age minus min age)",
+   "The bar height encodes the number of people in each age bracket",
+   "The bar x-position is the midpoint of the age bracket",
+   "Two bars are drawn per bracket: a solid lower bar and a hatched upper bar"
+  ],
+  "answer": [
+   1,
+   3,
+   4
+  ],
+  "explanation": "The notebook computes x_pos as (Max age + Min age) / 2 and x_width as Max age - Min age, then draws a solid bar from 0 to the lower recommendation and a hatched bar from the lower to the upper recommendation. Heights are hours of sleep, not head counts, and the widths genuinely differ between bars.",
+  "source": "Lecture 5 notebook, Load Dataset and Step 1"
+ },
+ {
+  "lecture": "L5",
+  "topic": "Preparing bar positions",
+  "type": "mc",
+  "stem": "For an age bracket with Min age 6 and Max age 12, what values do these two lines produce for that row?",
+  "code": "df['x_pos'] = (df['Max age'] + df['Min age']) / 2\ndf['x_width'] = df['Max age'] - df['Min age']",
+  "options": [
+   "x_pos = 6 and x_width = 6",
+   "x_pos = 9 and x_width = 6",
+   "x_pos = 9 and x_width = 12",
+   "x_pos = 6 and x_width = 12"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "x_pos is the midpoint, (12 + 6) / 2 = 9, and x_width is the span, 12 - 6 = 6. A bar centred at 9 with width 6 covers ages 6 to 12 exactly, which is why the midpoint and not the left edge is stored.",
+  "source": "Lecture 5 notebook, Load Dataset"
+ },
+ {
+  "lecture": "L5",
+  "topic": "ax.bar arguments",
+  "type": "mc",
+  "stem": "In this call from the sleep chart, where does the bar sit along the y-axis?",
+  "code": "ax.bar(row['x_pos'], width=row['x_width'],\n       bottom=row['lower'], height=row['upper'] - row['lower'],\n       hatch=\"///////\", color=\"#4789be\")",
+  "options": [
+   "From lower up to lower plus upper",
+   "From upper minus lower up to upper",
+   "From 0 up to upper minus lower",
+   "From lower up to upper"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "bottom= sets where the bar starts and height= is how far it extends from there, so the bar runs from lower to lower + (upper - lower) = upper. It does not start at 0 because bottom= is given, and height is an extent, not an end coordinate.",
+  "source": "Lecture 5 notebook, Step 1"
+ },
+ {
+  "lecture": "L5",
+  "topic": "ax.bar arguments",
+  "type": "ms",
+  "stem": "Select all statements that correctly describe the ax.bar arguments used to build the sleep chart.",
+  "code": null,
+  "options": [
+   "width= sets the individual width of each bar",
+   "hatch= fills the bar with a line pattern such as diagonal stripes",
+   "bottom= sets the colour drawn underneath the bar",
+   "height= gives the y-coordinate of the top of the bar",
+   "edgecolor= creates the separating line between neighbouring bars"
+  ],
+  "answer": [
+   0,
+   1,
+   4
+  ],
+  "explanation": "The notebook points out hatch= for the top bar, edgecolor= for the line separating the bottom bars and width= for each bar's own width. height= is the extent measured from bottom=, not the top coordinate, and bottom= is a y start position, not a colour.",
+  "source": "Lecture 5 notebook, Step 1"
+ },
+ {
+  "lecture": "L5",
+  "topic": "Getting colours",
+  "type": "mc",
+  "stem": "How does the lecture obtain the exact colours used in the original Reuters sleep graphic?",
+  "code": null,
+  "options": [
+   "By reading them from a colour column in sleep.csv",
+   "By generating them from a colormap over the age values",
+   "By taking the first six colours of a Seaborn palette",
+   "By sampling them from the original image in an image editor"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The notebook says the colours can be grabbed from the original image using most standard image editors and then lists them as hex codes such as #051b2c. They are not stored in the data file and no palette or colormap is involved.",
+  "source": "Lecture 5 notebook, Step 1"
+ },
+ {
+  "lecture": "L5",
+  "topic": "Figure and axes background",
+  "type": "ms",
+  "stem": "fig and ax come from fig, ax = plt.subplots(). Select all correct statements about these two lines.",
+  "code": "fig.patch.set_facecolor(\"#0c3759\")\nax.set_facecolor(\"#4789be\")",
+  "options": [
+   "The first line recolours the bars already drawn on the axes",
+   "The second line overrides the first, so one colour is used everywhere",
+   "The second line colours the background inside the axes",
+   "The first line colours the region outside the axes, around the plot"
+  ],
+  "answer": [
+   2,
+   3
+  ],
+  "explanation": "The notebook comments fig.patch.set_facecolor as setting the background colour outside the axis and ax.set_facecolor as setting it inside the axis, so the two regions get different colours. Neither call changes the colour of bars or other plotted elements.",
+  "source": "Lecture 5 notebook, Step 2"
+ },
+ {
+  "lecture": "L5",
+  "topic": "Tick customization",
+  "type": "mc",
+  "stem": "What is the visible effect of this line on the sleep chart?",
+  "code": "ax.tick_params('x', length=0, labelcolor='#f3e2c0')",
+  "options": [
+   "The x tick labels are moved so they touch the axis line",
+   "x tick marks disappear, but their labels stay and are recoloured",
+   "Both the x tick marks and their labels are removed from the axis",
+   "x tick labels disappear, but the tick marks stay and are recoloured"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "length=0 shrinks the tick marks to nothing while labelcolor= only changes the colour of the labels, so the numbers remain without the little marks. The notebook describes this as wanting labels at these locations but not the tick marks themselves.",
+  "source": "Lecture 5 notebook, Step 2"
+ },
+ {
+  "lecture": "L5",
+  "topic": "Tick customization",
+  "type": "mc",
+  "stem": "What do these two lines produce on the y-axis?",
+  "code": "ax.set_yticks(range(0, 25))\nax.set_yticklabels([0] + ['']*5 + [6] + [''] + [8] + [''] + [10] + ['']\n                   + [12] + ['']*5 + [18] + ['']*5 + [24])",
+  "options": [
+   "An error, because labels must all be the same data type",
+   "Twenty-five numbered ticks, since empty strings are replaced by defaults",
+   "Tick marks only at 0, 6, 8, 10, 12, 18 and 24, each with a number",
+   "A tick mark at every hour from 0 to 24, with numbers shown only at chosen hours"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "set_yticks(range(0, 25)) places 25 ticks, one per hour, and set_yticklabels supplies one label per tick, where an empty string leaves that tick unlabelled. The result is minor-looking marks every hour with numbers only at 0, 6, 8, 10, 12, 18 and 24.",
+  "source": "Lecture 5 notebook, Step 2"
+ },
+ {
+  "lecture": "L5",
+  "topic": "Tick labels and manual text",
+  "type": "ms",
+  "stem": "Consider how the x-axis labels of the sleep chart are built. Select all that apply.",
+  "code": "ax.set_xticks([1, 6, 12, 18, 65])\nax.set_xticklabels(['1', '6', '12', '18', ''])\nax.text(65, -0.85, '65 and older', color='#f3e2c0')",
+  "options": [
+   "ax.text cannot draw below the x-axis, so that label gets clipped",
+   "set_xticklabels deletes the tick at x = 65 from the axis entirely",
+   "A tick exists at x = 65, but its tick label is an empty string",
+   "The '65 and older' text is placed by hand in data coordinates",
+   "A default tick label, centred on its tick, would be aligned wrongly here"
+  ],
+  "answer": [
+   2,
+   3,
+   4
+  ],
+  "explanation": "The notebook explains that tick labels are centred by default, which suits 1, 6, 12 and 18 but not the '65 and older' label, so that label is left blank and added with ax.text at the right spot. The tick position itself still exists, and ax.text happily draws at a negative y value below the axis.",
+  "source": "Lecture 5 notebook, Step 2"
+ },
+ {
+  "lecture": "L5",
+  "topic": "Axis label placement",
+  "type": "mc",
+  "stem": "What do these two lines do to the y-axis label?",
+  "code": "ax.set_ylabel('Hours\\nof sleep', rotation='horizontal',\n              color='#f3e2c0', fontweight='bold')\nax.yaxis.set_label_coords(-0.07, 0.58)",
+  "options": [
+   "Make it a bold two-line label that reads horizontally and sits off-centre beside the axis",
+   "Make it a bold vertical label centred on the axis and shifted 0.58 inches",
+   "Move it inside the plotting area at the data point (-0.07, 0.58)",
+   "Create two separate labels, one at the top and one at the bottom of the axis"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "rotation='horizontal' turns the label so it reads left to right, the \\n splits it over two lines, and set_label_coords repositions it so it is not perfectly centred along the y-axis. The notebook lists this as the third tweak of Step 2; the label stays outside the plotting area.",
+  "source": "Lecture 5 notebook, Step 2"
+ },
+ {
+  "lecture": "L5",
+  "topic": "Spines",
+  "type": "ms",
+  "stem": "Select all that apply to the effect of these two lines on the sleep chart.",
+  "code": "ax.spines['left'].set_position(('outward', 8))\nax.spines['left'].set_visible(False)",
+  "options": [
+   "The y tick marks end up offset from the plot's frame",
+   "The y-axis tick labels are removed from the chart",
+   "The line of the left spine itself is hidden",
+   "The left spine is moved outward from the plotting area",
+   "The x-axis limits are widened by 8 units on the left"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "The notebook says the y tick marks are offset from the frame by repositioning the left spine outward slightly; the spine line is then hidden with set_visible(False) while its ticks and labels remain. Neither line touches the tick labels or the axis limits.",
+  "source": "Lecture 5 notebook, Step 2"
+ },
+ {
+  "lecture": "L5",
+  "topic": "Drawing lines",
+  "type": "mc",
+  "stem": "What does this call add to the sleep chart?",
+  "code": "ax.plot([18, 18], [0, 24], color='white', linestyle='--', linewidth=1)",
+  "options": [
+   "Two white point markers at (18, 0) and (18, 24)",
+   "A diagonal dashed white line from (18, 18) to (0, 24)",
+   "A vertical dashed white line at x = 18, from y = 0 to y = 24",
+   "A horizontal dashed white line at y = 18, from x = 0 to x = 24"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The first list holds the x values and the second the y values, so the two points are (18, 0) and (18, 24): a vertical line at age 18. linestyle='--' makes it dashed; no markers are requested.",
+  "source": "Lecture 5 notebook, Step 3"
+ },
+ {
+  "lecture": "L5",
+  "topic": "Text annotations",
+  "type": "mc",
+  "stem": "The axes has ax.set_ylim((0, 24)). Where does the text from this call appear?",
+  "code": "ax.text(-1.5, -1.6, 'year old', color='#f3e2c0')",
+  "options": [
+   "Inside the frame, since the y-limits expand to include it",
+   "Just below the x-axis, outside the plotting frame",
+   "Nowhere, since text outside the axis limits is clipped",
+   "At the top of the frame, since negative values wrap around"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "ax.text uses data coordinates, so y = -1.6 lies below y = 0, and the notebook uses exactly this to write 'year old' under the tick labels. Text is not clipped to the frame and it does not change the limits, unlike line plots, which the notebook notes are not drawn outside the frame.",
+  "source": "Lecture 5 notebook, Step 2"
+ },
+ {
+  "lecture": "L5",
+  "topic": "Icons from simple primitives",
+  "type": "mc",
+  "stem": "How does the lecture create the crescent moon icon in the sleep chart?",
+  "code": null,
+  "options": [
+   "Two overlapping scatter circles, one matching the background",
+   "A pie wedge with part of its angular range left out",
+   "A text call using a moon character in a large font",
+   "One scatter point drawn with a built-in crescent marker style"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The notebook draws a circle with scatter as a base and then an overlapping, offset circle in the same colour as the background, which leaves a crescent visible. No special marker, wedge or font glyph is used; the point is that simple elements can be combined creatively.",
+  "source": "Lecture 5 notebook, Step 4"
+ },
+ {
+  "lecture": "L5",
+  "topic": "Icons from simple primitives",
+  "type": "mc",
+  "stem": "What does the for loop in this snippet add around the scatter point?",
+  "code": "ax.scatter(42.5, 18.5, marker='o', s=150, color='#95cef2')\nr1, r2 = 1.1, 1.6\nfor i in range(24):\n    a = i / 24 * 2 * np.pi\n    x = [r1 * np.cos(a) + 42.5, r2 * np.cos(a) + 42.5]\n    y = [r1 * np.sin(a) * 9/16 + 18.5, r2 * np.sin(a) * 9/16 + 18.5]\n    ax.plot(x, y, color='#95cef2', linewidth=1)",
+  "options": [
+   "24 short line segments radiating outward, forming the sun's rays",
+   "24 concentric circles of increasing radius around the point",
+   "One closed polygon with 24 corners outlining the sun",
+   "24 extra scatter markers arranged in a ring around the point"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Each pass computes two points at the same angle, one at radius r1 and one at radius r2, and joins them with ax.plot, giving a short radial line. Repeating for 24 angles makes the rays; the notebook describes the sun as a circle with lines around it (it uses Python's math module for the cosine and sine, which behaves the same as NumPy here).",
+  "source": "Lecture 5 notebook, Step 4"
+ },
+ {
+  "lecture": "L5",
+  "topic": "Adding a second axes",
+  "type": "mc",
+  "stem": "The original chart has an 'Age' label with arrows below the x-axis. Why does the lecture add a new axes to the figure to draw those arrows?",
+  "code": null,
+  "options": [
+   "The arrows need their own y-scale measured in years of age",
+   "Matplotlib does not draw line plots outside the frame of an axes",
+   "Scatter markers cannot be placed on an axes with hidden spines",
+   "Bold text cannot be drawn on an axes that has a custom facecolor"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The notebook explains that the area below the x-axis is outside the frame, where line plots are not drawn, so it circumvents the problem by making a new axes in that part of the figure and drawing the lines there. The other reasons are not restrictions of Matplotlib.",
+  "source": "Lecture 5 notebook, Step 5"
+ },
+ {
+  "lecture": "L5",
+  "topic": "Adding a second axes",
+  "type": "ms",
+  "stem": "The figure background is #0c3759. Select all that apply to this snippet.",
+  "code": "ax_age = fig.add_axes((0.4, 0, 0.32, 0.1))\nax_age.set_facecolor(\"#0c3759\")\nfor side in ['left', 'bottom', 'right', 'top']:\n    ax_age.spines[side].set_visible(False)\nax_age.set_xticks([])\nax_age.set_yticks([])",
+  "options": [
+   "The original axes is deleted and replaced by ax_age",
+   "The tuple gives x and y limits in the data units of the original axes",
+   "The new axes blends in because its facecolor matches the figure background",
+   "A second axes is added to the same figure at a stated position and size",
+   "All four border lines of the new axes are hidden",
+   "Passing empty lists removes the new axes' tick marks and tick labels"
+  ],
+  "answer": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "explanation": "fig.add_axes creates an extra axes whose tuple is left, bottom, width and height as fractions of the figure, not data limits. Hiding the spines, emptying the ticks and matching the facecolor make it invisible, so only what is later drawn on it shows. The main axes is untouched.",
+  "source": "Lecture 5 notebook, Step 5"
+ },
+ {
+  "lecture": "L5",
+  "topic": "Icons from simple primitives",
+  "type": "mc",
+  "stem": "On the extra 'Age' axes, a thin horizontal line is drawn with ax_age.plot. What does this additional call contribute?",
+  "code": "ax_age.scatter(0.2, 0.45, color='#f3e2c0', linewidth=0.5, marker='<', s=8)",
+  "options": [
+   "A left-aligned text label that reads 'less than'",
+   "A tick mark on the left spine of the extra axes",
+   "A small left-pointing triangle that acts as the arrowhead",
+   "A second line segment that extends the first one leftward"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "marker='<' is a left-pointing triangle, so a single scatter point at the end of the line serves as the arrowhead; the right arrow uses marker='>'. The lecture builds arrows from a line plot plus a scatter marker instead of a dedicated arrow function.",
+  "source": "Lecture 5 notebook, Step 5"
+ },
+ {
+  "lecture": "L5",
+  "topic": "Building blocks of the chart",
+  "type": "ms",
+  "stem": "Which elements of the re-created sleep chart were built in the way stated, according to the lecture's notebook? Select all that apply.",
+  "code": null,
+  "options": [
+   "Range labels such as '9-12': individual ax.text calls",
+   "The hatched band: an area fill between two curves",
+   "The recommended-hours bars: one histogram call",
+   "The centre of the sun: a scatter plot of a single point",
+   "The sun's rays: a series of line plots"
+  ],
+  "answer": [
+   0,
+   3,
+   4
+  ],
+  "explanation": "The notebook makes the sun from line plots around a single scatter point and writes every label with its own ax.text call at hand-picked coordinates. The hatched band is a second ax.bar per age bracket with hatch=, and no histogram or area fill is used.",
+  "source": "Lecture 5 notebook, Steps 1, 3 and 4"
+ },
+ {
+  "lecture": "L5",
+  "topic": "Lecture summary",
+  "type": "ms",
+  "stem": "According to the summary of the Matplotlib customization lecture, which statements hold? Select all that apply.",
+  "code": null,
+  "options": [
+   "Most of the code was calls to text(), plot() and scatter()",
+   "The re-creation matched the original in every minor detail",
+   "A specialised icon library was needed for the sun and moon",
+   "The final visual look matters more than how clean the code is",
+   "Most problems were solved by using simple Matplotlib creatively"
+  ],
+  "answer": [
+   0,
+   3,
+   4
+  ],
+  "explanation": "The summary says most code is text(), plot() and scatter() calls plus changes to existing elements such as spines and facecolors, that issues were solvable with simple Matplotlib used creatively, and that the final look is what matters. It also admits some minor differences from the original remain, and no extra library was used.",
+  "source": "Lecture 5 notebook, Summary"
+ },
+ {
+  "lecture": "L5",
+  "topic": "Lecture summary",
+  "type": "mc",
+  "stem": "The lecture argues it is acceptable that the code for the sleep chart is long and hand-tuned rather than clean and reusable. What reason does it give?",
+  "code": null,
+  "options": [
+   "Clean code makes figures render noticeably slower",
+   "Seaborn can tidy the code automatically afterwards",
+   "Most visualizations are unique and rarely repeated",
+   "Matplotlib does not allow plot calls inside functions"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The summary states that what matters is the final visual look, not how clean the implementation is, because most visualizations are unique (rarely repeatable). The other options are not claims made in the course and are not true of the libraries.",
+  "source": "Lecture 5 notebook, Summary"
+ },
+ {
+  "lecture": "L6",
+  "topic": "Seaborn and Matplotlib",
+  "type": "mc",
+  "stem": "A slide shows two stacked boxes joined by a downward arrow. The top box reads \"High-level interface for statistical plots\" and the bottom box reads \"Core plotting library\". Which libraries do the top and bottom boxes stand for?",
+  "code": null,
+  "options": [
+   "Seaborn on top, built on pandas below",
+   "Matplotlib on top, built on Seaborn below",
+   "Seaborn on top, built on Matplotlib below",
+   "pandas on top, built on Matplotlib below"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The slide describes Seaborn as a high-level interface for statistical plots built on top of Matplotlib, the core plotting library. pandas supplies the data but is not the plotting layer underneath Seaborn.",
+  "source": "Lecture 6 slides p.2"
+ },
+ {
+  "lecture": "L6",
+  "topic": "Seaborn and Matplotlib",
+  "type": "mc",
+  "stem": "According to the lecture, what weakness of Matplotlib does Seaborn aim to remove while keeping Matplotlib's main strength?",
+  "code": null,
+  "options": [
+   "The fine-grain control over elements, while keeping its quick defaults",
+   "The need to use pandas for data, while keeping its statistical functions",
+   "The manual effort needed for decent plots, while keeping fine-grain control",
+   "The dependence on Axes objects, while keeping its colour palettes"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The slide notes Matplotlib offers fine-grain control but needs manual effort to make \"decent\" visualizations, and that Seaborn aims to retain fine-grain control without all the manual effort. Seaborn still uses Axes objects and works closely with pandas.",
+  "source": "Lecture 6 slides p.2"
+ },
+ {
+  "lecture": "L6",
+  "topic": "Seaborn advantages",
+  "type": "ms",
+  "stem": "Which of the following are listed in the lecture as advantages of Seaborn? Select all that apply.",
+  "code": null,
+  "options": [
+   "Independence from Matplotlib's Axes objects",
+   "Opinionated default parameters",
+   "Automatic application of statistical transformations",
+   "Interactive zooming in the browser by default",
+   "Close integration with pandas",
+   "Easy setting and swapping of colour palettes"
+  ],
+  "answer": [
+   1,
+   2,
+   4,
+   5
+  ],
+  "explanation": "The slide lists six advantages: pandas integration, opinionated defaults, automatic statistical transformations, easy colour palettes, a high-level interface for aesthetics, and being built on Matplotlib. Seaborn output is static Matplotlib objects, so it is neither interactive by default nor independent of Matplotlib.",
+  "source": "Lecture 6 slides p.3"
+ },
+ {
+  "lecture": "L6",
+  "topic": "Seaborn advantages",
+  "type": "mc",
+  "stem": "The lecture says Seaborn's \"default parameters are opinionated\". What does the slide's annotation say this means?",
+  "code": null,
+  "options": [
+   "Defaults are copied from the user's previous Matplotlib plot",
+   "Recommended values based on the data are chosen by default",
+   "Every style argument must be given explicitly in each call",
+   "Default values are fixed and cannot be changed by the user"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The handwritten note beside \"opinionated\" reads that recommended values based on the data are chosen by default. The defaults can still be overridden, and the point is that you do not have to specify everything yourself.",
+  "source": "Lecture 6 slides p.3"
+ },
+ {
+  "lecture": "L6",
+  "topic": "Seaborn advantages",
+  "type": "ms",
+  "stem": "The slide of Seaborn's advantages has a handwritten note beside each item. Which pairings of advantage and note are correct? Select all that apply.",
+  "code": null,
+  "options": [
+   "Close integration with pandas: column names can be passed directly",
+   "Built on Matplotlib: creates modifiable Matplotlib objects",
+   "Automatically apply statistical transformations: computes the mean, error bars and so on",
+   "Easy to set and swap colour palettes: a palette must be defined before any plot is drawn",
+   "High-level interface for aesthetic elements: styling is only possible through raw Matplotlib calls"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "The notes read: can directly pass column names; computes mean, error bars etc.; creates modifiable Matplotlib objects. For palettes the note says sensible colour palettes are chosen by default, and for aesthetic elements it says themes, so the last two pairings are wrong.",
+  "source": "Lecture 6 slides p.3"
+ },
+ {
+  "lecture": "L6",
+  "topic": "Import convention",
+  "type": "mc",
+  "stem": "Seaborn is conventionally imported as sns. According to the lecture, where does this alias come from?",
+  "code": null,
+  "options": [
+   "The initials of the fictional character Samuel Norman Seaborn",
+   "A Python packaging rule that shortens names to three letters",
+   "An abbreviation of the phrase 'statistical numerical suite'",
+   "The initials of the three original authors of the library"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The notebook explains it began as an inside joke during early development, referring to Samuel Norman Seaborn from The West Wing. The lesson it draws is to choose names carefully because they are hard to change once established.",
+  "source": "Lecture 6 notebook, Import Libraries"
+ },
+ {
+  "lecture": "L6",
+  "topic": "Preparing the data",
+  "type": "mc",
+  "stem": "In the YouTube trending data, this line extracts the month of each trending date. What earlier step makes the .dt accessor available on trending_date?",
+  "code": "df['trending_month'] = df.trending_date.dt.month",
+  "options": [
+   "The column was passed through groupby and mean beforehand",
+   "The column was converted to strings with astype(str) after loading",
+   "The column was parsed as datetime with parse_dates in pd.read_csv",
+   "The column was set as the DataFrame index before the line ran"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The notebook loads the file with parse_dates=['trending_date', 'publish_time'] and notes that the month is extracted from the date information parsed as datetime at load time. The .dt accessor works on datetime columns, not on plain strings.",
+  "source": "Lecture 6 notebook, Load Data"
+ },
+ {
+  "lecture": "L6",
+  "topic": "Preparing the data",
+  "type": "mc",
+  "stem": "What does top4_channels contain after this chain runs?",
+  "code": "top4_channels = (df[['video_id', 'channel_title']]\n                 .groupby('channel_title').nunique().reset_index()\n                 .sort_values(by='video_id', ascending=False)\n                 .head(4).channel_title)",
+  "options": [
+   "The names of the 4 channels with the most distinct trending videos",
+   "The first 4 channel names when sorted in alphabetical order",
+   "The names of the 4 channels with the highest average views",
+   "The IDs of the 4 videos that have the highest number of views"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Grouping by channel_title and calling nunique() counts distinct video_id values per channel; sorting that count in descending order and taking head(4) keeps the four largest, and .channel_title returns their names. Views are never used in this chain.",
+  "source": "Lecture 6 notebook, Load Data"
+ },
+ {
+  "lecture": "L6",
+  "topic": "Preparing the data",
+  "type": "mc",
+  "stem": "The plot must answer: \"What are the average number of views per month for our top channels?\" For the Matplotlib version this DataFrame is computed first. According to the lecture, what do the phrases 'per month' and 'per channel' tell you?",
+  "code": "df_m = (df[['channel_title', 'trending_month', 'views']]\n        .groupby(['channel_title', 'trending_month']).mean().reset_index())",
+  "options": [
+   "Which columns to average with mean()",
+   "Which columns to sort the result by",
+   "Which columns to drop before plotting",
+   "Which columns to use in the groupby"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The notebook notes that 'per month' and 'per channel' tell us which columns to group by, here channel_title and trending_month. The column being averaged is views, the quantity the question asks about.",
+  "source": "Lecture 6 notebook, Line Plots"
+ },
+ {
+  "lecture": "L6",
+  "topic": "Matplotlib line plot",
+  "type": "mc",
+  "stem": "This Matplotlib code is meant to draw one line per channel with a legend naming each channel. The lines appear but the legend has no entries. Which fix addresses the cause?",
+  "code": "fig, ax = plt.subplots()\nfor channel in top4_channels:\n    df_tmp = df_m[df_m.channel_title == channel]\n    ax.plot(df_tmp.trending_month, df_tmp.views)\nax.legend()",
+  "options": [
+   "Replace ax.plot with ax.scatter in the loop",
+   "Add hue=channel to the ax.plot call",
+   "Move ax.legend() to before the for loop",
+   "Add label=channel to the ax.plot call"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "A Matplotlib legend lists artists that were given a label, and the lecture's version passes label=channel in ax.plot before calling ax.legend(). Calling legend earlier would not help, and hue= is a Seaborn argument, not a Matplotlib plot argument.",
+  "source": "Lecture 6 notebook, Matplotlib Implementation"
+ },
+ {
+  "lecture": "L6",
+  "topic": "Matplotlib vs Seaborn",
+  "type": "mc",
+  "stem": "df has one row per trending video with columns trending_month, views and channel_title. The Matplotlib code below draws average views per month, one line per channel. Which single Seaborn call draws the same lines from the unaggregated df?",
+  "code": "df_m = (df[['channel_title', 'trending_month', 'views']]\n        .groupby(['channel_title', 'trending_month']).mean().reset_index())\nfig, ax = plt.subplots()\nfor channel in top4_channels:\n    df_tmp = df_m[df_m.channel_title == channel]\n    ax.plot(df_tmp.trending_month, df_tmp.views, label=channel)\nax.legend()",
+  "options": [
+   "sns.scatterplot(x='trending_month', y='views', hue='channel_title', data=df)",
+   "sns.lineplot(x='channel_title', y='views', hue='trending_month', data=df)",
+   "sns.lineplot(x='trending_month', y='views', hue='channel_title', data=df)",
+   "sns.lineplot(x='trending_month', y='views', data=df)"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "lineplot with month on x, views on y and hue set to the channel averages the views for each month and draws one coloured line per channel. Swapping x and hue changes what the lines mean, scatterplot draws every video as a point, and omitting hue pools all channels into a single line.",
+  "source": "Lecture 6 notebook, Seaborn implementation"
+ },
+ {
+  "lecture": "L6",
+  "topic": "Statistical transformations",
+  "type": "mc",
+  "stem": "df has many rows (videos) for each combination of trending_month and channel_title. What does Seaborn do with the many y values at each x position in this call?",
+  "code": "sns.lineplot(x='trending_month', y='views', hue='channel_title', data=df)",
+  "options": [
+   "Draws their mean as the line and shades a 95% confidence interval",
+   "Draws every value and joins the points in the order of the rows",
+   "Raises an error asking for the data to be aggregated first",
+   "Draws their sum as the line and shades the minimum to maximum range"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The notebook says Seaborn calculated the averages itself and added shading that represents the 95% confidence interval for the average. No groupby is needed beforehand, and it is the mean, not the sum or the raw rows, that forms the line.",
+  "source": "Lecture 6 notebook, Seaborn implementation"
+ },
+ {
+  "lecture": "L6",
+  "topic": "Matplotlib vs Seaborn",
+  "type": "ms",
+  "stem": "The lecture draws the same 'average views per month' line plot first with Matplotlib and then with Seaborn. In which ways did the Seaborn version differ, according to the notebook? Select all that apply.",
+  "code": null,
+  "options": [
+   "Seaborn calculated the monthly averages itself",
+   "It added shading for the 95% confidence interval of the average",
+   "It took one line of code instead of a groupby plus a loop",
+   "It plotted the median of the views instead of the mean",
+   "It required the data to be averaged per month beforehand"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "The notebook stresses that the Seaborn plot needed one line, that no groupby was required because Seaborn computed the averages, and that the confidence-interval shading came for free. It plots the average, and the raw DataFrame is passed in directly.",
+  "source": "Lecture 6 notebook, Seaborn implementation"
+ },
+ {
+  "lecture": "L6",
+  "topic": "lineplot parameters",
+  "type": "ms",
+  "stem": "Select all correct statements about the parameters of sns.lineplot as described in the lecture.",
+  "code": null,
+  "options": [
+   "x= and y= can be column names of the DataFrame passed to data=",
+   "data= accepts only NumPy arrays, so DataFrames must be converted",
+   "hue= is a grouping variable that produces lines of different colours",
+   "hue= takes a single colour name that is applied to every line",
+   "x= and y= can also be given arrays of data such as pandas Series"
+  ],
+  "answer": [
+   0,
+   2,
+   4
+  ],
+  "explanation": "The notebook lists x= and y= as a DataFrame column or an array of data, data= as a pandas DataFrame that other arguments can reference, and hue= as the grouping variable for differently coloured lines. A DataFrame is passed directly, and hue is a variable, not a fixed colour.",
+  "source": "Lecture 6 notebook, Seaborn Functionality"
+ },
+ {
+  "lecture": "L6",
+  "topic": "Integration with Matplotlib",
+  "type": "ms",
+  "stem": "The lecture highlights two important features of how Seaborn integrates with Matplotlib. Select both.",
+  "code": null,
+  "options": [
+   "Matplotlib methods stop working on an Axes once Seaborn has drawn on it",
+   "Seaborn figures must be saved with a Seaborn function, not Matplotlib",
+   "Seaborn plotting functions return a Matplotlib Axes object",
+   "Seaborn can draw onto an existing Axes passed with ax="
+  ],
+  "answer": [
+   2,
+   3
+  ],
+  "explanation": "The notebook's two highlighted points are that Seaborn functions return a Matplotlib Axes, so all regular Matplotlib functionality can be used with it, and that Seaborn can draw onto existing Axes via ax=. The other two statements contradict this integration.",
+  "source": "Lecture 6 notebook, Seaborn Functionality"
+ },
+ {
+  "lecture": "L6",
+  "topic": "Integration with Matplotlib",
+  "type": "ms",
+  "stem": "Select all that apply to the plot produced by this code.",
+  "code": "ax = sns.lineplot(x='trending_month', y='views', data=df,\n                  hue='channel_title', legend=False)\nax.set_title('Top 4 Trending YouTube Channels')\nax.set_yscale('log')",
+  "options": [
+   "The call fails as lineplot returns None",
+   "One coloured line per channel is drawn",
+   "The y-axis uses a logarithmic scale",
+   "The title is set by a Seaborn-only method",
+   "No legend is shown on the plot"
+  ],
+  "answer": [
+   1,
+   2,
+   4
+  ],
+  "explanation": "hue='channel_title' gives one coloured line per channel and legend=False suppresses the legend. Because sns.lineplot returns a Matplotlib Axes, the ordinary Axes methods set_title and set_yscale('log') work on it; they are Matplotlib methods, not Seaborn ones.",
+  "source": "Lecture 6 notebook, Seaborn Functionality"
+ },
+ {
+  "lecture": "L6",
+  "topic": "Integration with Matplotlib",
+  "type": "mc",
+  "stem": "A figure has two side-by-side panels. Which replacement for the blank makes Seaborn draw the line plot in the right-hand panel?",
+  "code": "fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))\nsns.lineplot(x='trending_month', y='views', data=df,\n             hue='channel_title', ____)",
+  "options": [
+   "ax=ax2",
+   "data=ax2",
+   "subplot=2",
+   "fig=fig"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Seaborn draws onto an existing Axes when that Axes is passed with the ax= parameter, so ax=ax2 targets the right-hand panel. data= is for the DataFrame, and the lecture's functions take an Axes, not a figure or subplot number.",
+  "source": "Lecture 6 notebook, Seaborn Functionality"
+ },
+ {
+  "lecture": "L6",
+  "topic": "Arrays vs column names",
+  "type": "ms",
+  "stem": "Select all that apply to this call.",
+  "code": "sns.lineplot(x=df.trending_month, y='views', data=df,\n             hue=df.channel_title, ax=ax)",
+  "options": [
+   "Mixing arrays and column-name keys in one call is allowed",
+   "x and hue are given as pandas Series, i.e. arrays of data",
+   "y refers by name to a column of the DataFrame given in data=",
+   "The call fails because x and y must be the same kind of argument",
+   "A hue given as a Series is ignored, so only one line is drawn"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "The notebook shows this exact pattern with the comment 'mix of arrays and data keys': df.trending_month and df.channel_title are Series passed directly, while 'views' is looked up in data=. The plot is the same as when all three are column names.",
+  "source": "Lecture 6 notebook, Seaborn Functionality"
+ },
+ {
+  "lecture": "L6",
+  "topic": "Tidy data",
+  "type": "mc",
+  "stem": "You want to use sns.lineplot(x=..., y=..., hue=..., data=df) to compare monthly views of several channels. The lecture says Seaborn works well with tidy data. Which table layout fits that interface?",
+  "code": null,
+  "options": [
+   "One row per video, with columns trending_month, views and channel_title",
+   "One row in total, with a column for every month and channel pair",
+   "One row per channel, with a separate views column for each month",
+   "One row per month, with a separate views column for each channel"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "With tidy data each variable is its own column, so x, y and hue can each be mapped to one column name. In the wide layouts the channel or the month is spread across column headers, so there is no single column to hand to hue= or x=.",
+  "source": "Lecture 6 notebook, Seaborn Functionality"
+ },
+ {
+  "lecture": "L6",
+  "topic": "Scatter plots",
+  "type": "ms",
+  "stem": "df has one row per video with columns views, likes and channel_title, and ax is an existing Axes. Select all that apply to this scatter plot.",
+  "code": "sns.scatterplot(x='views', y='likes', data=df,\n                hue='channel_title', style='channel_title', ax=ax)",
+  "options": [
+   "The points are drawn on the existing Axes ax",
+   "Each channel is drawn in a separate subplot",
+   "Each channel's points get their own colour",
+   "Each channel's points get their own marker shape",
+   "Each point's size is scaled by its number of views"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "hue= maps the channel to colour, and the notebook adds marker styles based on channel title using the style= parameter, so colour and shape both identify the channel; ax=ax draws onto the existing Axes. Nothing in the call controls marker size or creates extra panels.",
+  "source": "Lecture 6 notebook, Scatter Plots"
+ },
+ {
+  "lecture": "L6",
+  "topic": "Scatter plots",
+  "type": "mc",
+  "stem": "A Seaborn scatter plot of likes against views is drawn onto ax. A few videos have huge counts, so most points are squeezed into one corner. Which follow-up, used in the lecture's notebook, spreads the points out?",
+  "code": null,
+  "options": [
+   "Group the DataFrame by channel and plot only the mean values",
+   "Pass style='log' to sns.scatterplot along with the hue column",
+   "Call sns.set_palette('log') before drawing the scatter plot",
+   "Call ax.set_xscale('log') and ax.set_yscale('log') on the Axes"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Because Seaborn draws on a Matplotlib Axes, the notebook simply calls the Axes methods set_xscale('log') and set_yscale('log') after plotting. Palettes and style= control colours and markers, not axis scaling, and averaging would throw away the individual videos.",
+  "source": "Lecture 6 notebook, Scatter Plots"
+ },
+ {
+  "lecture": "L6",
+  "topic": "Lecture summary",
+  "type": "ms",
+  "stem": "Which statements match the lecture's summary of Seaborn? Select all that apply.",
+  "code": null,
+  "options": [
+   "It lets you skip many common, tedious tasks",
+   "It should be used instead of pandas for loading and cleaning data",
+   "It creates plots with a nice aesthetic and can do many transformations for you",
+   "It still allows the fine-grain Matplotlib tuning learned earlier",
+   "It removes the need to ever touch a Matplotlib Axes object"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "The summary says Seaborn is a high-level interface to Matplotlib that still permits all the fine-grain tuning, lets you skip tedious tasks, gives a nice aesthetic and performs many transformations. It works with pandas rather than replacing it, and the notebook repeatedly customizes the returned Axes.",
+  "source": "Lecture 6 notebook, Summary"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Percentiles",
+  "type": "mc",
+  "stem": "The lecture finds a percentile with the rank i = (P/100)(n - 1) + 1 and interpolates linearly when i is not an integer. For the sorted data 12, 15, 18, 22, 25, 30, 34, 40 (n = 8), what is the 25th percentile (first quartile)?",
+  "code": null,
+  "options": [
+   "17.25",
+   "18",
+   "16.5",
+   "15"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "i = 0.25 x 7 + 1 = 2.75, so the value lies 0.75 of the way from the 2nd value (15) to the 3rd value (18): 15 + 0.75 x 3 = 17.25. 16.5 is the plain midpoint, and 15 or 18 would only be right if i were an integer.",
+  "source": "Lecture 7 slides p.2"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Percentiles",
+  "type": "mc",
+  "stem": "With the lecture's percentile method, a rank of i = 6.25 is obtained for sorted values x1, x2, ..., x8. How is the percentile value determined?",
+  "code": null,
+  "options": [
+   "x7, by rounding the rank up",
+   "x6 + 0.75 (x7 - x6)",
+   "x6 + 0.25 (x7 - x6)",
+   "(x6 + x7) / 2"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "When i is not an integer it is split into an integer part k = 6 and a decimal part d = 0.25, and the value is x_k + d (x_(k+1) - x_k). On the slide this gives the third quartile 30 + 0.25 (34 - 30) = 31. Averaging or rounding is not the lecture's rule.",
+  "source": "Lecture 7 slides p.2"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Summary statistics",
+  "type": "mc",
+  "stem": "On the lecture's distributions slide, which statistic is introduced as measuring the \"spread\" of values, and how is it computed?",
+  "code": null,
+  "options": [
+   "Mean: the sum of all of the values in the data divided by n - 1",
+   "Median: the largest value minus the smallest value, divided by 2",
+   "Standard deviation: square root of the sum of squared deviations over n - 1",
+   "Standard deviation: the sum of absolute deviations from the mean over n"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The slide gives the standard deviation as the square root of (1/(n-1)) times the sum of (x_i - mean) squared; for the example data it is the square root of 656/7, about 9.68. The mean divides by n and describes the centre, not the spread.",
+  "source": "Lecture 7 slides p.2"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Summary statistics",
+  "type": "ms",
+  "stem": "A summary table of used-car prices shows count 99187, mean 16805, std 9866, min 450, 25% 9999, 50% 14495, 75% 20870, max 159999. Which readings match the lecture's annotations? Select all that apply.",
+  "code": null,
+  "options": [
+   "The std row is the number of cars in the data set",
+   "The 25% to 75% rows give the \"typical\" price range",
+   "The table gives a sense of the data but not its shape",
+   "The mean is read as the \"average\" price",
+   "The 50% row is the mean of all the car prices"
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "The slide labels the mean as the average price, brackets the 25% to 75% rows as the typical price range, and then asks what about the shape of the data, which motivates histograms. The 50% row is the median, and the number of cars is the count row.",
+  "source": "Lecture 7 slides p.3"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Histograms",
+  "type": "mc",
+  "stem": "According to the lecture, how does a histogram relate to a bar plot?",
+  "code": null,
+  "options": [
+   "It is similar, but its x-axis is also quantitative, cut into discrete bins",
+   "It is unrelated, since a histogram needs two quantitative variables",
+   "It is similar, but its y-axis is categorical instead of quantitative",
+   "It is identical, except that its bars are drawn touching each other"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The slide notes that histograms are similar to bar plots but the x-axis is also quantitative, divided into discrete quantitative bins. A histogram uses one quantitative variable and counts how many values fall in each bin.",
+  "source": "Lecture 7 slides p.4"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Histogram bin size",
+  "type": "ms",
+  "stem": "Three histograms show the same Hyundai used-car prices with 20 bins, 100 bins and 1000 bins. Which statements match the lecture's discussion? Select all that apply.",
+  "code": null,
+  "options": [
+   "The number of bins changes only the y-axis labels, not the apparent shape",
+   "More bins are always better because no information is lost",
+   "The 100-bin version reveals two distinct peaks in the prices",
+   "The 20-bin version is too coarse and does not show enough detail",
+   "The 1000-bin version shows too much detail and looks noisy"
+  ],
+  "answer": [
+   2,
+   3,
+   4
+  ],
+  "explanation": "The slide marks the coarse bin size (20 bins) as not enough detail, the fine one (1000 bins) as too much detail, i.e. noisy, and the middle one (100 bins) as the appropriate choice that exposes two peaks. Bin size clearly changes the shape the reader sees.",
+  "source": "Lecture 7 slides p.5"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Cumulative histograms",
+  "type": "mc",
+  "stem": "A cumulative histogram of Hyundai used-car prices rises steeply and then stays flat from roughly $38K to the right-hand end at $160K. What does the flat part tell you?",
+  "code": null,
+  "options": [
+   "Almost all cars cost less than about $38K, so hardly any are added beyond it",
+   "Most cars cost more than about $38K, so the bars stay at their highest level",
+   "Prices above about $38K are equally common in every bin up to $160K",
+   "The bins above about $38K were merged into a single wide bin by default"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Each bar of a cumulative histogram counts all cars up to that price, so a plateau means the running total has stopped growing. The lecture's note reads that almost all cars are below about $38K. A flat cumulative curve means few new cars, not many.",
+  "source": "Lecture 7 slides p.6"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Reading histograms",
+  "type": "mc",
+  "stem": "A graphic shows four small histograms of foundation make-up lightness (0 = dark, 100 = light) for US bestsellers, Nigeria, Japan and India. The US bars span from about 10 to 100; Nigeria's bars sit mostly between 30 and 70; Japan's and India's bars sit mostly above 60. What does the lecture conclude?",
+  "code": null,
+  "options": [
+   "The US range has the least variety, while Nigeria, Japan and India each cover the full lightness scale",
+   "The US range has the most variety, Nigeria focuses on darker shades, Japan and India mainly have lighter shades",
+   "Nigeria focuses on lighter shades, while Japan and India mainly have darker shades than the US",
+   "All four markets have the same distribution and differ only in how many products are on sale"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The annotations read \"most variety\" under the US panel, \"focus on darker shades\" under Nigeria and \"mainly have lighter shades\" under Japan and India. The position of the bars along the lightness axis, not their total height, carries that message.",
+  "source": "Lecture 7 slides p.7"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Matplotlib histograms",
+  "type": "mc",
+  "stem": "x holds used-car prices. Compared with ax.hist(x, bins=100), what does adding density=True change, according to the lecture?",
+  "code": "ax.hist(x, bins=100, density=True)",
+  "options": [
+   "The histogram is normalized so that its total area equals 1",
+   "The bar heights are rescaled so that they add up to 100",
+   "The bars are replaced by a smooth mirrored density shape",
+   "Each bar shows the running total of all bars to its left"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The slide lists density=True as normalizing the area to 1; the shape is unchanged and only the y-axis values differ. A running total is what cumulative=True gives, and a smoothed mirrored shape describes a violin plot.",
+  "source": "Lecture 7 slides p.8"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Matplotlib histograms",
+  "type": "ms",
+  "stem": "Select all correct statements about Matplotlib's .hist(x, bins=n) as summarised on the lecture slide.",
+  "code": null,
+  "options": [
+   "hue= splits x into one histogram per category",
+   "cumulative=True plots the cumulative distribution",
+   "bins must be the name of a DataFrame column",
+   "bins can be the number of bins",
+   "bins can be a list of bin edges, which allows variable widths"
+  ],
+  "answer": [
+   1,
+   3,
+   4
+  ],
+  "explanation": "The slide says bins can be the number of bins n or a list of bin edges for variable widths, and that other arguments can normalize the area (density=True) or plot the cumulative distribution (cumulative=True). hue= is listed on the Seaborn side of the slide, for sns.histplot.",
+  "source": "Lecture 7 slides p.8"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Seaborn histplot options",
+  "type": "ms",
+  "stem": "Besides bins, the lecture slide lists several useful options of sns.histplot(). Which of these are on that list? Select all that apply.",
+  "code": null,
+  "options": [
+   "binwidth",
+   "multiple",
+   "element",
+   "density_norm",
+   "stat",
+   "inner"
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   4
+  ],
+  "explanation": "The slide lists binwidth, hue, multiple, element, stat and cumulative as useful histplot options. density_norm and inner belong to sns.violinplot in the notebook, where they control violin width scaling and the interior drawing.",
+  "source": "Lecture 7 slides p.8"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Box plots",
+  "type": "ms",
+  "stem": "Select all statements that are true of the standard box plot as annotated in the lecture.",
+  "code": null,
+  "options": [
+   "The whiskers are based on 1.5 times the inter-quartile range",
+   "The line inside the box marks the mean",
+   "Points beyond the whiskers are drawn individually as outliers",
+   "The box extends from the 25th percentile (Q1) to the 75th percentile (Q3)",
+   "The line inside the box marks the median",
+   "The thickness of the box encodes the number of observations"
+  ],
+  "answer": [
+   0,
+   2,
+   3,
+   4
+  ],
+  "explanation": "The slide labels the box edges as Q1 and Q3, the interior line as the median, the whiskers as 1.5 x IQR with IQR = Q3 - Q1, and the circles beyond them as outliers. The mean is not drawn, and the box thickness carries no data.",
+  "source": "Lecture 7 slides p.9"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Box plots",
+  "type": "mc",
+  "stem": "A box plot of prices has Q1 = 10,000 and Q3 = 20,000. Using the lecture's rule that whiskers are based on 1.5 x IQR, above which value is a price drawn as an outlier on the high side?",
+  "code": null,
+  "options": [
+   "30,000",
+   "35,000",
+   "15,000",
+   "25,000"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "IQR = Q3 - Q1 = 10,000, so the upper limit is Q3 + 1.5 x 10,000 = 35,000. 30,000 uses 1 x IQR, 25,000 adds 1.5 x IQR to Q1 instead of Q3, and 15,000 is 1.5 x IQR on its own without adding it to Q3.",
+  "source": "Lecture 7 slides p.9"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Choosing a distribution plot",
+  "type": "mc",
+  "stem": "You need one figure that lets a reader compare the price distributions of seven car brands. Which choice follows the lecture's advice?",
+  "code": null,
+  "options": [
+   "Seven histograms layered on top of each other on one axes",
+   "A row of box plots, one per brand, on a shared price axis",
+   "One cumulative histogram of all seven brands pooled together",
+   "A pie chart of each brand's share of the total sales value"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The lecture states that box plots are excellent for comparing distributions of multiple categorical items, while histograms show one distribution at a time. Pooling brands or showing shares of a total discards the per-brand distributions.",
+  "source": "Lecture 7 slides p.10; Lecture 7 notebook, Box Plots"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Ranking the Ivies",
+  "type": "ms",
+  "stem": "The Washington Post chart \"Ranking the Ivies\" shows one horizontal box per university for annual earnings 10 years after starting school, with a \"How to read\" key. Select all statements that are true of this chart as shown in the lecture.",
+  "code": null,
+  "options": [
+   "The whisker lengths follow the 1.5 x IQR rule of the standard box plot",
+   "The whiskers end in circles at the 10th and 90th percentiles",
+   "The box runs from the 25th to the 75th percentile, with a line at the median",
+   "Individual graduates beyond the whiskers are plotted as outlier points",
+   "The universities are ordered from top earners down to bottom earners"
+  ],
+  "answer": [
+   1,
+   2,
+   4
+  ],
+  "explanation": "The key marks the 10th percentile, 25th percentile, median, 75th percentile and 90th percentile, and the lecture annotates the rows as running from top earners to bottom earners. Unlike the standard box plot, the whiskers stop at fixed percentiles and no outliers are drawn.",
+  "source": "Lecture 7 slides p.9 and p.11"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Matplotlib vs Seaborn box plots",
+  "type": "ms",
+  "stem": "The lecture contrasts how box plots of several categories are made in Matplotlib and in Seaborn. Select all correct statements.",
+  "code": null,
+  "options": [
+   "sns.boxplot(): adding hue= gives nested grouping within each category",
+   "Matplotlib's .boxplot(x): pass the category column to hue=",
+   "sns.boxplot(): the values must first be split into one list per category",
+   "sns.boxplot(): name the x= and y= columns of the DataFrame given to data=",
+   "Matplotlib's .boxplot(x): pass x as a list of distributions, one per category"
+  ],
+  "answer": [
+   0,
+   3,
+   4
+  ],
+  "explanation": "The slide puts the two side by side: Matplotlib takes a list of distributions, while Seaborn takes column names for x= and y= from data= and uses hue= for nested grouping. hue= is a Seaborn argument, and Seaborn does the splitting by category itself.",
+  "source": "Lecture 7 slides p.12"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Matplotlib vs Seaborn box plots",
+  "type": "mc",
+  "stem": "df has one row per used car with columns price, brand and transmission (Manual or Automatic). What does this call draw?",
+  "code": "sns.boxplot(x='price', y='brand', hue='transmission', data=df)",
+  "options": [
+   "Horizontal boxes: for each brand, one box per transmission type in different colours",
+   "Vertical boxes: one box per transmission type, with the brands listed in the legend",
+   "Horizontal boxes: one box per brand, coloured by its most common transmission type",
+   "Vertical boxes: for each price level, one box per brand in different colours"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The quantitative column is on x and the categorical column on y, so the boxes are horizontal with one row per brand; hue= adds nested grouping, splitting each brand into a Manual and an Automatic box. This is the example on the lecture slide.",
+  "source": "Lecture 7 slides p.12"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Violin plots",
+  "type": "ms",
+  "stem": "Which statements about violin plots match the lecture? Select all that apply.",
+  "code": null,
+  "options": [
+   "The usual violin shape is mirrored about its central axis",
+   "Like box plots, violins are excellent for comparing multiple categories",
+   "A violin is a smoothed version of a histogram",
+   "A violin shows the cumulative count up to each value",
+   "A violin hides the shape of the distribution, as a box plot does"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "The slides sketch histogram bars under a violin and label it a smoothed, mirrored version of a histogram, and state that like box plots violins are excellent for comparing multiple categories. They show the shape, unlike box plots, and they are not cumulative.",
+  "source": "Lecture 7 slides p.13-15"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Violin vs box vs histogram",
+  "type": "ms",
+  "stem": "Hyundai used-car prices have two distinct peaks. Which of these plots can reveal the two peaks, according to the lecture? Select all that apply.",
+  "code": null,
+  "options": [
+   "A histogram with a very coarse bin size",
+   "A bar plot of the mean price",
+   "A standard box plot",
+   "A histogram with an appropriate bin size",
+   "A violin plot"
+  ],
+  "answer": [
+   3,
+   4
+  ],
+  "explanation": "The 100-bin histogram and the Hyundai violin both show two peaks; the lecture notes that violins show the shape, unlike box plots, and sums up a violin as a box plot plus a histogram. A box plot reduces the data to quartiles, a coarse histogram merges the peaks, and a mean is a single number.",
+  "source": "Lecture 7 slides p.5, p.15 and p.18"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Violin plots",
+  "type": "mc",
+  "stem": "A National Geographic graphic draws, for each country, a smooth shape along a vertical time axis that bulges to the left in years when emigration is higher and to the right in years when immigration is higher. How does the lecture classify these shapes?",
+  "code": null,
+  "options": [
+   "As non-mirrored violin plots",
+   "As stacked cumulative histograms",
+   "As box plots with uneven whiskers",
+   "As variable-width stacked bar plots"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The \"Migration Waves\" graphic is shown under the heading of non-mirrored violin plots: smoothed shapes like violins, but the two sides are not copies of each other. Variable-width stacked bars are the Marimekko chart from a different lecture.",
+  "source": "Lecture 7 slides p.16"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Violin plots",
+  "type": "mc",
+  "stem": "sns.violinplot(x='class', y='age', data=df) draws vertical violins, one per class. According to the lecture, how do you get horizontal violins instead?",
+  "code": null,
+  "options": [
+   "Swap the columns given to x= and y=",
+   "Swap the columns given to x= and hue=",
+   "Add the argument split=True to the call",
+   "Add the argument multiple='dodge' to the call"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The slide annotation says to swap x= and y= to get horizontal or vertical orientation. split=True merges two hue levels into halves of one violin, multiple= is a histplot option, and moving the category to hue changes the grouping, not the orientation.",
+  "source": "Lecture 7 slides p.17"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Violin plots",
+  "type": "mc",
+  "stem": "A Seaborn violin plot of prices shows, inside the coloured shape, a thin dark bar with a small white mark near its middle. What is this, according to the lecture?",
+  "code": null,
+  "options": [
+   "A rug of the individual data points",
+   "The histogram bin that has the highest count",
+   "A miniature box plot drawn inside the violin",
+   "An error bar for the mean of the distribution"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The summary slide notes that in Seaborn a box plot is sometimes plotted inside a violin plot, and the notebook says the interior of the violin has a miniature box plot overlaid on it. It can be changed with the inner= parameter.",
+  "source": "Lecture 7 slides p.18; Lecture 7 notebook, Violin Plots"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Seaborn barplot",
+  "type": "mc",
+  "stem": "df_nba has one row per trending NBA video. What do the bars and the small lines on top of them show in this plot?",
+  "code": "sns.barplot(x='trending_month', y='views', data=df_nba)",
+  "options": [
+   "Bar height is the number of videos in each month; the lines are standard deviations",
+   "Bar height is the total views in each month; the lines are the monthly maximum",
+   "Bar height is the mean views in each month; the lines are 95% confidence intervals",
+   "Bar height is the median views in each month; the lines are the inter-quartile range"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The notebook states that the height of each bar is the average number of views for that month and that, as with lineplot, the error bars reflect the 95% confidence interval for the average. Seaborn does the aggregation that Matplotlib would need a groupby for.",
+  "source": "Lecture 7 notebook, Bar Plots"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Seaborn barplot",
+  "type": "mc",
+  "stem": "Which pandas expression reproduces the bar heights drawn by sns.barplot(x='trending_month', y='views', data=df_nba), as the lecture does to validate the plot?",
+  "code": null,
+  "options": [
+   "df_nba[['trending_month', 'views']].groupby('trending_month').mean()",
+   "df_nba[['trending_month', 'views']].sort_values('views').head()",
+   "df_nba[['trending_month', 'views']].groupby('views').mean()",
+   "df_nba[['trending_month', 'views']].groupby('trending_month').count()"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The notebook validates the bar plot by grouping on trending_month and taking the mean of views, because barplot shows the average per category. count() would give what countplot shows, and grouping by views or sorting does not aggregate per month.",
+  "source": "Lecture 7 notebook, Bar Plots"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Seaborn countplot",
+  "type": "mc",
+  "stem": "df_nba has one row per trending NBA video. Which call draws the number of videos that went trending in each month without any counting beforehand?",
+  "code": null,
+  "options": [
+   "sns.countplot(x='trending_month', data=df_nba)",
+   "sns.histplot(x='views', data=df_nba)",
+   "sns.barplot(x='trending_month', y='views', data=df_nba)",
+   "sns.boxplot(x='trending_month', y='views', data=df_nba)"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "countplot calculates the number of items in each category for you, here the months. barplot shows the mean of views per month, boxplot shows the distribution of views per month, and the histogram bins views rather than counting videos per month.",
+  "source": "Lecture 7 notebook, Bar Plots"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Bar plot vs line plot",
+  "type": "ms",
+  "stem": "The same average monthly views of four channels are drawn twice: as a grouped bar plot with four bars per month (first call), and as a line plot with one line per channel and shaded bands (second call). Which statements reflect the opinion given in the lecture's notebook? Select all that apply.",
+  "code": "sns.barplot(x='trending_month', y='views', data=df, hue='channel_title')\nsns.lineplot(x='trending_month', y='views', data=df, hue='channel_title')",
+  "options": [
+   "The line plot shows more clearly how the averages change month over month",
+   "The line plot is weaker because it cannot show the uncertainty of the averages",
+   "The bar plot is cluttered, which makes one channel's trend hard to follow",
+   "The bar plot may be best for comparing channels within a single month",
+   "The bar plot contains averages that the line plot leaves out"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "The notebook says both plots show exactly the same information, but the line plot is clearer and its shaded error bands are more intuitive, while the bar plot has a lot of visual complexity and may be best for comparing channels for only one month.",
+  "source": "Lecture 7 notebook, Bar Plots"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Seaborn histplot",
+  "type": "ms",
+  "stem": "Select all correct statements about the stat= parameter of sns.histplot as described in the lecture.",
+  "code": null,
+  "options": [
+   "stat='density' normalizes so that the total area of the histogram is 1",
+   "stat='count' must be requested explicitly because it is not the default",
+   "stat='percent' normalizes so that the bar heights sum to 100",
+   "stat='frequency' shows the running total of observations up to each bin",
+   "stat='probability' normalizes so that the bar heights sum to 1"
+  ],
+  "answer": [
+   0,
+   2,
+   4
+  ],
+  "explanation": "The notebook lists count (the default), frequency (observations divided by the bin width), probability or proportion (heights sum to 1), percent (heights sum to 100) and density (area equals 1). A running total is the cumulative option, not a stat value.",
+  "source": "Lecture 7 notebook, Histograms"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Seaborn histplot",
+  "type": "mc",
+  "stem": "The second call adds stat='percent'. How do the two histograms differ, according to the lecture?",
+  "code": "sns.histplot(x='views', data=df_nba)\nsns.histplot(x='views', data=df_nba, stat='percent')",
+  "options": [
+   "The second shows the running percentage of videos up to each bin",
+   "The shape is the same; only the quantitative scale on the y-axis differs",
+   "The second has 100 bins, one for each percentage point of the views",
+   "The second swaps the axes, putting the percentages along the x-axis"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The notebook notes that visually the shape of the distribution is the same and it is the scale on the y-axis that changes, from counts to percentages that sum to 100. The number of bins and the orientation are unaffected, and the bars are not cumulative.",
+  "source": "Lecture 7 notebook, Histograms"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Seaborn histplot",
+  "type": "mc",
+  "stem": "df_two contains videos from two channels. By default (without multiple=) the two histograms would be layered over each other. What does multiple='stack' do instead?",
+  "code": "sns.histplot(x='views', data=df_two, hue='channel_title',\n             bins=40, multiple='stack')",
+  "options": [
+   "Stacks one channel's bars on top of the other's within each bin",
+   "Draws each channel's histogram in its own separate subplot",
+   "Rescales every bin so the two channels together fill it to 1",
+   "Places the two channels' bars side by side within each bin"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The notebook says multiple= accepts layer (the default), stack, dodge or fill. 'stack' piles the bars of the hue groups on top of each other; side by side is 'dodge', filling each bin to 1 is 'fill', and no separate subplots are made.",
+  "source": "Lecture 7 notebook, Histograms"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Seaborn histplot",
+  "type": "mc",
+  "stem": "In sns.histplot(x='views', data=df_nba, bins=60), what does the lecture say the bins= parameter can be given?",
+  "code": null,
+  "options": [
+   "A column name whose categories are used as the bins of the histogram",
+   "A palette name that decides how many colours, and so bins, are drawn",
+   "A number of bins only, because Seaborn always uses equal-width bins",
+   "A number of bins, a list of bin edges, or one of the built-in automatic rules"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The notebook explains that bins= offers built-in ways to create the bins automatically, or takes the number of bins, or a list of bin edges. Here bins=60 asks for 60 bins. Categories are handled by hue= and colours by palette=.",
+  "source": "Lecture 7 notebook, Histograms"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Reading box plots",
+  "type": "mc",
+  "stem": "A box plot of NBA video views per trending month shows a wide box and whiskers for February but very narrow distributions for March and December. What explanation does the lecture connect to the two narrow months?",
+  "code": null,
+  "options": [
+   "They have the smallest number of trending videos, as the earlier count plot showed",
+   "They have the largest number of trending videos, so the values average out",
+   "They were drawn with a smaller bin width than the other months",
+   "They had their outliers removed by Seaborn before plotting"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The notebook links March and December back to the countplot, where those months had the fewest trending videos; with so few values the distribution looks very narrow. Box plots have no bins, and Seaborn does not remove outliers.",
+  "source": "Lecture 7 notebook, Box Plots"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Seaborn violinplot",
+  "type": "ms",
+  "stem": "Select all correct statements about sns.violinplot arguments as used in the lecture's notebook.",
+  "code": null,
+  "options": [
+   "inner='quartiles' replaces the mini box plot with lines at the quartiles",
+   "density_norm='width' makes every violin have the same area",
+   "split=True draws two hue groups as the two halves of a single violin",
+   "hue= cannot be combined with violin plots, only with box plots",
+   "density_norm='count' scales each violin's width by its number of observations"
+  ],
+  "answer": [
+   0,
+   2,
+   4
+  ],
+  "explanation": "The notebook describes density_norm as area (same area), count (width scaled by observations) or width (same width), inner='quartiles' as lines at the quartile positions, and split=True as two halves of one violin. hue= is used with violinplot to add nested grouping.",
+  "source": "Lecture 7 notebook, Violin Plots"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Seaborn violinplot",
+  "type": "mc",
+  "stem": "df_two holds videos from exactly two channels. How does this plot differ from the same call without split=True?",
+  "code": "sns.violinplot(x='trending_quarter', y='views', data=df_two,\n               hue='channel_title', split=True)",
+  "options": [
+   "Each quarter shows two full violins drawn side by side",
+   "Each quarter shows one violin whose two halves are the two channels",
+   "Each channel gets its own subplot with one violin per quarter",
+   "Each violin is cut at its median and only the upper part is drawn"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "With hue= alone the two channels' violins are drawn side by side in each quarter; split=True instead draws them as two halves of a single violin. No subplots are created and nothing is cut at the median.",
+  "source": "Lecture 7 notebook, Violin Plots"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Seaborn colour palettes",
+  "type": "ms",
+  "stem": "Select all correct statements about colour palettes in Seaborn as covered in the lecture.",
+  "code": null,
+  "options": [
+   "palette= in a plot call accepts a palette name, a palette object or a list of colours",
+   "sns.color_palette() with no arguments returns the current palette",
+   "Only named palettes can be used; individual colours cannot be specified",
+   "sns.set_palette(\"Set1\") sets a palette",
+   "Of the plot functions in the notebook, only boxplot accepts palette="
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "The notebook obtains the current palette with sns.color_palette(), sets one with sns.set_palette(), and says palette= accepts a name, a palette object or a list of colours given by name or RGB value. It also states that all of the plots in the notebook accept palette=.",
+  "source": "Lecture 7 notebook, Colour"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Seaborn colour palettes",
+  "type": "mc",
+  "stem": "The lecture first writes sns.boxplot(x='trending_month', y='views', data=df_nba, palette='hls'), which triggers a FutureWarning, and then uses the call below. Why are hue='trending_month' and legend=False added?",
+  "code": "sns.boxplot(x='trending_month', y='views', data=df_nba,\n            palette='hls', hue='trending_month', legend=False)",
+  "options": [
+   "palette='hls' only works for numeric columns, and the legend converts them",
+   "hue= is needed to compute the medians, and the legend would hide the outliers",
+   "hue= sorts the months in order, and the legend would reverse that order",
+   "Seaborn is moving to require hue= with palette=, and the legend would be redundant"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The notebook explains that a future Seaborn version will require hue= to be specified when palette= is used, and shows the advised workaround: assign the x variable to hue and switch the legend off, since it would only repeat the axis labels.",
+  "source": "Lecture 7 notebook, Colour"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Seaborn common syntax",
+  "type": "mc",
+  "stem": "The lecture's summary says most Seaborn plotting functions share the same syntax. Which set of parameters does it name?",
+  "code": null,
+  "options": [
+   "bottom=, height=, width= and hatch=",
+   "x=, y=, bins=, stat= and multiple=",
+   "x=, y=, data=, hue= and palette=",
+   "labels=, explode=, rows= and columns="
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The summary states that most functions use the same syntax with x=, y=, data=, hue= and palette=. bins, stat and multiple are specific to histplot, and the other sets belong to pie or waffle charts and to Matplotlib's bar.",
+  "source": "Lecture 7 notebook, Summary"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Seaborn histplot",
+  "type": "ms",
+  "stem": "df_two contains the videos of two channels. Select all that apply to the plot this call draws.",
+  "code": "sns.histplot(x='views', data=df_two, hue='channel_title', bins=40)",
+  "options": [
+   "The two channels' bars are stacked on top of each other",
+   "The two histograms are layered over each other",
+   "Two histograms are drawn, one per channel, in different colours",
+   "The y-axis shows the percentage of videos in each bin",
+   "The views axis is divided into 40 bins"
+  ],
+  "answer": [
+   1,
+   2,
+   4
+  ],
+  "explanation": "hue= plots one distribution per channel, bins=40 sets the number of bins, and the notebook notes that by default the histograms are layered on top of each other (multiple='layer'). Stacking needs multiple='stack', and the default stat is count, not percent.",
+  "source": "Lecture 7 notebook, Histograms"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Matplotlib vs Seaborn histograms",
+  "type": "mc",
+  "stem": "df_nba has one row per video with a views column, and ax is a Matplotlib Axes. Which Seaborn call is the counterpart of ax.hist(df_nba.views, bins=60)?",
+  "code": null,
+  "options": [
+   "sns.countplot(x='views', data=df_nba)",
+   "sns.boxplot(x='views', data=df_nba)",
+   "sns.histplot(x='views', data=df_nba, bins=60)",
+   "sns.barplot(x='views', data=df_nba)"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The slide pairs Matplotlib's .hist(x, bins=n) with sns.histplot(), whose bins argument works similarly. countplot counts items per category rather than binning a quantitative variable, barplot shows an average, and boxplot summarises the distribution with quartiles instead of bins.",
+  "source": "Lecture 7 slides p.8; Lecture 7 notebook, Histograms"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Seaborn boxplot",
+  "type": "ms",
+  "stem": "df_two holds one row per trending video from two channels. Select all that apply to the plot this call draws.",
+  "code": "sns.boxplot(x='trending_month', y='views', data=df_two, hue='channel_title')",
+  "options": [
+   "The call needs a groupby per month and channel beforehand",
+   "hue= is what adds the nested grouping by channel",
+   "Each box summarises the distribution of views with its median and inter-quartile range",
+   "The top of each box is the mean number of views",
+   "Each month shows two boxes, one for each channel"
+  ],
+  "answer": [
+   1,
+   2,
+   4
+  ],
+  "explanation": "The notebook adds nested grouping with hue=, so each month shows one box per channel, and box plots show the median, the inter-quartile range and outliers. The box top is the 75th percentile, not the mean, and Seaborn works directly from the unaggregated rows.",
+  "source": "Lecture 7 notebook, Box Plots"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Seaborn violinplot",
+  "type": "mc",
+  "stem": "df_nba has one row per trending NBA video. You want one violin per quarter, with wider violins for quarters that contain more videos. Which call does this, according to the lecture notebook?",
+  "code": null,
+  "options": [
+   "sns.violinplot(x='trending_quarter', y='views', data=df_nba, density_norm='width')",
+   "sns.violinplot(x='trending_quarter', y='views', data=df_nba, inner='quartiles')",
+   "sns.violinplot(x='trending_quarter', y='views', data=df_nba, split=True)",
+   "sns.violinplot(x='trending_quarter', y='views', data=df_nba, density_norm='count')"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "With density_norm='count' the width of the violins is scaled by the number of observations. 'width' forces every violin to the same width, inner='quartiles' only changes what is drawn inside the violin, and split=True is for showing two hue groups as halves of one violin.",
+  "source": "Lecture 7 notebook, Violin Plots"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Hierarchical plot types",
+  "type": "ms",
+  "stem": "Which of these chart types appear on the lecture's overview slide of hierarchical plots? Select all that apply.",
+  "code": null,
+  "options": [
+   "Dendrogram",
+   "Venn diagram",
+   "Sunburst chart",
+   "Violin plot",
+   "Marimekko chart",
+   "Waffle chart"
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   5
+  ],
+  "explanation": "The overview slide shows a pie chart, donut chart, sunburst chart, Venn diagram, tree map, waffle chart and dendrogram. Violin plots belong to the lecture on distributions and the Marimekko chart to the Matplotlib customization lecture.",
+  "source": "Lecture 8 slides p.2"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Pie charts",
+  "type": "ms",
+  "stem": "Which statements about what pie charts are good for match the lecture? Select all that apply.",
+  "code": null,
+  "options": [
+   "It is visually easier to compare one or more parts against all than one part against another",
+   "They are the best choice for ranking twenty or more categories",
+   "They show the spread of a quantitative variable around its median",
+   "They are used for part-to-whole comparisons",
+   "They are not as good as bar plots for direct comparison between multiple items"
+  ],
+  "answer": [
+   0,
+   3,
+   4
+  ],
+  "explanation": "The slide notes it is visually easier to compare ONE OR MORE vs ALL than ONE vs ONE, and the notebook says pie charts are for part-to-whole comparisons and are not as good as bar plots for direct comparison between items. Many categories are better shown as bars, and spread is shown by distribution plots.",
+  "source": "Lecture 8 slides p.3; Lecture 8 notebook, Pie Charts"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Pie charts",
+  "type": "mc",
+  "stem": "A survey let each respondent tick several favourite sports. The results (football 60%, hockey 55%, tennis 40%) are drawn as a three-slice pie chart. What is wrong, in the lecture's terms?",
+  "code": null,
+  "options": [
+   "Three slices are too few, so a pie needs at least five parts to be valid",
+   "The percentages are too similar, so a donut chart must be used instead",
+   "The parts do not sum to 100% of one whole, so the pie is a corrupted plot",
+   "The slices are not sorted by size, so the angles cannot be compared"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The slide states the parts of a pie must sum to 100%, otherwise we have a corrupted plot. Here the percentages overlap and total 155%, so they are not parts of a single whole. Slice count and ordering are not the problem, and a donut has the same requirement.",
+  "source": "Lecture 8 slides p.3"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Pie charts",
+  "type": "mc",
+  "stem": "A pie chart shows medal-winning athletes for five countries: USA 211, GER 150, GBR 130, RUS 103 and CHN 100. What share of the pie is the USA slice?",
+  "code": null,
+  "options": [
+   "About 21.1%",
+   "About 25.0%",
+   "About 30.4%",
+   "About 42.2%"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The whole is 211 + 150 + 130 + 103 + 100 = 694, and 211 / 694 is about 30.4%, the figure written on the slide. 21.1% treats the count as tenths of a percent, 25% assumes a quarter, and 42.2% would need a whole of only 500.",
+  "source": "Lecture 8 slides p.3"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Pie charts vs bar charts",
+  "type": "ms",
+  "stem": "A pie chart shows medal-winning athletes for the top 20 countries, with many thin slices and crowded labels; next to it the same data is drawn as a sorted horizontal bar chart. Which statements match the lecture's discussion? Select all that apply.",
+  "code": null,
+  "options": [
+   "A bar chart may be better than a pie chart for comparing many items",
+   "People gauge angles less easily than they gauge lengths",
+   "The pie is invalid because 20 slices can no longer sum to 100%",
+   "The pie is hard to interpret because there are so many parts to the whole",
+   "The bar chart is worse because it hides which country is largest"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "The slides ask whether angle A is greater than angle B to show that angles are harder to gauge than lengths, note the pie is harder to interpret with so many parts, and conclude that bar charts may be better for comparing many items. The 20 slices still sum to the whole, and the sorted bars make the ranking obvious.",
+  "source": "Lecture 8 slides p.4-5"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Pie charts",
+  "type": "mc",
+  "stem": "A pie chart of sea turtle nests on a stretch of coast has one slice of 93% (Loggerheads) and two thin slices of 5% and 2%. Which message is this pie well suited to convey, as in the lecture?",
+  "code": null,
+  "options": [
+   "The two rare species have equal nest counts",
+   "One species dominates the whole",
+   "Nest numbers are rising over the season",
+   "Nest counts vary widely between beaches"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The lecture labels the 93% slice the dominant species: a single large part against the whole is exactly what a pie shows well. Comparing the two small slices with each other, trends over time or variation between places are not what this pie encodes.",
+  "source": "Lecture 8 slides p.6"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Donut charts",
+  "type": "ms",
+  "stem": "Which statements about donut charts match the lecture? Select all that apply.",
+  "code": null,
+  "options": [
+   "A donut chart is a \"hollowed out\" pie chart",
+   "The hole in the centre encodes a second level of the hierarchy",
+   "You read arc lengths instead of angles, but functionally it is no different from a pie",
+   "The empty centre frees up space for other plot elements such as a title or legend",
+   "Unlike a pie chart, its segments need not sum to 100%"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "The slide calls donut charts hollowed-out pie charts, notes you interpret arc lengths instead of angles but that functionally there is no difference, and says the centre frees up real estate for a title, legend and so on. Adding levels of hierarchy is what a sunburst chart does.",
+  "source": "Lecture 8 slides p.7"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Sunburst charts",
+  "type": "mc",
+  "stem": "How does the lecture define a sunburst chart?",
+  "code": null,
+  "options": [
+   "A Venn diagram whose circles are arranged around a common centre",
+   "A donut chart extended with further rings to show hierarchical data",
+   "A tree map whose rectangles are bent around a central circle",
+   "A pie chart whose slices are pulled apart to highlight one category"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The slide annotates sunburst charts as donut charts extended for hierarchical data: the root sits in the centre, tier 1 is the inner ring and tier 2 the outer ring. Pulling slices apart is the explode option of a pie.",
+  "source": "Lecture 8 slides p.8"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Sunburst charts",
+  "type": "ms",
+  "stem": "A sunburst chart has a centre labelled Root, an inner ring with segments A, B and C, and an outer ring with segments A1, A2, B1, B2, C1 and C2. Select all statements that hold, according to the lecture.",
+  "code": null,
+  "options": [
+   "A, B and C together make up 100%",
+   "The inner ring is tier 1 and holds the parents of the outer ring",
+   "A1 and A2 together cover the same angle as A",
+   "A1 and A2 may be placed anywhere along the outer ring",
+   "The outer ring totals 200% because each parent is counted twice"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "The slide writes A + B + C = 100% and (A1 + A2) + (B1 + B2) + (C1 + C2) = 100%, with the lower-numbered tier as parent and the higher tier as children nested within their parent. So each child sits directly outside its parent and the outer ring is the same whole, not double.",
+  "source": "Lecture 8 slides p.8"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Venn diagrams",
+  "type": "ms",
+  "stem": "Which statements about Venn diagrams match the lecture? Select all that apply.",
+  "code": null,
+  "options": [
+   "Each region's area must be proportional to the number of items in it",
+   "The size of each contained area is usually not important",
+   "They are particularly useful for showing intersections",
+   "They use overlapping circles, or any other shape, to show relationships between items",
+   "They become easier to read as more sets are added"
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "The slide says to use overlapping circles or any shape to show relationships between multiple items, that Venn diagrams are particularly useful for showing intersections, and that the size of the contained area is usually not important. The lecture also warns they are hard to interpret beyond two or three sets.",
+  "source": "Lecture 8 slides p.10 and p.12"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Venn diagrams",
+  "type": "mc",
+  "stem": "A Venn diagram shows all possible intersections. Using the formula given in the lecture, how many regions does a Venn diagram of 5 sets have?",
+  "code": null,
+  "options": [
+   "32",
+   "10",
+   "31",
+   "25"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "For n sets a Venn diagram has 2^n - 1 regions, so 2^5 - 1 = 31; the lecture's examples are 15 regions for 4 sets and 127 for 7 sets. 32 forgets to subtract the empty combination, 25 is 5 squared and 10 is the number of pairs.",
+  "source": "Lecture 8 slides p.11-12"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Venn vs Euler diagrams",
+  "type": "mc",
+  "stem": "A diagram has four circles A, B, C and D. B and C each overlap A and each other; D overlaps only A, and there is no region where D meets B or C. How does the lecture classify this diagram?",
+  "code": null,
+  "options": [
+   "A Venn diagram, because every circle overlaps at least one other circle",
+   "An Euler diagram, because it does not show all possible intersections",
+   "A waffle chart, because every enclosed region counts as one unit",
+   "A sunburst chart, because circle A acts as the parent of the others"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The lecture contrasts a Venn diagram, which shows ALL intersections (2^n - 1 regions), with an Euler diagram, which does NOT show all intersections. With four sets a Venn diagram would need 15 regions, including ones where D meets B and C.",
+  "source": "Lecture 8 slides p.11"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Venn diagrams",
+  "type": "mc",
+  "stem": "A team wants a single Venn diagram of the overlaps among 7 customer segments. What objection does the lecture raise?",
+  "code": null,
+  "options": [
+   "It needs 127 regions, and Venn diagrams are hard to interpret beyond 2 or 3 sets",
+   "It needs 49 regions, and Venn diagrams cannot be drawn for an odd number of sets",
+   "It needs 14 regions, and each one must be drawn with an area equal to its count",
+   "It needs 7 regions, which is too few to show any of the pairwise overlaps"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The lecture shows a 7-set Venn diagram with 2^7 - 1 = 127 regions and notes that Venn diagrams are hard to interpret beyond 2 or 3 sets. Region areas usually do not matter in a Venn diagram, and there is no odd-number restriction.",
+  "source": "Lecture 8 slides p.12"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Tree maps",
+  "type": "ms",
+  "stem": "Which statements about tree maps appear in the lecture? Select all that apply.",
+  "code": null,
+  "options": [
+   "Rectangles in a tier are always ordered left to right by value",
+   "Rectangles must be scaled consistently",
+   "A tree map can show only a single tier of categories",
+   "The area of each rectangle is proportional to its value",
+   "The tiling algorithm leaves less freedom to arrange items",
+   "There is no meaningful sort order of values within each tier"
+  ],
+  "answer": [
+   1,
+   3,
+   4,
+   5
+  ],
+  "explanation": "The slides state that the area of the rectangle is proportional to the value, that rectangles MUST be scaled consistently, that the tiling algorithm means less freedom to arrange items, and that there is no meaningful sort order of values within each tier. Tree maps are also shown with two tiers.",
+  "source": "Lecture 8 slides p.13 and p.17"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Tree maps",
+  "type": "mc",
+  "stem": "In a tree map, a tile labelled \"A3: 1%\" is drawn as one of the largest rectangles, while a tile labelled \"A2: 19%\" is a thin sliver. What is the flaw, in the lecture's terms?",
+  "code": null,
+  "options": [
+   "The tiles within a tier are not sorted from largest to smallest",
+   "The percentages of a tier are shown as labels instead of a legend",
+   "The tiles of the same tier do not share exactly the same colour",
+   "The rectangles are not scaled consistently with their values"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The lecture shows this faulty tree map next to a corrected one under the note \"fix scaling\": rectangles must be scaled consistently, because area is what encodes the value. Sort order within a tier is explicitly not meaningful in a tree map.",
+  "source": "Lecture 8 slides p.17"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Tree maps vs sunburst charts",
+  "type": "mc",
+  "stem": "A stock-market graphic shows hundreds of companies as rectangles grouped into industries, which are grouped into sectors. What does the lecture say about this chart type compared with a sunburst chart?",
+  "code": null,
+  "options": [
+   "It is better than a sunburst chart for showing many parts to the whole",
+   "It shows intersections between sectors that a sunburst cannot show",
+   "It shows each company's share more precisely because angles are used",
+   "It is worse than a sunburst chart whenever there are two or more tiers"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The annotation on the Finviz tree map reads that tree maps are better than sunburst charts for showing many parts to the whole; sectors are tier 1 and industries tier 2. Tree maps use rectangle areas, not angles, and they do not show intersections.",
+  "source": "Lecture 8 slides p.14"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Tree maps",
+  "type": "mc",
+  "stem": "A tree map of university degree fields draws every tile in shades of green except one large tile, \"No Bachelor's Degree\", which is grey. Which design point does the lecture make with this example?",
+  "code": null,
+  "options": [
+   "Colour must always encode the tile's numeric value",
+   "Grey tiles are excluded from the 100% total",
+   "Each tier of a tree map needs its own colour",
+   "Colour can be used to highlight particular tiles"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The slide's note says to use colour to highlight particular tiles. Area still encodes the value, the grey tile is part of the whole, and the example does not assign one colour per tier.",
+  "source": "Lecture 8 slides p.15"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Waffle charts",
+  "type": "ms",
+  "stem": "A waffle chart is a 10 by 10 grid of equal squares coloured in three groups A, B and C. Which statements match the lecture? Select all that apply.",
+  "code": null,
+  "options": [
+   "A square's area grows with the value of its category",
+   "A group's share can be found by counting its squares against the total",
+   "Each square represents one unit",
+   "Squares shared by two colours mark the intersection of two groups",
+   "The three coloured groups together make up 100%"
+  ],
+  "answer": [
+   1,
+   2,
+   4
+  ],
+  "explanation": "The slide circles a single square as representing a unit and writes A + B + C = 100%; the Bloomberg example then reads shares by counting, e.g. 237 of 300 squares = 79%. Area proportional to value describes a tree map and intersections a Venn diagram; waffle squares are all the same size and each has one colour.",
+  "source": "Lecture 8 slides p.18-19"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Waffle charts",
+  "type": "mc",
+  "stem": "A waffle chart about AI-generated images of architects has 300 squares, one per image; 56 of them are coloured as \"woman\". What share does that group represent?",
+  "code": null,
+  "options": [
+   "About 23.6%",
+   "About 5.6%",
+   "About 56%",
+   "About 18.7%"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "56 of 300 squares is 56 / 300, about 18.7%, as worked out on the slide (alongside 237 / 300 = 79% and 7 / 300 = 2.3%). 23.6% wrongly divides by the 237 squares of another group, and 56% treats the count as a percentage.",
+  "source": "Lecture 8 slides p.19"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Waffle charts",
+  "type": "mc",
+  "stem": "According to the lecture notebook, how do waffle maps relate to tree maps?",
+  "code": null,
+  "options": [
+   "They are similar, but show how the categories of an item intersect with each other",
+   "They are similar, but show the percentages of how an item breaks down into categories",
+   "They are identical, except that waffle maps require two or more tiers of hierarchy",
+   "They are unrelated, because waffle maps show distributions of a quantitative variable"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The notebook says waffle maps are similar to tree maps, but show the percentages on how an item is broken down into constituent categories, using countable squares. Intersections are the job of Venn diagrams and distributions of histograms, box and violin plots.",
+  "source": "Lecture 8 notebook, Waffle Maps"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Dendrograms",
+  "type": "ms",
+  "stem": "The lecture labels the parts of a dendrogram (a tree diagram). Select all correct statements.",
+  "code": null,
+  "options": [
+   "The lines that connect the nodes are called tiers",
+   "The end items with no children are the leaves (leaf nodes)",
+   "Nodes between root and leaves are intermediate nodes",
+   "The leaves are the nodes that have the most children",
+   "The single top node that everything descends from is the root node"
+  ],
+  "answer": [
+   1,
+   2,
+   4
+  ],
+  "explanation": "The slide marks the root node, intermediate nodes, branches (the connecting lines) and leaves or leaf nodes at the ends. Tiers is the term used for the levels of sunburst charts and tree maps, and leaves by definition have no children.",
+  "source": "Lecture 8 slides p.20"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Dendrograms",
+  "type": "mc",
+  "stem": "A graphic branches from broad skill areas (such as \"business administration\") to narrower ones and finally to individual skill clusters; at the end of each final branch is a horizontal bar whose length shows demand for that skill cluster. How does the lecture read this design?",
+  "code": null,
+  "options": [
+   "A Venn diagram whose overlaps are drawn as branches",
+   "A dendrogram whose leaves are combined with a bar plot",
+   "A tree map whose tiles are stretched into long strips",
+   "A sunburst chart that has been cut open and unrolled"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The example is shown under dendrograms and the bars at the leaves are annotated as a bar plot: the tree gives the hierarchy and the bars add a quantitative value per leaf. There are no area-scaled tiles, rings or set overlaps.",
+  "source": "Lecture 8 slides p.21"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Choosing a hierarchical plot",
+  "type": "mc",
+  "stem": "You must show the class hierarchy of a software library: packages contain sub-packages, which contain classes. There are no quantities, only which item belongs under which. Which chart from the lecture fits best?",
+  "code": null,
+  "options": [
+   "A waffle chart",
+   "A Venn diagram",
+   "A dendrogram",
+   "A pie chart"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The lecture shows the Flare visualization library's class hierarchy as a (radial) dendrogram, a tree diagram of root, intermediate nodes and leaves. Waffle and pie charts need parts of a quantitative whole, and a Venn diagram shows set intersections rather than nesting.",
+  "source": "Lecture 8 slides p.20 and p.22"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Libraries for hierarchical plots",
+  "type": "ms",
+  "stem": "The lecture notebook builds its hierarchical plots on Matplotlib, mostly with external libraries. Which pairings are correct? Select all that apply.",
+  "code": null,
+  "options": [
+   "Matplotlib itself (ax.pie): pie charts",
+   "squarify: tree maps",
+   "PyWaffle: waffle charts",
+   "Seaborn (sns.pieplot): pie charts",
+   "squarify: Venn diagrams",
+   "matplotlib_venn: Venn diagrams"
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   5
+  ],
+  "explanation": "The notebook introduces matplotlib_venn for Venn diagrams, squarify for tree maps and PyWaffle for waffle maps, and notes that Matplotlib can intrinsically make pie charts using plt.pie() or ax.pie(). Seaborn is only used there to supply colours.",
+  "source": "Lecture 8 notebook, introduction and Pie Charts"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Preparing the Olympic data",
+  "type": "mc",
+  "stem": "df has one row per athlete entry in an Olympic event, with columns such as ID, NOC, Year and Medal (empty when no medal was won). Which rows does this line keep?",
+  "code": "df = df[(df.Year == 2016) & (df.Medal.notna())]",
+  "options": [
+   "Entries from any Games in which a medal was won",
+   "Entries from the 2016 Games in which a medal was won",
+   "Entries from the 2016 Games in which no medal was won",
+   "Entries from 2016, or entries with a medal in any year"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The two conditions are combined with &, so a row must satisfy both: Year equal to 2016 and Medal not missing. notna() is True where a medal value exists; | would be needed for an either-or filter.",
+  "source": "Lecture 8 notebook, Pie Charts"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Preparing the Olympic data",
+  "type": "mc",
+  "stem": "df holds the medal-winning entries of one Olympic Games, and an athlete who won several medals appears in several rows. Why does the chain below call drop_duplicates() before grouping?",
+  "code": "counts = (df[['NOC', 'ID']].drop_duplicates()\n          .groupby('NOC').count()\n          .sort_values(by='ID', ascending=False).reset_index())",
+  "options": [
+   "So that athletes without a medal are removed from the data",
+   "So that each country appears only once in the sorted result",
+   "So that the count() step returns medals instead of athletes",
+   "So that each athlete is counted only once in their country's total"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The notebook says it drops duplicates to count each athlete only once: after selecting NOC and ID, repeated (country, athlete) rows collapse to one, and count() then gives athletes per country. Countries are made unique by the groupby, not by drop_duplicates.",
+  "source": "Lecture 8 notebook, Pie Charts"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Preparing the Olympic data",
+  "type": "ms",
+  "stem": "counts has one row per country with the columns NOC and ID (number of medal-winning athletes), sorted largest first with index 0, 1, 2, ... Select all correct statements about df2 after these two lines.",
+  "code": "df2 = counts.head(8).copy()\ndf2.loc[8, :] = [\"Other\", counts['ID'][8:].sum()]",
+  "options": [
+   "The values in df2 no longer add up to the total over all countries",
+   "The \"Other\" value is the total of all countries outside the top 8",
+   "The \"Other\" value is the count of the ninth country only",
+   "It keeps the 8 countries with the most medal-winning athletes",
+   "It gains a ninth row labelled \"Other\""
+  ],
+  "answer": [
+   1,
+   3,
+   4
+  ],
+  "explanation": "head(8) keeps rows 0 to 7, and the new row with index 8 gets the label \"Other\" and the sum of counts['ID'] from position 8 onward, i.e. every remaining country. The pie is thereby limited to nine parts while the parts still add up to the whole.",
+  "source": "Lecture 8 notebook, Pie Charts"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Pie chart code",
+  "type": "ms",
+  "stem": "df2 has nine rows with a country code in NOC and an athlete count in ID; the last row is \"Other\". Select all that apply to this call.",
+  "code": "fig, ax = plt.subplots(figsize=(9, 6))\nax.pie(df2.ID, labels=df2.NOC,\n       explode=[0, 0, 0, 0, 0, 0, 0, 0, 0.1], labeldistance=0.7)",
+  "options": [
+   "explode sets the last wedge's share of the pie to 10%",
+   "The ninth wedge (\"Other\") is pulled outward from the rest of the pie",
+   "The wedges are re-sorted automatically from largest to smallest",
+   "The labels are drawn inside the pie, at 0.7 of the radius",
+   "Each wedge's size is proportional to its value in df2.ID"
+  ],
+  "answer": [
+   1,
+   3,
+   4
+  ],
+  "explanation": "ax.pie sizes wedges by the values given, explode offsets each wedge radially by the listed fraction (only the last one here), and labeldistance below 1 places the labels inside the circle. explode does not change a wedge's share, and wedges are drawn in the order of the data.",
+  "source": "Lecture 8 notebook, Pie Charts"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Tree map code",
+  "type": "ms",
+  "stem": "squarify has been imported. df2 has a country code in NOC and an athlete count in ID. Select all that apply to this code.",
+  "code": "fig, ax = plt.subplots(figsize=(9, 6))\nsquarify.plot(df2.ID, label=df2.NOC,\n              color=sns.color_palette('Set3'), ax=ax)\nax.set_xticks([])\nax.set_yticks([])",
+  "options": [
+   "The two set_*ticks([]) calls remove the tick marks from both axes",
+   "Each country gets a rectangle sized according to its value in df2.ID",
+   "squarify.plot creates a new figure and ignores ax",
+   "The rectangles are grouped into two tiers of hierarchy",
+   "sns.color_palette('Set3') supplies the list of colours for the rectangles",
+   "The rectangles together fill the whole plotting area"
+  ],
+  "answer": [
+   0,
+   1,
+   4,
+   5
+  ],
+  "explanation": "The notebook explains that squarify's tiling algorithm creates a rectangle for each item sized by its quantitative value and that the rectangles fill the total area. The Seaborn palette is just a list of colours, the empty tick lists hide the meaningless axes, and the plot is drawn on the Axes passed with ax=. A single call gives one tier only.",
+  "source": "Lecture 8 notebook, Tree Maps"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Tree map code",
+  "type": "mc",
+  "stem": "A single squarify.plot call draws one level of rectangles. According to the lecture notebook, how is hierarchy added to such a tree map?",
+  "code": null,
+  "options": [
+   "By nested calls to squarify that subdivide each rectangle",
+   "By passing rows= and columns= to arrange the tiers in a grid",
+   "By calling ax.pie on each rectangle after the plot is drawn",
+   "By passing a hue= column that names the parent of each item"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The notebook states that adding hierarchy involves nested calls to squarify to subdivide each rectangle. hue= is a Seaborn argument, rows= and columns= belong to the waffle chart, and pies are unrelated to the tiling.",
+  "source": "Lecture 8 notebook, Tree Maps"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Waffle chart code",
+  "type": "mc",
+  "stem": "How many squares does the waffle grid drawn by this call contain?",
+  "code": "fig, ax = plt.subplots(figsize=(7, 5))\nWaffle.make_waffle(ax=ax, rows=30, columns=26,\n                   values=df2.ID, labels=df2.NOC.to_list(),\n                   vertical=True, cmap_name='Set3')",
+  "options": [
+   "300",
+   "780",
+   "100",
+   "56"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The grid has rows x columns = 30 x 26 = 780 squares, which are shared out among the categories in proportion to values. 56 would be rows + columns, and 100 or 300 are grid sizes from other examples, not this call.",
+  "source": "Lecture 8 notebook, Waffle Maps"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Waffle chart code",
+  "type": "ms",
+  "stem": "df2 has a country code in NOC and an athlete count in ID. Select all correct statements about the arguments in this call.",
+  "code": "Waffle.make_waffle(ax=ax, rows=30, columns=26,\n                   values=df2.ID, labels=df2.NOC.to_list(),\n                   title={'label': 'Medal-Winning Athletes, 2016', 'loc': 'left'},\n                   vertical=True, cmap_name='Set3')",
+  "options": [
+   "ax= draws the waffle chart onto an existing Matplotlib Axes",
+   "values= gives each category's quantity, which sets its number of squares",
+   "cmap_name= sets the number of squares in each row of the grid",
+   "labels= gives the category names shown in the legend",
+   "rows= and columns= set the dimensions of the grid of squares",
+   "values= must already be percentages that sum to exactly 100"
+  ],
+  "answer": [
+   0,
+   1,
+   3,
+   4
+  ],
+  "explanation": "The notebook passes the grid size with rows= and columns=, the counts with values=, the country codes with labels= and an existing Axes with ax=. cmap_name='Set3' chooses the colour map, and the values here are raw athlete counts, not percentages.",
+  "source": "Lecture 8 notebook, Waffle Maps"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Venn diagram code",
+  "type": "ms",
+  "stem": "matplotlib_venn is imported as venn, as in the lecture notebook, and df has one row per athlete entry with columns ID and Year. Select all that apply to the diagram this code draws.",
+  "code": "athletes2016 = set(df[df.Year == 2016].ID)\nathletes2012 = set(df[df.Year == 2012].ID)\nvenn.venn2(subsets=(athletes2016, athletes2012),\n           set_labels=('2016', '2012'))",
+  "options": [
+   "The overlapping region stands for athletes who competed at both Games",
+   "set_labels supplies the names written beside the two circles",
+   "The part of the '2016' circle outside the overlap stands for athletes in 2016 but not 2012",
+   "venn2 only works if the two sets contain the same number of IDs",
+   "The overlapping region stands for countries that sent athletes to both Games"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "Each set holds the athlete IDs of one Games, the overlap is the intersection (IDs in both sets) and the remainder of each circle is the IDs found only in that Games. Countries are not part of these sets, and the two sets can be any size.",
+  "source": "Lecture 8 notebook, Venn Diagrams"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Venn diagram code",
+  "type": "mc",
+  "stem": "matplotlib_venn is imported as venn, as in the lecture notebook. a16, a12 and a08 are Python sets of athlete IDs for three Olympic Games. Which call draws the three-set diagram on an existing Axes ax, as the lecture does?",
+  "code": null,
+  "options": [
+   "squarify.plot([a16, a12, a08], label=('2016', '2012', '2008'), ax=ax)",
+   "venn.venn3(subsets=(a16, a12, a08), set_labels=('2016', '2012', '2008'), ax=ax)",
+   "venn.venn2(subsets=(a16, a12, a08), set_labels=('2016', '2012', '2008'), ax=ax)",
+   "ax.pie([a16, a12, a08], labels=('2016', '2012', '2008'))"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The notebook uses venn2 for two sets and venn3 for three, passing the sets as subsets=, the names as set_labels= and an existing Axes with ax=. ax.pie and squarify.plot expect numeric sizes and draw part-to-whole charts, not intersections.",
+  "source": "Lecture 8 notebook, Venn Diagrams"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Venn diagram code",
+  "type": "mc",
+  "stem": "In the lecture notebook the athlete IDs of one Games are wrapped in set(...) before being passed to the Venn function, and the notebook checks that len(set(df[df.Year == 2012].ID)) equals len(df[df.Year == 2012].ID.drop_duplicates()). What does this show about the set?",
+  "code": null,
+  "options": [
+   "It holds each athlete ID once, even if the athlete has several rows",
+   "It holds the IDs sorted from the lowest number to the highest",
+   "It holds each athlete ID once per event that the athlete entered",
+   "It holds only the IDs of athletes who also competed in 2016"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "A Python set keeps unique values, so an athlete with several event rows contributes one ID, the same count as after drop_duplicates(). Sets are unordered, and the 2012 set is built from 2012 rows only; the overlap with 2016 is found later by the Venn diagram.",
+  "source": "Lecture 8 notebook, Venn Diagrams"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Choosing a hierarchical plot",
+  "type": "mc",
+  "stem": "A company's cloud storage is split among 6 departments, and each department's share is split among dozens of project folders, several hundred parts in all. You want one static chart of how the whole is divided. Which choice follows the lecture's advice?",
+  "code": null,
+  "options": [
+   "A sunburst chart with folders in the inner ring and departments outside",
+   "A Venn diagram with one circle for each of the 6 departments",
+   "A tree map with departments as tier 1 and folders as tier 2",
+   "A pie chart with one slice for each of the several hundred folders"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The lecture notes tree maps are better than sunburst charts for showing many parts to the whole, and shows tier 1 groups subdivided into tier 2 rectangles. The sunburst option also reverses parent and child, a pie with hundreds of slices is unreadable, and a Venn diagram shows intersections, not shares.",
+  "source": "Lecture 8 slides p.13-14"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Pie chart code",
+  "type": "mc",
+  "stem": "df2 has a country code in NOC and an athlete count in ID. The pie should size each wedge by the athlete count and label it with the country code. Which call does this?",
+  "code": null,
+  "options": [
+   "ax.pie(df2.NOC, df2.ID)",
+   "ax.pie(labels=df2.NOC, explode=df2.ID)",
+   "ax.pie(df2.NOC, labels=df2.ID)",
+   "ax.pie(df2.ID, labels=df2.NOC)"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The first argument of ax.pie is the numeric sizes of the wedges and labels= gives the text for each wedge, so the counts go first and the country codes go to labels=, as in the notebook. Passing the country codes as sizes cannot work because they are not numbers, and explode= is the outward offset of each wedge.",
+  "source": "Lecture 8 notebook, Pie Charts"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Pie charts vs bar charts",
+  "type": "mc",
+  "stem": "df20 holds the top 20 countries with a country code in NOC and a count of medal-winning athletes in ID. The lecture judges a 20-slice pie of this data hard to read. Which Matplotlib call draws the kind of chart the lecture marks as the better alternative?",
+  "code": null,
+  "options": [
+   "ax.barh(df20.NOC, df20.ID)",
+   "ax.hist(df20.ID, bins=20)",
+   "ax.pie(df20.ID, labels=df20.NOC, labeldistance=0.7)",
+   "ax.boxplot(df20.ID)"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The slide puts a horizontal bar chart of the 20 countries (ticked) beside the 20-slice pie (crossed) and notes bar charts may be better for comparing many items; ax.barh(labels, values) draws horizontal bars. Moving the pie's labels does not fix the angle problem, and a histogram or box plot would show the distribution of the counts, not one bar per country.",
+  "source": "Lecture 8 slides p.5"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Preparing the Olympic data",
+  "type": "mc",
+  "stem": "df has one row per athlete entry at the Olympics, and ID identifies the athlete. What does this expression return?",
+  "code": "df.ID.value_counts()",
+  "options": [
+   "For each athlete ID, the number of medals the athlete won",
+   "The number of distinct athlete IDs found in the data",
+   "For each athlete ID, the number of rows in which it appears",
+   "The athlete IDs sorted from the smallest to the largest"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "value_counts() counts how many times each distinct value occurs, so it lists each athlete ID with its number of rows, most frequent first. The notebook uses it to show that athletes appear more than once, which is why duplicates are dropped before counting athletes per country.",
+  "source": "Lecture 8 notebook, Pie Charts"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Waffle chart code",
+  "type": "mc",
+  "stem": "In the lecture's Waffle.make_waffle(...) call, what does this argument do?",
+  "code": "title={'label': 'Number of Medal-Winning Athletes at the 2016 Olympics',\n       'loc': 'left'}",
+  "options": [
+   "Labels the first category and draws it in the left column",
+   "Sets the legend's heading and places the legend on the left",
+   "Names the output file and saves it to a folder called left",
+   "Sets the chart's title text and aligns it to the left"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "title= takes a dictionary of title settings: 'label' is the title text and 'loc': 'left' left-aligns it, the same idea as a Matplotlib title with loc='left'. The category names for the legend come from labels=, not from title=.",
+  "source": "Lecture 8 notebook, Waffle Maps"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Venn diagram code",
+  "type": "ms",
+  "stem": "matplotlib_venn is imported as venn, as in the lecture notebook, and the three athletes variables are Python sets of athlete IDs. Select all that apply to this code.",
+  "code": "fig, ax = plt.subplots(figsize=(9, 6))\nvenn.venn3(subsets=(athletes2016, athletes2012, athletes2008),\n           set_labels=('2016', '2012', '2008'), ax=ax)\nax.set_title('Olympics')",
+  "options": [
+   "The diagram shows which of the three Games had the most medals",
+   "venn3 opens its own new figure, leaving ax empty",
+   "ax.set_title works because ax is an ordinary Matplotlib Axes",
+   "The Venn diagram is drawn on the existing Axes ax",
+   "The diagram has three circles labelled 2016, 2012 and 2008"
+  ],
+  "answer": [
+   2,
+   3,
+   4
+  ],
+  "explanation": "The notebook notes that matplotlib_venn creates Venn diagrams and plots them onto a Matplotlib Axes, and that an existing Axes can be passed as an argument; ordinary Axes methods such as set_title then apply. The sets contain athlete IDs, so the diagram is about shared athletes, not medals.",
+  "source": "Lecture 8 notebook, Venn Diagrams"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Pie chart code",
+  "type": "mc",
+  "stem": "df2 has nine rows (a country code in NOC, an athlete count in ID). A student wants only the last wedge pulled out of the pie and writes this call, which raises an error. What is the cause?",
+  "code": "ax.pie(df2.ID, labels=df2.NOC, explode=[0, 0, 0.1])",
+  "options": [
+   "explode only accepts whole numbers, so 0.1 is not a valid offset",
+   "explode needs one offset per wedge, so nine values rather than three",
+   "explode= and labels= cannot both be given in the same ax.pie call",
+   "labels= cannot take a DataFrame column, only a plain Python list"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "explode gives the outward offset of every wedge, so it must have the same length as the data; the lecture's call lists eight zeros followed by 0.1 for the nine wedges. Fractional offsets are normal, and labels= with a DataFrame column together with explode= is exactly what the notebook uses.",
+  "source": "Lecture 8 notebook, Pie Charts"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Tree map code",
+  "type": "mc",
+  "stem": "squarify has been imported and matplotlib_venn is imported as venn, as in the lecture notebook. df2 has a country code in NOC and an athlete count in ID, and ax.pie(df2.ID, labels=df2.NOC) draws it as a pie. Which call draws the same data as a tree map on ax?",
+  "code": null,
+  "options": [
+   "squarify.plot(df2.ID, label=df2.NOC, ax=ax)",
+   "venn.venn2(subsets=(df2.ID, df2.NOC), ax=ax)",
+   "Waffle.make_waffle(ax=ax, rows=30, columns=26, values=df2.ID)",
+   "squarify.plot(df2.NOC, label=df2.ID, ax=ax)"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "squarify.plot takes the numeric sizes first and the text for each rectangle through label=, mirroring the sizes and labels= of ax.pie. Swapping the two would hand country codes in as sizes, make_waffle draws a waffle chart of unit squares, and venn2 draws set intersections.",
+  "source": "Lecture 8 notebook, Tree Maps"
+ },
+ {
+  "lecture": "A2",
+  "topic": "Q1 box plots from percentiles",
+  "type": "mc",
+  "stem": "Assignment 2, Question 1 asks for box plots of Ivy League graduate earnings, yet says the usual Seaborn method for making box plots is not available. Why?",
+  "code": null,
+  "options": [
+   "Seaborn box plots cannot use custom hex colours, and each school needs its own colour",
+   "Seaborn box plots cannot be drawn horizontally, and the figure needs horizontal boxes",
+   "Only pre-computed percentiles are provided, not the underlying earnings of individual graduates",
+   "The assignment forbids importing Seaborn, so only Matplotlib functions may be used"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The assignment states that you do not have access to the underlying data distribution, which is the normal input for Seaborn box plots; college-earnings.csv gives the 10th, 25th, 50th, 75th and 90th percentiles directly. Seaborn is allowed, and it can draw horizontal boxes in custom colours when it has the raw data.",
+  "source": "Assignment 2, Question 1"
+ },
+ {
+  "lecture": "A2",
+  "topic": "Q1 box plots from percentiles",
+  "type": "ms",
+  "stem": "In the \"Ranking the Ivies\" figure of Assignment 2, what do the parts of each box plot represent? Select all that apply.",
+  "code": null,
+  "options": [
+   "The whiskers extend to the 10th and 90th percentiles",
+   "The whisker ends are marked with empty white circles",
+   "The whiskers extend 1.5 times the inter-quartile range from the box",
+   "The box extends from the 25th to the 75th percentile of earnings",
+   "The circles mark individual graduates who are outliers",
+   "The line inside the box is at the median (50th percentile)"
+  ],
+  "answer": [
+   0,
+   1,
+   3,
+   5
+  ],
+  "explanation": "The assignment specifies boxes from the 25th to the 75th percentile with the interior line at the median, whiskers to the 10th and 90th percentiles, and empty white circles at the whisker ends. This differs from the standard box plot of the lecture, where whiskers follow 1.5 x IQR and circles are outliers.",
+  "source": "Assignment 2, Question 1"
+ },
+ {
+  "lecture": "A2",
+  "topic": "Q1 reading the figure",
+  "type": "mc",
+  "stem": "In the Assignment 2 figure, Harvard's right-hand whisker reaches further (about $250k) than any other school's, yet Harvard is only the fifth row from the top, below UPenn, Princeton, Cornell and Columbia. What explains the order of the rows?",
+  "code": null,
+  "options": [
+   "The boxes are ranked by the width of the box, widest at the bottom",
+   "The boxes are ranked by the 10th percentile, lowest at the top",
+   "The boxes are ranked by median earnings, not by the 90th percentile",
+   "The boxes are listed alphabetically, and the order carries no meaning"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The assignment says the order of the boxes is ranked according to the median values, so a school with a very high 90th percentile can still sit lower if its median line is further left. The order is clearly not alphabetical, and neither box width nor the 10th percentile is the stated ranking.",
+  "source": "Assignment 2, Question 1"
+ },
+ {
+  "lecture": "A2",
+  "topic": "Q1 drawing the boxes",
+  "type": "mc",
+  "stem": "For one school, p25 and p75 hold the 25th and 75th percentile of earnings and y is its row position. Lecture 5 drew bars that start above zero with ax.bar(x, bottom=..., height=...). Which horizontal-bar call draws this school's box from p25 to p75?",
+  "code": null,
+  "options": [
+   "ax.barh(y, width=p25, left=p75)",
+   "ax.barh(y, width=p75 - p25)",
+   "ax.barh(y, width=p75, left=p25)",
+   "ax.barh(y, width=p75 - p25, left=p25)"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "For a horizontal bar, left= is where the bar starts and width= is how far it extends, the counterparts of bottom= and height= for vertical bars; so the box starts at p25 and has width p75 - p25. width=p75 would overshoot to p25 + p75, and omitting left= starts the bar at zero.",
+  "source": "Assignment 2, Question 1; Lecture 5 notebook, Step 1"
+ },
+ {
+  "lecture": "A2",
+  "topic": "Q1 drawing the whiskers",
+  "type": "mc",
+  "stem": "Each school's whisker in Assignment 2 is a horizontal line from the 10th to the 90th percentile with an empty white circle at each end. Which combination of calls, in the spirit of the Lecture 5 toolkit, draws one school's whisker at row y?",
+  "code": null,
+  "options": [
+   "ax.hist([p10, p90], bins=2, color='black') and ax.text(p10, y, 'o', color='white')",
+   "sns.boxplot(x=[p10, p90], color='white') and sns.lineplot(x=[p10, p90], y=[y, y], hue=y)",
+   "ax.plot([p10, p90], [y, y], color='black') and ax.scatter([p10, p90], [y, y], facecolors='white', edgecolors='black')",
+   "ax.plot([y, y], [p10, p90], color='black') and ax.scatter([y, y], [p10, p90], facecolors='black', edgecolors='white')"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "ax.plot takes the x values then the y values, so [p10, p90] with [y, y] is a horizontal line at height y, and scatter with a white face and dark edge gives the empty white circles at its ends. Swapping the lists draws a vertical line, and histograms or a box plot of two numbers do not produce the required marks.",
+  "source": "Assignment 2, Question 1; Lecture 5 notebook, Steps 3-5"
+ },
+ {
+  "lecture": "A2",
+  "topic": "Q1 styling",
+  "type": "ms",
+  "stem": "Assignment 2, Question 1 lists features the re-created \"Ranking the Ivies\" figure must have. Select all that are required.",
+  "code": null,
+  "options": [
+   "Each school's box in the specific hex colour listed for it",
+   "A title in bold and in a larger font size than the sub-title",
+   "Title and sub-title justified to the left",
+   "A legend that maps each colour to a school",
+   "Outlier points beyond the 10th and 90th percentiles",
+   "Grey dotted guide lines at the x-axis tick marks"
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   5
+  ],
+  "explanation": "The assignment requires the title and sub-title to be present and left-justified with the title larger and bold, the x-axis ticks as shown with grey dotted guide lines, and gives one hex colour per school. The schools are named on the y-axis, so there is no legend, and the data contains no individual points to show as outliers.",
+  "source": "Assignment 2, Question 1"
+ },
+ {
+  "lecture": "A2",
+  "topic": "Q1 styling",
+  "type": "mc",
+  "stem": "The \"Ranking the Ivies\" figure has vertical grey dotted guide lines at each x-axis tick. Which Matplotlib call adds them?",
+  "code": null,
+  "options": [
+   "ax.spines['bottom'].set_position(('outward', 8))",
+   "ax.grid(axis='x', color='grey', linestyle=':')",
+   "ax.grid(axis='y', color='grey', linestyle='--')",
+   "ax.tick_params('x', length=0, color='grey')"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Grid lines belonging to the x-axis ticks are the vertical ones, so axis='x' with linestyle=':' gives vertical dotted lines in grey. axis='y' with '--' would draw horizontal dashed lines, tick_params with length=0 hides tick marks, and moving a spine does not add guide lines.",
+  "source": "Assignment 2, Question 1"
+ },
+ {
+  "lecture": "A2",
+  "topic": "Q2 histograms per decade",
+  "type": "ms",
+  "stem": "Assignment 2, Question 2 re-creates \"The Average Global Temperature Keeps Climbing\". Select all statements that are true of the required figure.",
+  "code": null,
+  "options": [
+   "The vertical dashed white line marks the mean deviation of the 2010s",
+   "The vertical dashed white line marks the 1951-1980 average",
+   "Each histogram's colour is chosen from its decade's mean temperature deviation",
+   "All histograms use bins of the same width and are outlined in black",
+   "Each histogram shows the monthly temperature deviations of one decade",
+   "Each histogram's colour is chosen from the number of months in the decade"
+  ],
+  "answer": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "explanation": "The assignment describes a series of histograms of average monthly global temperature deviations per decade relative to the 1951-1980 average, which the dashed white line represents. Colours come from the 'coolwarm' palette according to each decade's mean deviation, every histogram is outlined in black, and all bins have the same width.",
+  "source": "Assignment 2, Question 2"
+ },
+ {
+  "lecture": "A2",
+  "topic": "Q2 reading the figure",
+  "type": "mc",
+  "stem": "In the Assignment 2 temperature figure, the dark blue histograms sit left of the dashed line, the pale ones straddle it, and the dark red histogram labelled 2010s lies furthest right, centred near +0.8. What does the figure show?",
+  "code": null,
+  "options": [
+   "The spread of monthly temperatures has shrunk steadily, with recent decades far narrower",
+   "The 1951-1980 baseline has been moved to the right for each successive decade",
+   "The whole distribution of monthly temperature deviations has shifted warmer decade by decade",
+   "The number of months measured per decade has grown, making recent histograms taller"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Position along the x-axis is the temperature deviation from the fixed 1951-1980 average, so histograms further right mean warmer months; the 2010s have a mean deviation of roughly +0.8 degrees C. The baseline is a single fixed line, and the message is the shift in location, not the height or width of the histograms.",
+  "source": "Assignment 2, Question 2"
+ },
+ {
+  "lecture": "A2",
+  "topic": "Q2 reshaping the data",
+  "type": "mc",
+  "stem": "temps.csv has one row per year with the columns Year, Jan, Feb, ..., Dec. To pool all monthly values of a decade into one histogram, it helps to have one row per (year, month) value. Which pandas call from the tidy-data lecture produces that layout?",
+  "code": null,
+  "options": [
+   "df.groupby('Year').mean().reset_index()",
+   "df.sort_values(by='Year', ascending=False)",
+   "df.melt(id_vars=['Year'], var_name='Month', value_name='Temp')",
+   "df.pivot(index='Year', columns='Jan', values='Dec')"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "melt converts the twelve month columns into key-value pairs, keeping Year as the identifier, so each row holds one year, one month name and one temperature deviation. pivot goes the other way (un-melt), groupby with mean aggregates rather than reshapes, and sorting leaves the wide layout unchanged.",
+  "source": "Assignment 2, Data and Question 2; Lecture 4 notebook, Melt"
+ },
+ {
+  "lecture": "A2",
+  "topic": "Q2 histogram options",
+  "type": "mc",
+  "stem": "Assignment 2, Question 2 requires every decade's histogram to have bins of the same width. Which sns.histplot option, listed on the Lecture 7 slide, fixes the width of the bins directly?",
+  "code": null,
+  "options": [
+   "stat=",
+   "binwidth=",
+   "multiple=",
+   "cumulative="
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "binwidth= sets how wide each bin is, so giving every decade the same value yields equal-width bins regardless of each decade's range. stat= changes what the bar heights mean, multiple= controls how several hue groups are arranged, and cumulative= turns the histogram into a running total.",
+  "source": "Assignment 2, Question 2; Lecture 7 slides p.8"
+ },
+ {
+  "lecture": "A2",
+  "topic": "Q2 colours and background",
+  "type": "ms",
+  "stem": "Assignment 2, Question 2 needs a light-blue background (#6EC5FA) behind the histograms and a colour from the 'coolwarm' palette for each decade. Select all statements that are correct.",
+  "code": null,
+  "options": [
+   "A colour taken from the palette can be passed to a histogram with color=",
+   "sns.color_palette('coolwarm', 10) returns 10 colours sampled from that palette",
+   "fig.patch.set_facecolor('#6EC5FA') colours only the area inside the axes",
+   "ax.set_facecolor('#6EC5FA') colours the background inside the axes",
+   "sns.set_palette('coolwarm') alone colours each decade by its mean temperature"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "From Lecture 5, ax.set_facecolor sets the background inside the axes while fig.patch.set_facecolor sets it outside. The assignment hints that sns.color_palette() can create a palette for sampling colours; you then pick one colour per decade yourself, based on its mean deviation, and pass it to the plot. Setting a global palette does not make that choice for you.",
+  "source": "Assignment 2, Instructions and Question 2; Lecture 5 notebook, Step 2; Lecture 7 notebook, Colour"
+ },
+ {
+  "lecture": "A2",
+  "topic": "Submission rules",
+  "type": "ms",
+  "stem": "Which requirements does Assignment 2 place on the submitted work? Select all that apply.",
+  "code": null,
+  "options": [
+   "Each group submits a single ZIP file",
+   "Only pandas, Matplotlib and Seaborn may be imported",
+   "Figures must be reproducible by running all notebook cells top to bottom",
+   "Plotly may be used if the figures are made interactive",
+   "An attribution section must list sources and contributions of others",
+   "Written responses go in a separate PDF outside the notebook"
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   4
+  ],
+  "explanation": "The assignment allows only pandas, Matplotlib and Seaborn (with their dependencies), requires a single ZIP per group, asks that all cells run in order so figures are reproducible, and asks for an attribution section. Written responses belong in a separate cell of the notebook, and no other plotting library is permitted.",
+  "source": "Assignment 2, General notes and Note on grading"
+ },
+ {
+  "lecture": "A2",
+  "topic": "Q2 building one histogram",
+  "type": "ms",
+  "stem": "A student begins Assignment 2, Question 2 with this code, where df is temps.csv (columns Year, Jan, ..., Dec), c is a colour and ax is an Axes. Select all correct statements.",
+  "code": "df_long = df.melt(id_vars=['Year'], var_name='Month', value_name='Temp')\ndf_long['Decade'] = (df_long['Year'] // 10) * 10\nsub = df_long[df_long.Decade == 2010]\nsns.histplot(x='Temp', data=sub, binwidth=0.1,\n             color=c, edgecolor='black', ax=ax)\nax.plot([0, 0], [0, 40], color='white', linestyle='--')",
+  "options": [
+   "The histogram's bars are outlined in black",
+   "Every bin of the histogram is 0.1 degrees wide",
+   "The last line draws a vertical dashed white line at a deviation of 0",
+   "The last line draws a horizontal dashed line at a height of 40",
+   "The histogram counts years, so its bar heights sum to 10",
+   "sub holds the monthly values of the years 2010 to 2019"
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   5
+  ],
+  "explanation": "melt gives one row per year and month, integer division by 10 times 10 maps 2010-2019 to 2010, and the filter keeps that decade's monthly values, about 120 of them. binwidth=0.1 fixes the bin width and edgecolor='black' outlines the bars; ax.plot([0, 0], [0, 40]) joins (0, 0) to (0, 40), a vertical line at zero deviation, which is the 1951-1980 average.",
+  "source": "Assignment 2, Question 2; Lecture 4 notebook, Melt; Lecture 5 notebook, Step 3"
+ }
+]

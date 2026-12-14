@@ -1,0 +1,2995 @@
+[
+ {
+  "lecture": "L17",
+  "topic": "Definition of an infographic",
+  "type": "mc",
+  "stem": "According to the lecture, what is an infographic?",
+  "code": null,
+  "options": [
+   "A combination of multiple visualizations in one composition that tells a story on one topic or related topics",
+   "A single chart that has been decorated with icons and illustrations to attract a general audience",
+   "A dashboard of independent charts that the viewer filters in order to find a story of their own in the data",
+   "A written report on one topic in which the supporting charts are collected together in an appendix at the end"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The lecture defines an infographic as a combination of multiple visualizations within a single composition that tells a story on a single topic or a group of related topics. A decorated single chart is not a composition of several visualizations, and a dashboard of unrelated charts does not tell one story.",
+  "source": "Lecture 17 slides, p. 3 (Characteristics: What are they?)"
+ },
+ {
+  "lecture": "L17",
+  "topic": "When to use an infographic",
+  "type": "ms",
+  "stem": "According to the lecture, in which situations is an infographic an appropriate choice? Select all that apply.",
+  "code": null,
+  "options": [
+   "When your medium permits the space to tell a more complete story",
+   "When the viewer will only glance at the figure for a few seconds",
+   "When your viewer has the time to digest that story",
+   "When the figure must fit into one narrow column of a journal page",
+   "When there is a single number to report and no context to give"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "The lecture gives two conditions: the medium permits the space to tell a more complete story, and the viewer has the time to digest it. A quick glance, a cramped column or a single number are the opposite of those conditions.",
+  "source": "Lecture 17 slides, p. 3 (Characteristics: When to use)"
+ },
+ {
+  "lecture": "L17",
+  "topic": "Usual form",
+  "type": "mc",
+  "stem": "According to the lecture, what form do infographics most often take?",
+  "code": null,
+  "options": [
+   "A poster",
+   "A dashboard",
+   "A slide deck",
+   "A data table"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The lecture states that infographics most often take the form of a poster. Dashboards and slide decks are other media, and a data table is not a composition of visualizations.",
+  "source": "Lecture 17 slides, p. 3 (Characteristics: When to use)"
+ },
+ {
+  "lecture": "L17",
+  "topic": "Typical elements",
+  "type": "ms",
+  "stem": "Which of the following are typical elements of an infographic named in the lecture? Select all that apply.",
+  "code": null,
+  "options": [
+   "A title for the composition",
+   "A dropdown menu that filters every chart at once",
+   "Sentences or paragraphs explaining key points or providing auxiliary context",
+   "Additional information such as authors, sources, or resources to learn more",
+   "A full table of the raw data behind each of the charts"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "The lecture lists three typical elements: a title, explanatory sentences or paragraphs, and additional information such as authors, sources or resources. Filtering widgets and raw data tables are not on the list.",
+  "source": "Lecture 17 slides, p. 3 (Characteristics: Typical elements)"
+ },
+ {
+  "lecture": "L17",
+  "topic": "Digital infographics",
+  "type": "mc",
+  "stem": "Which statement about infographics in a digital format matches the lecture?",
+  "code": null,
+  "options": [
+   "They are no longer infographics once any element responds to the viewer",
+   "They may incorporate interactive elements in addition to the usual content",
+   "They must be exported as a static image so that the layout cannot change",
+   "They should drop all explanatory text because hover labels replace it"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The lecture says that in a digital format an infographic may incorporate interactive elements. It does not say that interactivity is required, forbidden, or a replacement for text.",
+  "source": "Lecture 17 slides, p. 3 (Characteristics: When to use)"
+ },
+ {
+  "lecture": "L17",
+  "topic": "Angle, frame and focus",
+  "type": "mc",
+  "stem": "In the lecture's 'angle, frame and focus' guidance for infographics, what is the frame?",
+  "code": null,
+  "options": [
+   "The key element that the designer chooses to emphasize",
+   "The perspective or main message that the infographic takes",
+   "The overall structure and boundaries of the infographic",
+   "The decorative border drawn around each individual chart"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The lecture labels the frame as the overall structure and boundaries. The perspective or main message is the angle, and the key element to emphasize is the focus.",
+  "source": "Lecture 17 slides, p. 12 (Best Practices: Use angle, frame and focus)"
+ },
+ {
+  "lecture": "L17",
+  "topic": "Focus in an example",
+  "type": "mc",
+  "stem": "An infographic about a city includes a line chart of population for the five largest cities in the country. Four lines are drawn in light grey, and the city the poster is about is drawn in bold red with a red label. In the lecture's 'angle, frame and focus' terms, what is the designer doing with this chart?",
+  "code": null,
+  "options": [
+   "Changing the frame, because four of the five cities have been removed from the data",
+   "Setting the angle, because a line chart was chosen instead of a bar chart",
+   "Creating focus, because one key element is emphasized to guide the viewer",
+   "Adding visual fluff, because colour is used where grey would be sufficient"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Focus is the key element to emphasize, and the lecture says to use focus to guide the viewer. The other four cities are still drawn, so nothing has been removed from the frame, and the colour carries meaning, so it is not fluff.",
+  "source": "Lecture 17 slides, p. 6 (Utrecht example) and p. 12 (Best Practices)"
+ },
+ {
+  "lecture": "L17",
+  "topic": "Angle in an example",
+  "type": "mc",
+  "stem": "An infographic carries the banner heading 'Impacts of Physical Activity', and every chart and text block under it supports that message. Which of the lecture's three terms does the banner heading represent?",
+  "code": null,
+  "options": [
+   "Focus, the key element to emphasize",
+   "Frame, the overall structure and boundaries",
+   "Angle, the perspective or main message",
+   "Navigation, the order the sections are read in"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "In the lecture's diagram the banner is labelled 'Angle', defined as the perspective or main message. The frame is the outline of the whole composition, and the focus is the highlighted bar chart inside it.",
+  "source": "Lecture 17 slides, p. 12 (Best Practices: Use angle, frame and focus)"
+ },
+ {
+  "lecture": "L17",
+  "topic": "Be creative, but keep it clear",
+  "type": "ms",
+  "stem": "Which statements match the lecture's advice 'Be creative, but keep it clear' for infographics? Select all that apply.",
+  "code": null,
+  "options": [
+   "Infographics can be artistic and creative",
+   "Because an infographic is closer to art, accurate encodings matter less than visual appeal",
+   "The rules of good data visualization still apply",
+   "Avoid visual fluff that harms data integrity or makes the graphic hard to interpret",
+   "Decorative 3D effects are encouraged whenever they make the poster more striking"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "The lecture allows infographics to be artistic and creative, but says the rules of good data visualization still apply and that visual fluff harming data integrity or interpretation should be avoided. Nothing in the lecture relaxes accuracy or encourages decoration for its own sake.",
+  "source": "Lecture 17 slides, p. 12 (Best Practices: Be creative, but keep it clear)"
+ },
+ {
+  "lecture": "L17",
+  "topic": "Visually busy charts",
+  "type": "ms",
+  "stem": "A bar chart in an infographic is drawn with 3D bars, a gold ribbon wrapped around them, stars scattered over the plot area and a crown on the tallest bar. The lecture shows a chart like this under the label 'Visually Busy (Avoid)'. Which pieces of the lecture's advice does it go against? Select all that apply.",
+  "code": null,
+  "options": [
+   "Avoid visual fluff that harms data integrity or makes the chart hard to interpret",
+   "Still use compelling, clear, accessible visualizations",
+   "An infographic should contain at least three different chart types",
+   "An infographic should not use bar charts for categorical comparisons"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explanation": "The ribbon, stars and crown are visual fluff that make the bars harder to read, and the result is no longer a clear, accessible visualization. The lecture sets no minimum number of chart types and has no rule against bar charts; its 'Creative and Effective' example is itself a bar chart.",
+  "source": "Lecture 17 slides, p. 12 (Best Practices: Creative and Effective vs Visually Busy)"
+ },
+ {
+  "lecture": "L17",
+  "topic": "Disconnected pieces",
+  "type": "ms",
+  "stem": "A poster places a line chart, a pie chart, a map and a bar chart in four separate boxes in a two-by-two grid. Nothing links the boxes: there is no reading order, no connecting text and no shared message. The lecture labels a layout like this 'Disconnected Pieces (Avoid)'. Which of its recommendations would address the problem? Select all that apply.",
+  "code": null,
+  "options": [
+   "Make the components fit together and complement each other",
+   "Replace the four charts with one chart type repeated four times",
+   "Keep the infographic easy to navigate",
+   "Remove the map, because maps do not belong on a poster",
+   "Arrange the pieces so that together they tell a complete story"
+  ],
+  "answer": [
+   0,
+   2,
+   4
+  ],
+  "explanation": "The lecture says the arrangement of pieces is important: keep it easy to navigate and make the components fit together and complement each other, as in its 'A Complete Story' example. It does not ask for a single chart type or exclude maps.",
+  "source": "Lecture 17 slides, p. 12 (Best Practices: Arrange pieces so they work together)"
+ },
+ {
+  "lecture": "L17",
+  "topic": "Cohesive layout",
+  "type": "mc",
+  "stem": "In the lecture's example of a cohesive, complementary layout, a line chart labelled 'Trend', a donut chart labelled 'Composition' and a map labelled 'Geography' are joined by arrows and a bracket. What point is this example making?",
+  "code": null,
+  "options": [
+   "Each chart type should appear exactly once in any infographic",
+   "Charts should be ordered from the simplest to the most complex",
+   "Maps should always be placed last because they take longest to read",
+   "Components that add different aspects combine into a complete story"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The bracket under the three charts is labelled 'A Complete Story': each component contributes a different aspect and they complement each other. The example is about components working together, and it states no rule about chart order or how often a chart type may appear.",
+  "source": "Lecture 17 slides, p. 12 (Best Practices: A Cohesive, Complementary Layout)"
+ },
+ {
+  "lecture": "L17",
+  "topic": "Ease of navigation",
+  "type": "mc",
+  "stem": "An infographic on physical activity and well-being labels its sections with numbered badges: 1 Study Overview, 2 Question, 3 Main Result, 4 Key Insights, 5 Takeaway. The lecture shows it under the heading 'Ease of Navigation'. What is the main job of the numbers?",
+  "code": null,
+  "options": [
+   "They rank the sections by how reliable the data in each one is",
+   "They tell the viewer how many charts the infographic contains",
+   "They lead the viewer through the story in the intended order",
+   "They replace the need for a title on the overall composition"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The numbered badges give the viewer a reading order from the study overview to the takeaway, which is what makes the composition easy to navigate. The example still has a title, has only one chart, and the numbers say nothing about data reliability.",
+  "source": "Lecture 17 slides, p. 4 (Ease of Navigation)"
+ },
+ {
+  "lecture": "L17",
+  "topic": "Navigation in an unusual layout",
+  "type": "mc",
+  "stem": "A student poster titled 'The Space Race Goes Private' puts its title and section 1 at the bottom of the page, section 2 in the middle, and section 3 and the conclusion at the top, with a rocket trail drawn from bottom to top. Why do the numbered headings and the trail matter so much in this design?",
+  "code": null,
+  "options": [
+   "The poster uses a dark background, and numbered headings are the only text that stays legible on it",
+   "The reading order runs against the usual top-to-bottom habit, so the viewer needs cues to navigate it",
+   "The three charts share a single colour map, so numbers are needed to tell the charts apart",
+   "Numbered sections are required whenever an infographic contains more than two charts"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The story is read from the bottom of the poster upwards, so without the numbers and the trail a viewer would start at the top with the conclusion. This is the lecture's 'keep it easy to navigate' advice applied to a creative layout. The lecture has no rule tying numbers to background colour or chart count.",
+  "source": "Lecture 17 slides, p. 11 (Example) and p. 12 (Best Practices)"
+ },
+ {
+  "lecture": "L17",
+  "topic": "Connecting the pieces",
+  "type": "mc",
+  "stem": "An infographic about a city starts with a country map that marks the city. A dashed line runs from that marker down to a map of the city's neighbourhoods, and another dashed line runs from one neighbourhood to a detailed map of that neighbourhood and then to a photo of a building in it. Which piece of the lecture's best-practice advice do these connecting lines serve?",
+  "code": null,
+  "options": [
+   "Avoid visual fluff, since lines are simpler than icons",
+   "Use sensible defaults that the viewer can override",
+   "Use a different colour map for every chart on the page",
+   "Arrange pieces so they work together and are easy to navigate"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The dashed lines link each piece to the next and show how the views relate (country, city, neighbourhood, building), which makes the components fit together and the poster easy to navigate. The other options are not infographic best practices from this lecture.",
+  "source": "Lecture 17 slides, p. 6 (Utrecht example) and p. 12 (Best Practices)"
+ },
+ {
+  "lecture": "L17",
+  "topic": "Angle, frame and focus",
+  "type": "ms",
+  "stem": "Which statements match the lecture's advice on angle, frame and focus in an infographic? Select all that apply.",
+  "code": null,
+  "options": [
+   "Decide what elements should be in focus",
+   "Give every element the same emphasis so that nothing is overlooked",
+   "Use focus to guide the viewer through your infographic",
+   "Use the frame, the overall structure and boundaries, to its strongest advantage",
+   "The angle is the rotation applied to charts to fit them on the page"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "The lecture says to consider angle, frame and focus, decide what should be in focus, use focus to guide the viewer and use the frame to its strongest advantage. Equal emphasis everywhere is the opposite of focus, and the angle is the perspective or main message, not a rotation.",
+  "source": "Lecture 17 slides, p. 12 (Best Practices: Use angle, frame and focus)"
+ },
+ {
+  "lecture": "L17",
+  "topic": "Explanatory text",
+  "type": "mc",
+  "stem": "A student poster on space debris has three charts (a heat map, a sunburst chart and a stacked area chart). Each chart sits under a heading written as a question ('Where is the risk greatest?', 'Who is responsible for the space debris?', 'How much space debris is there?') and has a one-sentence caption saying what it shows. In terms of the lecture's typical infographic elements, what do the headings and captions contribute?",
+  "code": null,
+  "options": [
+   "Participation, since the viewer is asked to submit answers to the questions",
+   "Text that explains key points and gives context, tying the charts into one story",
+   "Feature creep, since three different chart types are used on a single poster",
+   "Filtering, since each of the charts displays a different subset of the dataset"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Sentences that explain key points or provide auxiliary context are one of the typical elements, and here they tie three different charts to one topic. The questions are rhetorical headings on a static poster, so nothing is submitted or filtered.",
+  "source": "Lecture 17 slides, p. 10 (Example) and p. 3 (Typical elements)"
+ },
+ {
+  "lecture": "L17",
+  "topic": "Typical elements in an example",
+  "type": "ms",
+  "stem": "An infographic titled 'I'm Awake at 4:20am Wondering How To Move On' contains: the title; a paragraph explaining that the numbers are search interest relative to the peak value of 100; a line chart, a bar chart and a radial chart of search popularity through the day; short text notes beside the charts; and a footer reading 'Datasource: Google Trends | Viz By: ...'. Which of the lecture's typical infographic elements are present? Select all that apply.",
+  "code": null,
+  "options": [
+   "A title for the composition",
+   "Sentences or paragraphs providing auxiliary context",
+   "Additional information such as authors and sources",
+   "Interactive widgets for filtering the data",
+   "Numbered badges that set the reading order"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "The poster has all three typical elements from the lecture: a title, explanatory text (the paragraph on how to read the numbers and the notes), and source and author information in the footer. It is a static image without widgets, and its sections are not numbered.",
+  "source": "Lecture 17 slides, p. 5 (Example) and p. 3 (Typical elements)"
+ },
+ {
+  "lecture": "L17",
+  "topic": "When not to use an infographic",
+  "type": "mc",
+  "stem": "A presenter has one bar chart that will be on screen for about five seconds during a talk. A colleague suggests expanding it into an infographic with several charts and explanatory paragraphs. Based on the lecture's 'when to use' guidance, what is the best response?",
+  "code": null,
+  "options": [
+   "Don't, because the viewer will not have the time to digest that story",
+   "Do it, but remove the title so that there is more room for the charts",
+   "Don't, because infographics are only suitable for printed media",
+   "Do it, because an infographic is always clearer than a single chart"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The lecture says to use an infographic when the medium permits the space and the viewer has the time to digest the story; five seconds on a slide gives neither. Infographics are not limited to print, since the lecture notes that digital ones may include interactive elements.",
+  "source": "Lecture 17 slides, p. 3 (Characteristics: When to use)"
+ },
+ {
+  "lecture": "L17",
+  "topic": "Characteristics in an example",
+  "type": "ms",
+  "stem": "The lecture opens with a 'Sales Performance' infographic: a line chart of sales by quarter, a pie chart of sales by region, a heat map of product performance by quarter and a 'Key Insights' bullet list, all with arrows pointing to a central message, 'Strong Growth in Q4'. Which characteristics of an infographic does it show? Select all that apply.",
+  "code": null,
+  "options": [
+   "Multiple visualizations combined in a single composition",
+   "A story on a single topic",
+   "Viewer-driven filtering of the underlying data",
+   "Text that states key points alongside the charts",
+   "One chart type repeated as small multiples"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Three different visualizations and a text panel are combined into one composition whose arrows all point to a single message, which matches the lecture's definition and typical elements. The figure is static, so nothing is filtered, and the three charts are of different types.",
+  "source": "Lecture 17 slides, p. 2 (Introduction) and p. 3 (Characteristics)"
+ },
+ {
+  "lecture": "L17",
+  "topic": "Arranging the pieces",
+  "type": "ms",
+  "stem": "Which statements match the lecture's advice 'Arrange pieces so they work together' for infographics? Select all that apply.",
+  "code": null,
+  "options": [
+   "The arrangement of pieces is important",
+   "There is room to be creative in how you use your visualizations",
+   "Each chart should be designed to be read only in isolation from the others",
+   "Keep the infographic easy to navigate",
+   "Every chart on the page should use a different colour palette"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "The lecture says the arrangement of pieces is important, the infographic should be easy to navigate, components should fit together and complement each other, and there is room to be creative in how you use your visualizations. Charts meant to be read in isolation are the 'disconnected pieces' it warns against.",
+  "source": "Lecture 17 slides, p. 12 (Best Practices: Arrange pieces so they work together)"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Why interactivity now",
+  "type": "mc",
+  "stem": "According to the lecture's introduction, why were visualizations in the past almost always static?",
+  "code": null,
+  "options": [
+   "Only print media was available, whereas technology now enables interactivity",
+   "Designers believed that interaction distracted viewers from the data",
+   "Datasets were too small for interaction to reveal anything new",
+   "Interactive charts were considered less accurate than printed ones"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The lecture contrasts the past, when only print media was available, with today, when technology enables interactive visualizations. The other options are not claims made in the lecture.",
+  "source": "Lecture 18 slides, p. 2 (Introduction)"
+ },
+ {
+  "lecture": "L18",
+  "topic": "What interactivity makes possible",
+  "type": "ms",
+  "stem": "The lecture's introduction lists things that interactivity makes possible. Which of these are on that list? Select all that apply.",
+  "code": null,
+  "options": [
+   "Letting the user change the angle, frame or focus of the visualization",
+   "Facilitating manipulation, such as choosing which variables go on the axes",
+   "Dynamic displays, such as animation, transitions and real-time updates",
+   "Guaranteeing that every viewer arrives at the same interpretation",
+   "Removing the need to pick an appropriate chart type for the data"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "The introduction shows interactivity changing the angle, frame and focus, facilitating manipulation (for example dropdowns for the x-axis, y-axis and grouping) and enabling dynamic displays. It never claims that interactivity guarantees one interpretation or replaces good chart choice.",
+  "source": "Lecture 18 slides, p. 3 (Introduction)"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Changing the frame",
+  "type": "mc",
+  "stem": "A line chart shows a full dataset from 2000 to 2025. The user drags a two-handled slider to 2015 and 2020, and the chart redraws to show only those years. In the lecture's introduction, which aspect of the visualization does this interaction change?",
+  "code": null,
+  "options": [
+   "The angle, since a different chart type is now being shown",
+   "The focus, since some years are now drawn with more emphasis",
+   "The frame, since a different portion of the data is now in view",
+   "The medium, since the chart has moved from print to screen"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The lecture's 'Frame' illustration is exactly this: a range slider turning the full dataset (2000 to 2025) into a selected view (2015 to 2020). The chart type is unchanged, and no part of the remaining data is emphasized over another.",
+  "source": "Lecture 18 slides, p. 3 (Introduction: Frame)"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Facilitating manipulation",
+  "type": "mc",
+  "stem": "A dashboard lets the user pick the x-axis variable, the y-axis variable and a 'Group By' variable from three dropdowns, and a scatter plot redraws to match. In the lecture's introduction, what is this an example of?",
+  "code": null,
+  "options": [
+   "A dynamic display, because the plot is updated in real time",
+   "Participation, because the user contributes data to the plot",
+   "Annotation, because extra detail is shown about each point",
+   "Facilitating manipulation, because the user controls what is plotted"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The lecture's 'Facilitate manipulation' illustration shows X-Axis, Y-Axis and Group By dropdowns next to a scatter plot. Dynamic displays in the lecture are animation, transitions, real-time updates and hover interaction, and no data is contributed by the user here.",
+  "source": "Lecture 18 slides, p. 3 (Introduction: Facilitate manipulation)"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Dynamic displays",
+  "type": "ms",
+  "stem": "The lecture's introduction groups several things under 'dynamic displays'. Which of these are among them? Select all that apply.",
+  "code": null,
+  "options": [
+   "Animation, to show change over time",
+   "Transitions, for smooth updates",
+   "Print export, to save the view on paper",
+   "Real-time updates, to see new data as it arrives",
+   "Static annotation, for fixed text labels"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "The dynamic displays panel lists animation (show change over time), transitions (smooth updates), real-time updates (see new data as it arrives) and interaction (hover for details). Print export and fixed labels are static, not dynamic.",
+  "source": "Lecture 18 slides, p. 3 (Introduction: Dynamic displays)"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Principles for using interactivity",
+  "type": "ms",
+  "stem": "Which statements match the lecture's principles for using interactivity? Select all that apply.",
+  "code": null,
+  "options": [
+   "Not everything can, will or should be interactive",
+   "A visualization shown on a screen should have at least one interactive feature",
+   "Features of interactivity must be fundamentally justifiable",
+   "Careless use of interactivity may obstruct a viewer's understanding",
+   "Adding more interactive features reliably leads to more insight",
+   "Deciding whether interactive features will help is part of the design process"
+  ],
+  "answer": [
+   0,
+   2,
+   3,
+   5
+  ],
+  "explanation": "The lecture says not everything should be interactive, features must be fundamentally justifiable, careless use may obstruct understanding, and judging the benefit is part of the design process. It also says digital does not automatically imply interactive, so there is no rule that screens need interactive features or that more is better.",
+  "source": "Lecture 18 slides, p. 4 (Introduction) and p. 22 (Considerations)"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Discovery versus effort",
+  "type": "mc",
+  "stem": "The lecture contrasts 'discovery' and 'effort' when discussing interactivity. Which statement summarizes that contrast?",
+  "code": null,
+  "options": [
+   "Interactivity lets users discover insights themselves, but it requires effort from them to be rewarding",
+   "Interactivity lets designers discover what users want, but it requires effort from them to implement",
+   "Static charts need effort to read, while interactive charts allow discovery without any effort",
+   "Discovery belongs to exploratory analysis only, and effort belongs to explanatory graphics only"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Under 'Discovery' the lecture says interactivity can allow your user to discover insights themselves, and under 'Effort' that it also requires effort by the user to be rewarding. Both points are about the user, not the designer.",
+  "source": "Lecture 18 slides, p. 4 (Introduction: Discovery and Effort)"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Responsibility for the story",
+  "type": "ms",
+  "stem": "A designer has one clear finding to communicate. They publish a chart in which the finding only appears after the reader picks the right options in three dropdown menus. Which points from the lecture apply to this design? Select all that apply.",
+  "code": null,
+  "options": [
+   "If you have a particular interpretation to impart, it is your responsibility to make it clear",
+   "Do not put unnecessary effort onto your users",
+   "Readers value a finding more when the controls that reveal it are hard to find",
+   "Interactivity should be used with purpose, to add clarity, insight and value",
+   "A digital chart needs several controls to justify being published online"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "The lecture says that if you have a story to impart it is your responsibility to make it clear, that you should not put unnecessary effort onto users, and that interactivity should be used with purpose and not just because you can. Hiding the finding behind three controls does the opposite.",
+  "source": "Lecture 18 slides, p. 4 (Introduction)"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Interactive elements",
+  "type": "ms",
+  "stem": "Which of the following appear in the lecture's overview of interactive elements? Select all that apply.",
+  "code": null,
+  "options": [
+   "Slider",
+   "Radio button",
+   "Colour bar",
+   "Mouse hover",
+   "Scrollbar",
+   "Axis tick label"
+  ],
+  "answer": [
+   0,
+   1,
+   3,
+   4
+  ],
+  "explanation": "The overview shows button, dropdown, slider, selection, pan, checkbox, radio button, input box, mouse hover and scrollbar. A colour bar and axis tick labels are ordinary chart parts, not interactive elements in that list.",
+  "source": "Lecture 18 slides, p. 5 (Interactive Elements)"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Choosing an element",
+  "type": "mc",
+  "stem": "A bar chart can aggregate sales either 'By Year' or 'By Quarter', and exactly one of the two must be active at any time. Which interactive element in the lecture's overview is illustrated with this kind of either-or choice?",
+  "code": null,
+  "options": [
+   "Checkbox",
+   "Radio button",
+   "Input box",
+   "Scrollbar"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The lecture's radio button illustration uses 'By Year' and 'By Quarter', where one option is always selected. Its checkbox illustration (Region A, B, C) allows several items to be on at once, and an input box takes typed values.",
+  "source": "Lecture 18 slides, p. 5 (Interactive Elements)"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Six interactive experiences",
+  "type": "mc",
+  "stem": "The lecture names six kinds of interactive experience. Which one is described as 'users can include or exclude data from the display'?",
+  "code": null,
+  "options": [
+   "Filtering",
+   "Navigating",
+   "Highlighting",
+   "Annotating"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Filtering is the experience in which users include or exclude data from the display, which the lecture also calls framing. Highlighting keeps all data and adds emphasis, annotating offers more details, and navigating gives access to multiple views.",
+  "source": "Lecture 18 slides, p. 6 (Interactive Experiences)"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Six interactive experiences",
+  "type": "ms",
+  "stem": "Which of the following are among the six interactive experiences named in the lecture? Select all that apply.",
+  "code": null,
+  "options": [
+   "Annotating",
+   "Aggregating",
+   "Participating",
+   "Navigating",
+   "Exporting",
+   "Animating"
+  ],
+  "answer": [
+   0,
+   2,
+   3,
+   5
+  ],
+  "explanation": "The six experiences are filtering, highlighting, participating, annotating, animating and navigating. Aggregating and exporting are things you may do with data or figures, but they are not among the lecture's interactive experiences.",
+  "source": "Lecture 18 slides, p. 6 (Interactive Experiences)"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Framing and focus",
+  "type": "mc",
+  "stem": "How does the lecture relate filtering and highlighting to 'framing' and 'focus'?",
+  "code": null,
+  "options": [
+   "Filtering creates focus, and highlighting changes the framing",
+   "Filtering changes the framing, and highlighting creates focus",
+   "Both change the framing, and only annotation creates focus",
+   "Both create focus, and only navigation changes the framing"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The lecture says filtering changes the framing on what data is presented, while highlighting creates focus by adding visual emphasis. Swapping the two is the common mistake.",
+  "source": "Lecture 18 slides, p. 7 (Filtering) and p. 10 (Highlighting)"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Elements for filtering",
+  "type": "ms",
+  "stem": "Which are common interactive elements for filtering, according to the lecture? Select all that apply.",
+  "code": null,
+  "options": [
+   "Toggle selection of categorical items",
+   "Play and pause buttons",
+   "Dropdown selection of categorical items",
+   "Sliders to set a range of values for a quantitative data filter",
+   "Mouse-over popup dialogs"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "The lecture lists toggle selection and dropdown selection of categorical items, and sliders that set a range of values for a quantitative filter. Play and pause buttons belong to animating, and mouse-over popups belong to annotating.",
+  "source": "Lecture 18 slides, p. 7 (Filtering)"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Filtering in an example",
+  "type": "mc",
+  "stem": "An interactive chart of the gender gap among Ph.D. graduates plots, for each country, one dot for the female percentage and one for the male percentage. It has 'Compare' checkboxes for Female, Male and All Ph.D.s. Unticking 'Male' removes the male dots from the chart. Which interactive experience is this?",
+  "code": null,
+  "options": [
+   "Highlighting, because the female dots now stand out more",
+   "Filtering, because data are excluded from the display",
+   "Annotating, because the checkbox reveals extra details",
+   "Participating, because the user has made a selection"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The lecture uses this chart as a filtering example: the checkboxes toggle which categories are included in the display. Highlighting would keep the male dots and add emphasis elsewhere, and participating means contributing data, not making a selection.",
+  "source": "Lecture 18 slides, p. 8 (Filtering example: Global Ph.D.s Gender Gap)"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Highlighting in an example",
+  "type": "mc",
+  "stem": "A chart of Nobel laureates draws every laureate as a dot, arranged by country and prize category. When the user selects 'Women', all dots stay in place, but women laureates are drawn in a saturated colour and everyone else is faded. Which interactive experience is this, in the lecture's terms?",
+  "code": null,
+  "options": [
+   "Filtering, because only one category is selected",
+   "Highlighting, because emphasis is placed on selected items",
+   "Annotating, because extra details are shown on demand",
+   "Navigating, because the user moves to a different view"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Highlighting adds visual emphasis on selected data items while the rest stay visible, which is what happens here. Filtering would remove the other laureates from the display altogether.",
+  "source": "Lecture 18 slides, p. 11 (Highlighting example: Nobel Laureates)"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Highlighting",
+  "type": "ms",
+  "stem": "Which statements about highlighting match the lecture? Select all that apply.",
+  "code": null,
+  "options": [
+   "It adds visual emphasis on selected data items or values of interest",
+   "It removes the non-selected data items from the display",
+   "It creates focus, described as 'dialing up the volume'",
+   "It can be used to highlight links across multiple panels",
+   "It depends on the viewer contributing new data points"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "The lecture says highlighting adds visual emphasis on selected items, creates focus (dialing up the volume) and can highlight links across multiple panels. Removing data is filtering, and contributing data is participating.",
+  "source": "Lecture 18 slides, p. 10 (Highlighting)"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Highlighting with an input box",
+  "type": "mc",
+  "stem": "In the UK Office for National Statistics baby names chart shown in the lecture, about 100 names are drawn as faint grey lines of popularity rank over time. The user types names into a box, and those names' lines are drawn in colour with markers. Which experience and element does this combine?",
+  "code": null,
+  "options": [
+   "Highlighting through an input box",
+   "Annotating through a mouse-over popup",
+   "Navigating through a sequence of pages",
+   "Filtering through a range slider"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The lecture shows this chart as a highlighting example, and input boxes to select values or items are one of its common elements for highlighting. The grey lines stay on screen, so the typed names are emphasized, not filtered.",
+  "source": "Lecture 18 slides, p. 10 and p. 12 (Highlighting)"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Participating in an example",
+  "type": "mc",
+  "stem": "A news site asks readers to draw where they think the border between East and West Germany ran. After drawing, the reader sees their line together with other readers' lines and the true border, and is told they were more accurate than 96.7 percent of users. Which interactive experience does the lecture use this example for?",
+  "code": null,
+  "options": [
+   "Animating, because lines appear on the map one after another",
+   "Navigating, because the viewer moves around a map of Germany",
+   "Annotating, because feedback text appears after the drawing",
+   "Participating, because viewers contribute data to what is shown"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Participatory visualizations let viewers take a contributory role in the data that is shown; here each reader's drawn line becomes part of the display. The map is not panned or zoomed, and the feedback is a result of the contribution, not an on-demand annotation of existing data.",
+  "source": "Lecture 18 slides, p. 13 and p. 14 (Participatory)"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Experiences and their elements",
+  "type": "ms",
+  "stem": "Which pairings of an interactive experience with one of its common interactive elements match the lecture? Select all that apply.",
+  "code": null,
+  "options": [
+   "Animating: play/pause buttons",
+   "Participating: panning around the data",
+   "Navigating: zooming in or out of a scaled level of detail",
+   "Annotating: stop, reset or speed buttons",
+   "Participating: submitting data through buttons, toggles or input boxes"
+  ],
+  "answer": [
+   0,
+   2,
+   4
+  ],
+  "explanation": "Play/pause buttons are listed for animating, zooming for navigating, and submitting data through buttons, toggles or input boxes for participating. Panning belongs to navigating, and stop, reset or speed buttons belong to animating.",
+  "source": "Lecture 18 slides, pp. 13, 17 and 19"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Annotating",
+  "type": "mc",
+  "stem": "How does the lecture describe annotative interactive experiences?",
+  "code": null,
+  "options": [
+   "They let users include or exclude subsets of the data",
+   "They invite users to contribute data of their own",
+   "They give users 'on demand' temporary displays of information",
+   "They present the transition of temporal data over time"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Annotative experiences give users on-demand, temporary displays of information, such as a popup on mouse-over. The other descriptions are filtering, participating and animating.",
+  "source": "Lecture 18 slides, p. 15 (Annotating)"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Elements for annotating",
+  "type": "ms",
+  "stem": "Which are common interactive elements for annotating, according to the lecture? Select all that apply.",
+  "code": null,
+  "options": [
+   "Mouse-over popup dialogs",
+   "Sliders to adjust the position in time",
+   "Selecting data items to reveal annotations in a separate panel",
+   "Buttons or toggle controls to turn annotations on or off",
+   "Panning or scrolling around the data"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "The lecture lists mouse-over popup dialogs, selecting items to reveal annotations in a separate panel, and buttons or toggles that turn annotations on or off. Time sliders belong to animating and panning or scrolling to navigating.",
+  "source": "Lecture 18 slides, p. 15 (Annotating)"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Annotating in an example",
+  "type": "mc",
+  "stem": "A matrix chart shows how often pairs of comic-book characters appeared in the same issues, with a coloured dot for each pair. When the user points at a dot, a panel beside the chart shows the two characters and the text 'appeared together 43 times'. Which interactive experience is this?",
+  "code": null,
+  "options": [
+   "Filtering, since the other pairs are excluded from the display",
+   "Participating, since the user supplies the pair to be counted",
+   "Navigating, since the user moves through a sequence of pages",
+   "Annotating, since details about the item are shown on demand"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The lecture uses this chart for annotating: selecting a data item reveals an annotation in a separate panel, a temporary on-demand display. The other dots remain visible, and the user adds no data.",
+  "source": "Lecture 18 slides, p. 16 (Annotating example: Avengers connections)"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Animating",
+  "type": "ms",
+  "stem": "Which statements about animated interactive experiences match the lecture? Select all that apply.",
+  "code": null,
+  "options": [
+   "They use temporal data to present the transition of data over time",
+   "Many animations are not interactive",
+   "They are defined as temporary, on-demand displays of information",
+   "Sliders can be used to adjust the position in time",
+   "They require the viewer to contribute data before playback starts"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "The lecture says animated experiences use temporal data to present the transition of data over time, notes that many animations are not interactive, and lists sliders that adjust the position in time among the common elements. On-demand displays describe annotating, and contributing data describes participating.",
+  "source": "Lecture 18 slides, p. 17 (Animating)"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Animating in an example",
+  "type": "mc",
+  "stem": "An animated heat map shows the height and weight distribution of NFL players for one year at a time. Under it are a PLAY button and a slider whose handle sits at 1957. What does the slider let the user do?",
+  "code": null,
+  "options": [
+   "Filter the players down to a chosen range of weights",
+   "Move directly to a chosen position in time",
+   "Change how fast the animation plays through the years",
+   "Zoom in to a smaller region of the height axis"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "In the lecture, sliders in an animating experience adjust the position in time, here the year being displayed. Speed is controlled by a separate speed button in the lecture's list, and the slider does not filter by weight or zoom the axes.",
+  "source": "Lecture 18 slides, p. 17 and p. 18 (Animating)"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Navigating",
+  "type": "mc",
+  "stem": "According to the lecture, what limitation do navigation experiences overcome, and how?",
+  "code": null,
+  "options": [
+   "Limitations of space, by letting users access multiple views or more detail",
+   "Limitations of time, by letting users play through the temporal data",
+   "Limitations of attention, by letting users emphasize the items they choose",
+   "Limitations of colour, by letting users switch between several colour maps"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The lecture says navigation experiences overcome the limitations of space by allowing users to access multiple views or explore greater levels of detail. Playing through time is animating, and emphasizing chosen items is highlighting.",
+  "source": "Lecture 18 slides, p. 19 (Navigating)"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Elements for navigating",
+  "type": "ms",
+  "stem": "Which are common interactive elements for navigating, according to the lecture? Select all that apply.",
+  "code": null,
+  "options": [
+   "Panning or scrolling around data",
+   "Typing a name to colour one line",
+   "Zooming in or out of a scaled level of detail",
+   "Navigating through a sequence of panels or pages",
+   "Pressing a button to add a data point"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "The lecture lists panning or scrolling, zooming in and out, and moving through a sequence of panels or pages. Typing a name to colour a line is highlighting, and adding a data point is participating.",
+  "source": "Lecture 18 slides, p. 19 (Navigating)"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Navigating in an example",
+  "type": "mc",
+  "stem": "An interactive piece about the Colorado River has a sidebar listing ten sites along the river, from the Big Thompson Project to the All-American Canal. Choosing a site moves a satellite view to that location, and a small inset map shows where the view is along the river. Which interactive experience does the lecture use this example for?",
+  "code": null,
+  "options": [
+   "Navigating, because the user moves through a sequence of views",
+   "Filtering, because nine of the ten sites are removed from the data",
+   "Participating, because the user decides which site gets added",
+   "Annotating, because a popup dialog describes the chosen site"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The lecture presents this piece under navigating: the user steps through a sequence of views that would not fit in one static image. No data is filtered out or contributed, and the main change is the view itself, not a temporary popup.",
+  "source": "Lecture 18 slides, p. 21 (Navigating example: Killing the Colorado)"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Considerations: medium",
+  "type": "mc",
+  "stem": "Under 'considerations', what does the lecture say about the digital medium?",
+  "code": null,
+  "options": [
+   "Digital does not automatically imply interactive",
+   "Digital visualizations should be interactive by default",
+   "Digital visualizations cannot be used in infographics",
+   "Digital media make static charts harder to interpret"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The lecture states that digital does not automatically imply interactive: a chart on a screen can still be static if interaction adds nothing. This fits its wider point that interactive features must be justifiable.",
+  "source": "Lecture 18 slides, p. 22 (Considerations: Medium)"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Considerations: visualization type",
+  "type": "ms",
+  "stem": "The lecture discusses visualization type as a consideration for interactivity. Which statements match what it says? Select all that apply.",
+  "code": null,
+  "options": [
+   "Some visualization types are inherently more visually complex",
+   "Chord diagrams and Sankey diagrams often have lines that cross each other",
+   "Allowing filtering and/or highlighting may be sensible to provide clarity",
+   "Bar charts and line charts should never be given interactive features",
+   "Complex chart types should be animated so that their lines stop crossing"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "The lecture notes that some types are inherently more complex, gives chord and Sankey diagrams with crossing lines as examples, and says filtering and/or highlighting may be sensible there to provide clarity. It gives no ban for simple charts and does not suggest animation as the fix.",
+  "source": "Lecture 18 slides, p. 22 (Considerations: Visualization type)"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Considerations: feature creep",
+  "type": "ms",
+  "stem": "A team adds 3D rotation and animated transitions to a bar chart of four values because their plotting library makes it easy. Which of the lecture's considerations apply? Select all that apply.",
+  "code": null,
+  "options": [
+   "Avoid feature creep: just because you can doesn't mean you should",
+   "Don't get distracted by features that are cool or fancy",
+   "A digital medium implies interactivity, so viewers expect such features",
+   "Use interactivity only when it enhances your visualization"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "The lecture warns against feature creep, against being distracted by cool or fancy features, and says to use interactivity only when it enhances the visualization. On viewers expecting such features it says the opposite: digital does not automatically imply interactive.",
+  "source": "Lecture 18 slides, p. 22 (Considerations)"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Considerations",
+  "type": "ms",
+  "stem": "Which of these are among the considerations for interactivity that close the lecture? Select all that apply.",
+  "code": null,
+  "options": [
+   "Medium: digital does not automatically imply interactive",
+   "Visualization type: some types are inherently more visually complex",
+   "Budget: interactive features should be added until funding runs out",
+   "Avoid feature creep: use interactivity only when it enhances your visualization",
+   "Audience size: large audiences always need more interactive controls",
+   "Don't get distracted by features that are cool or fancy"
+  ],
+  "answer": [
+   0,
+   1,
+   3,
+   5
+  ],
+  "explanation": "The closing slide lists four considerations: medium, visualization type, avoiding feature creep, and not getting distracted by cool or fancy features. Budget and audience size are not discussed there.",
+  "source": "Lecture 18 slides, p. 22 (Considerations)"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Plotly",
+  "type": "mc",
+  "stem": "What is Plotly built on, according to the lecture?",
+  "code": null,
+  "options": [
+   "Matplotlib",
+   "Seaborn",
+   "OpenGL",
+   "JavaScript"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The lecture describes Plotly as a data visualization library built on JavaScript, which is why its figures can be exported for the web. Matplotlib and Seaborn are the separate ecosystem used earlier in the course.",
+  "source": "Lecture 19 slides, p. 3 (Plotly and Plotly Express)"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Plotly and Plotly Express",
+  "type": "mc",
+  "stem": "Which analogy does the lecture use to place Plotly and Plotly Express relative to the libraries used earlier in the course?",
+  "code": null,
+  "options": [
+   "Plotly is like Seaborn, and Plotly Express is like Matplotlib",
+   "Plotly is like Matplotlib, and Plotly Express is like Seaborn",
+   "Plotly is like pandas, and Plotly Express is like ipywidgets",
+   "Plotly is like ipywidgets, and Plotly Express is like pandas"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The lecture calls Plotly comprehensive like Matplotlib and says Plotly Express is the Seaborn of Plotly: a high-level API with one-line plot creation. Reversing the two is the usual slip.",
+  "source": "Lecture 19 slides, p. 3 (Plotly and Plotly Express)"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Features of Plotly Express",
+  "type": "ms",
+  "stem": "Which of these are features of Plotly Express listed in the lecture? Select all that apply.",
+  "code": null,
+  "options": [
+   "Close integration with pandas (and GeoPandas)",
+   "Sensible, over-ridable default values",
+   "Rendering through Matplotlib axes objects",
+   "Automatic hover mouse-over labels",
+   "Exportation to JavaScript/HTML",
+   "Interactivity only once Dash is installed"
+  ],
+  "answer": [
+   0,
+   1,
+   3,
+   4
+  ],
+  "explanation": "The lecture's list is: close integration with pandas and GeoPandas, sensible over-ridable defaults, uniform colour handling, automatic hover labels, interactive animations, export to JavaScript/HTML and a high-level API. Plotly does not render through Matplotlib, and its figures are interactive without Dash.",
+  "source": "Lecture 19 slides, p. 4 (Plotly Express)"
+ },
+ {
+  "lecture": "L19",
+  "topic": "High-level API",
+  "type": "mc",
+  "stem": "What does the lecture mean by calling Plotly Express a 'high-level API'?",
+  "code": null,
+  "options": [
+   "It needs fewer rows of data than Matplotlib to draw the same kind of plot",
+   "It gives direct control over every individual JavaScript element of a figure",
+   "It runs on a remote server, so that no local installation is ever needed",
+   "It can create nearly all the standard visualization types with one line of code"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The lecture describes Plotly Express as a high-level API (one line of code) for creating nearly all the standard visualization types. Fine-grained control is what the lower-level Plotly library offers, and the other two options are not claims from the lecture.",
+  "source": "Lecture 19 slides, p. 4 (Plotly Express) and notebook introduction"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Importing Plotly Express",
+  "type": "mc",
+  "stem": "How is Plotly Express conventionally imported, as done in the lecture notebook?",
+  "code": null,
+  "options": [
+   "import plotly as px",
+   "import plotly.pyplot as px",
+   "from plotly import express as plt",
+   "import plotly.express as px"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The notebook loads Plotly Express with 'import plotly.express as px' and notes that px is the usual name. The name plt is the convention for matplotlib.pyplot, and plotly has no pyplot module.",
+  "source": "Lecture 19 notebook, Load Libraries"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Syntax compared with Seaborn",
+  "type": "mc",
+  "stem": "Assume px is plotly.express. A Seaborn scatter plot is made with the call shown. Based on the argument correspondences given in the lecture, which Plotly Express call is its equivalent?",
+  "code": "sns.scatterplot(x='views', y='likes', data=df, hue='channel_title')",
+  "options": [
+   "px.scatter(x='views', y='likes', data=df, hue='channel_title')",
+   "px.scatter(x='views', y='likes', data_frame=df, color='channel_title')",
+   "px.scatter(x='views', y='likes', frame=df, colour='channel_title')",
+   "px.scatterplot(x='views', y='likes', data_frame=df, color='channel_title')"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The lecture says x=, y=, data_frame= and color= in Plotly Express are equivalent to Seaborn's x, y, data and hue, and scatter plots are made with px.scatter(). The other options keep Seaborn's argument or function names, or misspell the Plotly ones.",
+  "source": "Lecture 19 notebook, Syntax"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Plot types",
+  "type": "mc",
+  "stem": "Assume px is plotly.express. Which Plotly Express function does the lecture list for making a radar plot?",
+  "code": null,
+  "options": [
+   "px.radar()",
+   "px.bar_polar()",
+   "px.line_polar()",
+   "px.sunburst()"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The lecture lists line_polar() for radar plots, describing a radar plot as like a circular line plot. bar_polar() makes circular bar plots, sunburst() makes hierarchical pie charts, and the lecture lists no function called radar().",
+  "source": "Lecture 19 notebook, Syntax and Polar Plots"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Plot types",
+  "type": "ms",
+  "stem": "Assume px is plotly.express. Which function-to-plot pairings match the lecture's list of Plotly Express plot types? Select all that apply.",
+  "code": null,
+  "options": [
+   "px.imshow() for heat maps",
+   "px.heatmap() for heat maps",
+   "px.bar_polar() for circular bar plots",
+   "px.density_contour() for contour plots",
+   "px.hierarchy() for treemaps",
+   "px.choropleth() for choropleth maps"
+  ],
+  "answer": [
+   0,
+   2,
+   3,
+   5
+  ],
+  "explanation": "The lecture's list includes imshow() for heat maps, bar_polar() for polar or circular bar plots, density_contour() for contour plots and choropleth() for choropleth maps. Heat maps in the lecture use imshow() or density_heatmap(), and treemaps use treemap(); heatmap() and hierarchy() are not in the list.",
+  "source": "Lecture 19 notebook, Syntax"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Scatter plots: colour and symbol",
+  "type": "mc",
+  "stem": "Assume px is plotly.express. df holds trending videos from five YouTube channels. Compared with the same call without the last two arguments, what do color= and symbol= add here?",
+  "code": "px.scatter(x='views', y='likes', data_frame=df,\n           color='channel_title', symbol='channel_title')",
+  "options": [
+   "Each channel gets its own subplot, arranged in a row of five panels",
+   "Each point is labelled permanently with its channel name beside the marker",
+   "Each channel gets its own colour and marker symbol, and a legend is added",
+   "Each channel is filtered in turn, with a dropdown to switch between them"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The notebook says colour or symbols can be used to differentiate between channels and that this adds a legend. No subplots, permanent labels or dropdowns are created by these arguments.",
+  "source": "Lecture 19 notebook, Scatter Plots"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Scatter plots: built-in interactivity",
+  "type": "ms",
+  "stem": "A Plotly Express scatter plot is created with color='channel_title' and no other customization. Which interactive features does the lecture point out in this plot? Select all that apply.",
+  "code": null,
+  "options": [
+   "Hovering over a point displays its values and the channel it belongs to",
+   "Clicking a channel in the legend turns that channel on or off",
+   "Double-clicking a point lets the viewer edit its value in the DataFrame",
+   "The viewer can pan around the plot and zoom in or out",
+   "A dropdown menu appears for choosing a different x-axis column"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "The notebook highlights three features: hover popups with the point's values and channel, turning channels on or off by clicking the legend, and panning and zooming. Editing data or switching the x variable is not something the plot offers by itself.",
+  "source": "Lecture 19 notebook, Scatter Plots"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Scatter plots: axis ranges",
+  "type": "mc",
+  "stem": "Assume px is plotly.express. What do range_x and range_y do in this call?",
+  "code": "px.scatter(x='views', y='likes', data_frame=df,\n           range_x=[0, 10e6], range_y=[0, 5e6])",
+  "options": [
+   "They drop the rows of df whose views or likes fall outside the given values",
+   "They add range sliders under the plot for the viewer to drag",
+   "They set the tick spacing: every 10 units on x and every 5 units on y",
+   "They set the axis limits: x from 0 to 10 million, y from 0 to 5 million"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The notebook says range_x= and range_y= set the x and y axis limits and take the minimum and maximum values; 10e6 is 10 million and 5e6 is 5 million. The data are not filtered, so points outside the limits still exist and can be reached by panning or zooming out.",
+  "source": "Lecture 19 notebook, Scatter Plots"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Hover labels: hover_name",
+  "type": "mc",
+  "stem": "In a Plotly Express scatter plot of YouTube videos, you want each hover popup to be headed by the video's title, taken from the 'title' column of the DataFrame. Which argument does this?",
+  "code": null,
+  "options": [
+   "title='title'",
+   "legend='title'",
+   "hover_name='title'",
+   "hover_data='title'"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The notebook says hover_name= adds a title to the popup based on the DataFrame column given. hover_data= adds extra values to the body of the popup, not a heading, and title= would set the title of the whole figure.",
+  "source": "Lecture 19 notebook, Hover Mouse-over Labels"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Hover labels: hover_data",
+  "type": "ms",
+  "stem": "Assume px is plotly.express. Which statements about the hover popups produced by this call are correct? Select all that apply.",
+  "code": "px.scatter(x='views', y='likes', data_frame=df,\n           color='channel_title',\n           hover_name='title',\n           hover_data=['comment_count'])",
+  "options": [
+   "The popup is headed by the video's title",
+   "The popup still shows the views and likes values",
+   "The popup shows only comment_count, and nothing else",
+   "The popup also shows the comment count",
+   "The markers are sized according to comment_count"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "hover_name= puts the title column at the top of the popup, and hover_data= adds data in addition to the x and y values, so views, likes and the comment count all appear. hover_data does not remove the default values and has nothing to do with marker size.",
+  "source": "Lecture 19 notebook, Hover Mouse-over Labels"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Hover labels: True/False dictionary",
+  "type": "mc",
+  "stem": "Assume px is plotly.express. What does the hover popup for a point contain when the plot is made with this call?",
+  "code": "px.scatter(x='views', y='likes', data_frame=df,\n           color='channel_title', symbol='channel_title',\n           hover_name='title',\n           hover_data={'likes': False,\n                       'views': False,\n                       'channel_title': False,\n                       'comment_count': True})",
+  "options": [
+   "Every column of df, apart from the comment count",
+   "The likes, views and channel title, but no comment count",
+   "The video title and the comment count only",
+   "Nothing at all, because hover popups are switched off"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "A dictionary of True/False values gives finer control: False removes likes, views and channel_title from the popup, and True adds comment_count. The notebook describes this as removing all data except the number of comments, and hover_name still supplies the heading.",
+  "source": "Lecture 19 notebook, Hover Mouse-over Labels"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Animations",
+  "type": "ms",
+  "stem": "Assume px is plotly.express. df holds trending YouTube videos with a trending_month column. Which statements about this call are correct? Select all that apply.",
+  "code": "px.histogram(x='views', data_frame=df, histnorm='probability',\n             range_x=(0, 5e6), range_y=(0, 1),\n             animation_frame='trending_month')",
+  "options": [
+   "It creates an interactive animation across the trending_month variable",
+   "Each frame of the animation is the histogram for one trending month",
+   "It draws the monthly histograms side by side as small multiples",
+   "range_x and range_y give every frame the same axis limits",
+   "It only animates once a Dash callback has been written for it"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "The notebook says Plotly can create interactive animations across a specified variable, here animation_frame='trending_month', so each month is one frame. The fixed ranges keep the axes identical from frame to frame. Small multiples would be a faceted figure, and no Dash code is involved.",
+  "source": "Lecture 19 notebook, Animations"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Animations: histnorm",
+  "type": "mc",
+  "stem": "Assume px is plotly.express. In this call, why is range_y=(0, 1) a sensible choice together with histnorm='probability'?",
+  "code": "px.histogram(x='views', data_frame=df, histnorm='probability',\n             range_x=(0, 5e6), range_y=(0, 1),\n             animation_frame='trending_month')",
+  "options": [
+   "The y-axis is on a log scale, which Plotly always labels from 0 up to 1",
+   "The bar heights are raw counts, and 1 is the default count given to each bin",
+   "The bar heights are fractions of the observations, so they lie between 0 and 1",
+   "The views column is rescaled to lie between 0 and 1 before it is binned"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "With histnorm='probability' each bar shows the fraction of observations in its bin, so no bar can exceed 1. Fixing the y range also keeps the axis the same in every animation frame. The x values (views) are not rescaled, which is why range_x still runs to 5 million.",
+  "source": "Lecture 19 notebook, Animations"
+ },
+ {
+  "lecture": "L19",
+  "topic": "What px functions return",
+  "type": "mc",
+  "stem": "Assume px is plotly.express. What does a Plotly Express function such as px.scatter() return?",
+  "code": null,
+  "options": [
+   "A Plotly Figure object, with methods such as show() and write_html()",
+   "A pandas DataFrame holding the coordinates that were plotted",
+   "A Matplotlib Axes object, as Seaborn's plotting functions do",
+   "An HTML string that has to be written to a file by hand"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "In the notebook the result of px.scatter() is assigned to fig, which is a Plotly Figure object; it is displayed with fig.show() and exported with fig.write_html(). It is not a Matplotlib object, so Matplotlib methods do not apply to it.",
+  "source": "Lecture 19 notebook, Export to Javascript/HTML"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Export to HTML",
+  "type": "mc",
+  "stem": "Assume px is plotly.express. fig is a Plotly figure returned by px.scatter(). Which line saves it as a standalone file that keeps its interactive features and can be opened in a browser?",
+  "code": null,
+  "options": [
+   "fig.savefig('scatter.html')",
+   "fig.write_html('scatter.html')",
+   "fig.write_image('scatter.html')",
+   "px.export(fig, 'scatter.html')"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The notebook exports with the .write_html() method of the Plotly Figure object. write_image() is for static images, savefig() is a Matplotlib method, and the lecture shows no px.export() function.",
+  "source": "Lecture 19 notebook, Export to Javascript/HTML"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Export to HTML",
+  "type": "ms",
+  "stem": "A figure is exported with fig.write_html('scatter.html'). According to the lecture, which statements about the exported visualization are correct? Select all that apply.",
+  "code": null,
+  "options": [
+   "It does not need Python or a Jupyter notebook to be viewed",
+   "It includes the data represented and the visual style",
+   "It is a static picture, so hover labels and zooming are lost",
+   "It can be embedded in HTML and put online on a website",
+   "It can only be produced once the kaleido package is installed"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "The notebook says the export is standalone JavaScript that needs neither Python nor Jupyter and includes the data, the visual style and all the interactive features, so it can be embedded in a website. kaleido is only needed for static image export.",
+  "source": "Lecture 19 notebook, Export to Javascript/HTML"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Export to static image",
+  "type": "ms",
+  "stem": "Which statements about exporting a Plotly figure to a static image match the lecture? Select all that apply.",
+  "code": null,
+  "options": [
+   "It requires the kaleido Python package to be installed",
+   "It is done with fig.write_image(), for example fig.write_image('test.pdf')",
+   "It is done with fig.write_html() by giving a .png file name",
+   "Static formats mentioned in the lecture include png and pdf",
+   "The saved image keeps the hover labels and legend toggling"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "The notebook says static images (png, pdf) require the kaleido package and are saved with fig.write_image(). write_html() produces the interactive HTML export, and a static image cannot respond to the mouse.",
+  "source": "Lecture 19 notebook, Export to Static Image"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Spot the error: saving a figure",
+  "type": "mc",
+  "stem": "Assume px is plotly.express. This code is meant to display a Plotly Express figure and then save it as a PNG. Which statement about it is correct?",
+  "code": "fig = px.scatter(x='views', y='likes', data_frame=df)\nfig.show()\nfig.savefig('scatter.png')",
+  "options": [
+   "Line 1 fails, because px.scatter() does not return anything to assign",
+   "Line 2 fails, because Plotly figures are shown with plt.show() instead",
+   "All three lines run, and the PNG that is saved keeps its hover labels",
+   "Line 3 fails, because Plotly figures are saved with write_image(), not savefig()"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "px.scatter() returns a Plotly Figure, and fig.show() displays it, as in the notebook. savefig() belongs to Matplotlib; a Plotly Figure is saved with fig.write_image() (which needs kaleido) or fig.write_html().",
+  "source": "Lecture 19 notebook, Export to Javascript/HTML and Export to Static Image"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Sharing an interactive plot",
+  "type": "mc",
+  "stem": "You have built an interactive Plotly Express scatter plot in a notebook. A colleague without Python wants to explore it, hovering over points and zooming. Based on the lecture, what should you send?",
+  "code": null,
+  "options": [
+   "A PDF made with fig.write_image(), since PDF files keep the hover labels",
+   "An HTML file made with fig.write_html(), to be opened in a browser",
+   "The notebook file, since Plotly figures only run inside Jupyter",
+   "A PNG made with plt.savefig(), since PNG files can be zoomed"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The HTML export is standalone, needs neither Python nor Jupyter, and keeps the interactive features; the notebook says to open it in a browser, enjoy and share. PDF and PNG exports are static images, so hovering and zooming are lost.",
+  "source": "Lecture 19 notebook, Export to Javascript/HTML"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Sunburst charts",
+  "type": "ms",
+  "stem": "Assume px is plotly.express. df has one row per games console, with its Company, Platform and Units sold. Which statements about the chart made by this call are correct? Select all that apply.",
+  "code": "px.sunburst(data_frame=df, path=['Company', 'Platform'],\n            values='Units sold', height=600, width=600)",
+  "options": [
+   "It is a hierarchical pie chart",
+   "Company is the inner level and Platform is the level outside it",
+   "Segment sizes are based on the Units sold column",
+   "The order of the names in path= has no effect on the chart",
+   "Platform is the inner level and Company is the level outside it"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "The notebook calls sunburst charts hierarchical pie charts and says path= sets the hierarchy as a list of the variable for each level, here Company first and Platform inside each company. values= gives the sizes. Reversing the list would reverse the hierarchy, so the order matters.",
+  "source": "Lecture 19 notebook, Sunburst Charts"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Treemaps",
+  "type": "mc",
+  "stem": "Assume px is plotly.express. The sunburst call shown is to be turned into a treemap with the same hierarchy. According to the lecture, what needs to change?",
+  "code": "px.sunburst(data_frame=df, path=['Company', 'Platform'],\n            values='Units sold', height=600, width=600)",
+  "options": [
+   "Pivot df into a 2D grid first, because px.treemap needs data in display layout",
+   "Replace path= with x= and y=, because treemaps are drawn on rectangular axes",
+   "Replace px.sunburst with px.treemap and keep path= and values= as they are",
+   "Add line_close=True, because the rectangles of a treemap must be closed"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "px.treemap() accepts the same path= argument to specify the hierarchy, and the notebook's treemap call differs from the sunburst call only in the function name. Pivoting is what px.imshow() needs, and line_close= belongs to px.line_polar().",
+  "source": "Lecture 19 notebook, Treemaps"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Hierarchical plots",
+  "type": "ms",
+  "stem": "Assume px is plotly.express. You have console sales with a Company column and a Platform column, and want one figure that shows platforms nested inside companies. Which Plotly Express functions shown in the lecture take a path= argument for such a hierarchy? Select all that apply.",
+  "code": null,
+  "options": [
+   "px.sunburst()",
+   "px.bar_polar()",
+   "px.treemap()",
+   "px.line_polar()",
+   "px.density_heatmap()"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "The notebook uses path=['Company', 'Platform'] with both px.sunburst() and px.treemap() to set the hierarchy. The polar functions take r= and theta=, and density_heatmap() takes x, y and z.",
+  "source": "Lecture 19 notebook, Sunburst Charts and Treemaps"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Polar plots: line_close",
+  "type": "mc",
+  "stem": "Assume px is plotly.express. df_sports holds the number of videos (video_id) that two channels published on each day of the week. What does line_close=True do in this call?",
+  "code": "px.line_polar(r='video_id', theta='publish_dayname', data_frame=df_sports,\n              color='channel_title', line_close=True)",
+  "options": [
+   "It fills the area enclosed by each channel's line with a solid colour",
+   "It removes the gap between the bars of neighbouring weekdays",
+   "It stops the viewer from zooming or panning on the polar plot",
+   "It joins the last point back to the first, closing the radar plot's loop"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The notebook points out that the earlier Matplotlib radar plot needed a duplicate data point to close the loop, and that line_close= handles this in Plotly Express. It does not fill the shape or change the interactivity.",
+  "source": "Lecture 19 notebook, Polar Plots"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Polar plots: r and theta",
+  "type": "ms",
+  "stem": "Assume px is plotly.express. df_sports holds the number of videos (video_id) that two channels published on each day of the week. Which statements about this call are correct? Select all that apply.",
+  "code": "px.line_polar(r='video_id', theta='publish_dayname', data_frame=df_sports,\n              color='channel_title', line_close=True)",
+  "options": [
+   "theta= places the day names around the circle",
+   "r= gives the number of videos as the distance from the centre",
+   "color= draws a separate line for each channel",
+   "x= and y= must also be given for the plot to be drawn",
+   "It produces a circular bar plot"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "Polar functions take r= and theta= for the radius and angle dimensions instead of x and y, and color= separates the two channels. px.line_polar() makes a radar plot; the circular bar plot comes from px.bar_polar().",
+  "source": "Lecture 19 notebook, Polar Plots"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Heat maps: density_heatmap",
+  "type": "mc",
+  "stem": "Assume px is plotly.express. df has one row per diamond. What does each cell of this heat map show?",
+  "code": "px.density_heatmap(x='clarity', y='colour', z='carat',\n                   data_frame=df, histfunc='avg')",
+  "options": [
+   "The number of diamonds with that clarity and colour",
+   "The total carat of diamonds with that clarity and colour",
+   "The largest carat among diamonds with that clarity and colour",
+   "The average carat of diamonds with that clarity and colour"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "z='carat' names the variable to aggregate and histfunc='avg' asks for its average within each clarity and colour cell. A count would need no z variable, and a total or maximum would need a different histfunc.",
+  "source": "Lecture 19 notebook, Heat Maps"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Heat maps: imshow and pivot",
+  "type": "mc",
+  "stem": "Assume px is plotly.express. Why is the pivot() step needed before px.imshow() in this code?",
+  "code": "df_hm = df[['colour', 'clarity', 'carat']].groupby(['colour', 'clarity']).mean().reset_index()\ndf_hm = df_hm.pivot(index='colour', columns='clarity', values='carat')\npx.imshow(df_hm)",
+  "options": [
+   "px.imshow() displays a 2D grid, so the data must be arranged like the heat map",
+   "px.imshow() only accepts columns whose names are valid colour names",
+   "px.imshow() cannot read a DataFrame that still has its default integer index",
+   "px.imshow() needs the carat values rescaled so that they lie between 0 and 1"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The notebook says Plotly Express treats imshow() as a 2D pixel display, so, as with Seaborn, the data has to be arranged in the same format as the heat map; pivot() turns the long table into a colour-by-clarity grid. No rescaling of the values is required.",
+  "source": "Lecture 19 notebook, Heat Maps"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Heat maps: ordering the columns",
+  "type": "mc",
+  "stem": "Assume px is plotly.express. What is the purpose of the second line in this code?",
+  "code": "df_hm = df_hm.pivot(index='colour', columns='clarity', values='carat')\ndf_hm = df_hm[['SI2', 'SI1', 'VS2', 'VS1', 'VVS2', 'VVS1', 'IF']]\npx.imshow(df_hm)",
+  "options": [
+   "It removes clarity grades that have too few diamonds to average",
+   "It puts the clarity columns into a meaningful order for the x-axis",
+   "It converts the clarity columns from text into numeric values",
+   "It renames the clarity columns to shorter labels for the axis"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "After pivot() the clarity columns are in alphabetical order (IF, SI1, SI2, ...). Selecting them with an explicit list reorders them from SI2 to IF, the natural order of clarity grades. All seven grades are kept and none is renamed.",
+  "source": "Lecture 19 notebook, Heat Maps"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Heat maps: two approaches",
+  "type": "ms",
+  "stem": "Assume px is plotly.express. Which statements about the two ways of making heat maps shown in the lecture, px.density_heatmap() and px.imshow(), are correct? Select all that apply.",
+  "code": null,
+  "options": [
+   "px.density_heatmap() can take x, y and z column names and aggregate with histfunc",
+   "px.imshow() treats its input as a 2D pixel display",
+   "px.imshow() can also display rasterized images",
+   "px.density_heatmap() needs the data pivoted into a grid beforehand",
+   "px.imshow() aggregates a long-format DataFrame by itself"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "In the notebook density_heatmap() is given x, y, z and histfunc='avg' on the unaggregated diamonds table, while imshow() is treated as a 2D pixel display (which can include rasterized images) and needs the data grouped and pivoted first. Saying that density_heatmap() needs a pivoted grid, or that imshow() aggregates by itself, swaps these roles.",
+  "source": "Lecture 19 notebook, Heat Maps"
+ },
+ {
+  "lecture": "L19",
+  "topic": "pandas plotting backend",
+  "type": "ms",
+  "stem": "Which statements about pandas plotting match the lecture? Select all that apply.",
+  "code": "pd.set_option('plotting.backend', 'plotly')\ndf.plot(kind='scatter', x='Height', y='Weight')",
+  "options": [
+   "By default, the pandas .plot() method uses Matplotlib",
+   "After the first line, the second line produces a Plotly figure",
+   "The option has to be set again for every DataFrame that is plotted",
+   "The course skipped pandas plotting because Seaborn gives a much better experience for Matplotlib-based plots",
+   "After the first line, .plot() only works if px is called on its result"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "The notebook says .plot() uses Matplotlib by default, that the course did not cover it because Seaborn offers a much better experience for Matplotlib-based plots, and that pd.set_option('plotting.backend', 'plotly') makes Plotly the backend. It is a pandas-wide option, so the same df.plot() call then yields a Plotly figure.",
+  "source": "Lecture 19 notebook, pandas Plotting Backend"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Python visualization landscape",
+  "type": "mc",
+  "stem": "The lecture shows a map of Python visualization libraries grouped around hubs such as Matplotlib, JavaScript, d3js and OpenGL, with the handwritten notes 'so far this was our focus' and 'now we will discuss this'. Which statement about that diagram is correct?",
+  "code": null,
+  "options": [
+   "seaborn and plotly both hang off the Matplotlib hub, next to pandas",
+   "seaborn hangs off the d3js hub, and plotly hangs off the OpenGL hub",
+   "seaborn hangs off the Matplotlib hub, and plotly hangs off the JavaScript hub",
+   "seaborn hangs off the JavaScript hub, and plotly hangs off the d3js hub"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "In the diagram seaborn (and pandas) are connected to Matplotlib, the focus of the course so far, while plotly is connected to the JavaScript hub, the topic the lecture turns to. This matches the statement that Plotly is built on JavaScript.",
+  "source": "Lecture 19 slides, p. 2 (Python Visualization Libraries)"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Why Plotly plots work on the web",
+  "type": "mc",
+  "stem": "According to the lecture's summary, why can interactive Plotly Express plots be exported and embedded in websites?",
+  "code": null,
+  "options": [
+   "Because they are implemented in JavaScript, which web browsers run",
+   "Because they are saved as Matplotlib figures that browsers can render",
+   "Because each viewer's browser starts a Python kernel to redraw them",
+   "Because they are converted into animated GIF images when exported"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The summary says the interactive plots can be exported and embedded in websites since they are implemented in JavaScript. No Python or Matplotlib is involved in the browser, and the export keeps real interactivity instead of a recorded animation.",
+  "source": "Lecture 19 notebook, Summary"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Plots that were hard in Matplotlib",
+  "type": "ms",
+  "stem": "Which plot types does the lecture single out as difficult to make with Matplotlib but easy with Plotly Express? Select all that apply.",
+  "code": null,
+  "options": [
+   "Sunburst charts",
+   "Scatter plots",
+   "Treemaps",
+   "Histograms",
+   "Line plots"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "The notebook's introduction names sunburst charts, treemaps and other plots that are difficult to make with Matplotlib, and Plotly Express makes both natively with path=. Scatter plots, histograms and line plots were made earlier in the course with Matplotlib and Seaborn.",
+  "source": "Lecture 19 notebook, introduction, Sunburst Charts and Treemaps"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Sunburst charts",
+  "type": "mc",
+  "stem": "How does the lecture describe a sunburst chart?",
+  "code": null,
+  "options": [
+   "A heat map drawn on polar axes",
+   "A circular bar plot of counts",
+   "A radar plot with a closed loop",
+   "A hierarchical pie chart"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The notebook describes sunburst charts as hierarchical pie charts, with one ring per level of the hierarchy. Radar plots and circular bar plots are the polar plots made with line_polar() and bar_polar().",
+  "source": "Lecture 19 notebook, Sunburst Charts"
+ },
+ {
+  "lecture": "L19",
+  "topic": "When Plotly Express is the right tool",
+  "type": "mc",
+  "stem": "Which requirement is the strongest reason, based on the lecture, to build a chart with Plotly Express instead of Seaborn?",
+  "code": null,
+  "options": [
+   "Viewers should hover, zoom and toggle groups in a web browser",
+   "The chart must take its data from named DataFrame columns",
+   "The chart must be a static image placed in a printed report",
+   "The chart must be created with a single line of plotting code"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "What Plotly Express adds is interactivity (hover labels, legend toggling, panning and zooming) that can be exported to JavaScript/HTML for the web. Seaborn also works from DataFrame columns with one-line calls, and a static printed figure makes no use of the interactivity.",
+  "source": "Lecture 19 slides, p. 3 and p. 4; notebook, Scatter Plots"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Plotly features as interactive experiences",
+  "type": "ms",
+  "stem": "The Plotly Express features shown in the lecture can be matched to the interactive experiences from the interactivity lecture. Which pairings are correct? Select all that apply.",
+  "code": null,
+  "options": [
+   "Hover popups showing a point's values: annotating",
+   "Clicking a legend entry to turn a channel off: filtering",
+   "Panning and zooming the plot: navigating",
+   "Playing through the values of animation_frame: participating",
+   "Panning and zooming the plot: animating"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "Mouse-over popups are on-demand displays of information (annotating), turning a channel off excludes data from the display (filtering), and panning and zooming are navigating. Playing through animation frames is animating; participating would need the viewer to contribute data.",
+  "source": "Lecture 19 notebook, Scatter Plots and Animations; Lecture 18 slides, pp. 6 to 19"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Summary of Plotly Express",
+  "type": "ms",
+  "stem": "Which statements match the lecture's summary of Plotly Express? Select all that apply.",
+  "code": null,
+  "options": [
+   "It is a high-level API to Plotly",
+   "It can create interactive plots for nearly all the standard visualization types in the course",
+   "It is built on top of Matplotlib, as Seaborn is",
+   "Its interactive plots can be exported and embedded in websites",
+   "Its plots become interactive only when they are served by Dash"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "The summary calls Plotly Express a high-level API to Plotly, which is built on JavaScript, able to create interactive plots for nearly all the standard visualization types and to export them for websites. It is not built on Matplotlib, and the plots are interactive without Dash.",
+  "source": "Lecture 19 notebook, Summary"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Over-ridable defaults",
+  "type": "mc",
+  "stem": "The lecture lists 'sensible, over-ridable default values' as a feature of Plotly Express. Which step from the notebook is an example of overriding a default?",
+  "code": null,
+  "options": [
+   "Importing the library under the short name px",
+   "Reading the CSV file with the parse_dates= option",
+   "Assigning the returned figure to a variable called fig",
+   "Passing hover_data= to change what the hover popup shows"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "By default the hover popup shows a point's values and its channel, and the notebook notes this can be customized, which hover_name= and hover_data= do. The other steps do not change any default of a plot.",
+  "source": "Lecture 19 slides, p. 4; notebook, Hover Mouse-over Labels"
+ },
+ {
+  "lecture": "L20",
+  "topic": "What Dash is",
+  "type": "ms",
+  "stem": "Which statements about Dash match the lecture? Select all that apply.",
+  "code": null,
+  "options": [
+   "It is a library for creating Plotly dashboards",
+   "It combines Plotly visualizations with HTML elements",
+   "It requires the callback functions to be written in JavaScript",
+   "It provides a way to create web-based dashboards in Python",
+   "It is a tool for exporting Plotly figures as static images"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "The notebook describes Dash as a library for creating Plotly dashboards that combine Plotly visualizations with HTML elements, and as a way to create web-based dashboards in Python. The callbacks in the lecture are ordinary Python functions, and static image export is done with kaleido, not Dash.",
+  "source": "Lecture 20 notebook, introduction"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Three components of a dashboard",
+  "type": "ms",
+  "stem": "According to the lecture, a basic Dash dashboard has three components. Which are they? Select all that apply.",
+  "code": null,
+  "options": [
+   "The Dash object, which is the dashboard",
+   "A Matplotlib canvas that renders each graph",
+   "The layout, which contains the components of the dashboard",
+   "The callback function, which connects widgets to the visualizations",
+   "An export step that writes each graph to an HTML file"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "The three components are the Dash object, the layout and the callback function. Dash uses Plotly figures, not a Matplotlib canvas, and no HTML export step is needed because the app is served to the browser directly.",
+  "source": "Lecture 20 notebook, Step-by-step Basic Dashboard"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Imports",
+  "type": "mc",
+  "stem": "Which import line for Dash matches the lecture notebook?",
+  "code": null,
+  "options": [
+   "from dash import Dash, html, dcc, callback, Output, Input",
+   "from plotly import Dash, html, dcc, callback",
+   "import dash.express as dx",
+   "from dash.widgets import Dropdown, Graph, Output, Input"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The notebook imports Dash, html, dcc, callback, Output and Input from the dash package. These names live in dash, not plotly, and the widgets are reached through dcc (for example dcc.Dropdown), not a dash.widgets module.",
+  "source": "Lecture 20 notebook, Load Libraries"
+ },
+ {
+  "lecture": "L20",
+  "topic": "The Dash object",
+  "type": "mc",
+  "stem": "Assume Dash, html, dcc, callback, Output and Input are imported from dash. In the lecture's step-by-step dashboard, what does this line create?",
+  "code": "app = Dash(__name__)",
+  "options": [
+   "The callback that links the widgets to the graph",
+   "The layout that holds the dashboard's components",
+   "The Plotly figure that the dashboard will display",
+   "The Dash object, which is the dashboard itself"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Dash(__name__) creates the Dash object, which the lecture describes as the dashboard. The layout is assigned afterwards to app.layout, and the callback is defined separately with the @callback decorator.",
+  "source": "Lecture 20 notebook, Step-by-step Basic Dashboard"
+ },
+ {
+  "lecture": "L20",
+  "topic": "The layout",
+  "type": "mc",
+  "stem": "According to the lecture, what does the layout of a Dash dashboard contain?",
+  "code": null,
+  "options": [
+   "Only Plotly figures, one for each row of the page",
+   "Only JavaScript snippets exported from Plotly Express",
+   "A mix of html components and dcc widgets",
+   "Matplotlib axes wrapped in ipywidgets containers"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The lecture says the layout contains the components of the dashboard as a mix of html components and dcc widgets (Dash core components), for example an html.H1, a dcc.Dropdown and a dcc.Graph inside an html.Div.",
+  "source": "Lecture 20 notebook, Step-by-step Basic Dashboard"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Dash core components",
+  "type": "mc",
+  "stem": "What does 'dcc' refer to in Dash?",
+  "code": null,
+  "options": [
+   "Dash core components, which is what Dash calls its widgets",
+   "Dash callback controller, the module that runs the callbacks",
+   "Dash CSS classes, the styles that position the widgets",
+   "Dash chart collection, the built-in set of plot types"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The notebook states that Dash core components, or dcc, is what Dash calls its widgets, such as dropdowns, sliders and text inputs. The plots themselves come from Plotly, and styling is done with CSS passed through style dictionaries.",
+  "source": "Lecture 20 notebook, Dash Core Components (dcc)"
+ },
+ {
+  "lecture": "L20",
+  "topic": "html components",
+  "type": "mc",
+  "stem": "Assume Dash, html, dcc, callback, Output and Input are imported from dash. What does this component produce in the dashboard?",
+  "code": "html.H1(children='Hello Dash', style={'textAlign': 'center'})",
+  "options": [
+   "A text input box that is pre-filled with 'Hello Dash'",
+   "A graph whose title is 'Hello Dash', placed in the centre",
+   "A level 1 header reading 'Hello Dash', centred using a CSS style",
+   "A dropdown with one option, 'Hello Dash', in the middle"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "html.H1 is a level 1 header; its children field is the text it displays, and the style dictionary sets CSS values, here centring the text. A text box would be dcc.Input and a graph would be dcc.Graph.",
+  "source": "Lecture 20 notebook, Step-by-step Basic Dashboard and Multiple Widgets"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Dropdown: initial value",
+  "type": "mc",
+  "stem": "Assume Dash, html, dcc, callback, Output and Input are imported from dash. What does value='comment_count' do in this dropdown?",
+  "code": "dcc.Dropdown(['views', 'likes', 'comment_count'],\n             value='comment_count', id='dropdown-selection')",
+  "options": [
+   "It makes comment_count the option that is selected to begin with",
+   "It removes comment_count from the list of available options",
+   "It makes comment_count the label shown above the dropdown",
+   "It makes comment_count the only option the callback accepts"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The list gives the options and value= is the dropdown's current value, so comment_count is selected when the dashboard starts. The same value field is what the callback reads through Input('dropdown-selection', 'value').",
+  "source": "Lecture 20 notebook, Step-by-step Basic Dashboard"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Callback: the Input",
+  "type": "mc",
+  "stem": "Assume Dash, html, dcc, callback, Output and Input are imported from dash and px is plotly.express. When the callback in this dashboard runs, what is passed in as yaxis?",
+  "code": "app.layout = html.Div([\n    dcc.Dropdown(['views', 'likes', 'comment_count'],\n                 value='comment_count', id='dropdown-selection'),\n    dcc.Graph(id='graph-content')\n])\n\n@callback(\n    Output('graph-content', 'figure'),\n    Input('dropdown-selection', 'value')\n)\ndef update_graph(yaxis):\n    df_tmp = df[['trending_date', yaxis]].groupby('trending_date').mean().reset_index()\n    return px.line(df_tmp, x='trending_date', y=yaxis)",
+  "options": [
+   "The id string 'dropdown-selection'",
+   "The figure currently shown in the dcc.Graph",
+   "The currently selected value of the dropdown",
+   "The full list of options in the dropdown"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Input('dropdown-selection', 'value') refers to the value field of the widget with that id, and the lecture says the callback is called with yaxis as the value of the dropdown menu. The id only identifies which widget to read from.",
+  "source": "Lecture 20 notebook, Step-by-step Basic Dashboard"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Callback: the Output",
+  "type": "mc",
+  "stem": "Assume Dash, html, dcc, callback, Output and Input are imported from dash and px is plotly.express. The layout contains a dcc.Dropdown with id 'dropdown-selection' and a dcc.Graph with id 'graph-content'. What happens to the line plot that update_graph returns?",
+  "code": "@callback(\n    Output('graph-content', 'figure'),\n    Input('dropdown-selection', 'value')\n)\ndef update_graph(yaxis):\n    df_tmp = df[['trending_date', yaxis]].groupby('trending_date').mean().reset_index()\n    return px.line(df_tmp, x='trending_date', y=yaxis)",
+  "options": [
+   "It is written to an HTML file on disk that is given the name graph-content",
+   "It is passed back into the function as the next value of the yaxis argument",
+   "It becomes the 'figure' field of the component whose id is 'graph-content'",
+   "It replaces the 'value' field of the dropdown, so the menu shows a figure"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "For Outputs, the named field of the widget is set from the function's return value, so the returned figure is displayed by the dcc.Graph with id 'graph-content'. Nothing is written to disk, and the dropdown is only read from.",
+  "source": "Lecture 20 notebook, Step-by-step Basic Dashboard"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Callback: when it runs",
+  "type": "mc",
+  "stem": "Assume Dash, html, dcc, callback, Output and Input are imported from dash and px is plotly.express. The layout contains a dcc.Dropdown with id 'dropdown-selection' and a dcc.Graph with id 'graph-content'. While the dashboard is in use, when is update_graph called?",
+  "code": "@callback(\n    Output('graph-content', 'figure'),\n    Input('dropdown-selection', 'value')\n)\ndef update_graph(yaxis):\n    df_tmp = df[['trending_date', yaxis]].groupby('trending_date').mean().reset_index()\n    return px.line(df_tmp, x='trending_date', y=yaxis)",
+  "options": [
+   "Whenever the DataFrame df is modified elsewhere in the script",
+   "Only once, at the moment the Python script is first imported",
+   "Every time the user hovers the mouse over the graph",
+   "When the user selects an item in the dropdown, changing its value"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The lecture explains that when a dropdown item is selected by the user, the callback function is called with the dropdown's value as its argument. Hovering over the graph and changes to df are not Inputs of this callback.",
+  "source": "Lecture 20 notebook, Step-by-step Basic Dashboard"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Callback: what the graph shows",
+  "type": "mc",
+  "stem": "Assume Dash, html, dcc, callback, Output and Input are imported from dash and px is plotly.express. This callback drives a dashboard built on a table of trending YouTube videos. If the user picks 'likes' in the dropdown, what does the graph show?",
+  "code": "@callback(\n    Output('graph-content', 'figure'),\n    Input('dropdown-selection', 'value')\n)\ndef update_graph(yaxis):\n    df_tmp = df[['trending_date', yaxis]].groupby('trending_date').mean().reset_index()\n    return px.line(df_tmp, x='trending_date', y=yaxis)",
+  "options": [
+   "A line of the total likes for each channel",
+   "A scatter of likes against views for each video",
+   "A line of the average likes for each trending date",
+   "A line of the number of videos for each trending date"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "yaxis is 'likes', so the function groups by trending_date, takes the mean of likes and draws px.line with trending_date on the x-axis. It uses mean(), not sum() or count(), and channels are not involved.",
+  "source": "Lecture 20 notebook, Step-by-step Basic Dashboard"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Component ids",
+  "type": "mc",
+  "stem": "In the lecture's dashboard, the dropdown has id='dropdown-selection' and the graph has id='graph-content'. What does the lecture say about these ids?",
+  "code": null,
+  "options": [
+   "They are fixed names that Dash reserves for the first dropdown and graph",
+   "They must match the names of columns in the DataFrame being plotted",
+   "They must match the name of the callback function and its argument",
+   "They are just names we choose, like variable names, which the callback uses"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The lecture says there is nothing special about these ids: they are just names we choose, like variable names. What matters is that Input() and Output() in the callback use the same ids as the layout.",
+  "source": "Lecture 20 notebook, Step-by-step Basic Dashboard"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Spot the error: ids",
+  "type": "mc",
+  "stem": "Assume Dash, html, dcc, callback, Output and Input are imported from dash and px is plotly.express. The graph in this dashboard never updates when the dropdown is changed. What is wrong?",
+  "code": "app.layout = html.Div([\n    dcc.Dropdown(['views', 'likes'], value='views', id='dropdown-selection'),\n    dcc.Graph(id='graph-content')\n])\n\n@callback(\n    Output('graph', 'figure'),\n    Input('dropdown-selection', 'value')\n)\ndef update_graph(yaxis):\n    df_tmp = df[['trending_date', yaxis]].groupby('trending_date').mean().reset_index()\n    return px.line(df_tmp, x='trending_date', y=yaxis)",
+  "options": [
+   "The Input should reference the 'figure' field of the dropdown, not 'value'",
+   "The dropdown options should be given as a dictionary rather than as a list",
+   "The function should be named update_figure so that Dash is able to find it",
+   "The Output id 'graph' does not match the dcc.Graph's id, 'graph-content'"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The callback's Output must reference the id of a component in the layout, and the graph's id is 'graph-content', not 'graph'. The function name is free, the lecture's own dropdown uses a list of options, and a dropdown's selection is read from its 'value' field.",
+  "source": "Lecture 20 notebook, Step-by-step Basic Dashboard"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Input and Output",
+  "type": "ms",
+  "stem": "Which statements about Input() and Output() in a Dash callback decorator match the lecture? Select all that apply.",
+  "code": null,
+  "options": [
+   "Each one references the id of a component in the layout",
+   "Each one references a specific field of that component, such as 'value' or 'children'",
+   "For an Input, the data in that field is passed as an argument of the callback function",
+   "For an Output, that field is set from what the callback function returns",
+   "The id given must start with the type of the component, such as 'graph-'"
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "The lecture says Input and Output reference a specific field of their widget in addition to the widget id; Inputs pass that field's data as an argument and Outputs set the field from the return value. Ids are free names, so no prefix is required.",
+  "source": "Lecture 20 notebook, Step-by-step Basic Dashboard"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Multiple widgets",
+  "type": "ms",
+  "stem": "Assume Dash, html, dcc, callback, Output and Input are imported from dash and px is plotly.express. The layout has an html.H1 with id 'dashboard-title', a dcc.Dropdown with id 'dropdown-selection', a dcc.Input text box with id 'text-input' and a dcc.Graph with id 'graph-content'. Which statements about this callback are correct? Select all that apply.",
+  "code": "@callback(\n    Output('dashboard-title', 'children'),\n    Output('graph-content', 'figure'),\n    Input('dropdown-selection', 'value'),\n    Input('text-input', 'value')\n)\ndef update_graph(yaxis, title):\n    df_tmp = df[['trending_date', yaxis]].groupby('trending_date').mean().reset_index()\n    return title, px.line(df_tmp, x='trending_date', y=yaxis)",
+  "options": [
+   "yaxis receives the value selected in the dropdown",
+   "title receives the text typed into the text box",
+   "The first returned item becomes the text shown by the H1 header",
+   "The function only runs when both widgets change at the same moment",
+   "The returned line plot is assigned to the dropdown's value"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "The Inputs map to the function arguments in order (dropdown to yaxis, text box to title), and the returned items map to the Outputs in order (title to the H1's children, the line plot to the graph's figure). A change to either widget triggers the callback.",
+  "source": "Lecture 20 notebook, Multiple Widgets"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Spot the error: return order",
+  "type": "mc",
+  "stem": "Assume Dash, html, dcc, callback, Output and Input are imported from dash and px is plotly.express. 'dashboard-title' is an html.H1 and 'graph-content' is a dcc.Graph. What is wrong with this callback?",
+  "code": "@callback(\n    Output('dashboard-title', 'children'),\n    Output('graph-content', 'figure'),\n    Input('dropdown-selection', 'value'),\n    Input('text-input', 'value')\n)\ndef update_graph(yaxis, title):\n    df_tmp = df[['trending_date', yaxis]].groupby('trending_date').mean().reset_index()\n    fig = px.line(df_tmp, x='trending_date', y=yaxis)\n    return fig, title",
+  "options": [
+   "A callback may have several Inputs but only a single Output",
+   "The returned values are in the wrong order for the two Outputs",
+   "The two Inputs may not both reference a field called 'value'",
+   "The function arguments must have the same names as the widget ids"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The Outputs are listed as the header's children first and the graph's figure second, so the function must return the title first and the figure second; here they are swapped. The lecture's examples use two Outputs and two Inputs that both read 'value', with freely chosen argument names.",
+  "source": "Lecture 20 notebook, Multiple Widgets and Layouts"
+ },
+ {
+  "lecture": "L20",
+  "topic": "The children field",
+  "type": "mc",
+  "stem": "In the lecture's dashboard, a callback Output is declared as Output('dashboard-title', 'children'), where 'dashboard-title' is the id of an html.H1. What does setting the 'children' field change?",
+  "code": null,
+  "options": [
+   "The CSS style applied to the header",
+   "The id that other callbacks refer to",
+   "The widgets placed below the header",
+   "The content that the header displays"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The H1 is created with children='Hello Dash', and the lecture says the header displays the text returned from the input text box because its children field is updated by the callback. Style and id are separate properties.",
+  "source": "Lecture 20 notebook, Multiple Widgets"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Adding a widget",
+  "type": "mc",
+  "stem": "A dashboard has a dropdown that controls a graph through a callback. You add a dcc.Input text box to app.layout so that the user can change the text of the html.H1 header. Following the lecture's 'Multiple Widgets' example, what else must change?",
+  "code": null,
+  "options": [
+   "Add an Input() for the text box with a matching function argument, plus an Output() for the header",
+   "Create a second Dash object with its own layout, since each app supports only one widget",
+   "Give the text box the same id as the dropdown, so that both feed one function argument",
+   "Nothing: Dash links any new widget in the layout to the nearest header automatically"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The lecture connects multiple widgets by adding them to the layout and connecting them to respective arguments in the callback function: a second Input for the text box, a second argument, and an Output for the H1's children with a matching return value. Widgets are never linked automatically, and ids are meant to tell components apart.",
+  "source": "Lecture 20 notebook, Multiple Widgets"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Dash core components",
+  "type": "ms",
+  "stem": "Which pairings of a widget with its Dash core component match the lecture? Select all that apply.",
+  "code": null,
+  "options": [
+   "Dropdown menus: dcc.Dropdown()",
+   "Checkboxes: dcc.Checkbox()",
+   "Range sliders: dcc.RangeSlider()",
+   "Text input boxes: dcc.Input()",
+   "Text input boxes: dcc.TextBox()",
+   "Checkboxes: dcc.Checklist()"
+  ],
+  "answer": [
+   0,
+   2,
+   3,
+   5
+  ],
+  "explanation": "The notebook lists dcc.Dropdown(), dcc.Slider(), dcc.RangeSlider(), dcc.Input() for text input boxes and dcc.Checklist() for checkboxes. The easy mistakes are expecting the checkbox component to be called Checkbox and the text box to be called TextBox.",
+  "source": "Lecture 20 notebook, Dash Core Components (dcc)"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Choosing a component",
+  "type": "mc",
+  "stem": "A dashboard should let the user pick a start month and an end month with one control that has two handles. Which Dash core component from the lecture's list fits?",
+  "code": null,
+  "options": [
+   "dcc.Checklist()",
+   "dcc.Slider()",
+   "dcc.RangeSlider()",
+   "dcc.Input()"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The lecture lists dcc.RangeSlider() for range sliders, which select a range with two handles. dcc.Slider() selects a single value, dcc.Checklist() is for checkboxes and dcc.Input() is a text box.",
+  "source": "Lecture 20 notebook, Dash Core Components (dcc)"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Component references",
+  "type": "ms",
+  "stem": "The lecture imports Dash, html, dcc, callback, Output and Input from dash. Which of these component references are used in the lecture's dashboards? Select all that apply.",
+  "code": null,
+  "options": [
+   "html.Div",
+   "dcc.Graph",
+   "html.Dropdown",
+   "html.H1",
+   "dcc.Div",
+   "dcc.Input"
+  ],
+  "answer": [
+   0,
+   1,
+   3,
+   5
+  ],
+  "explanation": "HTML elements such as Div, H1, Table, Tr and Td come from html, while widgets such as Dropdown, Input and Graph come from dcc. html.Dropdown and dcc.Div put the components in the wrong module.",
+  "source": "Lecture 20 notebook, Step-by-step Basic Dashboard and Multiple Widgets"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Dropdown properties",
+  "type": "ms",
+  "stem": "Which statements about dcc.Dropdown() properties match the lecture? Select all that apply.",
+  "code": null,
+  "options": [
+   "multi=True allows multiple selections from the list of options",
+   "clearable=True adds a small x to clear a selection from the menu",
+   "searchable=True enables searching in the list of options",
+   "multi=True draws several separate dropdown menus side by side",
+   "style= takes the path of a CSS file to load for the widget"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "The notebook highlights multi=True (multiple selections), clearable=True (a small x to clear a selection) and searchable=True (searching the options). style= takes a dictionary that sets CSS values, not a file path.",
+  "source": "Lecture 20 notebook, Dash Core Components (dcc)"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Dropdown options as a dictionary",
+  "type": "mc",
+  "stem": "Assume Dash, html, dcc, callback, Output and Input are imported from dash. In this dropdown, what are the month names used for?",
+  "code": "dcc.Dropdown({1: 'January', 2: 'February', 3: 'March'},\n             value='1', id='month-selection')",
+  "options": [
+   "They are the values passed to the callback when a month is selected",
+   "They are the labels shown to the user, while the keys are the values",
+   "They are the ids used by Input() to refer to each of the options",
+   "They are tooltips shown when the user hovers over the dropdown"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "With a dictionary of options the keys are the values and the dictionary's values are the labels shown in the menu. This is why the dropdown starts with value='1' and the lecture's callback compares str(trending_month) with the selected value, not with a month name.",
+  "source": "Lecture 20 notebook, Dash Core Components (dcc)"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Multi-select dropdown in a callback",
+  "type": "mc",
+  "stem": "Assume Dash, html, dcc, callback, Output and Input are imported from dash and px is plotly.express. month is the value of the dropdown described in the comment. Why does the function check isinstance(month, list)?",
+  "code": "# In the layout:\n# dcc.Dropdown({1: 'January', 2: 'February', ...}, value='1',\n#              id='month-selection', multi=True, clearable=False)\ndef update_graph(month):\n    df_tmp = df[df.channel_title.isin(top4_channels)].copy()\n    if isinstance(month, list):\n        df_tmp['sizes'] = df_tmp.trending_month.apply(lambda x: 2 if str(x) in month else 0.25)\n    else:\n        df_tmp['sizes'] = df_tmp.trending_month.apply(lambda x: 2 if str(x) == month else 0.25)\n    return px.scatter(df_tmp, x='likes', y='comment_count',\n                      color='channel_title', size='sizes')",
+  "options": [
+   "Dash passes every Input to a callback as a list of one element by default",
+   "With clearable=False the value is wrapped in a list to stop it from being removed",
+   "With multi=True the value can be a list of selected months rather than a single one",
+   "The DataFrame column trending_month holds a list of months for each video"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "multi=True allows multiple selections, so the value arriving in the callback can be a list of months, while the starting value '1' is a single string. The function handles both cases, using 'in' for a list and '==' for a single value.",
+  "source": "Lecture 20 notebook, Dash Core Components (dcc)"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Which interactive experience",
+  "type": "mc",
+  "stem": "Assume Dash, html, dcc, callback, Output and Input are imported from dash and px is plotly.express. The user selects March and April in the dropdown described in the comment. In terms of the interactive experiences from the interactivity lecture, what does this dashboard do?",
+  "code": "# In the layout:\n# dcc.Dropdown({1: 'January', 2: 'February', ...}, value='1',\n#              id='month-selection', multi=True, clearable=False)\ndef update_graph(month):\n    df_tmp = df[df.channel_title.isin(top4_channels)].copy()\n    if isinstance(month, list):\n        df_tmp['sizes'] = df_tmp.trending_month.apply(lambda x: 2 if str(x) in month else 0.25)\n    else:\n        df_tmp['sizes'] = df_tmp.trending_month.apply(lambda x: 2 if str(x) == month else 0.25)\n    return px.scatter(df_tmp, x='likes', y='comment_count',\n                      color='channel_title', size='sizes')",
+  "options": [
+   "Highlighting: videos from the selected months are drawn larger than the rest",
+   "Filtering: videos from the other months are removed from the scatter plot",
+   "Animating: the scatter plot plays through the selected months in sequence",
+   "Participating: the user contributes new data points to the scatter plot"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Every video of the top four channels is still plotted; the selection only changes the marker size (2 for selected months, 0.25 otherwise). Emphasizing selected items while keeping the rest is highlighting, whereas filtering would exclude the other months.",
+  "source": "Lecture 20 notebook, Dash Core Components (dcc); Lecture 18 slides, p. 10"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Layouts",
+  "type": "ms",
+  "stem": "Which statements about arranging components in a Dash dashboard match the lecture? Select all that apply.",
+  "code": null,
+  "options": [
+   "By default, Dash positions components in vertical order, similar to ipywidgets",
+   "In an HTML table, html.Tr is a row and html.Td is an individual cell",
+   "Widths can be set by passing CSS values in a style dictionary",
+   "A dcc.Graph cannot be placed inside a table cell",
+   "app.layout takes a grid= argument that sets the rows and columns"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "The notebook says Dash positions things in vertical order by default and that other arrangements need some form of HTML-style layout, such as a Table of rows (Tr) and cells (Td) with CSS widths in style dictionaries. Its example puts the dcc.Graph inside an html.Td, and no grid= argument is used.",
+  "source": "Lecture 20 notebook, Layouts"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Layouts: a table cell",
+  "type": "mc",
+  "stem": "Assume Dash, html, dcc, callback, Output and Input are imported from dash. What does this piece of a Dash layout describe?",
+  "code": "html.Td(dcc.Dropdown(['views', 'likes', 'comment_count'],\n                     value='views', id='dropdown-selection'),\n        style={'width': '50%'})",
+  "options": [
+   "A table row whose height is half of the page",
+   "A dropdown in which half of the options are hidden",
+   "A table cell, half the table's width, holding a dropdown",
+   "A header that is centred across half of the page"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "html.Td is an individual cell of an HTML table; here it contains a dcc.Dropdown, and the style dictionary sets the CSS width to 50%. A row would be html.Tr and a header html.H1.",
+  "source": "Lecture 20 notebook, Layouts"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Running the app",
+  "type": "mc",
+  "stem": "In the lecture's examples, which line starts the dashboard so that it can be viewed?",
+  "code": null,
+  "options": [
+   "app.show()",
+   "app.run(debug=True)",
+   "app.layout.render()",
+   "Dash.display(app)"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Each example ends with app.run(debug=True), which starts the dashboard. show() is the method used on Plotly figures, not on the Dash app.",
+  "source": "Lecture 20 notebook, Step-by-step Basic Dashboard"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Exporting dashboards",
+  "type": "ms",
+  "stem": "According to the lecture, what do you do to run a Dash dashboard outside of a Jupyter notebook? Select all that apply.",
+  "code": null,
+  "options": [
+   "Copy the code that creates the dashboard into a Python script, for example app.py",
+   "Execute the script, for example with python app.py",
+   "Open a browser and go to the address that is printed, such as http://127.0.0.1:8050/",
+   "Call fig.write_html() on every graph and open each of the files",
+   "Include the import statements and the data reading in the script",
+   "Install kaleido so that the dashboard can be converted to a PDF"
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   4
+  ],
+  "explanation": "The notebook says to copy the dashboard code into a Python script, run it, and open the address shown ('Dash is running on http://127.0.0.1:8050/') in a browser, remembering to include the imports and data reading. write_html() and kaleido are for exporting single Plotly figures.",
+  "source": "Lecture 20 notebook, Exporting Dashboards"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Dash or a simpler tool",
+  "type": "mc",
+  "stem": "You want a web page where the user chooses a column from a dropdown, and Python code then recomputes daily averages and redraws a Plotly line chart. Which approach from the lectures provides this?",
+  "code": null,
+  "options": [
+   "A figure exported once as a static image with fig.write_image()",
+   "A Dash app with a dcc.Dropdown, a dcc.Graph and a callback",
+   "A scatter plot with hover_data= set to the chosen column name",
+   "A pandas plot made with the plotting backend set to plotly"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "This is the lecture's basic dashboard: a dropdown and a graph in the layout, connected by a callback that recomputes the data and returns a new figure. The other options produce a single figure, with no widget driving Python code.",
+  "source": "Lecture 20 notebook, Step-by-step Basic Dashboard"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Summary of Dash",
+  "type": "ms",
+  "stem": "Which statements match the lecture's summary of Dash? Select all that apply.",
+  "code": null,
+  "options": [
+   "It is a way to build a visualization dashboard from Plotly visualizations",
+   "Getting its full power requires familiarity with HTML and CSS",
+   "Its dashboards can only be displayed inside a Jupyter notebook",
+   "It is good for web-based dashboards",
+   "It replaces Plotly Express with a plotting API of its own"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "The summary calls Dash a powerful way to create a dashboard using Plotly visualizations, good for web-based dashboards, and says building one requires familiarity with HTML and CSS to get the full power. Dashboards run outside Jupyter as a script, and the figures in them are still made with Plotly Express.",
+  "source": "Lecture 20 notebook, Summary"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Role of the callback",
+  "type": "mc",
+  "stem": "In a Dash dashboard, what is the role of the callback function?",
+  "code": null,
+  "options": [
+   "It defines the order in which components appear on the page",
+   "It exports the finished dashboard to an HTML file",
+   "It loads the data file when the script is started",
+   "It connects the widgets to the visualizations"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The lecture describes the callback as the function that connects widgets to the visualizations. The order of components is set by the layout, and data loading is ordinary pandas code outside the callback.",
+  "source": "Lecture 20 notebook, Step-by-step Basic Dashboard"
+ },
+ {
+  "lecture": "L20",
+  "topic": "How a callback connects input to output",
+  "type": "mc",
+  "stem": "A Dash dashboard has a dropdown and a graph linked by one callback. Which sequence describes what happens when the user picks a new dropdown item?",
+  "code": null,
+  "options": [
+   "The graph's figure is sent to the dropdown, which then redraws its list of options",
+   "The whole script is run again from the top, which rebuilds the layout with the new value",
+   "The callback is called with the dropdown's value, and its return value sets the graph's figure",
+   "The browser edits the figure directly, and the Python function is informed afterwards"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The Input names the dropdown's value field, so a new selection calls the function with that value; the Output names the graph's figure field, which is set from what the function returns. Data flows from the Input widget to the Output widget, and the layout is not rebuilt.",
+  "source": "Lecture 20 notebook, Step-by-step Basic Dashboard"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Role of dcc.Graph",
+  "type": "mc",
+  "stem": "What is the role of dcc.Graph(id='graph-content') in the lecture's dashboards?",
+  "code": null,
+  "options": [
+   "It is the function that creates the line plot from the trending-videos DataFrame",
+   "It is the component that displays a Plotly figure, supplied through its 'figure' field",
+   "It is the container that stacks all of the other components in vertical order",
+   "It is the decorator that registers the update_graph function as a callback"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "dcc.Graph is the widget in the layout that shows a figure; the callback's Output('graph-content', 'figure') fills it with the Plotly Express figure that the function returns. The plot is created by px.line(), the container is html.Div, and the decorator is @callback.",
+  "source": "Lecture 20 notebook, Step-by-step Basic Dashboard"
+ },
+ {
+  "lecture": "L20",
+  "topic": "html components and dcc widgets",
+  "type": "mc",
+  "stem": "In a Dash layout, how do html and dcc differ in what they provide?",
+  "code": null,
+  "options": [
+   "html provides HTML elements such as headers, divs and tables, and dcc provides widgets and graphs",
+   "html provides the Plotly plots themselves, and dcc provides the CSS styles applied to them",
+   "html provides the callback decorators, and dcc provides the connections to the data files",
+   "html provides static images of each figure, and dcc provides animated versions of them"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The layout is a mix of html components (html.Div, html.H1, html.Table and so on) and dcc widgets, the Dash core components such as dcc.Dropdown, dcc.Input and dcc.Graph. Styles are passed as dictionaries through style=, and callbacks come from the callback decorator.",
+  "source": "Lecture 20 notebook, Step-by-step Basic Dashboard and Dash Core Components (dcc)"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Exported figure versus dashboard",
+  "type": "mc",
+  "stem": "A Plotly figure saved with fig.write_html() and a Dash dashboard can both be viewed in a browser. Based on the two lectures, what is a key difference between them?",
+  "code": null,
+  "options": [
+   "The HTML file loses its hover labels and zooming, while the Dash app keeps all of the figure's built-in interactivity",
+   "The HTML file is a standalone figure needing no Python, while the Dash app runs Python callbacks when widgets change",
+   "The HTML file can only be opened from inside Jupyter, while the Dash app can be opened by double-clicking a file",
+   "The HTML file is redrawn by Matplotlib in the browser, while the Dash app is redrawn by Seaborn on a server"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The exported HTML is standalone JavaScript that includes the data and interactive features and needs no Python. A Dash dashboard is a running Python script (python app.py, opened at an address such as http://127.0.0.1:8050/) whose callback functions recompute figures when widgets change.",
+  "source": "Lecture 19 notebook, Export to Javascript/HTML; Lecture 20 notebook, Exporting Dashboards"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Why Dash suits the web",
+  "type": "mc",
+  "stem": "According to the lecture, why can dashboards built with Dash be used on the web, outside Python notebooks?",
+  "code": null,
+  "options": [
+   "Because Dash converts each figure into a Matplotlib image file",
+   "Because Plotly runs on JavaScript, which web browsers execute",
+   "Because Dash requires every viewer to have Jupyter installed",
+   "Because Plotly stores each figure as a page of a PDF document"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The lecture says that since Plotly runs on JavaScript, the visualizations are exportable outside of Python and Jupyter notebooks, which makes Dash good for web-based dashboards. Matplotlib, Jupyter and PDF play no part in that.",
+  "source": "Lecture 20 notebook, introduction and Summary"
+ },
+ {
+  "lecture": "L20",
+  "topic": "What each piece of a dashboard does",
+  "type": "ms",
+  "stem": "Consider the pieces of the lecture's basic dashboard. Which descriptions of what each piece does are correct? Select all that apply.",
+  "code": null,
+  "options": [
+   "app = Dash(__name__) creates the dashboard object",
+   "app.layout holds the components that are shown on the page",
+   "@callback with Input and Output links a widget's field to a function, and the function's result to another field",
+   "app.run(debug=True) writes the dashboard to a PDF file",
+   "dcc.Graph reads the CSV file into a DataFrame"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "The Dash object is the dashboard, the layout contains its components, and the callback connects widgets to the visualization through Input and Output. app.run() starts the dashboard so it can be viewed, and dcc.Graph is the component that displays a figure; the data is read with pandas.",
+  "source": "Lecture 20 notebook, Step-by-step Basic Dashboard"
+ },
+ {
+  "lecture": "L20",
+  "topic": "A layout without a callback",
+  "type": "mc",
+  "stem": "A Dash layout contains a dcc.Dropdown and a dcc.Graph, but no callback has been written. What is the consequence?",
+  "code": null,
+  "options": [
+   "Dash writes a default callback that plots whichever option is selected",
+   "The dropdown stays hidden until a callback refers to it by its id",
+   "The dashboard cannot start, because every component needs a callback",
+   "The widgets appear, but selecting a dropdown item does not change the graph"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The layout only places the components on the page; it is the callback that connects a widget to the visualization. Without one, nothing ties the dropdown's value to the graph's figure, so the dropdown works as a menu but the graph stays as it is.",
+  "source": "Lecture 20 notebook, Step-by-step Basic Dashboard"
+ },
+ {
+  "lecture": "A5",
+  "topic": "Permitted libraries",
+  "type": "mc",
+  "stem": "Assignment 5 asks for interactive visualizations of diamond weights and baby names. Which of these libraries were you NOT allowed to import for it?",
+  "code": null,
+  "options": [
+   "ipywidgets",
+   "Plotly Express",
+   "Seaborn",
+   "pandas"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The instructions allow pandas, Matplotlib, Seaborn and ipywidgets only, with interactivity added through ipywidgets. Plotly Express would make the interactivity easy, but it is not on the permitted list.",
+  "source": "Assignment 5, Instructions for this assignment"
+ },
+ {
+  "lecture": "A5",
+  "topic": "Question 1: origin dropdown",
+  "type": "ms",
+  "stem": "In Assignment 5 Question 1, a dropdown labelled 'Origin' sits above a heat map of average diamond carat by clarity and colour. Which statements about that dropdown are correct? Select all that apply.",
+  "code": null,
+  "options": [
+   "'Natural' filters to naturally occurring diamonds only",
+   "'Lab' filters to manufactured diamonds only",
+   "'All' applies no filtering",
+   "The dropdown switches the colour map between palettes",
+   "The dropdown chooses which variable is averaged in each cell"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "The dropdown filters the data by the origin of the diamonds: Natural, Lab, or All for no filtering, and the heat map updates to match. The colour map stays 'mako' and the cells always show average carat.",
+  "source": "Assignment 5, Question 1"
+ },
+ {
+  "lecture": "A5",
+  "topic": "Question 1: reading the heat map",
+  "type": "mc",
+  "stem": "In the Assignment 5 heat map with 'Natural' selected, colour runs from D at the top to J at the bottom and clarity from SI2 on the left to IF on the right. The lightest cells of the 'mako' colour map, which mark the highest values, are at the bottom left, and the darkest cells fill the top right. What does this show?",
+  "code": null,
+  "options": [
+   "Most of the diamonds sold are colourless and internally flawless",
+   "Colour and clarity have no relationship with the carat weight",
+   "The most expensive diamonds have the best clarity and colour",
+   "The heaviest diamonds on average have the poorest clarity and colour"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Cells show average carat, and the highest averages sit at J/I colour with SI2 clarity, the poorest grades; the assignment states this reading directly. The heat map shows neither counts nor prices, so claims about how many diamonds were sold or what they cost cannot be read from it.",
+  "source": "Assignment 5, Question 1 (reference figure)"
+ },
+ {
+  "lecture": "A5",
+  "topic": "Question 1: colour bar limits in code",
+  "type": "mc",
+  "stem": "df_hm is a DataFrame arranged as a grid of average carat with colour as rows and clarity as columns. Which Seaborn call meets Assignment 5's requirements of the 'mako' colour map and a colour bar running from 0.5 to 1.4?",
+  "code": null,
+  "options": [
+   "sns.heatmap(df_hm, cmap='mako', vmin=0.5, vmax=1.4)",
+   "sns.heatmap(df_hm, cmap='mako', xlim=0.5, ylim=1.4)",
+   "sns.heatmap(df_hm, cmap='mako', center=0.5, robust=1.4)",
+   "sns.heatmap(df_hm, palette='mako', range=(0.5, 1.4))"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "sns.heatmap() takes the colour map through cmap= and the colour scale limits through vmin= and vmax=. palette=, range=, xlim= and ylim= are not heatmap arguments, and center= sets the midpoint of a diverging colour map, not a limit.",
+  "source": "Assignment 5, Question 1"
+ },
+ {
+  "lecture": "A5",
+  "topic": "Question 1: why fix the colour bar",
+  "type": "mc",
+  "stem": "Assignment 5 Question 1 fixes the heat map's colour bar to a minimum of 0.5 and a maximum of 1.4, whichever origin is selected in the dropdown. What is the benefit of fixing these limits?",
+  "code": null,
+  "options": [
+   "It makes the heat map redraw faster after each selection, since the colours are cached",
+   "It prevents cells that contain no diamonds from being drawn in the darkest colour",
+   "It keeps a given colour meaning the same carat for every selection, so the views are comparable",
+   "It forces the clarity and colour grades into ascending order along the two axes"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Without fixed limits the colour scale would rescale to each filtered subset, and the same colour would mean different average carats for Natural, Lab and All. Fixed limits let the viewer compare the three views. The limits have no effect on speed or on the order of the axes.",
+  "source": "Assignment 5, Question 1"
+ },
+ {
+  "lecture": "A5",
+  "topic": "Question 1: ordering clarity in code",
+  "type": "mc",
+  "stem": "df has one row per diamond. After this code the clarity columns come out in alphabetical order: IF, SI1, SI2, VS1, VS2, VVS1, VVS2. Assignment 5 wants clarity ordered so that internally flawless (IF) is on the right, as in the reference figure. Which line fixes the column order?",
+  "code": "df_hm = (df.groupby(['colour', 'clarity']).carat.mean().reset_index()\n           .pivot(index='colour', columns='clarity', values='carat'))",
+  "options": [
+   "df_hm = df_hm.sort_index(axis=1, ascending=False)",
+   "df_hm = df_hm.T.sort_index(ascending=True).T",
+   "df_hm = df_hm[['SI2', 'SI1', 'VS2', 'VS1', 'VVS2', 'VVS1', 'IF']]",
+   "df_hm = df_hm.sort_values(by='IF', ascending=True)"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Selecting the columns with an explicit list puts them in the required order from SI2 to IF, the same technique the Plotly Express lecture uses before px.imshow(). Sorting the labels alphabetically in either direction cannot give this order, and sort_values() reorders the rows.",
+  "source": "Assignment 5, Question 1; Lecture 19 notebook, Heat Maps"
+ },
+ {
+  "lecture": "A5",
+  "topic": "Question 2: required interactive features",
+  "type": "ms",
+  "stem": "Which interactive features were required for the 'Top baby names' visualization in Assignment 5 Question 2? Select all that apply.",
+  "code": null,
+  "options": [
+   "Toggle buttons that switch between baby boy names and baby girl names",
+   "A text box in which several names can be entered, separated by a space",
+   "A slider that restricts the range of years shown",
+   "Case-insensitive handling of the names typed into the text box",
+   "A hover tooltip that shows the rank of a name in a given year",
+   "A limit of six highlighted names at a time"
+  ],
+  "answer": [
+   0,
+   1,
+   3,
+   5
+  ],
+  "explanation": "The assignment lists toggle buttons for boy and girl names, a text box accepting several space-separated names, case-insensitive input and a maximum of six highlighted names. A year slider and hover tooltips are not among the required features.",
+  "source": "Assignment 5, Question 2"
+ },
+ {
+  "lecture": "A5",
+  "topic": "Question 2: which lines are grey",
+  "type": "mc",
+  "stem": "In the Assignment 5 baby names chart, which names are drawn as faded grey lines in the background?",
+  "code": null,
+  "options": [
+   "The top 100 baby names in 2020",
+   "The 100 names with the highest total count over 1996 to 2020",
+   "Every name that appears anywhere in names.csv",
+   "The six names currently typed into the text box"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Only the top 100 baby names in 2020 are included, and the rank of each over 1996 to 2020 is drawn as a faded grey line. The typed names are the ones drawn in colour on top of this grey background.",
+  "source": "Assignment 5, Question 2"
+ },
+ {
+  "lecture": "A5",
+  "topic": "Question 2: highlighted names",
+  "type": "ms",
+  "stem": "In Assignment 5 Question 2, what happens when a name that is present in the data is entered in the text box? Select all that apply.",
+  "code": null,
+  "options": [
+   "Its line is drawn in one of the six specified highlight colours",
+   "Points are added along its line at each year",
+   "The other names' grey lines are removed from the chart",
+   "It appears in the legend with a capital first letter and the rest in lowercase",
+   "Its line is replaced by a bar chart of the name's yearly counts"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "A matching name has its line coloured (six hex colours are specified), gets a point at each year, and appears in the legend capitalized. The grey lines of the other top-100 names stay in the background, so the name is highlighted and nothing is filtered out.",
+  "source": "Assignment 5, Question 2"
+ },
+ {
+  "lecture": "A5",
+  "topic": "Question 2: stylistic requirements",
+  "type": "ms",
+  "stem": "Which stylistic requirements applied to the baby names chart in Assignment 5 Question 2? Select all that apply.",
+  "code": null,
+  "options": [
+   "The y-axis is inverted, so that rank 1 is at the top",
+   "Vertical grid lines are drawn at every year",
+   "There are no labels on the x or y axes",
+   "The x-axis tick marks are every 2 years",
+   "All four borders of the plot are kept",
+   "Horizontal grid lines are aligned with the y-axis tick marks"
+  ],
+  "answer": [
+   0,
+   2,
+   3,
+   5
+  ],
+  "explanation": "The chart needs an inverted y-axis, no axis labels, x ticks every 2 years and horizontal grid lines at the y ticks. The grid lines are horizontal, not vertical, and the left, right and top borders are removed.",
+  "source": "Assignment 5, Question 2"
+ },
+ {
+  "lecture": "A5",
+  "topic": "Question 2: filtering or highlighting",
+  "type": "mc",
+  "stem": "Think of the two controls in Assignment 5 Question 2 in terms of the interactive experiences from the interactivity lecture. The toggle buttons swap the chart between boy names and girl names, and the text box colours the lines of the typed names while the other lines stay faded grey. Which description fits?",
+  "code": null,
+  "options": [
+   "The toggle is annotating, and the text box is animating",
+   "The toggle is highlighting, and the text box is filtering",
+   "The toggle is navigating, and the text box is participating",
+   "The toggle is filtering, and the text box is highlighting"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The toggle includes one subset of the data and excludes the other, which is filtering (a toggle selection of categorical items). The text box adds visual emphasis to chosen names while the rest stay visible, which is highlighting through an input box; the lecture shows the original chart as a highlighting example.",
+  "source": "Assignment 5, Question 2; Lecture 18 slides, pp. 7, 10 and 12"
+ },
+ {
+  "lecture": "A5",
+  "topic": "Choosing ipywidgets controls",
+  "type": "mc",
+  "stem": "Assignment 5 has three controls: a menu for choosing the diamond origin, a two-way switch between boy names and girl names, and a box for typing names. With ipywidgets imported as widgets, which set of classes matches these three controls, in that order?",
+  "code": null,
+  "options": [
+   "widgets.IntSlider, widgets.Play, widgets.IntText",
+   "widgets.Dropdown, widgets.ToggleButtons, widgets.Text",
+   "widgets.Checkbox, widgets.FloatSlider, widgets.Label",
+   "widgets.Text, widgets.Dropdown, widgets.ToggleButtons"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The assignment describes a dropdown menu for origin, toggle buttons for boy and girl names and a text box for names, which correspond to the Dropdown, ToggleButtons and Text widgets. Listing the same three classes with Text first puts them in the wrong order, and sliders or integer boxes do not suit categories or names.",
+  "source": "Assignment 5, Questions 1 and 2"
+ },
+ {
+  "lecture": "A5",
+  "topic": "Question 2: processing the typed names",
+  "type": "mc",
+  "stem": "In a solution to Assignment 5 Question 2, text holds the content of the name box. The user types 'Otis MOHAMMAD charlie'. What is names after this line, and which requirements does the line address?",
+  "code": "names = text.lower().split()[:6]",
+  "options": [
+   "['Otis', 'MOHAMMAD', 'charlie']; only the limit of 6 highlighted names is handled here",
+   "['otis', 'mohammad', 'charlie']; case-insensitive input, space-separated names and the limit of 6",
+   "'otis mohammad charlie'; only case-insensitive input, as the string is not split",
+   "['o', 't', 'i', 's', ' ', 'm']; a limit of 6 characters on the names that are typed"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "lower() makes the input case insensitive, split() separates the names at spaces into a list, and [:6] keeps at most six of them. The slice is applied to the list of names, not to the characters of the string.",
+  "source": "Assignment 5, Question 2"
+ },
+ {
+  "lecture": "A5",
+  "topic": "Question 2: legend labels in code",
+  "type": "mc",
+  "stem": "In Assignment 5 Question 2 the text box is case insensitive, and legend entries must start with a capital letter with the rest in lowercase. The user types 'otIS'. Which expression gives the required legend label?",
+  "code": null,
+  "options": [
+   "'otIS'.upper()",
+   "'otIS'.lower()",
+   "'otIS'.strip()",
+   "'otIS'.capitalize()"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "capitalize() returns 'Otis': first character upper case and the rest lower case. upper() gives 'OTIS', lower() gives 'otis', and strip() only removes surrounding whitespace.",
+  "source": "Assignment 5, Question 2"
+ },
+ {
+  "lecture": "A5",
+  "topic": "Question 2: removing borders in code",
+  "type": "mc",
+  "stem": "The baby names chart in Assignment 5 must have its left, right and top borders removed while the bottom border stays. Given a Matplotlib Axes ax, which line does this?",
+  "code": null,
+  "options": [
+   "ax.tick_params(left=False, right=False, top=False)",
+   "ax.spines[['left', 'right', 'top']].set_visible(False)",
+   "ax.grid(visible=False, which='both', axis='both')",
+   "ax.axis('off')"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The borders of a Matplotlib plot are its spines, and hiding the left, right and top spines leaves only the bottom one. tick_params() only removes tick marks, grid() controls grid lines, and ax.axis('off') hides every border together with the ticks and tick labels.",
+  "source": "Assignment 5, Question 2"
+ },
+ {
+  "lecture": "A5",
+  "topic": "Question 2: y-axis ticks in code",
+  "type": "mc",
+  "stem": "The baby names chart in Assignment 5 needs y-axis tick marks that range from 1 to 1000 on multiples of 100, matching the reference figure whose ticks read 1, 100, 200, and so on up to 1000. Given a Matplotlib Axes ax, which line produces those ticks?",
+  "code": null,
+  "options": [
+   "ax.set_yticks([1] + list(range(100, 1001, 100)))",
+   "ax.set_yticks(range(1, 1001, 100))",
+   "ax.set_yticks(range(0, 1000, 100))",
+   "ax.set_yticks(range(100, 1000, 100))"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The ticks are 1 followed by 100, 200, ..., 1000, so 1 has to be added to the multiples of 100. range(0, 1000, 100) gives 0 to 900, range(1, 1001, 100) gives 1, 101, 201, ..., and range(100, 1000, 100) misses both 1 and 1000.",
+  "source": "Assignment 5, Question 2"
+ },
+ {
+  "lecture": "A5",
+  "topic": "Question 1: building the grid in code",
+  "type": "mc",
+  "stem": "df has one row per diamond, with colour, clarity and carat columns. What does df_hm contain after this line?",
+  "code": "df_hm = df.pivot_table(index='colour', columns='clarity',\n                       values='carat', aggfunc='mean')",
+  "options": [
+   "One row per diamond, sorted first by colour and then by clarity grade",
+   "A single row that holds the average carat for each of the clarity grades",
+   "A grid with clarity as rows, colour as columns and diamond counts in each cell",
+   "A grid with colour as rows, clarity as columns and average carat in each cell"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "pivot_table() with index='colour', columns='clarity', values='carat' and aggfunc='mean' produces the colour-by-clarity grid of average carat that sns.heatmap() needs. Counts would need aggfunc='count', and the rows are colours because colour is the index.",
+  "source": "Assignment 5, Question 1"
+ },
+ {
+  "lecture": "A5",
+  "topic": "Question 1: connecting the dropdown",
+  "type": "mc",
+  "stem": "A solution to Assignment 5 Question 1 uses this code. What does the last line do?",
+  "code": "def draw(origin):\n    ...  # filter the diamonds by origin and draw the heat map\n\nwidgets.interact(draw, origin=widgets.Dropdown(options=['All', 'Natural', 'Lab']))",
+  "options": [
+   "It calls draw once with the list of all three options and then stops",
+   "It shows the dropdown and calls draw with the selected option whenever the selection changes",
+   "It shows the dropdown, but draw has to be called by hand after each change",
+   "It saves the heat map for each of the three options to a separate image file"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "widgets.interact() displays the widget and calls the function with the widget's current value as the origin argument, again each time the value changes, which is how the heat map updates with the dropdown. It does not loop over the options or save files.",
+  "source": "Assignment 5, Question 1"
+ },
+ {
+  "lecture": "A5",
+  "topic": "Question 2: grid lines in code",
+  "type": "mc",
+  "stem": "The baby names chart in Assignment 5 needs horizontal grid lines aligned with the y-axis tick marks. Given a Matplotlib Axes ax, which call draws them?",
+  "code": null,
+  "options": [
+   "ax.grid(axis='y')",
+   "ax.grid(axis='x')",
+   "ax.axhline(y=0)",
+   "ax.set_yticks([])"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "ax.grid(axis='y') draws a grid line at each y-axis tick, and those lines run horizontally. axis='x' gives vertical lines at the x ticks, axhline() draws one single line, and set_yticks([]) removes the ticks.",
+  "source": "Assignment 5, Question 2"
+ },
+ {
+  "lecture": "A5",
+  "topic": "Question 2: x-axis ticks in code",
+  "type": "mc",
+  "stem": "The baby names chart in Assignment 5 covers 1996 to 2020 and needs x-axis tick marks every 2 years, including 2020. Given a Matplotlib Axes ax, which line produces them?",
+  "code": null,
+  "options": [
+   "ax.set_xticks(range(1996, 2020, 2))",
+   "ax.set_xticks(range(1996, 2021))",
+   "ax.set_xticks(range(1996, 2021, 2))",
+   "ax.set_xticks(range(2, 2021, 1996))"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "range() stops before its end value, so the end must be 2021 for 2020 to be included, and the step of 2 gives every second year. Ending at 2020 stops at 2018, leaving out the step gives every year, and range(2, 2021, 1996) mixes up the start and step, giving only 2 and 1998.",
+  "source": "Assignment 5, Question 2"
+ },
+ {
+  "lecture": "A5",
+  "topic": "Question 2: inverting the y-axis in code",
+  "type": "mc",
+  "stem": "In the Assignment 5 baby names chart, rank 1 must be at the top of the y-axis. Given a Matplotlib Axes ax on which the ranks have been plotted, which call does this?",
+  "code": null,
+  "options": [
+   "ax.invert_yaxis()",
+   "ax.set_ylim(1, 1000)",
+   "ax.set_yticks([1, 1000])",
+   "ax.invert_xaxis()"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "ax.invert_yaxis() reverses the direction of the y-axis so that small values (rank 1) are at the top. set_ylim(1, 1000) keeps 1 at the bottom, set_yticks() only changes which ticks are shown, and invert_xaxis() would reverse the years.",
+  "source": "Assignment 5, Question 2"
+ },
+ {
+  "lecture": "A5",
+  "topic": "Question 1: heat map requirements",
+  "type": "ms",
+  "stem": "Which requirements applied to the heat map in Assignment 5 Question 1? Select all that apply.",
+  "code": null,
+  "options": [
+   "The colour bar has a minimum of 0.5 and a maximum of 1.4",
+   "The colour map is 'mako'",
+   "Each cell is annotated with the number of diamonds in it",
+   "Colourless, internally flawless diamonds are in the top right",
+   "The dropdown lists the colour grades from D to J"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "The assignment fixes the colour bar to 0.5 and 1.4, asks for the 'mako' colour map, and orders colour and clarity so that colourless (D), internally flawless (IF) diamonds are in the top right. The dropdown chooses the origin (All, Natural, Lab), and no cell annotations are asked for.",
+  "source": "Assignment 5, Question 1"
+ },
+ {
+  "lecture": "A5",
+  "topic": "Question 2: the two widgets in code",
+  "type": "ms",
+  "stem": "A solution to Assignment 5 Question 2 creates its two controls with this code, where widgets is ipywidgets. Which statements are correct? Select all that apply.",
+  "code": "toggle = widgets.ToggleButtons(options=['Baby boy names', 'Baby girl names'])\nbox = widgets.Text(description='Name:')",
+  "options": [
+   "toggle.value is the label of the option that is currently selected",
+   "box.value is the string currently typed into the text box",
+   "'Name:' is shown as the label next to the text box",
+   "Both options of toggle can be selected at the same time",
+   "box.value is a list of the names, already split at the spaces"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "ToggleButtons lets the user select exactly one of its options and exposes it as .value; a Text widget's .value is the typed string, and description= is the label shown beside it. Splitting the string into names is left to the plotting code, for example with text.lower().split().",
+  "source": "Assignment 5, Question 2"
+ }
+]

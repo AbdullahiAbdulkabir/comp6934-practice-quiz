@@ -1,0 +1,2822 @@
+[
+ {
+  "lecture": "L13",
+  "topic": "PMF versus PDF",
+  "type": "mc",
+  "stem": "According to Lecture 13, which statement correctly contrasts a probability mass function (PMF) with a probability density function (PDF)?",
+  "code": null,
+  "options": [
+   "A PMF describes a continuous variable and integrates to 1; a PDF describes a discrete variable and sums to 1.",
+   "A PMF gives P(X = x) for a discrete variable and sums to 1; a PDF describes a continuous variable and integrates to 1.",
+   "A PMF and a PDF are the same function; the name depends only on whether bars or a line are drawn.",
+   "A PMF may be negative for unlikely outcomes; a PDF must lie between 0 and 1 at every point."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "A PMF assigns a probability P(X = x) to each value of a discrete variable, and those probabilities sum to 1. A PDF belongs to a continuous variable, is non-negative and integrates to 1, with probabilities given by areas under it. The roles are not interchangeable, and a density value is not limited to 1.",
+  "source": "Lecture 13 slides p.2"
+ },
+ {
+  "lecture": "L13",
+  "topic": "PMF example",
+  "type": "ms",
+  "stem": "A discrete random variable X takes the values 2.3, 5.1, 6 and 9 with probabilities 1/4, 1/2, 1/8 and 1/8 (the PMF example in Lecture 13). Which statements are correct? Select all that apply.",
+  "code": null,
+  "options": [
+   "The most likely single value of X is 5.1.",
+   "p(4) = 0, because 4 is not a possible value of X.",
+   "P(X = 6) = 0, because a single point has no area.",
+   "p(2.3) + p(5.1) + p(6) + p(9) = 1.",
+   "P(X ≤ 6) = 1/8, the probability listed for the value 6."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "For a PMF, p(x) = P(X = x), the probabilities of all possible values sum to 1, and a value that cannot occur has probability 0. The largest probability, 1/2, belongs to 5.1. P(X ≤ 6) adds 1/4 + 1/2 + 1/8 = 7/8, and the 'single point has zero probability' rule is for continuous variables with a PDF, not for a PMF.",
+  "source": "Lecture 13 slides p.2"
+ },
+ {
+  "lecture": "L13",
+  "topic": "Probability of a single value",
+  "type": "mc",
+  "stem": "X is a continuous random variable with probability density function p(x). According to Lecture 13, what is P(X = x) for one exact value x?",
+  "code": null,
+  "options": [
+   "1, because the density integrates to 1 over the real line",
+   "p(x), the height of the density curve at the value x",
+   "p(x) divided by n, the number of samples in the data",
+   "0, because the integral from x to x encloses no area"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "For a continuous variable, probabilities are areas: P(x1 ≤ X ≤ x2) is the integral of p between x1 and x2, and with x1 = x2 that area is 0. The height p(x) is a density, not a probability; the lecture notes that over a tiny interval of width ε the probability is roughly ε times p(x).",
+  "source": "Lecture 13 slides p.2"
+ },
+ {
+  "lecture": "L13",
+  "topic": "Computing a probability from a PDF",
+  "type": "mc",
+  "stem": "A PDF is defined as p(x) = x²/3 for -1 ≤ x ≤ 2 and 0 elsewhere (the worked example in Lecture 13). What is P(0 ≤ X ≤ 1)?",
+  "code": null,
+  "options": [
+   "1/3",
+   "7/9",
+   "8/9",
+   "1/9"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "P(0 ≤ X ≤ 1) is the integral of t²/3 from 0 to 1, which is t³/9 evaluated between 0 and 1, giving 1/9. 1/3 is the density height p(1), not a probability; 7/9 is P(1 ≤ X ≤ 2) and 8/9 is P(0 ≤ X ≤ 2).",
+  "source": "Lecture 13 slides p.2"
+ },
+ {
+  "lecture": "L13",
+  "topic": "Properties of a PDF",
+  "type": "ms",
+  "stem": "Which of the following are properties of a probability density function p(x) of a continuous random variable, as defined in Lecture 13? Select all that apply.",
+  "code": null,
+  "options": [
+   "p(x) ≥ 0 for every x.",
+   "The values of p at the observed data points must sum to 1.",
+   "P(x1 ≤ X ≤ x2) is the area under p between x1 and x2.",
+   "The integral of p(x) over the whole real line equals 1.",
+   "p(x) can never be larger than 1 at any point."
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "The lecture defines a PDF by non-negativity, a total integral of 1, and probabilities given by areas under the curve. Only the area is constrained, so the height can exceed 1 (the Beta density on the distributions slide reaches about 2). Summing to 1 over values is the PMF property of discrete variables.",
+  "source": "Lecture 13 slides p.2-3"
+ },
+ {
+  "lecture": "L13",
+  "topic": "Gaussian distribution and sigma",
+  "type": "ms",
+  "stem": "A Lecture 13 slide plots four Gaussian densities with mean μ = 0 and standard deviations σ = 0.5, 1, 3 and 5 on the same axes. Which statements about the figure are correct? Select all that apply.",
+  "code": null,
+  "options": [
+   "The area under each of the four curves is 1.",
+   "The σ = 0.5 curve is the tallest and the narrowest.",
+   "All four curves are centred at x = 0.",
+   "The σ = 5 curve is the tallest, since a larger σ means more probability.",
+   "The wider curves enclose more area than the narrow ones."
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "All four curves share μ = 0, so they are centred at 0, and each is a PDF with area 1. Because the area is fixed, a smaller σ gives a taller, narrower curve (a peak of about 0.8 for σ = 0.5 against about 0.4 for σ = 1) and a larger σ gives a lower, wider one.",
+  "source": "Lecture 13 slides p.4"
+ },
+ {
+  "lecture": "L13",
+  "topic": "Types of distributions",
+  "type": "mc",
+  "stem": "On the 'types of distributions' slide in Lecture 13, one density curve has two separate peaks, one near x = -3 and one near x = 2.5. How does the lecture label this distribution?",
+  "code": null,
+  "options": [
+   "Mixture of Gaussians, which is bimodal",
+   "Log-normal, which is skewed to the right",
+   "Beta, which is U-shaped on the slide",
+   "Weibull, which has one peak on the slide"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The lecture labels the two-peaked curve 'mixture of Gaussians' and marks it as bimodal, meaning it has two modes. The log-normal and Weibull examples each have a single peak, and the Beta example on the slide is U-shaped, with its highest density at the two ends of the interval from 0 to 1.",
+  "source": "Lecture 13 slides p.3"
+ },
+ {
+  "lecture": "L13",
+  "topic": "Normalized histogram",
+  "type": "mc",
+  "stem": "Lecture 13 shows the pipeline: unknown density, then a sample, then 'bin and count' to get a histogram. If the bar heights are normalized so that they sum to 1, the lecture says the normalized histogram is the same as which object?",
+  "code": null,
+  "options": [
+   "A probability density function (PDF)",
+   "A kernel density estimate (KDE)",
+   "A probability mass function (PMF)",
+   "A cumulative distribution function (CDF)"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Binning turns the sample into a discrete set of bins, and once the heights are normalized to sum to 1 they behave like the probabilities of a discrete variable, which is a PMF. A PDF needs an area of 1 instead, and the KDE is the smoothed estimate introduced afterwards.",
+  "source": "Lecture 13 slides p.5"
+ },
+ {
+  "lecture": "L13",
+  "topic": "How a KDE is built",
+  "type": "ms",
+  "stem": "Lecture 13 writes the kernel density estimate as p(x) = (1/n) Σ K_h(x - x_i) and builds one from six data points, usually with the Gaussian kernel K_h(x - x_i) = N(x; x_i, h²). Which statements describe this construction? Select all that apply.",
+  "code": null,
+  "options": [
+   "Each data point gets its own bandwidth, taken from the count in its bin.",
+   "The bandwidth h plays the role of the standard deviation of each kernel.",
+   "The estimate at x adds up all the kernels evaluated at x and divides by n.",
+   "One Gaussian kernel is centred on each data point x_i.",
+   "One Gaussian kernel is centred on the midpoint of each histogram bin."
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "Each data point x_i contributes a Gaussian bump N(x; x_i, h²), centred on the point itself with standard deviation h, the bandwidth parameter. The estimate is the sum of the n bumps divided by n. No bins are involved, and one bandwidth h is shared by all the kernels.",
+  "source": "Lecture 13 slides p.7"
+ },
+ {
+  "lecture": "L13",
+  "topic": "Effect of bandwidth (figure)",
+  "type": "ms",
+  "stem": "A Lecture 13 figure shows three KDEs of the same sample, each drawn over a dotted 'true density' that has two peaks. The left KDE is jagged with many narrow spikes, the middle one follows the dotted curve closely, and the right one is a single low, wide hump. Which statements are correct? Select all that apply.",
+  "code": null,
+  "options": [
+   "The left panel is the most accurate, since it shows the most detail.",
+   "A larger bandwidth gives a smoother estimate.",
+   "In the right panel the bandwidth is so large that the two peaks are hidden.",
+   "The three panels are drawn from samples of different sizes.",
+   "The bandwidth increases from the left panel to the right panel."
+  ],
+  "answer": [
+   1,
+   2,
+   4
+  ],
+  "explanation": "The slide is annotated 'increasing bandwidth parameter h, increasing smoothness' from left to right, and the same sample is marked under every panel. A low bandwidth gives a spiky curve that follows individual points, an appropriate one matches the true density, and a high one blends everything into one hump.",
+  "source": "Lecture 13 slides p.8"
+ },
+ {
+  "lecture": "L13",
+  "topic": "Choosing a bandwidth (scenario)",
+  "type": "mc",
+  "stem": "You draw a KDE of exam scores with sns.kdeplot() and get one broad, featureless hump, but a histogram of the same data clearly shows two groups of students. Which change is most likely to reveal the two groups in the KDE?",
+  "code": null,
+  "options": [
+   "Raise bw_adjust above 1 to smooth the curve further",
+   "Add fill=True to shade the area under the curve",
+   "Lower the smoothing bandwidth, e.g. set bw_adjust below 1",
+   "Add clip= to truncate the two tails of the curve"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "A single featureless hump is the sign of too much smoothing: the kernels are so wide that the two groups blend together. Reducing the bandwidth (bw_adjust below 1, or a smaller bw_method) lets the two peaks appear. fill and clip change how the curve is shaded or truncated, not how much it is smoothed.",
+  "source": "Lecture 13 slides p.8; Lecture 13 notebook, section 'Smoothing Bandwidth'"
+ },
+ {
+  "lecture": "L13",
+  "topic": "Histograms and the number of bins",
+  "type": "ms",
+  "stem": "The Lecture 13 notebook draws the same price histogram with the default bins, with 6 bins and with 250 bins. Which statements match what the notebook says about histograms? Select all that apply.",
+  "code": "sns.histplot(x='price', data=df)\nsns.histplot(x='price', data=df, bins=6)\nsns.histplot(x='price', data=df, bins=250)",
+  "options": [
+   "A histogram is a simple way to estimate the probability density of a variable.",
+   "The bin width and the number of bins shape our view of the distribution.",
+   "Too few bins give only a coarse view that may miss features.",
+   "The number of bins has no visible effect on the shape of the histogram.",
+   "Too many bins smooth the distribution into a single broad hump."
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "The notebook introduces histograms as a simple density estimate whose appearance depends on the bin width and the number of bins. With 6 bins the view is coarse and can miss features; with 250 bins the shape is lost to the raw data, which makes the plot noisy, not smooth.",
+  "source": "Lecture 13 notebook, section 'Density Estimation'"
+ },
+ {
+  "lecture": "L13",
+  "topic": "stat='density' versus stat='probability'",
+  "type": "mc",
+  "stem": "How do the two histograms produced by these calls differ, according to the Lecture 13 notebook?",
+  "code": "sns.histplot(x='price', data=df, stat='density')\nsns.histplot(x='price', data=df, stat='probability')",
+  "options": [
+   "'density' makes the total bar area equal 1; 'probability' makes the bar heights sum to 1.",
+   "'density' makes the bar heights sum to 1; 'probability' makes the total bar area equal 1.",
+   "'density' shows the raw count per bin; 'probability' shows the cumulative count.",
+   "'density' overlays a KDE curve on the bars; 'probability' removes that curve again."
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "With stat='density' the bars are scaled so that the area of the histogram (its integral) is 1, as for a probability density. With stat='probability' the heights, not the area, add up to 1, which the notebook says often makes sense for a histogram because it has a discrete number of bins. The KDE overlay is controlled by kde=True, not by stat.",
+  "source": "Lecture 13 notebook, section 'Density Estimation'"
+ },
+ {
+  "lecture": "L13",
+  "topic": "Where Seaborn uses KDE",
+  "type": "ms",
+  "stem": "According to the Lecture 13 notebook, which of these Seaborn calls involve a kernel density estimate? Select all that apply.",
+  "code": null,
+  "options": [
+   "sns.histplot(x='price', data=df, kde=True)",
+   "sns.violinplot(x='price', data=df)",
+   "sns.kdeplot(x='price', data=df)",
+   "sns.scatterplot(x='price', y='mileage', data=df)",
+   "sns.histplot(x='price', data=df, bins=250)"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "kdeplot draws the KDE directly, histplot adds one when kde=True, and the notebook points out that violin plots have been using KDE all along for their outline. A plain histogram with more bins and a scatterplot involve no kernel smoothing.",
+  "source": "Lecture 13 notebook, section 'Kernel Density Estimation'"
+ },
+ {
+  "lecture": "L13",
+  "topic": "Adding a KDE to a histogram",
+  "type": "mc",
+  "stem": "You have the call below and want a smoothed density curve drawn over the bars in the same call. Which argument does the Lecture 13 notebook add?",
+  "code": "sns.histplot(x='price', data=df)",
+  "options": [
+   "stat='density'",
+   "kde=True",
+   "fill=True",
+   "bins='kde'"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The notebook says the KDE can be turned on or off inside sns.histplot() with kde=True or kde=False. stat='density' only rescales the bars so that their area is 1, fill= shades a kdeplot, and bins= takes a number of bins, not the name of a curve.",
+  "source": "Lecture 13 notebook, section 'Kernel Density Estimation'"
+ },
+ {
+  "lecture": "L13",
+  "topic": "Seaborn's kernel",
+  "type": "mc",
+  "stem": "Which kernel function does Seaborn use for its KDE, and what computes it under the hood, according to the Lecture 13 notebook?",
+  "code": null,
+  "options": [
+   "A uniform (box) kernel, computed with numpy.histogram()",
+   "A Gaussian kernel, computed with scipy.stats.gaussian_kde()",
+   "A triangular kernel, computed with pandas rolling windows",
+   "A Gaussian kernel, computed with scipy.cluster.hierarchy.linkage()"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The notebook states that Seaborn uses a Gaussian kernel function and calculates the KDE with SciPy's scipy.stats.gaussian_kde(). linkage() is the hierarchical clustering function used in Lecture 16, and numpy.histogram() only bins data.",
+  "source": "Lecture 13 notebook, section 'Smoothing Bandwidth'"
+ },
+ {
+  "lecture": "L13",
+  "topic": "bw_method as a number",
+  "type": "mc",
+  "stem": "The Lecture 13 notebook draws the price KDE with these two settings. How does the second curve differ from the first?",
+  "code": "sns.kdeplot(x='price', data=df, bw_method='scott')\nsns.kdeplot(x='price', data=df, bw_method=0.05)",
+  "options": [
+   "It is identical, because bw_method only has an effect on two-dimensional density plots.",
+   "It is much smoother, because a numeric bandwidth always smooths more than Scott's method.",
+   "It is much more jagged, because the small bandwidth lets individual data points show through.",
+   "It is cut off at 5% of the price range, because the number 0.05 sets the clip limits."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "A number passed to bw_method sets the smoothing bandwidth to a specific value instead of using Scott's automatic rule, and 0.05 is a small one. The notebook follows this cell by noting that when the bandwidth is too small the kernels of neighbouring points do not overlap enough and individual data points become visible again.",
+  "source": "Lecture 13 notebook, section 'Smoothing Bandwidth'"
+ },
+ {
+  "lecture": "L13",
+  "topic": "bw_adjust",
+  "type": "mc",
+  "stem": "In this call from the Lecture 13 notebook, bw_method is left at its default (Scott's method). What does bw_adjust=3 do?",
+  "code": "sns.kdeplot(x='price', data=df, bw_adjust=3, fill=True)",
+  "options": [
+   "It draws three density curves, each one smoother than the one before.",
+   "It sets the bandwidth to exactly 3 price units and ignores bw_method.",
+   "It divides the bandwidth chosen by bw_method by 3, so the curve has more detail.",
+   "It multiplies the bandwidth chosen by bw_method by 3, so the curve is smoother."
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "bw_adjust is a multiplicative factor on the bandwidth selected by bw_method and is 1 by default. A factor of 3 widens every kernel and smooths the curve, whereas the notebook's bw_adjust=0.1 example does the opposite. To set a specific bandwidth value you pass a number to bw_method.",
+  "source": "Lecture 13 notebook, section 'Smoothing Bandwidth'"
+ },
+ {
+  "lecture": "L13",
+  "topic": "bw_method versus bw_adjust",
+  "type": "ms",
+  "stem": "Which statements about the bandwidth arguments used in the Lecture 13 notebook are correct? Select all that apply.",
+  "code": "sns.kdeplot(x='price', data=df, bw_method='scott')\nsns.kdeplot(x='price', data=df, bw_method=0.05)\nsns.kdeplot(x='price', data=df, bw_adjust=0.1, fill=True)\nsns.violinplot(x='price', data=df, bw_adjust=0.5)\nsns.violinplot(x='price', data=df, bw_method=1)",
+  "options": [
+   "bw_adjust is a multiplicative factor on the bandwidth and is 1 by default.",
+   "bw_adjust only has an effect when bw_method is given as a number.",
+   "bw_method can also be a number that sets a specific bandwidth value.",
+   "sns.violinplot() accepts neither argument, since its bandwidth is fixed.",
+   "bw_method selects the automatic rule and uses Scott's method by default."
+  ],
+  "answer": [
+   0,
+   2,
+   4
+  ],
+  "explanation": "bw_method chooses how the bandwidth is determined: Scott's method by default, or a number for a specific value. bw_adjust then scales whatever bw_method produced and defaults to 1. The notebook also passes both arguments to sns.violinplot(), as in the last two lines of the snippet.",
+  "source": "Lecture 13 notebook, section 'Smoothing Bandwidth'"
+ },
+ {
+  "lecture": "L13",
+  "topic": "Bandwidth in violin plots",
+  "type": "mc",
+  "stem": "What changes between the first violin plot and the second?",
+  "code": "sns.violinplot(x='price', data=df)\nsns.violinplot(x='price', data=df, bw_adjust=0.5)",
+  "options": [
+   "The outline is a KDE with half the bandwidth, so it shows more bumps and detail.",
+   "The violin is drawn at half its width, with the same outline shape.",
+   "The violin covers only the lower half of the price data.",
+   "The outline is a KDE with double the bandwidth, so it looks smoother."
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "A violin's outline is a kernel density estimate, and the notebook notes that its bandwidth can be set with bw_method= and bw_adjust= just as in kdeplot. bw_adjust=0.5 multiplies the default bandwidth by 0.5, so the outline is less smoothed and shows more detail. It does not resize the violin or drop any data.",
+  "source": "Lecture 13 notebook, section 'Smoothing Bandwidth'"
+ },
+ {
+  "lecture": "L13",
+  "topic": "clip=",
+  "type": "mc",
+  "stem": "In the Lecture 13 notebook, why is clip=(0, 80000) added to this KDE of used-car prices?",
+  "code": "sns.kdeplot(x='price', data=df, bw_method=0.5, clip=(0, 80000))",
+  "options": [
+   "clip removes the cars priced above 80000 from df before the estimate is computed.",
+   "The large bandwidth spreads density to negative prices, so the curve is truncated to this range.",
+   "clip caps the smoothing bandwidth so that it cannot exceed 80000 price units.",
+   "Without clip, Seaborn would draw a histogram behind the curve as well as the KDE."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "With a large bandwidth every kernel is wide, so the estimate gives non-zero density to prices below zero, which makes no sense here. clip= truncates the KDE to the range given by the tuple. It does not filter the data or change the bandwidth.",
+  "source": "Lecture 13 notebook, section 'Smoothing Bandwidth'"
+ },
+ {
+  "lecture": "L13",
+  "topic": "cut= and clip=",
+  "type": "ms",
+  "stem": "Which statements about truncating a KDE drawn with sns.kdeplot() match the Lecture 13 notebook? Select all that apply.",
+  "code": "sns.kdeplot(x='price', data=df, bw_method=0.5, clip=(0, 80000))",
+  "options": [
+   "clip= deletes the rows of the DataFrame that fall outside the given range.",
+   "cut= truncates the curve automatically, based on its value and the bandwidth.",
+   "levels= truncates the curve wherever the density falls below a set level.",
+   "clip= truncates the curve to a specific range given as a tuple of values."
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "The notebook lists two truncation arguments: cut=, which works from its value together with the smoothing bandwidth, and clip=, which takes an explicit (low, high) tuple such as (0, 80000). levels= sets the number of contours in a 2D KDE, and neither argument removes rows from the DataFrame.",
+  "source": "Lecture 13 notebook, section 'Smoothing Bandwidth'"
+ },
+ {
+  "lecture": "L13",
+  "topic": "Two-dimensional KDE",
+  "type": "mc",
+  "stem": "What does this call draw?",
+  "code": "sns.kdeplot(x='price', y='mileage', data=df)",
+  "options": [
+   "A contour plot of the two-dimensional density of price and mileage",
+   "A scatterplot of mileage against price with a fitted regression line",
+   "A heat map of the average mileage of the cars in each price bin",
+   "Two overlaid one-dimensional density curves, one for price and one for mileage"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Giving kdeplot both x= and y= produces a two-dimensional kernel density estimate, drawn as density contours over the price and mileage plane. The notebook uses it right after the scatterplot of the same two variables. No regression line or binning into a heat map is involved.",
+  "source": "Lecture 13 notebook, section 'Two-dimensional KDE'"
+ },
+ {
+  "lecture": "L13",
+  "topic": "Arguments of a 2D KDE",
+  "type": "ms",
+  "stem": "Which statements about the arguments in this two-dimensional KDE call are correct, according to the Lecture 13 notebook? Select all that apply.",
+  "code": "sns.kdeplot(x='price', y='mileage', data=df, fill=True, levels=6, hue='transmission')",
+  "options": [
+   "fill=True shades the different levels of the plot.",
+   "fill=True replaces the contours with a scatter of the raw points.",
+   "levels=6 specifies the number of contours to plot.",
+   "hue='transmission' colours the density by transmission category.",
+   "levels=6 multiplies the smoothing bandwidth by 6."
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "In the notebook, fill= shades the levels of the contour plot, levels= sets how many contours are drawn, and hue= colours the data by a categorical column, here manual versus automatic transmission. The bandwidth is controlled by bw_method and bw_adjust, not by levels.",
+  "source": "Lecture 13 notebook, section 'Two-dimensional KDE'"
+ },
+ {
+  "lecture": "L13",
+  "topic": "Reading the 2D KDE of price and mileage",
+  "type": "ms",
+  "stem": "The Lecture 13 notebook runs the three calls below on the filtered Toyota data. Which findings does the notebook report? Select all that apply.",
+  "code": "sns.scatterplot(x='price', y='mileage', data=df)\nsns.kdeplot(x='price', y='mileage', data=df)\nsns.kdeplot(x='price', y='mileage', data=df, hue='transmission')",
+  "options": [
+   "Both peaks lie at the same price, but at different mileages.",
+   "Both peaks lie at about the same mileage, but at different prices.",
+   "The contour plot shows two density peaks.",
+   "The two peaks were already obvious in the scatterplot.",
+   "With hue, one peak is driven mainly by manual cars and the other by automatic cars."
+  ],
+  "answer": [
+   1,
+   2,
+   4
+  ],
+  "explanation": "The notebook reads two peaks off the contours, both near 10,000 miles but near prices of about 10,000 and 22,000, and says these features were not obvious from the scatterplot. Colouring by transmission then shows that one region is driven mainly by manual cars and the other by automatic cars.",
+  "source": "Lecture 13 notebook, section 'Two-dimensional KDE'"
+ },
+ {
+  "lecture": "L13",
+  "topic": "Spot the error",
+  "type": "mc",
+  "stem": "Assume df is the used-cars DataFrame from Lecture 13. One line in this cell raises an error. Which one, and why?",
+  "code": "df = df[(df.brand == 'Toyota') & (df.transmission.isin(['Manual', 'Automatic']))]\nsns.scatterplot(x='price', y='mileage', data=df)\nsns.kdeplot(x='price', y='mileage', data=df, hue=transmission)\nsns.kdeplot(x='price', data=df, bw_adjust=3, fill=True)",
+  "options": [
+   "Line 1: two conditions cannot be combined with & inside df[...].",
+   "Line 2: scatterplot cannot take both x= and y= as column names.",
+   "Line 3: hue=transmission is an undefined Python name; it must be the string 'transmission'.",
+   "Line 4: bw_adjust and fill cannot be used in the same kdeplot call."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Seaborn takes column names as strings, so hue must be 'transmission' in quotes; the bare word transmission is a Python variable that does not exist and raises a NameError. The other three lines are taken from the notebook and run as written.",
+  "source": "Lecture 13 notebook, sections 'Load Data' and 'Two-dimensional KDE'"
+ },
+ {
+  "lecture": "L13",
+  "topic": "Filtering the data",
+  "type": "mc",
+  "stem": "The Lecture 13 notebook restricts the used-cars data to Toyota cars whose transmission is Manual or Automatic. Which line does this correctly?",
+  "code": null,
+  "options": [
+   "df = df[df.brand == 'Toyota' and df.transmission in ['Manual', 'Automatic']]",
+   "df = df[(df.brand == 'Toyota') | (df.transmission.isin(['Manual', 'Automatic']))]",
+   "df = df[(df.brand == 'Toyota') & (df.transmission == ['Manual', 'Automatic'])]",
+   "df = df[(df.brand == 'Toyota') & (df.transmission.isin(['Manual', 'Automatic']))]"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The notebook combines two boolean Series with &, each in parentheses, and uses .isin() to test membership in a list. Python's 'and' and 'in' do not work element by element on a Series, | would also keep non-Toyota cars with those transmissions, and == against a two-item list is not a membership test.",
+  "source": "Lecture 13 notebook, section 'Load Data'"
+ },
+ {
+  "lecture": "L13",
+  "topic": "Inspecting a column",
+  "type": "mc",
+  "stem": "Early in the Lecture 13 notebook this line is run on the used-cars data. What does it return?",
+  "code": "df.transmission.unique()",
+  "options": [
+   "The number of rows for each transmission type",
+   "The rows of df that have a transmission value no other row has",
+   "The distinct values that appear in the transmission column",
+   "True if every row has a different transmission value"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": ".unique() returns the distinct values found in a column, which the notebook uses to see which transmission types exist before keeping only 'Manual' and 'Automatic'. Counts per value would come from value_counts(), and unique() neither filters rows nor returns a single True or False.",
+  "source": "Lecture 13 notebook, section 'Load Data'"
+ },
+ {
+  "lecture": "L13",
+  "topic": "Contour lines",
+  "type": "ms",
+  "stem": "Lecture 13 introduces contour plots with a topographic map and a function f(x, y) that has two peaks. Which statements about contour plots are correct? Select all that apply.",
+  "code": null,
+  "options": [
+   "Contour lines for different values cross one another at each peak.",
+   "A surface with two peaks shows up as two sets of closed curves, one around each peak.",
+   "Every contour line encloses the same number of data points.",
+   "Each contour line joins the points where the function has one constant value, such as f(x, y) = 0.1.",
+   "On a topographic map, closely spaced contour lines mark steep ground such as hills."
+  ],
+  "answer": [
+   1,
+   3,
+   4
+  ],
+  "explanation": "A contour line joins the points at which the function has one constant value; the slide annotates one curve with f(x, y) = 0.1. On the topographic map the lines crowd together where the ground rises quickly, and the two-peaked surface appears as two nests of closed curves. Lines for different values cannot cross, since a point has only one value.",
+  "source": "Lecture 13 slides p.9-10"
+ },
+ {
+  "lecture": "L13",
+  "topic": "Gradient descent on a contour plot",
+  "type": "mc",
+  "stem": "A Lecture 13 figure shows filled contours of a function whose value falls from about 80 at the lower-left corner to below 0 inside an oval on the right. An orange zig-zag line starts on an outer contour at the lower left and ends inside the innermost oval. What does the orange line show?",
+  "code": null,
+  "options": [
+   "The decision boundary between two clusters of data points",
+   "The single contour on which the function equals its mean value",
+   "The KDE of a sample as its bandwidth is gradually increased",
+   "The steps of gradient descent from initialization to the minimum"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The slide is titled 'gradient descent' and labels the start of the orange path 'initialization' and its end 'minima'. Each segment is one step that moves towards lower contour values, zig-zagging across the valley until it reaches the lowest region. The contours themselves show the value of the function.",
+  "source": "Lecture 13 slides p.11"
+ },
+ {
+  "lecture": "L13",
+  "topic": "Multivariate Gaussian",
+  "type": "mc",
+  "stem": "Lecture 13 ends with the multivariate Gaussian N(x; μ, Σ). For the two-dimensional surface drawn with μ = [0.5, 0.5] and Σ = [[0.2, 0], [0, 0.2]], which statement is correct?",
+  "code": null,
+  "options": [
+   "μ is the covariance matrix and Σ is the mean vector; the peak is at (0.2, 0.2).",
+   "μ is the mean vector and Σ is the covariance matrix; the peak is at (0.5, 0.5).",
+   "μ is the mean vector and Σ is the bandwidth vector; the peak is at (0, 0).",
+   "μ is the kernel centre and Σ is the sample size; the surface has two peaks."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "In N(x; μ, Σ), μ is the vector of means and Σ is the covariance matrix. The bell-shaped surface on the slide peaks at the mean, (0.5, 0.5), and the diagonal Σ with equal entries of 0.2 gives the same spread in both directions with no covariance between x1 and x2.",
+  "source": "Lecture 13 slides p.12"
+ },
+ {
+  "lecture": "L13",
+  "topic": "A badly chosen bandwidth",
+  "type": "ms",
+  "stem": "According to the Lecture 13 notebook, what can go wrong when the smoothing bandwidth of a KDE is badly chosen? Select all that apply.",
+  "code": null,
+  "options": [
+   "Too large: impossible values, such as negative prices, can get non-zero density.",
+   "Too large: the shape of the distribution is lost as all the points are blended together.",
+   "Too large: extra peaks appear that are not present in the data.",
+   "Too small: the curve no longer integrates to 1, so it stops being a density.",
+   "Too small: individual data points become visible again, since neighbouring kernels barely overlap."
+  ],
+  "answer": [
+   0,
+   1,
+   4
+  ],
+  "explanation": "The notebook says that with too small a bandwidth the kernel of one data point does not overlap enough with its neighbours, so individual points show through, and with too large a bandwidth the shape is lost because everything is blended. Its large-bandwidth example gives non-zero probability to negative prices. Oversmoothing removes peaks; it does not create them.",
+  "source": "Lecture 13 notebook, section 'Smoothing Bandwidth'"
+ },
+ {
+  "lecture": "L14",
+  "topic": "What colour does",
+  "type": "ms",
+  "stem": "Lecture 14 opens with three things that colours do in a visualization. Which are they? Select all that apply.",
+  "code": null,
+  "options": [
+   "Imply significance",
+   "Guarantee the chart suits colour-blind readers",
+   "Provide meaning to your data",
+   "Help organize your display",
+   "Replace the need for axis labels"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "The introduction slide draws three arrows from 'colours': they help organize your display (for example separating clusters), provide meaning to your data (treatment versus control) and imply significance (strong positive or negative cells). Colour does not replace labels, and accessibility has to be designed for separately.",
+  "source": "Lecture 14 slides p.2"
+ },
+ {
+  "lecture": "L14",
+  "topic": "Types of colour model",
+  "type": "mc",
+  "stem": "Lecture 14 names three main types of colour models. Which list matches the lecture?",
+  "code": null,
+  "options": [
+   "Additive, subtractive and intuitive (perceptual)",
+   "Primary, secondary and tertiary",
+   "Sequential, diverging and qualitative",
+   "Nominal, ordinal and quantitative"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The lecture groups colour models as additive (RGB), subtractive (CMY/CMYK) and intuitive or perceptual (such as HSL). Sequential, diverging and qualitative are types of colour scheme for data, and nominal, ordinal and quantitative are types of data.",
+  "source": "Lecture 14 slides p.3"
+ },
+ {
+  "lecture": "L14",
+  "topic": "Additive mixing",
+  "type": "ms",
+  "stem": "In the additive (RGB) model, which mixtures of light at full intensity are correct, according to Lecture 14? Select all that apply.",
+  "code": null,
+  "options": [
+   "Red + green = yellow",
+   "Red + green = cyan",
+   "Green + blue = cyan",
+   "Red + blue = magenta",
+   "Red + green + blue = black"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "On the additive slide, red and green give yellow, green and blue give cyan, and red and blue give magenta. Adding all three primaries gives white, not black; black is the absence of colour.",
+  "source": "Lecture 14 slides p.4"
+ },
+ {
+  "lecture": "L14",
+  "topic": "Additive (RGB) model",
+  "type": "ms",
+  "stem": "Which statements about the additive (RGB) colour model are correct, according to Lecture 14? Select all that apply.",
+  "code": null,
+  "options": [
+   "The absence of colour, written (0, 0, 0), is black.",
+   "Mixing all three primary colours at full intensity produces white.",
+   "Each colour is described by a hue angle and a lightness percentage.",
+   "It is the model used on digital displays such as monitors and phones.",
+   "It is the model used by printers that lay dots of ink on paper."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "In the additive model every colour is a combination of R, G and B values: (0, 0, 0) is black, (255, 255, 255) is white, and the lecture shows it as the model of digital displays. Printing with ink uses the subtractive CMYK model, and hue angles with lightness percentages belong to HSL.",
+  "source": "Lecture 14 slides p.4-5"
+ },
+ {
+  "lecture": "L14",
+  "topic": "Reading a hex colour",
+  "type": "mc",
+  "stem": "A colour is written in hex as #880088. Using the #RRGGBB convention from Lecture 14, what are its decimal R, G and B values?",
+  "code": null,
+  "options": [
+   "(88, 0, 88)",
+   "(128, 0, 128)",
+   "(136, 0, 136)",
+   "(0, 136, 0)"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Each pair of hex digits is one channel, and 88 in hex is 8 × 16 + 8 = 136, so the colour is (136, 0, 136), the purple on the slide. (88, 0, 88) reads the hex digits as if they were decimal, (128, 0, 128) would be #800080, and (0, 136, 0) puts the value in the green channel.",
+  "source": "Lecture 14 slides p.5"
+ },
+ {
+  "lecture": "L14",
+  "topic": "Hex channels",
+  "type": "ms",
+  "stem": "Which statements about hex colour codes of the form #RRGGBB are correct, according to Lecture 14? Select all that apply.",
+  "code": null,
+  "options": [
+   "Each channel can take 256 values, from 00 to FF.",
+   "#FFFF00 is pure blue.",
+   "FF is 15 × 16 + 15 = 255 in decimal.",
+   "Each channel is written with two hex digits.",
+   "The hex digit A stands for the decimal value 11."
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "A hex code has one pair of hex digits per channel, each running from 00 (0) to FF (15 × 16 + 15 = 255), which is 256 values. The hex digits A to F stand for 10 to 15, so A is 10. #FFFF00 has red and green at full strength and no blue, which is yellow.",
+  "source": "Lecture 14 slides p.5"
+ },
+ {
+  "lecture": "L14",
+  "topic": "Hex colours in code",
+  "type": "mc",
+  "stem": "Using the #RRGGBB convention from Lecture 14, what colour is the line drawn by this call?",
+  "code": "plt.plot(x, y, color='#00FF00')",
+  "options": [
+   "Pure red",
+   "Pure green",
+   "Yellow",
+   "Pure blue"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The code reads as R = 00, G = FF, B = 00, so only the green channel is on, at its maximum of 255. Pure red would be '#FF0000', pure blue '#0000FF', and yellow is red plus green, '#FFFF00'.",
+  "source": "Lecture 14 slides p.5"
+ },
+ {
+  "lecture": "L14",
+  "topic": "Subtractive mixing",
+  "type": "ms",
+  "stem": "In the subtractive model each ink absorbs part of the light: cyan absorbs red, magenta absorbs green and yellow absorbs blue. Which ink mixtures are correct, according to Lecture 14? Select all that apply.",
+  "code": null,
+  "options": [
+   "Cyan + magenta = blue",
+   "Magenta + yellow = red",
+   "Magenta + yellow = blue",
+   "Cyan + magenta = green",
+   "Cyan + yellow = green"
+  ],
+  "answer": [
+   0,
+   1,
+   4
+  ],
+  "explanation": "A mixture shows the light that neither ink absorbs. Cyan and yellow absorb red and blue, leaving green; magenta and yellow absorb green and blue, leaving red; cyan and magenta absorb red and green, leaving blue.",
+  "source": "Lecture 14 slides p.6"
+ },
+ {
+  "lecture": "L14",
+  "topic": "Subtractive (CMYK) model",
+  "type": "ms",
+  "stem": "Which statements about the subtractive (CMYK) colour model are correct, according to Lecture 14? Select all that apply.",
+  "code": null,
+  "options": [
+   "Magenta ink absorbs blue light.",
+   "Mixing all the inks produces white, just as with light.",
+   "With no ink, you see the white of the paper.",
+   "It is the model used for printing with ink.",
+   "K (black) is added for deeper blacks and detail.",
+   "Cyan, magenta and yellow together absorb red, green and blue, giving black."
+  ],
+  "answer": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "explanation": "The lecture presents CMYK as the printing model: no ink leaves white, and adding inks removes more light until C + M + Y gives black, with a separate K ink added for deeper blacks and detail. Magenta absorbs green; it is yellow that absorbs blue.",
+  "source": "Lecture 14 slides p.6"
+ },
+ {
+  "lecture": "L14",
+  "topic": "HSL: saturation",
+  "type": "mc",
+  "stem": "In the HSL model, a colour has hue 240° (blue), lightness 50% and saturation 0%. What does it look like, according to Lecture 14?",
+  "code": null,
+  "options": [
+   "Black",
+   "A pure, vivid blue",
+   "White",
+   "A mid grey with no colour"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Saturation is the 'colourfulness' of the hue, and at 0% there is no colour left, so the swatch is grey whatever the hue; the slide shows this for H = 240° with S = 0%. Pure blue needs S = 100%, while white and black come from lightness at 100% and 0%.",
+  "source": "Lecture 14 slides p.7"
+ },
+ {
+  "lecture": "L14",
+  "topic": "HSL components",
+  "type": "ms",
+  "stem": "Which statements about the HSL model match Lecture 14? Select all that apply.",
+  "code": null,
+  "options": [
+   "Hue is the 'colour' itself, given as an angle from 0° to 360°.",
+   "Lightness runs from 0% (black) through 50% (mid tone) to 100% (white).",
+   "Saturation at 100% always gives white, whatever the hue.",
+   "Lightness is measured as an angle around the colour wheel.",
+   "A hue of 240° is blue, and hues of 0° and 360° are both red.",
+   "Saturation is the 'colourfulness' of the hue, from 0% (no colour) to 100% (pure colour)."
+  ],
+  "answer": [
+   0,
+   1,
+   4,
+   5
+  ],
+  "explanation": "In HSL, hue is the angle around the wheel (0° red, 60° yellow, 120° green, 180° cyan, 240° blue, 300° magenta, back to red at 360°), saturation is how colourful the hue is, and lightness goes from black to white. White comes from lightness at 100%, not from saturation, and only hue is an angle.",
+  "source": "Lecture 14 slides p.7"
+ },
+ {
+  "lecture": "L14",
+  "topic": "Perceptual models",
+  "type": "ms",
+  "stem": "Lecture 14 groups several colour models as intuitive or perceptual. Which of these belong to that group? Select all that apply.",
+  "code": null,
+  "options": [
+   "HCL (hue, chroma, luminance)",
+   "CMYK (cyan, magenta, yellow, black)",
+   "HSL (hue, saturation, lightness)",
+   "RGB (red, green, blue)",
+   "HSV (hue, saturation, value)"
+  ],
+  "answer": [
+   0,
+   2,
+   4
+  ],
+  "explanation": "The lecture shows HSL and then 'other perceptual models': HSV, HSB (brightness) and HCL (chroma and luminance), all built around a hue angle plus two further dimensions. RGB is the additive model and CMYK is the subtractive model.",
+  "source": "Lecture 14 slides p.3, p.7-8"
+ },
+ {
+  "lecture": "L14",
+  "topic": "Colour for quantitative data",
+  "type": "mc",
+  "stem": "According to Lecture 14, what is typically the approach for differentiating the values of a quantitative scale with colour?",
+  "code": null,
+  "options": [
+   "Varying the lightness of a single hue",
+   "Varying the hue across the full rainbow",
+   "Varying the texture while keeping one colour",
+   "Assigning a distinct hue to every value"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The lecture says that varying the lightness of a single hue is typically the approach for a quantitative scale, so that a reader can tell whether one colour stands for a larger or smaller value than another. Using hue for magnitude is the 'rainbow' mistake the lecture warns about, and distinct hues are for categories.",
+  "source": "Lecture 14 slides p.9"
+ },
+ {
+  "lecture": "L14",
+  "topic": "Discrete colour classes",
+  "type": "mc",
+  "stem": "Why are the colours of a quantitative scale often divided into discrete classes or intervals, according to Lecture 14?",
+  "code": null,
+  "options": [
+   "To maximize the efficiency of judging absolute values",
+   "To reduce the number of colours a printer needs",
+   "To turn the quantitative variable into a nominal one",
+   "To make the chart readable for colour-blind viewers"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The lecture states that to maximize the efficiency of judging absolute values, the colours are often divided into discrete classes or intervals, for example 0-20, 20-40 and so on. A reader can match a cell to one of a few legend steps more easily than to a point on a continuous ramp. The variable stays quantitative.",
+  "source": "Lecture 14 slides p.9-10"
+ },
+ {
+  "lecture": "L14",
+  "topic": "Choosing a diverging scale (scenario)",
+  "type": "mc",
+  "stem": "You are mapping each region's temperature as its difference from the 30-year average, so values lie both above and below a meaningful midpoint. Which colour scale does Lecture 14 recommend for this?",
+  "code": null,
+  "options": [
+   "A qualitative palette: 10 to 12 distinct hues for the regions",
+   "A converging scale: a single hue running from light to dark",
+   "A rainbow scale: each value is given a hue of its own",
+   "A diverging scale: two hues that get darker away from the average"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "A diverging scale varies the lightness of two hues to show values changing in two directions on either side of a specific value, which is often zero but can be an average or another meaningful value. A single-hue converging scale would hide which side of the average a region is on.",
+  "source": "Lecture 14 slides p.11"
+ },
+ {
+  "lecture": "L14",
+  "topic": "Diverging scales",
+  "type": "ms",
+  "stem": "Which statements about diverging colour scales are correct, according to Lecture 14? Select all that apply.",
+  "code": null,
+  "options": [
+   "The central value is often zero, but can be an average or another meaningful value.",
+   "The two sides must always have the same number of classes.",
+   "They can be continuous or divided into discrete classes.",
+   "They are intended for nominal categories that have no order.",
+   "The lightness of two hues is varied on either side of some specific value."
+  ],
+  "answer": [
+   0,
+   2,
+   4
+  ],
+  "explanation": "The lecture describes diverging scales as two hues whose lightness varies on either side of a specific value, often positive and negative around zero but possibly centred on an average. It shows both a continuous and a discrete version, and a non-symmetric example with one class on one side and six on the other.",
+  "source": "Lecture 14 slides p.11-13"
+ },
+ {
+  "lecture": "L14",
+  "topic": "Non-symmetric diverging scale (figure)",
+  "type": "mc",
+  "stem": "A world map of recorded disease cases uses light blue for 'None' and six progressively darker reds for 1-49 up to 6,000 or more cases. How does Lecture 14 label this colour scheme?",
+  "code": null,
+  "options": [
+   "A rainbow colour scale",
+   "A qualitative palette",
+   "A non-symmetric diverging scale",
+   "A single-hue converging scale"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The lecture marks the split between 'None' and the red classes and labels the legend a non-symmetric diverging scale: two hues diverge from a meaningful point (no cases), but one side has a single class and the other has six. It is not single-hue, since blue and red are both used.",
+  "source": "Lecture 14 slides p.13"
+ },
+ {
+  "lecture": "L14",
+  "topic": "The midpoint of a diverging scale (figure)",
+  "type": "mc",
+  "stem": "A map of Berlin colours each neighbourhood orange where new residents are the majority and blue where native Berliners are the majority. In both cases a darker colour means a higher proportion, from 50% up to 100%. What is the 'zero point' from which the two hues diverge?",
+  "code": null,
+  "options": [
+   "0% new residents in the neighbourhood",
+   "The 50% split between the two groups",
+   "100% native Berliners in the neighbourhood",
+   "The city-wide share of new residents, 53%"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Both legends start pale at 50% and darken towards 100%, so the palest colours of the two hues meet where the groups are evenly split. The lecture circles that pale end of both ramps as the 'zero point' the two hues diverge from. A midpoint does not have to be the number zero.",
+  "source": "Lecture 14 slides p.12"
+ },
+ {
+  "lecture": "L14",
+  "topic": "Outliers and the colour scale (figure)",
+  "type": "mc",
+  "stem": "A heat map has values between 42 and 83, except for one cell with the value 99. The colour scale runs from the observed minimum to the observed maximum, and almost every cell now looks equally pale. What problem does Lecture 14 identify here?",
+  "code": null,
+  "options": [
+   "The scale uses unequal value intervals.",
+   "A diverging scale was used without a midpoint.",
+   "Hue was used to represent quantitative data.",
+   "An outlier may stretch the colour scale beyond meaning."
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "When the range of the colour scale is taken from the observed data, a single extreme value pulls the top of the scale up (to 99 here), so the other cells are squeezed into the pale end and their differences disappear. The lecture's note reads that an outlier may stretch the colour scale beyond meaning.",
+  "source": "Lecture 14 slides p.14"
+ },
+ {
+  "lecture": "L14",
+  "topic": "Range of the colour scale (figure)",
+  "type": "mc",
+  "stem": "The scores in a heat map range from 42 to 83, but the colour bar is set to run from 0 to 100. Compared with a colour bar that runs from 42 to 83, what is the visible effect shown in Lecture 14?",
+  "code": null,
+  "options": [
+   "The cells span the whole scale, so the differences between them are exaggerated.",
+   "The cells switch from one hue to two hues on either side of the value 50.",
+   "The cells use only a narrow part of the scale, so they look much more alike.",
+   "The cells are unchanged, since the colour bar limits do not affect the cells."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The lecture contrasts using the observed data to determine the range of the colour scale (42 to 83, strong contrast) with setting it to the full range of the observable data (0 to 100). In the second version the data occupy only part of the ramp, so every cell is a similar light blue.",
+  "source": "Lecture 14 slides p.14"
+ },
+ {
+  "lecture": "L14",
+  "topic": "Rainbow colour scales",
+  "type": "ms",
+  "stem": "What does Lecture 14 say about using hue (a 'rainbow' scale) to represent quantitative data? Select all that apply.",
+  "code": null,
+  "options": [
+   "It is the preferred choice, since more hues let readers judge values more precisely.",
+   "It can cause misinterpretation or difficulty interpreting meaning.",
+   "The data may be faithfully represented, but the visuals are misleading, which is poor design.",
+   "It is inherently wrong, because a rainbow scale always misstates the data values.",
+   "It is a common mistake.",
+   "Colour associations such as red = hot and blue = cold may attach meaning where none is present."
+  ],
+  "answer": [
+   1,
+   2,
+   4,
+   5
+  ],
+  "explanation": "The lecture calls it a common mistake that can cause misinterpretation. It adds that it is not inherently wrong, because the data may be faithfully represented, but misleading visuals are poor design, and that assumed colour associations can attach meaning where none is present. Its advice is to avoid a rainbow colour scale.",
+  "source": "Lecture 14 slides p.15"
+ },
+ {
+  "lecture": "L14",
+  "topic": "Picking a colour map in code",
+  "type": "mc",
+  "stem": "df_hm holds average prices, which are all positive and have no meaningful midpoint. From the colour map groups shown in Lecture 14, which value for cmap is a perceptually uniform sequential colour map suited to this data?",
+  "code": "sns.heatmap(data=df_hm, cmap=...)",
+  "options": [
+   "cmap='jet'",
+   "cmap='viridis'",
+   "cmap='hsv'",
+   "cmap='tab10'"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "viridis is one of the perceptually uniform sequential colour maps the lecture shows from the Matplotlib documentation (viridis, plasma, inferno, magma, cividis). jet and hsv are rainbow-style maps that encode magnitude with hue, which the lecture says to avoid, and tab10 is a qualitative set of distinct hues for categories.",
+  "source": "Lecture 14 slides p.15, p.26"
+ },
+ {
+  "lecture": "L14",
+  "topic": "Hot and cold hues (figure)",
+  "type": "mc",
+  "stem": "A temperature map has a legend that runs from purple and magenta at 14°C, through blues, greens, yellows and pinks, to reds and browns at 48°C. What specific problem does Lecture 14 point out with this legend?",
+  "code": null,
+  "options": [
+   "The cold hues (magenta, purple) can be confused with hot hues.",
+   "The scale has too few classes to show any detail.",
+   "The scale is diverging but has no labelled midpoint.",
+   "The legend varies lightness when it should vary hue."
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The lecture circles the 'hot hues' at the top of the legend and the 'cold hues' at the bottom and notes that the cold hues can be confused as hot hues: magenta and purple look close to the pinks and reds used for high temperatures. This is a consequence of using many hues for a quantitative variable.",
+  "source": "Lecture 14 slides p.16"
+ },
+ {
+  "lecture": "L14",
+  "topic": "Hue boundaries (figure)",
+  "type": "mc",
+  "stem": "Two versions of a county map show the same classed quantitative variable. One gives each class a different hue (pinks, purples, blues, greens, yellows, oranges, browns); the other uses shades of grey. In the multi-hue version a sharp green-to-yellow boundary runs down the middle of the country. What is Lecture 14's point?",
+  "code": null,
+  "options": [
+   "The hue boundary can be confused for a strong gradient, so the grey version is the better one.",
+   "Both versions are equally good, since they use the same class intervals.",
+   "The grey version hides the data, so the multi-hue version is the better one.",
+   "The multi-hue version is the better one, since it suits colour-blind readers."
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The green and yellow classes are neighbours (0.7-0.79 and 0.8-0.89), so the data change only slightly across that line, but the jump in hue makes it look like a strong gradient. The lecture marks the multi-hue map as wrong and the grey map as right for this reason.",
+  "source": "Lecture 14 slides p.17"
+ },
+ {
+  "lecture": "L14",
+  "topic": "Colour for categorical data",
+  "type": "ms",
+  "stem": "Which statements about colouring categorical (nominal) data match Lecture 14? Select all that apply.",
+  "code": null,
+  "options": [
+   "Variation in hue is typically the approach for distinguishing categories.",
+   "A converging scale of one hue is the usual choice for nominal categories.",
+   "Texture or patterns can be added as an additional visual aid.",
+   "A diverging scale should be used whenever there are over five categories.",
+   "Lightness should be avoided, because the categories become hard to distinguish."
+  ],
+  "answer": [
+   0,
+   2,
+   4
+  ],
+  "explanation": "The lecture says variation in hue is typically the approach for categories, that lightness should be avoided because it becomes hard to distinguish categories, and that texture or patterns can serve as an additional visual aid. Converging and diverging scales imply an order or a midpoint that nominal categories do not have.",
+  "source": "Lecture 14 slides p.18-19"
+ },
+ {
+  "lecture": "L14",
+  "topic": "How many hues",
+  "type": "mc",
+  "stem": "According to Lecture 14, roughly what is the maximum number of distinct hues to use for categories?",
+  "code": null,
+  "options": [
+   "About 3 to 4",
+   "About 5 to 6",
+   "About 20 to 25",
+   "About 10 to 12"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The lecture puts the maximum number of hues at approximately 10 to 12 and illustrates it with twelve numbered swatches. Beyond that, categories become hard to tell apart and other strategies are needed.",
+  "source": "Lecture 14 slides p.18"
+ },
+ {
+  "lecture": "L14",
+  "topic": "Too many categories (scenario)",
+  "type": "ms",
+  "stem": "A chart has 25 categories, far more than the number of hues people can tell apart. Which remedies does Lecture 14 suggest? Select all that apply.",
+  "code": null,
+  "options": [
+   "Map the categories onto a continuous rainbow scale.",
+   "Revisit the data to see whether you can filter or group differently.",
+   "Use 25 lightness steps of a single hue.",
+   "Add texture or patterns as an additional visual aid.",
+   "Try using interactivity."
+  ],
+  "answer": [
+   1,
+   3,
+   4
+  ],
+  "explanation": "For a high number of categories the lecture suggests interactivity, revisiting the data to filter or group differently, or adding texture and patterns as an extra visual aid. Lightness steps make categories hard to distinguish, and a continuous rainbow gives neighbouring categories nearly identical colours.",
+  "source": "Lecture 14 slides p.18"
+ },
+ {
+  "lecture": "L14",
+  "topic": "Lightness for categories (figure)",
+  "type": "mc",
+  "stem": "A stacked bar chart shows executive pay split into Salary, Bonus, Perks, Stock and Options. In one version the five components are five shades of blue-grey; in another they are five different hues. Which version does Lecture 14 mark as wrong, and why?",
+  "code": null,
+  "options": [
+   "The different-hue version: hue should be kept for quantitative data.",
+   "The different-hue version: five hues are more than the recommended maximum.",
+   "The single-hue version: a converging scale makes categories hard to distinguish.",
+   "The single-hue version: stacked bars always require a diverging scale."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The pay components are nominal categories, so the lecture labels the blue-grey version a 'single hue converging scale' and marks it wrong, and marks 'different hues for different categories' as right. Shades of one hue are hard to match to the legend and suggest an order that is not there. Five hues is well under the 10 to 12 limit.",
+  "source": "Lecture 14 slides p.19"
+ },
+ {
+  "lecture": "L14",
+  "topic": "Ordinal data: Likert scale (scenario)",
+  "type": "mc",
+  "stem": "Survey answers run from Strongly disagree, Disagree, Neutral, Agree to Strongly agree. Which colour choice does Lecture 14 illustrate for this kind of ordinal data?",
+  "code": null,
+  "options": [
+   "Five unrelated hues, one for each answer",
+   "A diverging scale with a pale neutral midpoint",
+   "A rainbow scale running from red to violet",
+   "One colour for all answers, with text labels"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The answers are ordered and have a natural midpoint, Neutral, with disagreement on one side and agreement on the other. The lecture shows exactly this example with a diverging scale: blues for disagree, a pale centre for neutral and reds for agree. Unrelated hues would throw away the order.",
+  "source": "Lecture 14 slides p.20"
+ },
+ {
+  "lecture": "L14",
+  "topic": "Ordinal categorical data",
+  "type": "ms",
+  "stem": "Which statements about colouring ordinal categorical data match Lecture 14? Select all that apply.",
+  "code": null,
+  "options": [
+   "Ordinal data are categorical data that can be ordered, such as Low < Medium < High.",
+   "Lightness must be avoided, exactly as for nominal categories.",
+   "A converging (sequential) or a diverging scale may be used to show the hierarchy.",
+   "Because the data are ordered, colour choice can work much as it does for quantitative data.",
+   "Each level should get an unrelated hue so that no order is implied."
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "The lecture defines ordinal data as categorical data that can be ordered and says that, because of the ordering, colour choice can function much like it does for quantitative data, using a converging (sequential) or diverging scale. The 'avoid lightness' rule is for nominal categories with no order.",
+  "source": "Lecture 14 slides p.20"
+ },
+ {
+  "lecture": "L14",
+  "topic": "Colour for focus",
+  "type": "ms",
+  "stem": "What does Lecture 14 say about using colour to direct attention? Select all that apply.",
+  "code": null,
+  "options": [
+   "Grey should be avoided, because it carries no information.",
+   "Grey can be powerful for de-emphasizing categories.",
+   "Grey is the unsaturated form of a hue.",
+   "Every category should get an equally bold colour so that none is favoured.",
+   "Colour can be used to bring focus to important categories.",
+   "A category in a brighter or bolder shade than the others stands out."
+  ],
+  "answer": [
+   1,
+   2,
+   4,
+   5
+  ],
+  "explanation": "The lecture says colour can bring focus to important categories: one category in a brighter or bolder shade stands out, and grey, the unsaturated form of a hue, is powerful for de-emphasizing the rest. Making everything equally bold removes the contrast that creates focus.",
+  "source": "Lecture 14 slides p.21"
+ },
+ {
+  "lecture": "L14",
+  "topic": "Colour for focus (figure)",
+  "type": "mc",
+  "stem": "A horizontal bar chart of the share of CEOs by first name draws the bars for John, David, Robert, James, Michael and William in light grey, and one bar, 'All women', in dark magenta. What is colour doing in this chart?",
+  "code": null,
+  "options": [
+   "Encoding a quantitative variable with a converging scale",
+   "Showing values above and below an average with two hues",
+   "Distinguishing seven nominal categories by giving each a hue",
+   "Bringing focus to one category while grey de-emphasizes the rest"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Only one bar has a saturated colour, so the eye goes straight to 'All women', while the grey bars recede into context. This is the lecture's use of colour to bring focus to an important category. The bar lengths, not the colours, carry the quantities.",
+  "source": "Lecture 14 slides p.21, p.24"
+ },
+ {
+  "lecture": "L14",
+  "topic": "Colour-blind-friendly design",
+  "type": "ms",
+  "stem": "Which techniques does Lecture 14 show for making colour choices work for colour-blind readers? Select all that apply.",
+  "code": null,
+  "options": [
+   "Use a rainbow scale so that every value has its own hue.",
+   "Use different marker shapes or line styles for each group.",
+   "Use textures or patterns to separate the categories.",
+   "Add symbols, such as a cross and a tick, alongside the colour.",
+   "Increase the saturation of the red and the green.",
+   "Swap problematic red and green hues for alternative hues."
+  ],
+  "answer": [
+   1,
+   2,
+   3,
+   5
+  ],
+  "explanation": "The slide lists alternative hues for green and for red, and then non-colour cues: symbols (a cross for bad, a tick for good), textures, marker shapes and line styles, so that the message does not depend on telling red from green. Making red and green more saturated does not help someone who cannot separate them.",
+  "source": "Lecture 14 slides p.25"
+ },
+ {
+  "lecture": "L14",
+  "topic": "ColorBrewer",
+  "type": "mc",
+  "stem": "The ColorBrewer tool shown in Lecture 14 asks for the 'nature of your data'. Which three options does it offer?",
+  "code": null,
+  "options": [
+   "Additive, subtractive and perceptual",
+   "Nominal, ordinal and interval",
+   "Sequential, diverging and qualitative",
+   "Light, medium and dark"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "ColorBrewer offers sequential, diverging and qualitative schemes, matching the lecture's cases: ordered values (the lecture's 'converging' scales), values on either side of a midpoint, and unordered categories. Additive, subtractive and perceptual are types of colour model, not of colour scheme.",
+  "source": "Lecture 14 slides p.26"
+ },
+ {
+  "lecture": "L14",
+  "topic": "Matplotlib colour maps",
+  "type": "ms",
+  "stem": "Lecture 14 shows Matplotlib's 'perceptually uniform sequential' colormaps. Which of these are in that group? Select all that apply.",
+  "code": null,
+  "options": [
+   "jet",
+   "cividis",
+   "magma",
+   "viridis",
+   "hsv"
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "The group shown on the slide is viridis, plasma, inferno, magma and cividis. jet and hsv are rainbow-style colour maps that run through many hues, the kind of scale the lecture advises against for quantitative data.",
+  "source": "Lecture 14 slides p.26"
+ },
+ {
+  "lecture": "L14",
+  "topic": "Colour scale range in code",
+  "type": "mc",
+  "stem": "scores is a table of values that all lie between 42 and 83. In terms of Lecture 14's discussion of the colour scale range, what is the effect of vmin=0 and vmax=100 here?",
+  "code": "sns.heatmap(data=scores, cmap='Blues', vmin=0, vmax=100)",
+  "options": [
+   "The colour scale is fitted to the observed values, so the contrast between cells is strongest.",
+   "The colour scale covers the full range of observable values, so the cells look more alike.",
+   "The values outside 0 to 100 are removed from scores before the plot is drawn.",
+   "The colour scale becomes diverging, with its midpoint placed at the value 50."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "vmin and vmax fix the ends of the colour scale. Setting them to 0 and 100 is the lecture's 'full range of the observable data' case: the data use only part of the ramp, so differences are washed out compared with a scale that runs from 42 to 83. The single-hue 'Blues' map stays sequential.",
+  "source": "Lecture 14 slides p.14; seaborn heatmap vmin/vmax"
+ },
+ {
+  "lecture": "L14",
+  "topic": "Diverging colour map in code",
+  "type": "mc",
+  "stem": "change holds percentage changes, some negative and some positive, and the reader should see at once which side of zero each cell is on. Which value of cmap gives the kind of scale Lecture 14 recommends for this?",
+  "code": "sns.heatmap(data=change, cmap=..., center=0)",
+  "options": [
+   "cmap='RdBu'",
+   "cmap='viridis'",
+   "cmap='tab10'",
+   "cmap='Blues'"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Values on either side of zero call for a diverging scale: two hues whose lightness varies away from a central value. 'RdBu' runs from red through a pale centre to blue. 'Blues' and 'viridis' are sequential maps for values that only go one way, and 'tab10' is a qualitative set of hues for categories.",
+  "source": "Lecture 14 slides p.11, p.26"
+ },
+ {
+  "lecture": "L14",
+  "topic": "Categorical palette in code",
+  "type": "mc",
+  "stem": "brand has six unordered categories, and some readers are colour-blind. Which palette, from the Seaborn palettes shown in Lecture 14, suits the hue variable best?",
+  "code": "sns.scatterplot(x='price', y='mileage', hue='brand', data=df, palette=...)",
+  "options": [
+   "palette='Blues'",
+   "palette='RdBu'",
+   "palette='viridis'",
+   "palette='colorblind'"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Unordered categories should be distinguished by hue, and 'colorblind' is one of Seaborn's named qualitative palettes shown in the lecture (deep, muted, pastel, bright, dark, colorblind). 'Blues' and 'viridis' vary lightness in an ordered way, which the lecture says to avoid for categories, and 'RdBu' implies two sides of a midpoint.",
+  "source": "Lecture 14 slides p.18, p.25-26"
+ },
+ {
+  "lecture": "L15",
+  "topic": "Common annotation devices",
+  "type": "ms",
+  "stem": "Lecture 15 labels the common annotation devices on an example sales chart. Which of the following are among them? Select all that apply.",
+  "code": null,
+  "options": [
+   "User guide",
+   "Kernel bandwidth",
+   "Dendrogram linkage",
+   "Callouts",
+   "Footnotes",
+   "Guidelines / gridlines"
+  ],
+  "answer": [
+   0,
+   3,
+   4,
+   5
+  ],
+  "explanation": "The annotated example labels the title, axes labels, legend, callouts, guidelines or gridlines, user guide, captions, footnotes and fonts. Kernel bandwidth belongs to KDE and dendrogram linkage to cluster maps; neither is an annotation device.",
+  "source": "Lecture 15 slides p.3"
+ },
+ {
+  "lecture": "L15",
+  "topic": "Title styles",
+  "type": "mc",
+  "stem": "Lecture 15 shows four title styles on the same sales chart. Which style is the title 'Sales Peaked in April, Then Declined'?",
+  "code": null,
+  "options": [
+   "Statement",
+   "Descriptive",
+   "Question",
+   "Artistic"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "A statement title states the finding the reader should take away. The descriptive version on the slide is 'Monthly Sales from January to June', the question version is 'Why Did Sales Drop After April?' and the artistic version is 'The April High'.",
+  "source": "Lecture 15 slides p.4"
+ },
+ {
+  "lecture": "L15",
+  "topic": "Title styles",
+  "type": "ms",
+  "stem": "Which pairings of title and title style match the sales example in Lecture 15? Select all that apply.",
+  "code": null,
+  "options": [
+   "'The April High': statement",
+   "'Monthly Sales from January to June': descriptive",
+   "'The April High': artistic",
+   "'Why Did Sales Drop After April?': question",
+   "'Sales Peaked in April, Then Declined': descriptive"
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "A descriptive title says what the chart shows, a question title poses the question the chart answers, and an artistic title is evocative without being literal. 'Sales Peaked in April, Then Declined' asserts a finding, which makes it a statement title, and 'The April High' asserts nothing specific.",
+  "source": "Lecture 15 slides p.4"
+ },
+ {
+  "lecture": "L15",
+  "topic": "Title styles in published graphics",
+  "type": "ms",
+  "stem": "Lecture 15 classifies the titles of several published graphics. Which pairings match the lecture? Select all that apply.",
+  "code": null,
+  "options": [
+   "'An Interactive Visualization of Every Line in Hamilton': descriptive",
+   "'What's Really Warming the World?': descriptive",
+   "'Alastair Cook towers above all other English test batsmen': statement",
+   "'What's Really Warming the World?': question",
+   "'Migration Waves': statement",
+   "'Migration Waves': artistic"
+  ],
+  "answer": [
+   0,
+   2,
+   3,
+   5
+  ],
+  "explanation": "The lecture labels the Financial Times cricket title as a statement, the Bloomberg climate title as a question, the Hamilton title as descriptive and National Geographic's 'Migration Waves' as artistic. 'Migration Waves' makes no claim, so it is not a statement, and the climate title asks, it does not describe.",
+  "source": "Lecture 15 slides p.5-8"
+ },
+ {
+  "lecture": "L15",
+  "topic": "Choosing a title (scenario)",
+  "type": "mc",
+  "stem": "Your chart is for a slide deck, and you want the title itself to tell the audience the main finding, for example that revenue fell after a price change. Which title style from Lecture 15 fits best?",
+  "code": null,
+  "options": [
+   "A descriptive title that names the variables shown",
+   "A statement title that states the finding directly",
+   "An artistic title that sets a mood for the slide",
+   "A question title that asks what happened to revenue"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "A statement title, such as 'Sales Peaked in April, Then Declined', delivers the conclusion in the title. A descriptive title only says what is plotted, a question title leaves the answer to the reader, and an artistic title may not convey the finding at all.",
+  "source": "Lecture 15 slides p.4-5"
+ },
+ {
+  "lecture": "L15",
+  "topic": "Axis labels (figure)",
+  "type": "mc",
+  "stem": "A line chart titled 'Monthly Sales' has tick labels 0 to 100 on the vertical axis and Jan to Jun on the horizontal axis, but nothing else next to either axis. Lecture 15 marks it as wrong. What is missing?",
+  "code": null,
+  "options": [
+   "A legend, which every chart needs even with one series",
+   "A footnote giving the date the chart was produced",
+   "Axis labels such as 'Sales (in 000s)' and 'Month'",
+   "Gridlines on both axes, which are always required"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The lecture puts question marks beside both unlabelled axes: without axis labels the reader cannot tell what the numbers are or what units they are in. The corrected version adds 'Sales (in 000s)' and 'Month'. A single series needs no legend, and gridlines are optional.",
+  "source": "Lecture 15 slides p.9"
+ },
+ {
+  "lecture": "L15",
+  "topic": "Axis labels and titles in code",
+  "type": "mc",
+  "stem": "Which annotation devices from Lecture 15 do the three ax.set_ lines add to this heat map, and which title style is used?",
+  "code": "ax = sns.heatmap(data=df_hm, cmap='mako')\nax.set_xlabel('Year')\nax.set_ylabel('Brand')\nax.set_title('Used Car Prices Rise With Brand Prestige')",
+  "options": [
+   "Axis labels and a statement title",
+   "A legend and a descriptive title",
+   "Callouts and a question title",
+   "Footnotes and an artistic title"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "set_xlabel and set_ylabel add the axis labels, and set_title adds the title. The title asserts a finding ('prices rise with brand prestige'), which makes it a statement title in the lecture's terms; a descriptive title would only say what is shown, such as 'Used Car Prices'.",
+  "source": "Lecture 15 slides p.3-4, p.9; Lecture 16 notebook, section 'Heat Maps'"
+ },
+ {
+  "lecture": "L15",
+  "topic": "Tick label format (figure)",
+  "type": "mc",
+  "stem": "A scatterplot's x-axis shows the tick labels 0.0, 0.3, 0.6 and so on up to 1.8, with a small '1e6' at the end of the axis. What does Lecture 15 recommend instead?",
+  "code": null,
+  "options": [
+   "Keep the labels and move the '1e6' into the chart title",
+   "Switch the axis to a logarithmic scale",
+   "Remove the tick labels and rely on gridlines",
+   "Use labels such as 300K, 600K, 1.2M and 1.8M"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The lecture notes that scientific notation is hard to parse and marks the version with 300K, 600K, 900K, 1.2M and so on as easier to interpret. The reader no longer has to notice the 1e6 multiplier and do the multiplication.",
+  "source": "Lecture 15 slides p.10"
+ },
+ {
+  "lecture": "L15",
+  "topic": "Tick marks and tick labels",
+  "type": "ms",
+  "stem": "Lecture 15 compares two versions of a scatterplot's x-axis. One has a tick label at every 0.1 from 0.0 to 1.7 with a small '1e6' at the end of the axis; the other has ticks at 0, 300K, 600K and so on up to 1.8M. Which statements match the lecture? Select all that apply.",
+  "code": null,
+  "options": [
+   "Crowding of tick marks should be reduced by using fewer ticks.",
+   "Scientific notation such as '1e6' is hard to parse.",
+   "Labels such as 300K and 1.2M are easier to interpret.",
+   "Tick labels should be dropped whenever an axis has a label.",
+   "Adding more tick marks always makes a chart easier to read."
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "The lecture marks the '1e6' axis as hard to parse and the K and M labels as easier to interpret, and it labels the dense axis 'crowding of tick marks', with fewer ticks as the fix. More ticks add clutter, and an axis label names the variable but does not replace the tick values.",
+  "source": "Lecture 15 slides p.10, p.16"
+ },
+ {
+  "lecture": "L15",
+  "topic": "Legend approaches",
+  "type": "ms",
+  "stem": "Lecture 15 shows several ways of providing a legend. Which approaches are named in the lecture? Select all that apply.",
+  "code": null,
+  "options": [
+   "A legend in the footnote, listed with the data source",
+   "An in-place legend, with labels placed next to the data",
+   "A traditional legend in a box beside or above the plot",
+   "A legend as another chart",
+   "A legend in the gridlines, with one gridline per series",
+   "A legend in the title, with series names coloured to match"
+  ],
+  "answer": [
+   1,
+   2,
+   3,
+   5
+  ],
+  "explanation": "The legends slide shows four approaches: traditional, in title, in-place and legend as another chart. Footnotes hold metadata such as sources and credits, and gridlines help read values; neither is used to identify series.",
+  "source": "Lecture 15 slides p.11"
+ },
+ {
+  "lecture": "L15",
+  "topic": "Legend in the title (figure)",
+  "type": "mc",
+  "stem": "A chart's title reads 'Monthly Sales: Product A, Product B, Product C', with each product name printed in the colour of its line, and there is no separate legend box. Which legend approach from Lecture 15 is this?",
+  "code": null,
+  "options": [
+   "Traditional",
+   "In-place",
+   "In title",
+   "Legend as another chart"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The lecture calls this an 'in title' legend: the coloured words in the title identify the series. A traditional legend sits in its own box, an in-place legend puts labels next to the lines, and 'legend as another chart' uses a second small chart in matching colours.",
+  "source": "Lecture 15 slides p.11"
+ },
+ {
+  "lecture": "L15",
+  "topic": "In-place legend (figure)",
+  "type": "mc",
+  "stem": "In a line chart of cumulative runs scored by English batsmen, each highlighted line has the player's name and batting average written beside the end of the line, in the line's colour (for example 'Root 50.9'). Which legend approach is this, according to Lecture 15?",
+  "code": null,
+  "options": [
+   "A traditional legend",
+   "An in-place legend",
+   "A user guide",
+   "A legend in the title"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The lecture circles the label beside the Alastair Cook line and marks it 'in-place': the labels sit next to the data they identify, so the reader does not have to look back and forth to a separate box. A user guide would explain how to read the chart, not name the lines.",
+  "source": "Lecture 15 slides p.11, p.14"
+ },
+ {
+  "lecture": "L15",
+  "topic": "Chart guidelines",
+  "type": "ms",
+  "stem": "Which of the following does Lecture 15 present under 'chart guidelines'? Select all that apply.",
+  "code": null,
+  "options": [
+   "Tick marks",
+   "Gridlines on one or both axes",
+   "Footnotes",
+   "Reference lines",
+   "Captions"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "The chart guidelines slide shows tick marks, y-axis gridlines, x-axis and y-axis gridlines together, and a reference line. Captions and footnotes are text annotations covered separately in the lecture.",
+  "source": "Lecture 15 slides p.15"
+ },
+ {
+  "lecture": "L15",
+  "topic": "Reference line in code",
+  "type": "mc",
+  "stem": "months and sales hold the six monthly values of Lecture 15's sales example. Which chart guideline from the lecture does the last line add?",
+  "code": "fig, ax = plt.subplots()\nax.plot(months, sales, marker='o')\nax.axhline(60, color='red', linestyle='--')",
+  "options": [
+   "Y-axis gridlines: a dashed line at every y tick",
+   "A reference line: one dashed horizontal line at 60",
+   "A tick mark: one extra tick placed at 60",
+   "A callout: a text box with an arrow at 60"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "axhline draws a single horizontal line across the axes at the given y value, which matches the lecture's 'reference line' panel with its red dashed line at 60. Gridlines at every tick would come from ax.grid(), and a callout needs text.",
+  "source": "Lecture 15 slides p.15 (reference line); Matplotlib Axes.axhline"
+ },
+ {
+  "lecture": "L15",
+  "topic": "Annotation devices in code",
+  "type": "ms",
+  "stem": "months and sales hold the six monthly values of Lecture 15's sales example. Which annotation devices from the lecture does this code add to the line chart? Select all that apply.",
+  "code": "fig, ax = plt.subplots()\nax.plot(months, sales, marker='o')\nax.grid(axis='y', linestyle='--')\nax.axhline(60, color='red', linestyle='--')\nax.set_xlabel('Month')\nax.set_ylabel('Sales (in 000s)')",
+  "options": [
+   "Axis labels",
+   "A callout",
+   "A reference line at 60",
+   "A legend",
+   "A title",
+   "Y-axis gridlines"
+  ],
+  "answer": [
+   0,
+   2,
+   5
+  ],
+  "explanation": "ax.grid(axis='y') draws a line at each y tick (y-axis gridlines), ax.axhline(60) draws one horizontal reference line, and set_xlabel and set_ylabel add the axis labels. Nothing here creates a legend (ax.legend), a callout (ax.annotate) or a title (ax.set_title).",
+  "source": "Lecture 15 slides p.3, p.9, p.15; Matplotlib Axes.grid and Axes.axhline"
+ },
+ {
+  "lecture": "L15",
+  "topic": "Reference line (figure)",
+  "type": "mc",
+  "stem": "A scatterplot of likes against views for a channel's videos includes a grey diagonal line from the origin, labelled '240:1 views:likes'. Most points lie above the line. What is the role of the line?",
+  "code": null,
+  "options": [
+   "It is a regression line fitted to the points, for prediction.",
+   "It is an x-axis gridline marking the average number of views.",
+   "It is an in-place legend that identifies the channel.",
+   "It is a reference line for comparing videos with a fixed ratio."
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The lecture labels it a reference line. It marks where a video would sit with exactly one like per 240 views, so points above it have more likes per view than that ratio. It is not fitted to the data, which is why most points lie on one side of it.",
+  "source": "Lecture 15 slides p.20"
+ },
+ {
+  "lecture": "L15",
+  "topic": "User guides",
+  "type": "mc",
+  "stem": "How does Lecture 15 define a user guide?",
+  "code": null,
+  "options": [
+   "A list of the data sources, credits and copyright information",
+   "A short sentence stating the main takeaway of the chart",
+   "Instructions on how to read the plot or use its interactivity features",
+   "A text label attached to one data point by a line or arrow"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "User guides are instructions on how to read the plot or use interactivity features, if present. Sources and credits belong in footnotes, a sentence with the takeaway is a caption or statement title, and a label attached to a point is a callout.",
+  "source": "Lecture 15 slides p.21"
+ },
+ {
+  "lecture": "L15",
+  "topic": "User guides",
+  "type": "ms",
+  "stem": "Which statements about user guides are correct, according to Lecture 15? Select all that apply.",
+  "code": null,
+  "options": [
+   "They should repeat the data source and the date of production.",
+   "They can explain interactions such as hover, drag and scroll.",
+   "They are only useful for interactive charts, never for static ones.",
+   "The level of instruction depends on the audience and on what you can assume about their knowledge or ability.",
+   "They could be a paragraph of text or just a few short words."
+  ],
+  "answer": [
+   1,
+   3,
+   4
+  ],
+  "explanation": "The lecture says a user guide may be a paragraph or a few short words, that how much instruction to give depends on the audience, and it shows one listing hover, drag, scroll and reset. Its first example, a 'How to Read' box, is for a static chart, and sources and dates go in footnotes.",
+  "source": "Lecture 15 slides p.21"
+ },
+ {
+  "lecture": "L15",
+  "topic": "User guide (figure)",
+  "type": "mc",
+  "stem": "A magazine graphic about satellites includes a block headed 'How to read the chart', which says that dot size represents mass, dot colour indicates category, symbol indicates class and shade indicates launch date. Which annotation device is this block?",
+  "code": null,
+  "options": [
+   "A user guide",
+   "A callout",
+   "A footnote",
+   "A statement title"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The block tells the reader how the visual encodings work, which is what the lecture means by a user guide. A footnote would carry sources and credits, a callout would point at a particular data point, and a title would name or summarize the graphic.",
+  "source": "Lecture 15 slides p.22"
+ },
+ {
+  "lecture": "L15",
+  "topic": "Captions",
+  "type": "ms",
+  "stem": "Which statements about captions match Lecture 15? Select all that apply.",
+  "code": null,
+  "options": [
+   "Bold font can be used inside an explanatory caption to stress a key phrase.",
+   "Captions in scientific papers can be quite explanatory.",
+   "A caption must be a single word, so that it does not compete with the title.",
+   "A caption is the place for copyright and confidentiality notices.",
+   "A caption can be placed at the bottom, at the side or at the top of the chart."
+  ],
+  "answer": [
+   0,
+   1,
+   4
+  ],
+  "explanation": "The captions slide shows bottom, side and top captions and an explanatory caption that puts 'overall upward trend' in bold, and the lecture notes that captions in scientific papers can be quite explanatory. Copyright and confidentiality notes are usage information, which belongs in footnotes.",
+  "source": "Lecture 15 slides p.25, p.28"
+ },
+ {
+  "lecture": "L15",
+  "topic": "Callouts (figure)",
+  "type": "mc",
+  "stem": "In a scatterplot of countries, a short text block reading 'Haiti: The devastating earthquake in January 2010 reduced average male life expectancy to 32.5 years' is joined by a thin line to one isolated dot. What is this annotation device called in Lecture 15?",
+  "code": null,
+  "options": [
+   "A footnote",
+   "A user guide",
+   "A legend",
+   "A callout"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "A callout is text attached to a specific data point or region, usually with a line or arrow, to explain it; the lecture marks the similar 'United States' and 'China' notes on this chart as callouts. The chart's legend is the row of coloured continent names, and a footnote would sit below the chart.",
+  "source": "Lecture 15 slides p.3, p.29"
+ },
+ {
+  "lecture": "L15",
+  "topic": "Callouts in code",
+  "type": "mc",
+  "stem": "On a line chart whose x positions are 0 to 5 for Jan to Jun, what does this call add?",
+  "code": "ax.annotate('Peak: 85', xy=(3, 85), xytext=(4, 95),\n            arrowprops=dict(arrowstyle='->'))",
+  "options": [
+   "The text 'Peak: 85' at (3, 85), with an arrow pointing to (4, 95)",
+   "The text 'Peak: 85' at (4, 95), with an arrow pointing to the point (3, 85)",
+   "A new data point at (3, 85), joined to (4, 95) by a line segment",
+   "The text 'Peak: 85' in the legend, next to an arrow symbol"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "In ax.annotate, xy is the point being annotated and xytext is where the text is placed; arrowprops draws an arrow from the text to xy. The result is a callout like the 'Peak: 85' box in the lecture's annotated example, pointing at the April value.",
+  "source": "Lecture 15 slides p.3 (callouts); Matplotlib Axes.annotate"
+ },
+ {
+  "lecture": "L15",
+  "topic": "Footnotes",
+  "type": "ms",
+  "stem": "According to Lecture 15, which kinds of information belong in footnotes? Select all that apply.",
+  "code": null,
+  "options": [
+   "Instructions for hovering, dragging and zooming",
+   "Time or date stamps indicating the moment of production",
+   "Data sources for your raw data",
+   "Usage information, such as copyright or confidentiality",
+   "The main message of the chart, written as a statement",
+   "Credits listing authors, main contributors or methods of contact"
+  ],
+  "answer": [
+   1,
+   2,
+   3,
+   5
+  ],
+  "explanation": "The lecture describes footnotes as a convenient place for useful information (metadata): data sources, credits, attribution to recognize others' work or ideas, usage information and time or date stamps. Interaction instructions belong in a user guide, and the main message belongs in a title or caption.",
+  "source": "Lecture 15 slides p.30"
+ },
+ {
+  "lecture": "L15",
+  "topic": "Footnote categories",
+  "type": "mc",
+  "stem": "A footnote contains the line 'Inspired by Tufte (2001)'. Which footnote category from Lecture 15 does this line fall under?",
+  "code": null,
+  "options": [
+   "Attribution, since it recognizes someone else's work or ideas",
+   "Source, since it names where the raw data came from",
+   "Usage, since it states the copyright terms of the chart",
+   "Credit, since it lists the authors who made the chart"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Attribution recognizes others' work or ideas, which is what 'Inspired by Tufte (2001)' does in the lecture's example footnote. The source line names the data ('Company sales data (2025)'), credit names the people who made the chart ('DIAG Visualization Team'), and usage gives copyright or confidentiality terms.",
+  "source": "Lecture 15 slides p.30"
+ },
+ {
+  "lecture": "L15",
+  "topic": "Choosing a device (scenario)",
+  "type": "ms",
+  "stem": "You are finishing a sales chart. Which pairings of content and annotation device follow Lecture 15? Select all that apply.",
+  "code": null,
+  "options": [
+   "'Sales Peaked in April, Then Declined' above the plot: a footnote",
+   "'Hover: see value. Scroll: zoom.' in a small box: a user guide",
+   "'Sales (in 000s)' beside the vertical axis: a caption",
+   "'Peak: 85' with an arrow to the April point: a callout",
+   "'Source: Company Report, 2025' under the figure: a footnote"
+  ],
+  "answer": [
+   1,
+   3,
+   4
+  ],
+  "explanation": "Footnotes carry metadata such as the data source, user guides explain how to read the plot or use its interactivity, and callouts attach a note to a particular point. 'Sales (in 000s)' beside the axis is an axis label, and the sentence above the plot is a statement title.",
+  "source": "Lecture 15 slides p.3, p.21, p.30"
+ },
+ {
+  "lecture": "L15",
+  "topic": "Fonts",
+  "type": "ms",
+  "stem": "Which statements about fonts in annotations match Lecture 15? Select all that apply.",
+  "code": null,
+  "options": [
+   "Choice of font affects legibility and coordination with the visualization.",
+   "Changing fonts too often introduces visual complexity.",
+   "Each annotation should use a different font family, to keep them apart.",
+   "Tick labels should always be bold and italic, to match the title.",
+   "Bold, italicized or larger fonts can be used to add emphasis.",
+   "Emphasis is lost if everything is emphasized."
+  ],
+  "answer": [
+   0,
+   1,
+   4,
+   5
+  ],
+  "explanation": "The lecture says font choice can affect legibility and coordination with the visualization, that bold, italic or larger fonts add emphasis, that changing fonts too often adds visual complexity, and that emphasis is lost if everything is emphasized. Using many font families or styling every label works against all four points.",
+  "source": "Lecture 15 slides p.31"
+ },
+ {
+  "lecture": "L15",
+  "topic": "Fonts (figure)",
+  "type": "mc",
+  "stem": "A chart's title is in bold, italic, underlined capitals, and its month tick labels alternate between italic and bold italic. Lecture 15 marks it as wrong. Which principle does it break?",
+  "code": null,
+  "options": [
+   "Scientific notation is hard to parse.",
+   "Every chart needs a reference line.",
+   "Emphasis is lost if everything is emphasized.",
+   "A legend should be placed in the title."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "With the title and the tick labels all styled for emphasis, nothing stands out and the mixed styles add visual complexity. The lecture's arrow links this chart to the point that emphasis is lost if everything is emphasized; the version marked right uses one plain, consistent style.",
+  "source": "Lecture 15 slides p.31"
+ },
+ {
+  "lecture": "L15",
+  "topic": "Fonts for emphasis (figure)",
+  "type": "mc",
+  "stem": "A chart lists fourteen occupations in grey monospaced capitals. Only 'DOCTOR' is printed in bold black, and a note with a curved arrow explains that women make up 39% of doctors but only 7% of the generated images. What is the bold font doing?",
+  "code": null,
+  "options": [
+   "Marking the occupation with the highest income",
+   "Adding emphasis to the one item the note is about",
+   "Acting as the chart's legend for the bar shading",
+   "Showing that 'DOCTOR' is a different type of data"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Bold is used once, on the label the annotation discusses, so the reader's eye is led to that row. This is the lecture's point that bold, italic or larger fonts add emphasis, and that it works because the other labels are not emphasized. Income is shown by the shading of the bars, not by the font.",
+  "source": "Lecture 15 slides p.32"
+ },
+ {
+  "lecture": "L15",
+  "topic": "General advice: audience",
+  "type": "ms",
+  "stem": "Under 'Audience', which considerations does Lecture 15 list for deciding how to annotate? Select all that apply.",
+  "code": null,
+  "options": [
+   "Knowledge of the subject matter",
+   "Which colour palette the audience likes best",
+   "How many charts the audience has already seen",
+   "Ability to interpret the meaning of the data",
+   "Familiarity with the chart type (how hard is it to learn?)"
+  ],
+  "answer": [
+   0,
+   3,
+   4
+  ],
+  "explanation": "The audience block lists three things: familiarity with the chart type, knowledge of the subject matter and the ability to interpret the meaning of the data. These determine how much explanation, such as a user guide or captions, the readers need.",
+  "source": "Lecture 15 slides p.33"
+ },
+ {
+  "lecture": "L15",
+  "topic": "General advice: tone, focus, purpose",
+  "type": "ms",
+  "stem": "Which statements match the general advice on annotation at the end of Lecture 15? Select all that apply.",
+  "code": null,
+  "options": [
+   "Explanatory purpose: use more annotations to achieve the intended message.",
+   "Reading tone: use more annotations for precise value reading.",
+   "Audience: the amount of annotation should not depend on who reads the chart.",
+   "Exploratory purpose: use user guides and light annotations, such as guidelines.",
+   "Exploratory purpose: use a statement title and a callout on every point.",
+   "Focus: ask whether there are particular items that need to be emphasized."
+  ],
+  "answer": [
+   0,
+   1,
+   3,
+   5
+  ],
+  "explanation": "The lecture's advice is organised under audience, tone, focus and purpose. A 'reading' tone calls for more annotations so that values can be read precisely, focus asks which items to emphasize, explanatory charts get more annotations to deliver the message, and exploratory charts get user guides and light annotations that support exploration.",
+  "source": "Lecture 15 slides p.33"
+ },
+ {
+  "lecture": "L15",
+  "topic": "Annotation for precise reading (scenario)",
+  "type": "mc",
+  "stem": "A chart is meant for precise value reading, so the designer prints the value (40K, 52K, 64K and so on) beside every data point. Under which heading of Lecture 15's general advice does this fall?",
+  "code": null,
+  "options": [
+   "Purpose: exploratory, so use light annotations and user guides",
+   "Focus: emphasize the one item that matters most to the story",
+   "Tone: reading, so use more annotations for precise value reading",
+   "Audience: an unfamiliar chart type, so explain how to read it"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Under 'Tone', the lecture says that for reading you use more annotations for precise value reading, and value labels on every point do exactly that. Focus would single out particular items, and an exploratory purpose calls for light annotation.",
+  "source": "Lecture 15 slides p.33"
+ },
+ {
+  "lecture": "L15",
+  "topic": "Explanatory annotation (figure)",
+  "type": "mc",
+  "stem": "A chart has the title 'Sales Peaked in April, Then Declined', a callout 'Peak: 85K (Apr)', a second callout 'Decline (-29% from Apr to May)' and a shaded band between April and May. Which purpose does this level of annotation suit, according to Lecture 15?",
+  "code": null,
+  "options": [
+   "Exploratory: let readers find patterns for themselves",
+   "Decorative: fill the empty space around the plot",
+   "Archival: record the sources of the data",
+   "Explanatory: deliver the intended message"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "A statement title plus callouts and highlighting steer the reader to one message, which is the lecture's explanatory purpose: more annotations to achieve the intended message. An exploratory chart would instead carry a user guide and light annotations such as guidelines.",
+  "source": "Lecture 15 slides p.33"
+ },
+ {
+  "lecture": "L15",
+  "topic": "Captions versus callouts (figure)",
+  "type": "mc",
+  "stem": "On Lecture 15's annotated example, the sentence 'Monthly sales increased to a peak in April, then declined by ~25% in May.' sits under the plot, while a box reading 'Peak: 85' points with an arrow at the April data point. Which pair of devices are these, in that order?",
+  "code": null,
+  "options": [
+   "A caption and a callout",
+   "A footnote and a legend",
+   "A title and a user guide",
+   "A user guide and a gridline"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The sentence summarizing the chart is labelled a caption, and the box attached by an arrow to one data point is labelled a callout. Footnotes on the same example are the lines giving the units and the source, and the user guide is the separate 'How to Read' box.",
+  "source": "Lecture 15 slides p.3"
+ },
+ {
+  "lecture": "L15",
+  "topic": "Legends in code",
+  "type": "mc",
+  "stem": "Which of Lecture 15's legend approaches does this code produce?",
+  "code": "fig, ax = plt.subplots()\nax.plot(months, a, label='Product A')\nax.plot(months, b, label='Product B')\nax.legend()",
+  "options": [
+   "An in-place legend, with each name written at the end of its line",
+   "A legend in the title, with the names coloured to match the lines",
+   "A legend as another chart, drawn in a second set of axes",
+   "A traditional legend, a box listing each line sample with its name"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "label= names each line and ax.legend() collects those names into a legend box, which is the lecture's 'traditional' legend. An in-place legend would need text placed next to each line, and a legend in the title would need the names written into the title in matching colours.",
+  "source": "Lecture 15 slides p.11; Matplotlib Axes.legend"
+ },
+ {
+  "lecture": "L15",
+  "topic": "In-place labels in code",
+  "type": "mc",
+  "stem": "x holds the positions 0 to 5 and a holds the six monthly values of Product A. No ax.legend() is called. Which legend approach from Lecture 15 does the second line implement?",
+  "code": "ax.plot(x, a, color='tab:blue')\nax.text(x[-1] + 0.1, a[-1], 'Product A', color='tab:blue')",
+  "options": [
+   "A traditional legend",
+   "An in-place legend",
+   "A legend in the title",
+   "A user guide"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "ax.text writes 'Product A' just to the right of the last point of the line, in the line's own colour, so the label sits next to the data it identifies. That is the lecture's in-place legend. A traditional legend would be a separate box, and a user guide explains how to read the chart.",
+  "source": "Lecture 15 slides p.11, p.14; Matplotlib Axes.text"
+ },
+ {
+  "lecture": "L15",
+  "topic": "Footnotes in code",
+  "type": "mc",
+  "stem": "fig.text() places text in figure coordinates, where (0, 0) is the bottom-left corner of the figure and (1, 1) the top-right. Which annotation device from Lecture 15 does this line add, and which kind of information does it carry?",
+  "code": "fig.text(0.01, 0.01, 'Source: Company Report, 2025', fontsize=8)",
+  "options": [
+   "A footnote, carrying the data source",
+   "A title, carrying the main message of the chart",
+   "A user guide, carrying instructions for reading the chart",
+   "A callout, carrying an explanation of one data point"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The small text sits at the bottom-left of the figure and names where the data came from, which is the lecture's footnote, a convenient place for metadata such as data sources, credits, attribution, usage information and date stamps. A callout would be attached to a data point inside the plot.",
+  "source": "Lecture 15 slides p.3, p.30; Matplotlib Figure.text"
+ },
+ {
+  "lecture": "L16",
+  "topic": "What a heat map is",
+  "type": "ms",
+  "stem": "Which statements about heat maps match Lecture 16? Select all that apply.",
+  "code": null,
+  "options": [
+   "They mainly give an overall sense of patterns or order of magnitude.",
+   "Each cell of the table is coloured to indicate its value.",
+   "They have two categorical axes that form a tabular layout of value pairs.",
+   "They need two quantitative axes, like a scatterplot.",
+   "They are the best choice for reading exact values."
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "The lecture defines heat maps as two categorical axes forming a tabular layout of value pairs, with each cell coloured to indicate its value, and says they are mainly for an overall sense of patterns or order of magnitude, less so for reading specific values. Two quantitative axes describe a scatterplot.",
+  "source": "Lecture 16 slides p.2"
+ },
+ {
+  "lecture": "L16",
+  "topic": "What heat maps are for",
+  "type": "mc",
+  "stem": "According to Lecture 16, what are heat maps mainly for?",
+  "code": null,
+  "options": [
+   "Reading the exact value of each individual cell",
+   "Showing the full distribution of one variable",
+   "Giving an overall sense of patterns or order of magnitude",
+   "Comparing the parts of a whole across categories"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The lecture says heat maps are mainly to provide an overall sense of patterns or the order of magnitude, and less so for reading specific values. Colour is judged only roughly, so exact values are better read from a table or a bar chart.",
+  "source": "Lecture 16 slides p.2"
+ },
+ {
+  "lecture": "L16",
+  "topic": "What shapes the pattern",
+  "type": "ms",
+  "stem": "According to Lecture 16, which statements about the pattern that emerges in a heat map are correct? Select all that apply.",
+  "code": null,
+  "options": [
+   "It is fixed by the data, so re-ordering rows cannot change it.",
+   "It is strongly affected by the sorting of values along each axis.",
+   "Nominal categories have no inherent order, so you have flexibility in ordering them.",
+   "It is strongly affected by the choice of colour palette.",
+   "Ordinal categories can be re-ordered as freely as nominal ones."
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "The lecture says the pattern is strongly affected by the choice of colour palette and by the sorting of values along each axis. Nominal categories have no inherent order, which gives you freedom to arrange them, in contrast to ordinal data, whose order carries meaning. The advice is to experiment while staying faithful to the data.",
+  "source": "Lecture 16 slides p.6"
+ },
+ {
+  "lecture": "L16",
+  "topic": "Ordering the axes (scenario)",
+  "type": "mc",
+  "stem": "A heat map has car brands on the rows and the years 2009 to 2019 on the columns. Following Lecture 16, which axis can you re-order freely to look for a clearer pattern?",
+  "code": null,
+  "options": [
+   "The brands, because they are nominal categories with no inherent order",
+   "Neither axis, because a heat map must keep the order of the data file",
+   "Both axes equally, because order never carries meaning",
+   "The years, because time has no inherent order"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Brands are nominal, so the lecture says you have flexibility in their ordering; the notebook switches them from alphabetical to ranked order. Years are ordered, and shuffling them by hand would break the reading of a trend over time.",
+  "source": "Lecture 16 slides p.6; Lecture 16 notebook, section 'Heat Maps'"
+ },
+ {
+  "lecture": "L16",
+  "topic": "Sorted versus unsorted (figure)",
+  "type": "mc",
+  "stem": "A Lecture 16 slide shows the same data as two heat maps with the same colours. In one, light and dark cells are scattered with no visible structure; in the other, cells of similar shade sit next to one another and a clear gradient appears. What differs between the two?",
+  "code": null,
+  "options": [
+   "The second uses a diverging palette in place of a converging one.",
+   "The second has had its outlier cells removed from the data.",
+   "The second has its rows and columns sorted by value.",
+   "The second shows averages where the first shows counts."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The pair is labelled 'unsorted' and 'sorted': the values are identical, but sorting along the axes puts similar values next to each other so that a pattern appears. This illustrates that the pattern is strongly affected by the sorting of values along each axis. The palette comparison is a separate pair on the same slide.",
+  "source": "Lecture 16 slides p.6"
+ },
+ {
+  "lecture": "L16",
+  "topic": "Reading a heat map (figure)",
+  "type": "ms",
+  "stem": "A heat map of average daily births has the days 1 to 31 as rows and the twelve months as columns; darker cells mean more births. The darkest cells are in the second half of the September column, and a few cells are blank, such as row 30 in the February column. Which readings are sound? Select all that apply.",
+  "code": null,
+  "options": [
+   "The blank cells are days on which no babies were born.",
+   "The blank cells are dates that do not exist, such as 30 February.",
+   "The exact number of births on 14 March can be read off precisely from its colour.",
+   "The chart is suited to seeing the overall seasonal pattern at a glance.",
+   "Late September has the highest average number of daily births."
+  ],
+  "answer": [
+   1,
+   3,
+   4
+  ],
+  "explanation": "The darkest cells mark the highest values, here late September, and the blank cells fall where a month has no such day. This is the use the lecture gives for heat maps: an overall sense of patterns, less so reading specific values, so a precise count cannot be recovered from a shade.",
+  "source": "Lecture 16 slides p.2-3"
+ },
+ {
+  "lecture": "L16",
+  "topic": "Heat map variants (figure)",
+  "type": "mc",
+  "stem": "A chart is laid out as a table with categories on both axes. It draws a circle in each cell, with the circle's size and colour showing a percentage that is also printed beside it. In which chart family does Lecture 16 present this design?",
+  "code": null,
+  "options": [
+   "Scatterplots, since it is built from circular markers",
+   "Heat maps, since it is a table of value pairs encoded by colour",
+   "Dendrograms, since the items are arranged in a grid",
+   "Histograms, since each circle stands for a count"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The lecture shows this chart as a heat map example: two categorical axes form a table, and each cell's value is encoded by colour, with circle size added as a second cue. It is not a scatterplot, because the positions are categories, not quantitative values.",
+  "source": "Lecture 16 slides p.4-5"
+ },
+ {
+  "lecture": "L16",
+  "topic": "Numbers printed in cells (figure)",
+  "type": "mc",
+  "stem": "A heat map from a scientific paper prints the count inside every cell as well as colouring the cell. Which limitation of heat maps noted in Lecture 16 does this printing address?",
+  "code": null,
+  "options": [
+   "Heat maps cannot show more than two categories.",
+   "Heat maps hide the order of the categories.",
+   "Heat maps cannot be drawn with a diverging palette.",
+   "Heat maps are less suited to reading specific values."
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The lecture says heat maps mainly give an overall sense of patterns or order of magnitude and are less suited to reading specific values. Printing the number in each cell gives back the exact values, while the colour still carries the overall pattern.",
+  "source": "Lecture 16 slides p.2, p.7"
+ },
+ {
+  "lecture": "L16",
+  "topic": "What a cluster map is",
+  "type": "mc",
+  "stem": "According to Lecture 16, what turns a heat map into a cluster map (clustergram)?",
+  "code": null,
+  "options": [
+   "A dendrogram is present along one or both axes.",
+   "The cells are replaced by sized circles.",
+   "A colour bar is added beside the cells.",
+   "The values are printed inside every cell."
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "In a clustermap or clustergram, a dendrogram is present along one or both axes of the heat map. The dendrogram shows the hierarchical clustering of the items, and the items are arranged to follow it. A colour bar and printed values can appear on any heat map.",
+  "source": "Lecture 16 slides p.8"
+ },
+ {
+  "lecture": "L16",
+  "topic": "Cluster maps",
+  "type": "ms",
+  "stem": "Which statements about cluster maps match Lecture 16? Select all that apply.",
+  "code": null,
+  "options": [
+   "The pattern in the heat map is reinforced by the hierarchical clustering shown in the dendrogram.",
+   "The dendrograms show the hierarchical connections between the items of the heat map.",
+   "The combination allows for deeper analysis of the patterns.",
+   "A cluster map keeps the rows in the order of the input table.",
+   "A cluster map needs data in long format, with x= and y= column names."
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "The lecture says the dendrograms show the hierarchical connections between items, that the clustering reinforces the pattern information in the heat map, and that the combination allows deeper analysis. The items are re-arranged to follow the clustering, and the data must be in the same matrix shape as for a heat map.",
+  "source": "Lecture 16 slides p.8; Lecture 16 notebook, section 'Cluster Maps'"
+ },
+ {
+  "lecture": "L16",
+  "topic": "Clustergram (figure)",
+  "type": "mc",
+  "stem": "A gene-expression clustergram has genes as rows and samples as columns. Its colour scale runs from bright green (a more than 8-fold difference in one direction) through black (a 1:1 ratio) to bright red (a more than 8-fold difference in the other direction), and a tree on the left joins the rows into groups. Which description is correct?",
+  "code": null,
+  "options": [
+   "A converging scale of one hue; the tree shows the order of the input file.",
+   "A qualitative palette with three categories; the tree is a legend for them.",
+   "A rainbow scale across all hues; the tree shows the range of each row.",
+   "A diverging scale centred on the 1:1 ratio; the tree groups rows with similar patterns."
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Two hues, green and red, get brighter in opposite directions from a meaningful midpoint, the 1:1 ratio shown in black, which makes it a diverging scale. The tree is a dendrogram: hierarchical clustering has grouped rows with similar expression patterns, which is why blocks of similar colour appear together.",
+  "source": "Lecture 16 slides p.8-9; Lecture 14 slides p.11"
+ },
+ {
+  "lecture": "L16",
+  "topic": "Selecting the years",
+  "type": "mc",
+  "stem": "The Lecture 16 notebook starts from the used-cars data with this line. How many different years can appear in df_hm?",
+  "code": "df_hm = df[(df.year >= 2009) & (df.year <= 2019)]",
+  "options": [
+   "9",
+   "10",
+   "11",
+   "12"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Both comparisons are inclusive (>= and <=), so the years 2009, 2010 and so on up to 2019 are all kept, which is 11 years. The notebook describes this as the most recent 11 years of the data set. Counting 2019 - 2009 = 10 forgets that both end years are included.",
+  "source": "Lecture 16 notebook, section 'Heat Maps'"
+ },
+ {
+  "lecture": "L16",
+  "topic": "groupby before a heat map",
+  "type": "mc",
+  "stem": "df_hm holds one row per used car. What does it hold after this line from the Lecture 16 notebook?",
+  "code": "df_hm = df_hm[['brand', 'year', 'price']].groupby(['brand', 'year']).mean().reset_index()",
+  "options": [
+   "One row per brand, with one column of prices for every year",
+   "One row per brand and year pair, with columns brand, year and mean price",
+   "One row per car, with the brand's mean price added as a column",
+   "One row in total, holding the mean price of all the cars"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Grouping by both brand and year and taking the mean gives one average price for every brand and year combination, and reset_index() turns brand and year back into ordinary columns. The result is still a long table; the matrix with one row per brand and a column per year only appears after pivot().",
+  "source": "Lecture 16 notebook, section 'Heat Maps'"
+ },
+ {
+  "lecture": "L16",
+  "topic": "reset_index()",
+  "type": "mc",
+  "stem": "In this line from the Lecture 16 notebook, what does .reset_index() do to the result of the groupby?",
+  "code": "df_hm = df_hm[['brand', 'year', 'price']].groupby(['brand', 'year']).mean().reset_index()",
+  "options": [
+   "It sorts the brands into alphabetical order.",
+   "It reshapes the table so that each year becomes a column.",
+   "It deletes the brand and year information, keeping only price.",
+   "It moves brand and year out of the index and back into ordinary columns."
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "After groupby(['brand', 'year']).mean(), brand and year form the index of the result. reset_index() turns them back into ordinary columns, so that pivot() can refer to them by name with index='brand' and columns='year'. The reshaping into a matrix is done by pivot(), not by reset_index().",
+  "source": "Lecture 16 notebook, section 'Heat Maps'"
+ },
+ {
+  "lecture": "L16",
+  "topic": "pivot()",
+  "type": "mc",
+  "stem": "df_hm has the columns brand, year and price, with one row per brand and year. Which call arranges it for the heat map in the Lecture 16 notebook, with brands down the side and years across the top?",
+  "code": null,
+  "options": [
+   "df_hm.pivot(index='year', columns='brand', values='price')",
+   "df_hm.pivot(index='price', columns='year', values='brand')",
+   "df_hm.pivot(index='brand', columns='year', values='price')",
+   "df_hm.pivot(index='brand', columns='price', values='year')"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "index= names the column whose values become the rows, columns= the one whose values become the column headers, and values= the one that fills the cells. Brands as rows, years as columns and price in the cells is the notebook's call. Swapping index and columns would put years down the side.",
+  "source": "Lecture 16 notebook, section 'Heat Maps'"
+ },
+ {
+  "lecture": "L16",
+  "topic": "Shape of the pivoted data",
+  "type": "ms",
+  "stem": "After the three lines below from the Lecture 16 notebook, which statements about df_hm are correct? Select all that apply.",
+  "code": "df_hm = df[(df.year >= 2009) & (df.year <= 2019)]\ndf_hm = df_hm[['brand', 'year', 'price']].groupby(['brand', 'year']).mean().reset_index()\ndf_hm = df_hm.pivot(index='brand', columns='year', values='price')",
+  "options": [
+   "Each column is a year from 2009 to 2019.",
+   "Each cell holds the average price for one brand in one year.",
+   "Each row is a single used car.",
+   "Each row is a car brand.",
+   "It has three columns: brand, year and price."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "pivot(index='brand', columns='year', values='price') turns the long table of averages into a matrix: brands as the index, one column per year, and the mean price in each cell. This is the tabular shape that matches the heat map. The three-column table with one row per brand and year is what exists before the pivot.",
+  "source": "Lecture 16 notebook, section 'Heat Maps'"
+ },
+ {
+  "lecture": "L16",
+  "topic": "Calling sns.heatmap()",
+  "type": "ms",
+  "stem": "df is the raw used-cars table (one row per car) and df_hm is the pivoted table of average prices (brands by years). According to the Lecture 16 notebook, which of these calls are written correctly for these functions? Select all that apply.",
+  "code": null,
+  "options": [
+   "sns.heatmap(data=df_hm)",
+   "sns.heatmap(data=df_hm, cmap='mako')",
+   "sns.heatmap(x='year', y='brand', data=df)",
+   "sns.clustermap(data=df_hm, cmap='mako')",
+   "sns.heatmap(data=df_hm, palette='mako')"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "The notebook stresses that Seaborn's heat map and cluster map functions do not follow the usual x=, y= and data= syntax: the table must already match the heat map's layout and is passed to data=. It also notes that they do not use palette=; colours are set with a colour map through cmap=.",
+  "source": "Lecture 16 notebook, section 'Heat Maps'"
+ },
+ {
+  "lecture": "L16",
+  "topic": "Spot the error: palette versus cmap",
+  "type": "mc",
+  "stem": "df_hm is the pivoted table of average prices from Lecture 16. One line in this cell fails. Which one, and why?",
+  "code": "sns.heatmap(data=df_hm)\nax = sns.heatmap(data=df_hm, palette='mako')\nax.set_xlabel('')\nax.set_title('Used Car Prices')",
+  "options": [
+   "Line 1: heatmap() needs x= and y= as well as data=.",
+   "Line 2: heatmaps do not use palette=; the colours are set with cmap=.",
+   "Line 3: set_xlabel() cannot be given an empty string.",
+   "Line 4: a heat map cannot have a title."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The notebook points out that heatmaps and clustermaps do not use the palette= parameter; they use colour maps, set with cmap=, as in cmap='mako'. Line 1 is the notebook's own call, an empty string is how the notebook removes an axis label, and set_title() is used there too.",
+  "source": "Lecture 16 notebook, section 'Heat Maps'"
+ },
+ {
+  "lecture": "L16",
+  "topic": "Palettes versus colour maps",
+  "type": "mc",
+  "stem": "Why does sns.heatmap() take cmap= and not palette=, according to the Lecture 16 notebook?",
+  "code": "ax = sns.heatmap(data=df_hm, cmap='mako')",
+  "options": [
+   "A palette is a discrete list of specific colours, whereas a colour map is a continuous change in colour.",
+   "A palette is continuous, whereas a colour map is a discrete list of specific colours.",
+   "palette= only works with Matplotlib functions, whereas cmap= only works with Seaborn ones.",
+   "palette= is for quantitative data, whereas cmap= is for categorical data."
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The notebook explains that a palette contains a set of colours, a list of specific colours, so it is discrete, whereas colour maps are continuous changes in colour. A heat map colours cells by a quantitative value, so it needs a colour map, and Seaborn uses the cmap= parameter for that.",
+  "source": "Lecture 16 notebook, section 'Heat Maps'"
+ },
+ {
+  "lecture": "L16",
+  "topic": "Labels and title on the heat map",
+  "type": "mc",
+  "stem": "What do the last three lines of this cell from the Lecture 16 notebook do to the heat map?",
+  "code": "ax = sns.heatmap(data=df_hm, cmap='mako')\nax.set_xlabel('')\nax.set_ylabel('')\nax.set_title('Used Car Prices')",
+  "options": [
+   "They remove the tick labels of both axes and the colour bar.",
+   "They rename the brands and the years shown on the axes.",
+   "They add a legend, a caption and a footnote to the figure.",
+   "They remove the two axis labels and add the title 'Used Car Prices'."
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Setting the x and y labels to an empty string removes the axis labels (the names 'year' and 'brand' taken from the table), and set_title() adds a title. The tick labels, that is the individual years and brand names, and the colour bar are left as they are.",
+  "source": "Lecture 16 notebook, section 'Heat Maps'"
+ },
+ {
+  "lecture": "L16",
+  "topic": "Sorting the rows",
+  "type": "ms",
+  "stem": "df_hm has brands as rows and the years 2009 to 2019 as columns. Which statements about this line from the Lecture 16 notebook are correct? Select all that apply.",
+  "code": "df_hm = df_hm.sort_values(by=2019, ascending=False)",
+  "options": [
+   "The year columns are re-ordered so that 2019 comes first.",
+   "The brand with the highest 2019 average price comes first.",
+   "The rows are sorted by the values in the column labelled 2019.",
+   "Only the 2019 column is kept; the other years are dropped.",
+   "The brands go from alphabetical order to ranked order."
+  ],
+  "answer": [
+   1,
+   2,
+   4
+  ],
+  "explanation": "sort_values(by=2019, ascending=False) sorts the rows by the column labelled 2019, largest first, so the brands move from alphabetical to ranked order. No columns are moved or removed. The notebook does this to show that re-ordering the items changes the pattern that is displayed.",
+  "source": "Lecture 16 notebook, section 'Heat Maps'"
+ },
+ {
+  "lecture": "L16",
+  "topic": "What sorting revealed",
+  "type": "mc",
+  "stem": "After the brands in the Lecture 16 heat map are put in ranked order instead of alphabetical order, what does the notebook say is clearly seen?",
+  "code": "df_hm = df_hm.sort_values(by=2019, ascending=False)\nsns.heatmap(data=df_hm, cmap='mako')",
+  "options": [
+   "Used-car prices were the same for every brand in 2019.",
+   "The higher-end car brands sell for higher values.",
+   "Alphabetical order gives the clearest pattern of all.",
+   "The cheapest brands have the most cars for sale."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "With the rows ranked by price, the dark and light cells line up, and the notebook notes that we clearly see the trend that the higher-end car brands sell for higher values. The data are unchanged; only the ordering of a nominal axis made the pattern easier to see.",
+  "source": "Lecture 16 notebook, section 'Heat Maps'"
+ },
+ {
+  "lecture": "L16",
+  "topic": "sns.clustermap()",
+  "type": "ms",
+  "stem": "Compared with sns.heatmap(data=df_hm, cmap='mako'), what does this call from the Lecture 16 notebook add or change? Select all that apply.",
+  "code": "sns.clustermap(data=df_hm, cmap='mako')",
+  "options": [
+   "The rows and columns are arranged by the clustering, not by the order in df_hm.",
+   "The items along both axes are hierarchically clustered together.",
+   "The data must first be converted back to long format.",
+   "The colour of each cell now shows the cluster number, not the price.",
+   "Dendrograms are drawn along the axes of the heat map."
+  ],
+  "answer": [
+   0,
+   1,
+   4
+  ],
+  "explanation": "The notebook says clustermap() adds hierarchical clustering to the heat map and that the items along both axes are clustered, with dendrograms showing the connections. The rows and columns therefore follow the clustering order. The input is the same matrix-shaped table, and the cell colours still show the average price.",
+  "source": "Lecture 16 notebook, section 'Cluster Maps'"
+ },
+ {
+  "lecture": "L16",
+  "topic": "Clusters found in the car data",
+  "type": "mc",
+  "stem": "In the cluster map of average used-car prices in the Lecture 16 notebook, which grouping of brands does the notebook report?",
+  "code": "sns.clustermap(data=df_hm, cmap='mako')",
+  "options": [
+   "Every brand forms its own cluster, with no larger groups.",
+   "Toyota, Ford and Hyundai form one cluster; the other brands form a second.",
+   "Mercedes, Audi and BMW form one cluster; the other brands form a second.",
+   "The brands cluster by the first letter of their name."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The notebook reads from the dendrogram that Mercedes, Audi and BMW form one cluster and the other car brands form a second, and remarks that the clustering has grouped the high-end cars together. The clustering is based on the price values, not on the names.",
+  "source": "Lecture 16 notebook, section 'Cluster Maps'"
+ },
+ {
+  "lecture": "L16",
+  "topic": "Drawing the dendrogram alone",
+  "type": "ms",
+  "stem": "The Lecture 16 notebook draws the dendrogram on its own with this cell. Which statements are correct? Select all that apply.",
+  "code": "from scipy.cluster.hierarchy import dendrogram, linkage\nZ = linkage(df_hm, 'single')\ndendrogram(Z, labels=df_hm.index, orientation=\"right\");",
+  "options": [
+   "labels=df_hm.index labels the leaves of the tree with the car brands.",
+   "orientation=\"right\" draws the tree sideways instead of top-down.",
+   "linkage() and dendrogram() are Seaborn functions.",
+   "linkage() is a clustering algorithm that builds clusters from the quantitative values in df_hm.",
+   "dendrogram() also draws the coloured heat map cells beside the tree."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "linkage comes from scipy.cluster.hierarchy and, in the notebook's words, is a clustering algorithm that creates clusters based on their quantitative values; dendrogram() then draws the tree from its result Z. The index of df_hm holds the brands, so they become the leaf labels, and the orientation argument turns the tree on its side. No heat map is drawn here.",
+  "source": "Lecture 16 notebook, section 'Cluster Maps'"
+ },
+ {
+  "lecture": "L16",
+  "topic": "Where the clustering comes from",
+  "type": "mc",
+  "stem": "According to the Lecture 16 notebook, how is the dendrogram in Seaborn's clustermap() created?",
+  "code": "from scipy.cluster.hierarchy import dendrogram, linkage\nZ = linkage(df_hm, 'single')\ndendrogram(Z, labels=df_hm.index, orientation=\"right\");",
+  "options": [
+   "With SciPy's hierarchical clustering functions",
+   "With the fill_between() method of Matplotlib",
+   "With the pivot() method of a pandas DataFrame",
+   "With the kdeplot() function of Seaborn"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The notebook says the dendrogram is created using SciPy's hierarchical dendrogram function and shows that it can be made on its own with linkage and dendrogram from scipy.cluster.hierarchy. pivot() only reshapes the table, and the other two functions have nothing to do with clustering.",
+  "source": "Lecture 16 notebook, section 'Cluster Maps'"
+ },
+ {
+  "lecture": "L16",
+  "topic": "The missing step",
+  "type": "mc",
+  "stem": "A student wants the Lecture 16 heat map of average price by brand and year, but this cell does not produce it. What is missing?",
+  "code": "df_hm = df[(df.year >= 2009) & (df.year <= 2019)]\ndf_hm = df_hm[['brand', 'year', 'price']].groupby(['brand', 'year']).mean().reset_index()\nsns.heatmap(data=df_hm, cmap='mako')",
+  "options": [
+   "A call to plt.show() after the heat map",
+   "The argument kde=True in the heatmap call",
+   "A pivot() that arranges the averages as a brand-by-year table",
+   "A sort_values() call, since a heat map needs sorted rows"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "After the groupby, df_hm is still a long table with the columns brand, year and price. The notebook's summary is that heat maps and cluster maps require the data to be in the same shape as the visualization, so the averages must first be pivoted with index='brand', columns='year', values='price'. Sorting is optional.",
+  "source": "Lecture 16 notebook, sections 'Heat Maps' and 'Summary'"
+ },
+ {
+  "lecture": "L16",
+  "topic": "Summary of the notebook",
+  "type": "ms",
+  "stem": "Which statements match the Lecture 16 notebook on preparing data for heat maps and cluster maps? Select all that apply.",
+  "code": "df_hm = df[(df.year >= 2009) & (df.year <= 2019)]\ndf_hm = df_hm[['brand', 'year', 'price']].groupby(['brand', 'year']).mean().reset_index()\ndf_hm = df_hm.pivot(index='brand', columns='year', values='price')\nsns.heatmap(data=df_hm, cmap='mako')",
+  "options": [
+   "groupby() with mean() is used to compute the average price per brand and year.",
+   "The raw table of cars is passed with x='year' and y='brand'.",
+   "The colours are chosen with palette=, as in other Seaborn functions.",
+   "The data must be in the same shape as the visualization.",
+   "pivot() is used to re-arrange the data into the matrix shape."
+  ],
+  "answer": [
+   0,
+   3,
+   4
+  ],
+  "explanation": "The notebook computes the averages with groupby and mean, re-arranges them with pivot() into a matrix that matches the heat map, and summarises that heat maps and cluster maps require the data to be in the same shape as the visualization. These functions do not use the x=, y= syntax, and their colours are set with cmap=.",
+  "source": "Lecture 16 notebook, sections 'Heat Maps' and 'Summary'"
+ },
+ {
+  "lecture": "A4",
+  "topic": "Why a radial design",
+  "type": "mc",
+  "stem": "Assignment 4 re-creates 'The Baby Spike', a radial chart of births by time of day. What reason does the assignment give for choosing a radial design?",
+  "code": null,
+  "options": [
+   "Radial designs make exact values easier to read than bar charts.",
+   "Radial designs remove the need for axis labels and annotations.",
+   "Radial designs are required whenever a data set has over a million rows.",
+   "Radial designs often pair well with periodic data, here a 24-hour cycle."
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The assignment states that radial designs often pair well with periodic data, and the visualization uses the periodicity of 24 hours, so the end of the day joins up with its start. Exact values are not easier to read on a radial axis, and the assignment still requires all labels and annotations.",
+  "source": "Assignment 4, introduction"
+ },
+ {
+  "lecture": "A4",
+  "topic": "The data set",
+  "type": "ms",
+  "stem": "Which statements about the data and tools for Assignment 4 are correct? Select all that apply.",
+  "code": null,
+  "options": [
+   "The data come from the National Center for Health Statistics, part of the CDC.",
+   "The original published graphic was also drawn from the 2022 data.",
+   "Plotly is required, because the chart has to be interactive.",
+   "births.csv holds the date and time of every birth in the USA in 2022.",
+   "Only pandas, Matplotlib, Seaborn and math or NumPy may be imported."
+  ],
+  "answer": [
+   0,
+   3,
+   4
+  ],
+  "explanation": "The assignment supplies births.csv with the date and time of every birth in the USA in 2022, from the National Center for Health Statistics, and limits imports to pandas, Matplotlib, Seaborn and math or NumPy. The original graphic by Nadieh Bremer and Zan Armstrong used data for 2014, and no interactivity is asked for.",
+  "source": "Assignment 4, data and requirements"
+ },
+ {
+  "lecture": "A4",
+  "topic": "Average births per minute",
+  "type": "mc",
+  "stem": "In Assignment 4, how is the overall average of about 7 babies born per minute obtained?",
+  "code": "avg = len(df) / (1440 * 365)",
+  "options": [
+   "Total births (about 3.67 million) divided by 365 days",
+   "Total births (about 3.67 million) divided by 1440 × 365 minutes",
+   "Total births (about 3.67 million) divided by 1440 minutes",
+   "Total births (about 3.67 million) divided by 24 × 365 hours"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The average per minute is the total number of births divided by the total number of minutes in the year: 1440 minutes per day times 365 days is 525,600 minutes, and 3.67 million divided by that is about 7. Dividing by 365 gives births per day, and dividing by 24 × 365 gives births per hour.",
+  "source": "Assignment 4, preprocessing"
+ },
+ {
+  "lecture": "A4",
+  "topic": "Normalizing per minute of the day",
+  "type": "mc",
+  "stem": "For the radial line in Assignment 4, suppose a column minute_of_day (0 to 1439) has been computed for every birth in 2022, and the births are counted for each minute of the day as in the first line. What belongs in the second line to get 'babies born per minute' for each minute of the day?",
+  "code": "counts = df.groupby('minute_of_day').size()\nper_minute = ...",
+  "options": [
+   "counts / 365, dividing by the number of days in the year",
+   "counts / 1440, dividing by the number of minutes in a day",
+   "counts * 24, multiplying by the number of hours in a day",
+   "counts / len(df), dividing by the total number of births"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Each minute of the day occurs once on every day of the year, so a count for one minute of the day is a total over 365 days. The assignment says to normalize on a yearly scale by dividing by 365 days, which brings the values to around 7. Dividing by the total would give proportions, not babies per minute.",
+  "source": "Assignment 4, preprocessing"
+ },
+ {
+  "lecture": "A4",
+  "topic": "Colour gradient",
+  "type": "ms",
+  "stem": "Which statements describe the colour gradient in the Baby Spike chart of Assignment 4? Select all that apply.",
+  "code": null,
+  "options": [
+   "Colour shows the month of the year in which the births occurred.",
+   "The gradient uses a discrete number of colours.",
+   "Times when the actual number is below the average use a blue gradient.",
+   "Each single colour step corresponds to a 25% change from the average.",
+   "Times when the actual number is above the average use a red gradient."
+  ],
+  "answer": [
+   1,
+   2,
+   4
+  ],
+  "explanation": "The region between the average line and the actual line is coloured with a blue gradient below the average and a red gradient above it, using a discrete number of colours. It takes three steps, not one, to cover a 25% increase or decrease from the average. Month is not shown at all.",
+  "source": "Assignment 4, description of the visualization"
+ },
+ {
+  "lecture": "A4",
+  "topic": "Counting colour bands",
+  "type": "mc",
+  "stem": "In Assignment 4, every three colour steps correspond to a 25% change from the average. At a minute when births are 50% above the average, how many colour bands lie between the average line and the data line?",
+  "code": null,
+  "options": [
+   "2",
+   "3",
+   "6",
+   "12"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Three bands cover 25%, so 50% needs 2 × 3 = 6 bands. Each band therefore covers 25% / 3, about 8.3% of the average. Twelve bands, the full list of above-average colours supplied, would correspond to 100% above the average.",
+  "source": "Assignment 4, required elements"
+ },
+ {
+  "lecture": "A4",
+  "topic": "Step size of a band",
+  "type": "mc",
+  "stem": "avg is the overall average number of babies per minute in Assignment 4. Which expression gives the constant height of one colour band, in babies per minute?",
+  "code": "step = ...\nlower = avg + i * step\nupper = avg + (i + 1) * step",
+  "options": [
+   "avg * 0.25 * 3",
+   "0.25 / 3",
+   "avg / 0.25 / 3",
+   "avg * 0.25 / 3"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "A 25% change from the average is avg * 0.25 babies per minute, and that change is split into three equal bands, so one band is avg * 0.25 / 3. With an average of about 7, that is roughly 0.58 babies per minute. The expression 0.25 / 3 leaves out the average, so it is a fraction and not a height.",
+  "source": "Assignment 4, hints"
+ },
+ {
+  "lecture": "A4",
+  "topic": "fill_between()",
+  "type": "mc",
+  "stem": "theta holds the angle of each minute, births the babies per minute, and avg the overall average. On a polar axis, what does this call colour?",
+  "code": "ax.fill_between(theta, avg, births, where=(births > avg), color='#FBA41B')",
+  "options": [
+   "The region between the average line and the data line, only where births exceed the average",
+   "The whole disc inside the average circle, for every minute of the day",
+   "The region between the data line and the outer edge of the plot",
+   "Only the line of the data itself, drawn in orange"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "fill_between() colours between two lines, here the constant average and the births curve, and where= limits the fill to the positions where the condition is true. The assignment hints at fill_between() for colouring the region between the actual data and the average line. '#FBA41B' is the first colour in the assignment's list for values higher than the average.",
+  "source": "Assignment 4, hints; Matplotlib Axes.fill_between"
+ },
+ {
+  "lecture": "A4",
+  "topic": "Hex colour of the average line",
+  "type": "mc",
+  "stem": "Assignment 4 specifies the colour #FFDE00 for the average line. Reading it as #RRGGBB (Lecture 14), what colour is it?",
+  "code": "ax.plot(theta, [avg] * len(theta), color='#FFDE00')",
+  "options": [
+   "Blue, since the last channel is the largest",
+   "Yellow, since red and green are high and blue is zero",
+   "Green, since the middle channel is the largest",
+   "Red, since only the first channel is on"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "FF is 255 for red, DE is 13 × 16 + 14 = 222 for green, and 00 is 0 for blue. Red plus green with no blue gives yellow in the additive model, which matches the assignment's description of the yellow average line.",
+  "source": "Assignment 4, required elements; Lecture 14 slides p.5"
+ },
+ {
+  "lecture": "A4",
+  "topic": "Required elements",
+  "type": "ms",
+  "stem": "Which elements does Assignment 4 require in the re-created Baby Spike chart? Select all that apply.",
+  "code": null,
+  "options": [
+   "An angular axis located at a radius of 11 babies per minute, intersecting the peak",
+   "Dashed lines for 6 and 9 babies per minute",
+   "A rainbow colour map for the time of day",
+   "A separate bar chart of births for each month",
+   "Circle tick marks along the axis for each hour"
+  ],
+  "answer": [
+   0,
+   1,
+   4
+  ],
+  "explanation": "The list of required elements includes the coloured region between the data and the average line, the average line in #FFDE00, dashed lines for 6 and 9 babies per minute, the angular axis at a radius of 11 babies per minute with circle tick marks for each hour, and all labels and annotations. No monthly chart or rainbow colour map is involved.",
+  "source": "Assignment 4, required elements"
+ },
+ {
+  "lecture": "A4",
+  "topic": "Reading the radial chart (figure)",
+  "type": "ms",
+  "stem": "In the Assignment 4 figure, the 24 hours run clockwise with Midnight at the top and Noon at the bottom. A yellow circle marks the average; teal and blue bands lie inside it through the night hours, and orange and red bands lie outside it during the day, with one tall spike just after 8 AM. Which readings are correct? Select all that apply.",
+  "code": null,
+  "options": [
+   "Fewer babies than average are born during the night hours.",
+   "The distance from the centre shows babies born per minute.",
+   "The highest number of births per minute occurs just after 8 AM.",
+   "Births are spread evenly over the 24 hours of the day.",
+   "The angle around the circle shows the month of the year."
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "Bands inside the yellow average line mean the actual number is below average, which happens at night, and bands outside it mean above average, with the large spike just after 8 AM. The radius encodes babies per minute, and the angle encodes the time of day over the 24-hour cycle.",
+  "source": "Assignment 4, figure"
+ },
+ {
+  "lecture": "A4",
+  "topic": "Minutes to angles",
+  "type": "mc",
+  "stem": "minute counts the minutes since midnight (0 to 1439), and one full turn of the circle is one day. What angle does this line give for 6:00 AM?",
+  "code": "theta = 2 * np.pi * minute / 1440",
+  "options": [
+   "π/4, an eighth of a turn",
+   "π/2, a quarter of a turn",
+   "π, half a turn",
+   "2π, a full turn"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "6:00 AM is minute 360, and 360 / 1440 is a quarter of the day, so theta is 2π × 0.25 = π/2. Noon (minute 720) gives π, half a turn, which is why Noon sits opposite Midnight in the assignment's figure.",
+  "source": "Assignment 4, figure (24-hour periodicity)"
+ }
+]

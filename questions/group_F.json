@@ -1,0 +1,4004 @@
+[
+ {
+  "lecture": "L21",
+  "topic": "What ipywidgets is",
+  "type": "mc",
+  "stem": "According to the Lecture 21 notebooks, what is ipywidgets?",
+  "code": null,
+  "options": [
+   "A Matplotlib backend that adds panning and zooming inside a figure",
+   "A tool that turns a Jupyter notebook into a standalone web application",
+   "A library for adding interactive elements within a Jupyter notebook",
+   "A JavaScript-based package for drawing interactive map tile layers"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The notebooks define ipywidgets (interactive Python widgets) as a library for adding interactive elements within a Jupyter notebook. Panning and zooming inside a figure comes from Matplotlib's own interactive mode, the standalone web application is Voila, and the JavaScript map package is Folium.",
+  "source": "Lecture 21-1 notebook, introduction"
+ },
+ {
+  "lecture": "L21",
+  "topic": "interact: inferred widget types",
+  "type": "mc",
+  "stem": "What control does this call display in the notebook?",
+  "code": "def f(x):\n    return x\n\nwidgets.interact(f, x=10);",
+  "options": [
+   "A slider of floating point values",
+   "A slider of integer values",
+   "A text box containing the number 10",
+   "A drop-down menu with the single item 10"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "interact infers the widget from the type of the argument, and an integer produces a slider of integer values. A float (10.0) would give a floating point slider, a string a text box, and a list a drop-down menu.",
+  "source": "Lecture 21-1 notebook, Hello Widget"
+ },
+ {
+  "lecture": "L21",
+  "topic": "interact: default slider range",
+  "type": "mc",
+  "stem": "The slider below is created from a single integer. What range does it cover by default?",
+  "code": "def f(x):\n    return x\n\nwidgets.interact(f, x=10);",
+  "options": [
+   "0 to 10",
+   "0 to 100",
+   "-10 to 10",
+   "-10 to 30"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "By default the slider range is [-1 * x, 3 * x], so x=10 gives -10 to 30. To choose the range yourself you pass a tuple (min, max) or a triple (min, max, step) instead of a single value.",
+  "source": "Lecture 21-1 notebook, Widget Types"
+ },
+ {
+  "lecture": "L21",
+  "topic": "interact: slider tuples",
+  "type": "ms",
+  "stem": "Select all that apply. Which statements about the argument passed for x in calls like the one below are correct for the abbreviated form of interact?",
+  "code": "widgets.interact(f, x=(10, 100, 5));",
+  "options": [
+   "A tuple (min, max) sets the range of the slider",
+   "A list [min, max] also creates a slider over that range",
+   "A triple (min, max, step) also sets the increment between values",
+   "A single positive number x gives a default range of [-x, 3x]",
+   "A boolean creates a slider with two positions, off and on"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "The notebook states the default range is [-1 * x, 3 * x], that a tuple (min, max) sets the range and that a triple (min, max, step) adds the increment, so the call shown is a slider from 10 to 100 in steps of 5. A list creates a drop-down menu, not a slider, and a boolean creates a checkbox.",
+  "source": "Lecture 21-1 notebook, Widget Types"
+ },
+ {
+  "lecture": "L21",
+  "topic": "interact: inferred widget types",
+  "type": "ms",
+  "stem": "Select all that apply. Which pairings of an abbreviated interact argument and the widget it creates are correct?",
+  "code": null,
+  "options": [
+   "x=True creates a checkbox",
+   "x=10.0 creates a numeric text box with a spin box",
+   "x='Hello Widget' creates an input text box",
+   "x={'Orange': 1, 'Red': 4} creates a set of radio buttons",
+   "x=['apple', 'orange', 'banana'] creates a drop-down menu"
+  ],
+  "answer": [
+   0,
+   2,
+   4
+  ],
+  "explanation": "Booleans create a checkbox, strings an input text box and lists a drop-down menu. A float creates a floating point slider (numeric text boxes such as FloatText must be created explicitly), and a dictionary also creates a drop-down menu, not radio buttons.",
+  "source": "Lecture 21-1 notebook, Widget Types"
+ },
+ {
+  "lecture": "L21",
+  "topic": "interact: dictionaries",
+  "type": "mc",
+  "stem": "The user chooses Green in the control created below. What is passed to f?",
+  "code": "def f(x):\n    return x\n\nwidgets.interact(f, x={'Orange': 1, 'Yellow': 2, 'Green': 3, 'Red': 4});",
+  "options": [
+   "The integer 3",
+   "The string 'Green'",
+   "The tuple ('Green', 3)",
+   "The integer 2, its zero-based position"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "A dictionary creates a drop-down menu in which each item has a label and a value: the label is displayed to the user and the value is passed to the function. Choosing Green therefore passes 3, not the label and not a position.",
+  "source": "Lecture 21-1 notebook, Widget Types"
+ },
+ {
+  "lecture": "L21",
+  "topic": "interact: multiple widgets",
+  "type": "mc",
+  "stem": "Which controls does this decorated function get?",
+  "code": "@widgets.interact(x=True, y=(0, 50.0, 0.1))\ndef g(x, y):\n    return y if x else y / 10.0",
+  "options": [
+   "A text box for x and an integer slider for y",
+   "A checkbox for x and a drop-down of three numbers for y",
+   "A checkbox for x and a floating point slider for y",
+   "A toggle button for x and a two-handled range slider for y"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "A function with several arguments gets one widget per argument. The boolean gives a checkbox and the triple (min, max, step) containing floats gives a floating point slider from 0 to 50 in steps of 0.1. A tuple is a slider specification, not a list of drop-down items, and range sliders must be created explicitly.",
+  "source": "Lecture 21-1 notebook, Multiple Widgets"
+ },
+ {
+  "lecture": "L21",
+  "topic": "widgets.fixed",
+  "type": "mc",
+  "stem": "What is the effect of widgets.fixed(20) in this code?",
+  "code": "@widgets.interact(x=True, y=widgets.fixed(20))\ndef g(x, y):\n    return y if x else y / 10.0",
+  "options": [
+   "A slider for y is shown but it is locked at the value 20",
+   "No widget is created for y, and 20 is always passed to g",
+   "A slider for y is created whose maximum is fixed at 20",
+   "A text box for y is created that is pre-filled with 20"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "widgets.fixed disables the creation of a UI widget for that argument, so only x gets a control (a checkbox) and y is always 20. It is the way to add interactivity to some arguments of a function but not others.",
+  "source": "Lecture 21-1 notebook, Multiple Widgets"
+ },
+ {
+  "lecture": "L21",
+  "topic": "How interact works",
+  "type": "mc",
+  "stem": "How does interact link the widgets it creates to the function it is given?",
+  "code": null,
+  "options": [
+   "The function's return value is written back into the widgets",
+   "The widgets are drawn inside the figure that the function creates",
+   "The function is called once and its result reused for every widget state",
+   "The output values of the widgets are passed as arguments to the function"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "interact accepts a function as its first parameter and connects widgets to it so that the output values of the widgets are passed as the function's arguments. The widgets sit outside any figure, and the function is called again whenever a widget changes.",
+  "source": "Lecture 21-1 notebook, Hello Widget"
+ },
+ {
+  "lecture": "L21",
+  "topic": "interact as a decorator",
+  "type": "ms",
+  "stem": "Select all that apply. Which statements about using interact as a decorator, as below, are consistent with the lecture?",
+  "code": "@widgets.interact(x=10)\ndef f(x):\n    return x",
+  "options": [
+   "It may make the code more readable",
+   "It can only be applied to functions with a single argument",
+   "It has to be located together with the function declaration",
+   "It works well for initial prototyping and exploratory coding",
+   "It requires every widget to be created explicitly, e.g. widgets.IntSlider"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "The notebook says the decorator form may benefit readability but must be located together with the function declaration, and its summary says it works very well for prototyping and exploratory coding. Decorated functions in the notebook take several arguments and use the abbreviated form, so the other two statements are false.",
+  "source": "Lecture 21-1 notebook, Hello Widget and Summary"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Filtering vs highlighting",
+  "type": "mc",
+  "stem": "In the lecture's terms, what distinguishes a filtering interactive experience from a highlighting one?",
+  "code": null,
+  "options": [
+   "Filtering selects which data is displayed; highlighting sets which displayed elements are emphasised",
+   "Filtering changes the colour palette of the plot; highlighting changes the limits of its axes",
+   "Filtering needs explicitly created widgets; highlighting only works with abbreviated interact",
+   "Filtering emphasises the selected elements; highlighting removes the unselected data from view"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Filtering is about selecting the data that is displayed (what is in frame), while highlighting is about which data elements or values are given emphasis. The last option has the two definitions swapped.",
+  "source": "Lecture 21-1 notebook, Filtering and Highlighting Interactive Experiences"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Choosing a control for filtering",
+  "type": "mc",
+  "stem": "A scatter plot shows videos from four channels. The viewer should be able to show any combination of the channels (one, two, three or all four). Following the lecture, which control is the better choice and why?",
+  "code": null,
+  "options": [
+   "A drop-down menu, since five entries are enough to cover every combination",
+   "A single integer slider from 1 to 4, with one position for each channel",
+   "One checkbox per channel, so each channel can be turned on or off individually",
+   "A text box in which the viewer types the names of the channels to show"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The notebook points out that four channels have 16 possible combinations, which is far too many drop-down options, and instead uses a set of checkboxes so each item can be toggled individually. A drop-down with 'All' plus four channels cannot show exactly two channels.",
+  "source": "Lecture 21-1 notebook, Filtering Interactive Experiences"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Checkbox filtering and colours",
+  "type": "mc",
+  "stem": "In this checkbox example, unchecking a channel makes the remaining channels change colour. Why?",
+  "code": "@widgets.interact(nba=True, sportsnet=True, formula1=True, dazn=True)\ndef f(nba, sportsnet, formula1, dazn):\n    channels = []\n    if nba: channels.append('NBA')\n    if sportsnet: channels.append('SPORTSNET')\n    if formula1: channels.append('FORMULA 1')\n    if dazn: channels.append('DAZN Canada')\n    df = df_master[df_master.channel_title.isin(channels)]\n    sns.scatterplot(x='likes', y='comment_count', data=df,\n                    hue='channel_title', style='channel_title')",
+  "options": [
+   "ipywidgets resets Matplotlib's colour cycle whenever a checkbox is clicked",
+   "A differently filtered DataFrame is passed to Seaborn, so hues are assigned afresh",
+   "The fixed axis limits force Seaborn to choose a new colour map on each call",
+   "Checkboxes return strings rather than booleans, which confuses the hue mapping"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The colours change because the data passed to Seaborn is different each time: a DataFrame containing different channels gets a fresh hue assignment. The notebook suggests explicitly creating the palette so each channel keeps its colour regardless of which channels are shown.",
+  "source": "Lecture 21-1 notebook, Filtering Interactive Experiences"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Drop-down filtering with an All option",
+  "type": "mc",
+  "stem": "Compared with passing only top4_channels.to_list(), what problem does adding 'All' to the list solve?",
+  "code": "@widgets.interact(channel=['All'] + top4_channels.to_list())\ndef f(channel):\n    if channel == 'All':\n        df = df_master[df_master.channel_title.isin(top4_channels)]\n    else:\n        df = df_master[df_master.channel_title == channel]\n    fig, ax = plt.subplots()\n    sns.scatterplot(x='likes', y='comment_count', data=df,\n                    hue='channel_title', style='channel_title', ax=ax)",
+  "options": [
+   "Without it, interact would create a text box rather than a drop-down menu",
+   "Without it, the point colours would change whenever a channel is chosen",
+   "Without it, the function would run continuously while the menu is open",
+   "Without it, the viewer could only look at one channel in isolation"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "A drop-down of single channels filters to one channel at a time, so the viewer can no longer see all channels at once; the 'All' entry restores that view. A list always gives a drop-down, so the widget type is not the issue.",
+  "source": "Lecture 21-1 notebook, Filtering Interactive Experiences"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Highlighting techniques",
+  "type": "ms",
+  "stem": "Select all that apply. The function below is one of the notebook's highlighting examples. Which techniques does the Lecture 21 notebook use to highlight the videos of the selected month?",
+  "code": "@widgets.interact(month=months_dict)\ndef f(month):\n    df = df_master[df_master.channel_title.isin(top4_channels)].copy()\n    df['sizes'] = df.trending_month.apply(lambda x: 2 if (x == month) else 1)\n    fig, ax = plt.subplots(figsize=(9, 6))\n    sns.scatterplot(x='likes', y='comment_count', data=df, size='sizes',\n                    hue='channel_title', style='channel_title')",
+  "options": [
+   "Add a column that is 2 for the selected month and 1 otherwise, and map it to point size",
+   "Drop the rows of every other month from the DataFrame before plotting",
+   "Draw the selected month's points in colour and all the other points in gray",
+   "Shrink the axis limits so that only the selected month's points fit in frame"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "The notebook highlights first with size (a 'sizes' column of 2 or 1 passed to size=, as shown) and then with colour (selected month coloured by channel, everything else drawn in gray by a second scatterplot call). Dropping rows or changing what is in frame would be filtering, not highlighting.",
+  "source": "Lecture 21-1 notebook, Highlighting Interactive Experiences"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Explicit widgets: description",
+  "type": "mc",
+  "stem": "In this explicitly created widget, what does description= do?",
+  "code": "@widgets.interact(month=widgets.Dropdown(options=months_dict, description=\"Month:\"))\ndef f(month):\n    ...",
+  "options": [
+   "Sets the label displayed to the user for the widget",
+   "Sets the tooltip shown when hovering over the figure",
+   "Sets the title of the Matplotlib Axes that is drawn",
+   "Sets the name of the function argument that is filled"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "description= acts as the label for the widget. The lecture notes that the variable name is often not meaningful to a user, so an explicit label makes the control's meaning clear; the function argument is still set by the keyword (month=).",
+  "source": "Lecture 21-1 notebook, Unabbreviated Functions"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Explicit (unabbreviated) widgets",
+  "type": "ms",
+  "stem": "Select all that apply. According to the lecture, what do you gain by creating widgets explicitly (for example widgets.Dropdown(...)) instead of using the abbreviated form of interact?",
+  "code": null,
+  "options": [
+   "Access to extra arguments such as description=",
+   "Direct mouse interaction with points inside the Matplotlib figure",
+   "Access to many more widget types, such as radio buttons",
+   "The ability to set continuous_update=False on a slider",
+   "Automatic caching, so that the function is never re-executed"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Explicit widgets give more control through the other arguments widgets accept (description=, continuous_update=) and open up many more widget types than the handful interact can infer. They do not put controls inside the figure, which remains a limitation of ipywidgets, and nothing is cached.",
+  "source": "Lecture 21-1 notebook, Unabbreviated Functions and Slow Loading Functions"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Radio buttons vs drop-down",
+  "type": "mc",
+  "stem": "The lecture swaps a drop-down for widgets.RadioButtons in two places: choosing among 'All' plus four channels, and choosing among twelve months. What does it conclude?",
+  "code": null,
+  "options": [
+   "Radio buttons are better in both cases because every option stays visible",
+   "Radio buttons cannot take a dictionary of options, so the month version fails",
+   "Radio buttons may suit the five channel options, but twelve months may be too cluttered",
+   "Radio buttons suit the twelve months, but the channel list needs checkboxes instead"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The notebook says a set of radio buttons may be more suitable than a drop-down for the channel choice, but notes that radio buttons for the month selection might be too cluttered. RadioButtons accepted the months dictionary in the notebook, so that is not the issue.",
+  "source": "Lecture 21-1 notebook, Unabbreviated Functions"
+ },
+ {
+  "lecture": "L21",
+  "topic": "continuous_update",
+  "type": "mc",
+  "stem": "The function below is expensive to run. What does continuous_update=False change?",
+  "code": "@widgets.interact(ci=widgets.IntSlider(value=95, min=1, max=99, step=1,\n                                       continuous_update=False))\ndef f(ci):\n    fig, ax = plt.subplots(figsize=(7, 5))\n    sns.lineplot(x='trending_month', y='views', data=df, legend=False,\n                 hue='channel_title', ax=ax, errorbar=('ci', ci))",
+  "options": [
+   "The slider can only be moved with the arrow keys and can no longer be dragged",
+   "The function runs only when the mouse is released, not while dragging",
+   "The function runs once when the cell is executed and never again",
+   "A Run Interact button is added that must be clicked to update the plot"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "By default, dragging a slider calls the function with numerous intermediate values, which causes lag for expensive code. With continuous_update=False, updates only occur when the mouse click is released. The Run Interact button belongs to interact_manual.",
+  "source": "Lecture 21-1 notebook, Slow Loading Functions"
+ },
+ {
+  "lecture": "L21",
+  "topic": "interact_manual",
+  "type": "mc",
+  "stem": "How does the behaviour of this code differ from the same function decorated with widgets.interact?",
+  "code": "@widgets.interact_manual(ci=(1, 99, 1))\ndef f(ci):\n    fig, ax = plt.subplots(figsize=(7, 5))\n    sns.lineplot(x='trending_month', y='views', data=df, legend=False,\n                 hue='channel_title', ax=ax, errorbar=('ci', ci))",
+  "options": [
+   "All of the widgets must now be created explicitly by hand",
+   "The slider is now placed inside the Matplotlib figure itself",
+   "The user now types the value instead of dragging a slider",
+   "A Run Interact button is added, and the function runs only when it is clicked"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "interact_manual works exactly like interact except that a manual Run Interact button is added that triggers execution. The abbreviated tuple still creates an integer slider from 1 to 99; it just no longer re-runs the function on every change.",
+  "source": "Lecture 21-1 notebook, Slow Loading Functions"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Handling slow functions",
+  "type": "ms",
+  "stem": "Select all that apply. An interact slider drives a plot whose confidence intervals are expensive to compute, so dragging the slider lags. Which remedies does the lecture give?",
+  "code": null,
+  "options": [
+   "Create the slider explicitly with continuous_update=False",
+   "Wrap the slider's value in widgets.fixed",
+   "Use interact_manual so the plot updates only on a button click",
+   "Run the magic %matplotlib inline before the cell",
+   "Replace the slider's tuple with a dictionary of values"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "The notebook gives exactly two options: set continuous_update=False on an explicitly created widget, or change from interact to interact_manual. widgets.fixed would remove the control altogether, and the other two options do not affect how often the function is called.",
+  "source": "Lecture 21-1 notebook, Slow Loading Functions"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Limitations of ipywidgets",
+  "type": "ms",
+  "stem": "Select all that apply. Which limitations of the ipywidgets framework does the lecture describe?",
+  "code": null,
+  "options": [
+   "The UI elements are outside the physical space of the visualization",
+   "Widgets cannot be connected to functions with more than one argument",
+   "Mouse-over events do not work directly with elements of the Matplotlib figure",
+   "Panning or scrolling within the visualization frame is difficult to create",
+   "Only numeric widgets (sliders and number boxes) are available"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Users do not directly interact with elements in the visualization because the widgets live outside it, so mouse-over events and panning or scrolling inside the frame are hard to create. The notebooks connect several widgets of many types (checkboxes, text, drop-downs) to one function, so the other two statements are false.",
+  "source": "Lecture 21-1 notebook, Limitations"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Range sliders",
+  "type": "mc",
+  "stem": "What does f receive from the widget below?",
+  "code": "def f(x):\n    print(x)\n\nwidgets.interact(f, x=widgets.IntRangeSlider(value=[1, 5], min=0, max=100, step=2));",
+  "options": [
+   "A tuple holding the selected minimum and maximum, such as (1, 5)",
+   "A single integer, the midpoint between the two handles",
+   "Two separate calls, one for the value of each handle",
+   "A list of every integer lying between the two handles"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "IntRangeSlider and FloatRangeSlider have two positional buttons that let the user select a minimum and a maximum, and the widget passes the range as a tuple of values to the connected function. The function is called once per change with that tuple.",
+  "source": "Lecture 21-2 notebook, Range Sliders"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Numeric text boxes",
+  "type": "ms",
+  "stem": "Select all that apply. Which statements about the control created below, and the related IntText and FloatText widgets, match the lecture?",
+  "code": "widgets.interact(f, x=widgets.BoundedFloatText(min=0, max=100, step=10.0));",
+  "options": [
+   "The output is restricted to numeric values",
+   "It passes a (min, max) tuple to the connected function",
+   "It adds a spin box whose increment is set with step=",
+   "The Bounded versions allow a minimum and a maximum to be set",
+   "It can only be created through the abbreviated form of interact"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "IntText and FloatText are numeric text boxes: the user types, but the output is restricted to numbers, and a spin box is added whose increment is set by step=. BoundedIntText and BoundedFloatText add min= and max=. Tuples are passed by range sliders, and these widgets must be created explicitly.",
+  "source": "Lecture 21-2 notebook, Numeric Text Boxes"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Selection widgets",
+  "type": "ms",
+  "stem": "Select all that apply. Which of these are selection widgets that the lecture demonstrates for choosing from a list of options?",
+  "code": "options = ['red', 'green', 'blue', 'yellow', 'purple']\nwidgets.interact(f, x=widgets.ToggleButtons(options=options));",
+  "options": [
+   "widgets.ToggleButtons",
+   "widgets.BoundedFloatText",
+   "widgets.SelectionSlider",
+   "widgets.IntRangeSlider",
+   "widgets.SelectMultiple",
+   "widgets.RadioButtons"
+  ],
+  "answer": [
+   0,
+   2,
+   4,
+   5
+  ],
+  "explanation": "The notebook demonstrates Dropdown, RadioButtons, ToggleButtons, SelectionSlider, Select and SelectMultiple, each created with options=. BoundedFloatText is a numeric text box and IntRangeSlider selects a numeric range rather than an item from a list.",
+  "source": "Lecture 21-2 notebook, Selection Widgets"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Selection widgets",
+  "type": "mc",
+  "stem": "A viewer should be able to pick several colours at once from the list below. Which line uses the widget from the lecture that is designed for this?",
+  "code": "options = ['red', 'green', 'blue', 'yellow', 'purple']",
+  "options": [
+   "widgets.interact(f, x=widgets.Dropdown(options=options));",
+   "widgets.interact(f, x=widgets.RadioButtons(options=options));",
+   "widgets.interact(f, x=widgets.SelectMultiple(options=options));",
+   "widgets.interact(f, x=widgets.SelectionSlider(options=options));"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "SelectMultiple is the selection widget for choosing more than one item. Dropdown, RadioButtons and SelectionSlider each let the user pick exactly one of the options.",
+  "source": "Lecture 21-2 notebook, Selection Widgets"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Date and colour selection",
+  "type": "mc",
+  "stem": "Which pairing of widget and control is correct according to the Lecture 21 notebook?",
+  "code": null,
+  "options": [
+   "widgets.ColorPicker: a slider that moves along a colour map",
+   "widgets.DatePicker: a pop-up date selection",
+   "widgets.Select: a pop-up calendar of days",
+   "widgets.ToggleButtons: a numeric spin box"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "DatePicker gives a pop-up date selection, and ColorPicker is an in-built colour dialog rather than a slider. Select and ToggleButtons are selection widgets for choosing an item from a list of options.",
+  "source": "Lecture 21-2 notebook, Date Selection and Colour Selection"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Widgets as objects",
+  "type": "ms",
+  "stem": "Select all that apply. After the code below runs, which statements about the widget object w match the lecture?",
+  "code": "w = widgets.RadioButtons(options=['views', 'likes', 'comment_count'])\nw",
+  "options": [
+   "Displayed on its own, w is not hooked up to anything; its output goes nowhere",
+   "Each time w is displayed, an independent copy with its own state is made",
+   "w can be passed to interact afterwards, as in widgets.interact(f, x=w)",
+   "w has only one state, even if it is displayed multiple times",
+   "Once stored in a variable, a widget can no longer be used with interact"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "A widget can be created and stored as an object; by itself it is not connected to any function. It could equally be created beforehand and passed to interact. Because a widget has only one state even when displayed several times, the lecture advises not to reuse widgets.",
+  "source": "Lecture 21-2 notebook, The Widget Rabbit Hole (first point)"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Widget events",
+  "type": "mc",
+  "stem": "What does the line c.on_click(clicked) do?",
+  "code": "c = widgets.Button(description=\"Click Me\")\nout = widgets.Output()\n\ndef clicked(v):\n    with out:\n        print(\"Button was clicked!\")\n\nc.on_click(clicked)\ndisplay(c, out)",
+  "options": [
+   "Calls clicked once immediately and then disables the button",
+   "Replaces the button's label with the return value of clicked",
+   "Connects the button to interact so that a slider is created",
+   "Registers clicked as the function to run when the button is clicked"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Widgets have an event system (keyboard input, mouse clicks) and events can be registered to functions. Here on_click registers clicked, so each click prints the message into the Output widget out, which is displayed alongside the button.",
+  "source": "Lecture 21-2 notebook, The Widget Rabbit Hole (second point)"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Widget placement",
+  "type": "mc",
+  "stem": "How does interact arrange several widgets by default, and what does the lecture use to change this?",
+  "code": null,
+  "options": [
+   "Stacked one on top of the other; container widgets such as HBox and VBox change it",
+   "Side by side in a single row; the layout= argument of interact changes it",
+   "In a two-by-two grid of controls; wrapping values in widgets.fixed changes it",
+   "In tabs, one tab per widget; the magic %matplotlib widget changes it"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "interact stacks each widget one on top of the other. To arrange them differently the lecture creates the widgets explicitly and places them in container widgets (VBox, HBox, GridBox, Tab, Accordion), which can be nested.",
+  "source": "Lecture 21-2 notebook, Widget Placement"
+ },
+ {
+  "lecture": "L21",
+  "topic": "interactive_output",
+  "type": "mc",
+  "stem": "What is the role of the dictionary passed to widgets.interactive_output?",
+  "code": "box = widgets.HBox([yaxis_widget, uncertainty_widget, ci_widget, title_widget])\n\nout = widgets.interactive_output(f, {'yaxis': yaxis_widget,\n                                     'uncertainty': uncertainty_widget,\n                                     'ci': ci_widget,\n                                     'title': title_widget})\n\ndisplay(box, out)",
+  "options": [
+   "It gives the label text that is shown beside each widget",
+   "It sets the left-to-right order of the widgets in the HBox",
+   "It maps each argument name of f to the widget that supplies its value",
+   "It lists the default values used before the user interacts"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "interactive_output takes the function and a dictionary whose keys are the function's argument names and whose values are the widgets connected to those arguments. Labels come from each widget's description=, and the order in the row comes from the list given to HBox.",
+  "source": "Lecture 21-2 notebook, Widget Placement"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Widget placement with containers",
+  "type": "ms",
+  "stem": "Select all that apply. The four widgets below were each created explicitly and stored in variables. Which statements about this code are true?",
+  "code": "box = widgets.HBox([yaxis_widget, uncertainty_widget, ci_widget, title_widget])\n\nout = widgets.interactive_output(f, {'yaxis': yaxis_widget,\n                                     'uncertainty': uncertainty_widget,\n                                     'ci': ci_widget,\n                                     'title': title_widget})\n\ndisplay(box, out)",
+  "options": [
+   "The four controls are laid out horizontally instead of being stacked vertically",
+   "HBox itself calls f whenever one of its child widgets changes",
+   "interactive_output, rather than interact, hooks the controls up to f here",
+   "display(box, out) is what renders the controls and the output",
+   "The pattern only works if the widgets are created inline inside the HBox call"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "The lecture's four steps are: explicitly create each widget, place them in a container (HBox spans them horizontally), connect them to the function with interactive_output, and render everything with display. The container only controls placement; it does not call the function.",
+  "source": "Lecture 21-2 notebook, Widget Placement"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Nested containers",
+  "type": "mc",
+  "stem": "With the layout below, which control appears directly underneath the Y-axis drop-down (yaxis_widget)?",
+  "code": "vbox_left = widgets.VBox([yaxis_widget, title_widget])\nvbox_right = widgets.VBox([uncertainty_widget, ci_widget])\n\nui = widgets.HBox([vbox_left, vbox_right])",
+  "options": [
+   "The uncertainty checkbox (uncertainty_widget)",
+   "The title text box (title_widget)",
+   "The confidence interval slider (ci_widget)",
+   "None; all four controls sit in a single row"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Each VBox is a vertical column: the left one holds the Y-axis drop-down above the title text box, the right one holds the checkbox above the slider. The HBox then places those two columns side by side.",
+  "source": "Lecture 21-2 notebook, Widget Placement"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Container widgets",
+  "type": "ms",
+  "stem": "Select all that apply. Which of the following does the lecture list as container widgets used to control the placement of other widgets?",
+  "code": null,
+  "options": [
+   "widgets.GridBox",
+   "widgets.ToggleButtons",
+   "widgets.Tab",
+   "widgets.DatePicker",
+   "widgets.Accordion",
+   "widgets.SelectionSlider"
+  ],
+  "answer": [
+   0,
+   2,
+   4
+  ],
+  "explanation": "The container widgets named are VBox and HBox (vertical and horizontal), GridBox (grid configuration), Tab (tabbed environment) and Accordion (expandable and collapsible section). ToggleButtons, DatePicker and SelectionSlider are input controls, not containers.",
+  "source": "Lecture 21-2 notebook, Widget Placement"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Containers holding output",
+  "type": "mc",
+  "stem": "What does the last line of this code achieve?",
+  "code": "ui = widgets.VBox([yaxis_widget, title_widget, uncertainty_widget, ci_widget])\n\nout = widgets.interactive_output(f, {'yaxis': yaxis_widget,\n                                     'uncertainty': uncertainty_widget,\n                                     'ci': ci_widget,\n                                     'title': title_widget})\n\nwidgets.HBox([ui, out])",
+  "options": [
+   "The figure is drawn twice, once for each of the two containers",
+   "The controls are hidden until the figure has been clicked",
+   "The controls are stacked above the figure, as interact would do",
+   "The column of controls and the figure output are shown side by side"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Containers can also hold output widgets. Wrapping the VBox of controls and the output of interactive_output in an HBox places them next to each other, giving a side-by-side interface.",
+  "source": "Lecture 21-2 notebook, Widget Placement"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Convenience layouts",
+  "type": "mc",
+  "stem": "Which name completes the blank so that the four controls are placed in a two-by-two arrangement, as in the lecture?",
+  "code": "ui = widgets.______(top_left=yaxis_widget,\n                     bottom_left=title_widget,\n                     top_right=uncertainty_widget,\n                     bottom_right=ci_widget)",
+  "options": [
+   "TwoByTwoLayout",
+   "GridBox",
+   "Accordion",
+   "Tab"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "TwoByTwoLayout is the convenience layout the notebook uses, with the keywords top_left, bottom_left, top_right and bottom_right. GridBox, Accordion and Tab are other containers but do not take these four keywords.",
+  "source": "Lecture 21-2 notebook, Widget Placement"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Interactive Matplotlib",
+  "type": "mc",
+  "stem": "What does the first line of this cell do, according to the lecture?",
+  "code": "%matplotlib widget\n\nsns.lineplot(x='trending_date', y='views', data=df, errorbar=None)",
+  "options": [
+   "Converts every Matplotlib figure into an ipywidgets slider",
+   "Reverts Matplotlib to the static images used earlier in the course",
+   "Turns on Matplotlib's interactive figures, relying on the ipympl library",
+   "Exports the figure as a standalone web application"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The IPython magic %matplotlib widget turns on Matplotlib's native interactivity (panning, scrolling and zooming), whose default backend relies on the ipympl library. %matplotlib inline is the magic that reverts to static images.",
+  "source": "Lecture 21-2 notebook, Interactive Matplotlib"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Interactive Matplotlib",
+  "type": "ms",
+  "stem": "Select all that apply. Which statements about Matplotlib's native interactivity match the Lecture 21 notebook?",
+  "code": null,
+  "options": [
+   "It adds panning, scrolling and zooming to the figure",
+   "It behaves identically whatever the library versions and backend",
+   "%matplotlib inline turns the interactivity off again",
+   "It is switched on by passing interactive=True to interact",
+   "On Jupyter Notebook older than version 7, %matplotlib notebook may be needed"
+  ],
+  "answer": [
+   0,
+   2,
+   4
+  ],
+  "explanation": "The interactive version adds panning, scrolling and zooming; %matplotlib inline reverts to static figures; and for Jupyter Notebook versions older than 7 the notebook suggests %matplotlib notebook. The lecture warns that behaviour varies with library versions and backend, and the feature is independent of interact.",
+  "source": "Lecture 21-2 notebook, Interactive Matplotlib"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Voila",
+  "type": "ms",
+  "stem": "Select all that apply. Which statements about Voila match the lecture?",
+  "code": null,
+  "options": [
+   "It turns Jupyter notebooks into standalone web applications",
+   "It is an IPython magic that enables zooming in Matplotlib figures",
+   "It pre-calculates the code cells and presents the results as a formatted webpage",
+   "It is run from a command line, e.g. voila your_notebook.ipynb",
+   "It saves each Matplotlib figure in a vector graphics format"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Voila turns notebooks into standalone web applications by pre-calculating all the code in the cells and presenting the results as a nicely formatted webpage; you run the notebook with voila instead of Jupyter. It is not a magic command and has nothing to do with file formats.",
+  "source": "Lecture 21-2 notebook, Voila"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Kinds of Jupyter widgets",
+  "type": "ms",
+  "stem": "Select all that apply. The Jupyter Widgets documentation page shown on the Lecture 21 slides groups widgets into kinds. Which of these does it give as examples of container controls?",
+  "code": null,
+  "options": [
+   "Tabs",
+   "Sliders",
+   "Accordions",
+   "Checkboxes",
+   "Grid layouts",
+   "Text inputs"
+  ],
+  "answer": [
+   0,
+   2,
+   4
+  ],
+  "explanation": "The page lists basic form controls (sliders, checkboxes, text inputs), container controls (tabs, accordions, horizontal and vertical layout boxes, grid layouts) and advanced controls (maps, 2D and 3D visualizations, datagrids). Sliders, checkboxes and text inputs are the basic form controls.",
+  "source": "Lecture 21 slides p.2"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Choosing a widget",
+  "type": "mc",
+  "stem": "A dashboard needs one control with which the viewer picks both a lower and an upper year to restrict a line plot. Which line creates the best-suited widget from the lecture?",
+  "code": null,
+  "options": [
+   "w = widgets.IntSlider(value=2015, min=2000, max=2024)",
+   "w = widgets.IntRangeSlider(value=[2010, 2020], min=2000, max=2024)",
+   "w = widgets.BoundedIntText(value=2015, min=2000, max=2024)",
+   "w = widgets.Dropdown(options=[2000, 2012, 2024])"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "IntRangeSlider has two positional buttons for selecting a minimum and a maximum and passes the pair as a tuple. IntSlider, BoundedIntText and Dropdown each return a single value, so two of them would be needed.",
+  "source": "Lecture 21-2 notebook, Range Sliders"
+ },
+ {
+  "lecture": "L21",
+  "topic": "interact: inferred widget types",
+  "type": "mc",
+  "stem": "Which controls does this call create, in the order of the arguments?",
+  "code": "def f(yaxis, uncertainty, ci, title):\n    if not uncertainty:\n        ci = 0\n    fig, ax = plt.subplots()\n    sns.lineplot(x='trending_date', y=yaxis, data=df, errorbar=('ci', ci), ax=ax)\n    ax.set_title(title)\n\nwidgets.interact(f, yaxis=['views', 'likes', 'comment_count'],\n                 uncertainty=False,\n                 ci=(1, 99, 1),\n                 title=\"Trending YouTube Videos\");",
+  "options": [
+   "Radio buttons, toggle button, range slider, text box",
+   "Drop-down menu, checkbox, floating point slider, drop-down menu",
+   "Text box, checkbox, integer slider, text box",
+   "Drop-down menu, checkbox, integer slider, text box"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The list gives a drop-down menu, the boolean a checkbox, the integer triple (min, max, step) an integer slider, and the string an input text box. Radio buttons, toggle buttons and range sliders are never inferred; they must be created explicitly.",
+  "source": "Lecture 21-2 notebook, ipywidgets Review"
+ },
+ {
+  "lecture": "L21",
+  "topic": "interact: argument names",
+  "type": "mc",
+  "stem": "This cell is meant to show a drop-down that switches the y variable of the line plot, but it does not work. Which line is at fault, and why?",
+  "code": "def f(yaxis):\n    sns.lineplot(x='trending_date', y=yaxis, data=df)\n\nwidgets.interact(f, y=['views', 'likes', 'comment_count']);",
+  "options": [
+   "Line 1: a function used with interact may not take any arguments",
+   "Line 2: sns.lineplot cannot be called inside a function used with interact",
+   "Line 4: the keyword y= does not match the function's argument name, yaxis",
+   "Line 4: a list of strings creates a text box, so no drop-down appears"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "interact takes the function first and then the function's arguments as keyword parameters, so the keyword must be the argument's name: yaxis=[...], as in the notebook. A list of strings does create a drop-down, and plotting inside the function is exactly what the notebook does.",
+  "source": "Lecture 21-2 notebook, ipywidgets Review"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Human-readable drop-down labels",
+  "type": "mc",
+  "stem": "months holds the month numbers present in the data. What does the drop-down created below show, and what does f receive?",
+  "code": "months_names = ['January', 'February', 'March', 'April', 'May', 'June',\n                'July', 'August', 'September', 'October', 'November', 'December']\nmonths_dict = dict(zip(months_names, months))\n\n@widgets.interact(month=months_dict)\ndef f(month):\n    ...",
+  "options": [
+   "It shows month numbers and passes the month name",
+   "It shows month names and passes the corresponding month number",
+   "It shows month names and passes the month name as a string",
+   "It shows (name, number) pairs and passes the pair as a tuple"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "dict(zip(...)) builds a dictionary whose keys are the month names and whose values are the month numbers. A dictionary gives a drop-down that displays the labels (keys) and passes the values, so the function can compare month directly with trending_month.",
+  "source": "Lecture 21-1 notebook, Highlighting Interactive Experiences"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Explicit widgets: reading a call",
+  "type": "ms",
+  "stem": "Select all that apply. Which statements about the control created by this code are correct?",
+  "code": "@widgets.interact(ci=widgets.IntSlider(value=95, min=1, max=99, step=1,\n                                       continuous_update=False,\n                                       description='CI:'))\ndef f(ci):\n    sns.lineplot(x='trending_date', y='views', data=df,\n                 errorbar=('ci', ci))",
+  "options": [
+   "The slider starts at 95 and runs from 1 to 99 in steps of 1",
+   "A Run Interact button is shown underneath the slider",
+   "f is re-run only when the mouse is released, not while the slider is being dragged",
+   "The slider is labelled 'ci', because that is the name of the function argument",
+   "The label next to the slider reads 'CI:'"
+  ],
+  "answer": [
+   0,
+   2,
+   4
+  ],
+  "explanation": "value, min, max and step set the starting value and range; continuous_update=False means updates only occur when the mouse click is released; description= sets the label, replacing the default argument name. A Run Interact button belongs to interact_manual.",
+  "source": "Lecture 21-1 notebook, Unabbreviated Widgets and slow functions"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Drop-down filtering",
+  "type": "ms",
+  "stem": "Select all that apply. top4_channels holds four channel names. Which statements about this code are correct?",
+  "code": "@widgets.interact(channel=['All'] + top4_channels.to_list())\ndef f(channel):\n    df = df_master\n    if channel != 'All':\n        df = df[df.channel_title == channel]\n    sns.scatterplot(x='views', y='likes', data=df)",
+  "options": [
+   "A drop-down with five entries is shown",
+   "The viewer can show two of the four channels at the same time",
+   "Choosing 'All' plots the data without filtering by channel",
+   "This is a filtering interaction, not a highlighting one",
+   "The channels that are not chosen stay in the plot, drawn in gray"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "A list creates a drop-down, here with 'All' plus the four channels. Choosing a channel changes which data is passed to the plot, which is filtering; highlighting would keep everything in frame and emphasise the selection. A drop-down picks one entry, so combinations of channels need checkboxes.",
+  "source": "Lecture 21-1 notebook, Filtering"
+ },
+ {
+  "lecture": "L21",
+  "topic": "interact: several arguments",
+  "type": "ms",
+  "stem": "Select all that apply. Which statements about the controls produced by this code are correct?",
+  "code": "@widgets.interact(x=(0, 10), y=widgets.fixed(20), flag=True)\ndef f(x, y, flag):\n    print(x, y, flag)",
+  "options": [
+   "x gets a slider running from 0 to 10",
+   "y gets a slider running from -20 to 60",
+   "No control is shown for y, and f always receives 20 for it",
+   "flag gets a checkbox",
+   "flag gets a text box containing the word True"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "A tuple of two integers gives a slider with that minimum and maximum, a Boolean gives a checkbox, and widgets.fixed disables the widget for an argument and passes the fixed value. The range -20 to 60 is what a bare integer y=20 would produce.",
+  "source": "Lecture 21-1 notebook, interact basics and fixed arguments"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Choropleth maps: definition",
+  "type": "ms",
+  "stem": "Select all that apply. Which statements describe a choropleth map as defined in the lecture?",
+  "code": null,
+  "options": [
+   "The space is partitioned into distinct, defined regions with clear boundaries",
+   "A dot is drawn at the centre of each region and sized by the data value",
+   "The regions are collectively arranged to form the entire landscape",
+   "Each region is coloured according to a quantitative variable",
+   "The regions must be redrawn as equal-area shapes before colouring"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "A choropleth shows spatial data by partitioning space into defined regions (countries, provinces, cities) that together form the landscape, each coloured by a quantitative variable. Sized dots describe a proportional symbol map, and nothing requires equal-area regions.",
+  "source": "Lecture 22 slides p.2"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Choropleth maps: strengths and limits",
+  "type": "ms",
+  "stem": "Select all that apply. According to the lecture, which statements about what choropleth maps are good for are correct?",
+  "code": null,
+  "options": [
+   "They are useful for seeing spatial patterns",
+   "They are less useful for reading precise values",
+   "They work best with a detailed road network drawn underneath",
+   "Labelling each region with its value is an option if regions are few and space permits",
+   "They are the preferred chart for comparing exact values between two regions"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "The slides say choropleths are useful for spatial patterns (the feeling tone) and less useful for reading precise values, though direct labels are an option when regions are few. Unnecessary geographic details such as roads should be left out, and exact comparison is not their strength.",
+  "source": "Lecture 22 slides p.2"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Choropleth maps: background detail",
+  "type": "mc",
+  "stem": "A choropleth of population density by province is drawn on top of a detailed basemap showing roads, rivers and town names. What does the lecture say about this?",
+  "code": null,
+  "options": [
+   "A choropleth must never be drawn over any kind of background map",
+   "Geographic details that add no value to the interpretation should be left out",
+   "Basemaps are only permitted when the Web Mercator projection is used",
+   "The roads should be coloured using the same quantitative variable"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The lecture says including a detailed map in the background may be an option, but you should not include unnecessary geographic details that add no value to the interpretation, giving roads as a possible example. It does not ban backgrounds outright.",
+  "source": "Lecture 22 slides p.2"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Reading a choropleth: colour scale",
+  "type": "mc",
+  "stem": "A map of census tracts around New York City colours each tract by household emissions: green at about 20 tons of CO2 per household, a pale neutral at about 40 (marked NATIONAL AVERAGE on the legend), and dark orange at 70. What kind of colour scale is this, and why does it suit the data?",
+  "code": null,
+  "options": [
+   "A sequential scale, because emissions can only increase from zero",
+   "A categorical scale, because each tract is its own category",
+   "A diverging scale, separating tracts below the national average from those above",
+   "A cyclic scale, because the colours wrap around to green again"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Two hues meet at a neutral midpoint placed on the national average, so the map immediately separates below-average tracts (green, the dense city core) from above-average ones (orange, the suburbs). A sequential scale would use a single progression and lose that reference point.",
+  "source": "Lecture 22 slides p.3"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Reading a choropleth: purpose",
+  "type": "mc",
+  "stem": "A municipality-level map of Europe uses shades of blue for population decline, a light neutral for no change and shades of orange for growth. Which reading is consistent with what the lecture says choropleths are for?",
+  "code": null,
+  "options": [
+   "It lets the reader read off the exact growth rate of each municipality",
+   "It shows where population grows or declines as a spatial pattern",
+   "It shows absolute population, so the largest cities dominate the map",
+   "It shows the route people take when moving between municipalities"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Choropleths are useful for spatial patterns and less useful for reading precise values; with thousands of small municipalities and three shades per direction, only the pattern of growth and decline can be read. The variable is a rate of change, not an absolute population count.",
+  "source": "Lecture 22 slides p.2 and p.4"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Granularity",
+  "type": "mc",
+  "stem": "Which assumption does the lecture say every choropleth map makes?",
+  "code": null,
+  "options": [
+   "Each data value has been normalised by the area of its region",
+   "Each data value was measured at the centroid of its region",
+   "Each data value is independent of the values of neighbouring regions",
+   "Each data value is representative for the whole of its spatial region"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Because a region is filled with one colour, the map assumes its single value is representative for the whole of that spatial region. That is why the choice of granularity (province versus county, for example) matters.",
+  "source": "Lecture 22 slides p.5"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Granularity",
+  "type": "mc",
+  "stem": "Two choropleths show the same US labour statistic, one by state and one by county. The county map shows dark pockets along the southern border inside states that the state map fills with a uniform mid-blue. What does this illustrate?",
+  "code": null,
+  "options": [
+   "Projection distortion: counties near the border are stretched",
+   "Granularity: one value for a large region hides the variation inside it",
+   "Absolute data: the county map counts people instead of using rates",
+   "Colour blindness: the state map uses an unsafe palette"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "A choropleth assumes each value is representative for its whole region. At state level a single colour averages over very different counties, so finer granularity reveals structure that the coarse map hides.",
+  "source": "Lecture 22 slides p.5"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Relative vs absolute data",
+  "type": "mc",
+  "stem": "A county-level choropleth of Texas shows the total number of cases of an illness per county. The counties containing Dallas, Houston and San Antonio are dark red and almost everything else is dark green. What is the main problem according to the lecture?",
+  "code": null,
+  "options": [
+   "The map mostly shows where people live; data that is a consequence of population should be made relative",
+   "Texas should be drawn with the Mollweide projection so that county areas are correct",
+   "Counties are too fine a granularity for the values to be representative",
+   "The legend should be replaced by a label on every one of the counties"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The lecture warns against displaying data that is the consequence of population: raw counts simply reproduce the population map, lighting up the big cities. Converting to a relative measure such as a rate per person gives the informative version.",
+  "source": "Lecture 22 slides p.6"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Relative vs absolute data",
+  "type": "mc",
+  "stem": "gdf holds one row per country with the columns Athletes (number of Olympic athletes) and pop_est (population). In terms of the lecture's guidance on choropleths, what does the first line accomplish?",
+  "code": "gdf['normalized_athletes'] = gdf['Athletes'] / gdf['pop_est']\n\nfig, ax = plt.subplots(figsize=(12, 8))\ngdf.plot('normalized_athletes', cmap='YlOrRd', ax=ax)",
+  "options": [
+   "It converts the athlete counts to a logarithmic scale",
+   "It reprojects the athlete counts into the map's coordinate reference system",
+   "It turns an absolute count into a relative one, so the map is not just a map of population",
+   "It fills in zero for the countries that have no athletes"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Dividing by population gives athletes per person, a relative measure. The slides warn against displaying data that is a consequence of population, which a raw athlete count largely is.",
+  "source": "Lecture 22 notebook, Olympics Choropleth Map; Lecture 22 slides p.6"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Projections",
+  "type": "ms",
+  "stem": "Select all that apply. Which statements about map projections match the lecture?",
+  "code": null,
+  "options": [
+   "Flattening the Earth's surface is called projection",
+   "The Earth's surface is a 3D surface in a 2D space",
+   "There are many ways to handle projection",
+   "Mathematically mapping to a flat Cartesian coordinate system can introduce errors",
+   "For a given Earth model there is only one valid projection"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Representing the Earth's curvature on a flat plane is a challenge: the surface of a sphere is a 2D surface in a 3D space (not the reverse), there are many ways to project it, and mapping it to flat Cartesian coordinates can introduce errors.",
+  "source": "Lecture 22 slides p.7"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Projection families",
+  "type": "mc",
+  "stem": "Which three map projection families are shown in the lecture?",
+  "code": null,
+  "options": [
+   "Cylindrical, spherical and elliptical",
+   "Linear, logarithmic and polar",
+   "Conic, cubic and geodesic",
+   "Cylindrical, conic and planar"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The slide shows the globe projected onto a cylinder, a cone or a flat plane, each then laid out flat: the cylindrical, conic and planar families. Mercator is cylindrical, Lambert conformal conic is conic and the azimuthal projection is planar.",
+  "source": "Lecture 22 slides p.8"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Mercator projection",
+  "type": "mc",
+  "stem": "How does the lecture describe the Mercator projection and its distortion?",
+  "code": null,
+  "options": [
+   "A planar projection from a centre point; the outer regions are severely distorted",
+   "A cylindrical projection unrolled into a flat surface; Antarctica is exaggerated",
+   "A pseudo-cylindrical projection; regions near the two poles are compressed",
+   "A conic projection; it is accurate specifically for North America"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Mercator is a cylindrical projection whose cylinder surface is unrolled into a flat surface, and it greatly exaggerates areas far from the equator such as Antarctica. The other options describe the azimuthal, Mollweide and Lambert conformal conic projections.",
+  "source": "Lecture 22 slides p.9"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Mollweide projection",
+  "type": "mc",
+  "stem": "Which projection does the lecture describe as pseudo-cylindrical, highly accurate for the proportions of areas, compressed near the north and south poles, and used for all-sky maps of the cosmic microwave background?",
+  "code": null,
+  "options": [
+   "Mercator",
+   "Azimuthal equidistant",
+   "Mollweide",
+   "Lambert conformal conic"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "These are the annotations on the Mollweide slide, whose elliptical outline is also the standard picture of the cosmic microwave background. Mercator exaggerates polar areas, the azimuthal projection is planar, and Lambert conformal conic is the conic projection used by EPSG:3347.",
+  "source": "Lecture 22 slides p.11"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Azimuthal projection",
+  "type": "ms",
+  "stem": "Select all that apply. Which statements about the azimuthal projection match the lecture?",
+  "code": null,
+  "options": [
+   "It is a planar projection",
+   "It is the projection used by Google Maps",
+   "All points are drawn at proportionally correct distances from a chosen centre point",
+   "Inner regions are reasonably accurate but outer regions are severely distorted",
+   "It preserves the proportions of areas across the whole map",
+   "It is the projection that appears on the United Nations flag"
+  ],
+  "answer": [
+   0,
+   2,
+   3,
+   5
+  ],
+  "explanation": "The azimuthal projection is planar, keeps distances from a chosen centre point proportionally correct, is accurate near the centre and severely distorted at the edge, and is the map on the UN flag. Google Maps uses Web Mercator, and accurate area proportions are the property noted for Mollweide.",
+  "source": "Lecture 22 slides p.12"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Comparing coordinate reference systems",
+  "type": "mc",
+  "stem": "Two outline maps of Canada are shown side by side. In the left map the southern border of the prairie provinces is a straight horizontal line, the provincial boundaries run vertically and the Arctic islands look very large. In the right map the southern border curves and the provincial boundaries fan out towards the south. Which coordinate reference systems does the lecture attach to them?",
+  "code": null,
+  "options": [
+   "Left: EPSG:3857 (Web Mercator); right: EPSG:3347 (Lambert conic)",
+   "Left: ESRI:54009 (Mollweide); right: EPSG:4326 (latitude, longitude)",
+   "Left: EPSG:3347 (Lambert conic); right: EPSG:3857 (Web Mercator)",
+   "Left: ESRI:54032 (azimuthal); right: EPSG:3857 (Web Mercator)"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Web Mercator (EPSG:3857, as in Google Maps) is cylindrical, so parallels and meridians form a rectangular grid and the far north is stretched. EPSG:3347, the Lambert conformal conic system used by Statistics Canada, gives the curved, fanned-out shape.",
+  "source": "Lecture 22 slides p.10 and p.15"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Shape of the Earth",
+  "type": "mc",
+  "stem": "The Earth's equatorial radius (6378.137 km) and polar radius (6356.752 km) differ by only a fraction of a percent. Why does the lecture say this small difference matters?",
+  "code": null,
+  "options": [
+   "It makes the colours of a choropleth appear darker near the equator",
+   "It forces every map of the Earth to use a conic projection method",
+   "It means latitude and longitude cannot be used to locate any place",
+   "It matters for the precise position of cities, roads, buildings and satellites"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The Earth is spherical but not a perfect sphere, and the lecture notes that even this small difference matters greatly if you care about precise positions. This is why an Earth model such as WGS 84 is part of a coordinate reference system.",
+  "source": "Lecture 22 slides p.13"
+ },
+ {
+  "lecture": "L22",
+  "topic": "WGS 84",
+  "type": "ms",
+  "stem": "Select all that apply. Which statements about WGS 84 (World Geodetic System) match the lecture?",
+  "code": null,
+  "options": [
+   "It is one of the most common Earth models",
+   "It is a projection method that maps the Earth to a flat image",
+   "It applies corrections to an ellipsoid, determined through measurements of local gravity",
+   "It is the system used by GPS",
+   "It is tuned to give its best accuracy specifically in North America",
+   "It is globally consistent to within 1 m"
+  ],
+  "answer": [
+   0,
+   2,
+   3,
+   5
+  ],
+  "explanation": "WGS 84 is an Earth model: an ellipsoid with corrections from local gravity measurements (satellites, ground measurements, Doppler), used by GPS and globally consistent to within 1 m. It is not a projection, and the datum with better accuracy for North America is the North American Datum.",
+  "source": "Lecture 22 slides p.13-14"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Coordinate reference systems",
+  "type": "mc",
+  "stem": "According to the notebook, a coordinate reference system used to draw the Earth's surface in 2D is composed of which two parts?",
+  "code": null,
+  "options": [
+   "A shapefile of regions and a matching GeoJSON file",
+   "A 3D model of the Earth and a projection method",
+   "A grid of latitude lines and a colour map for regions",
+   "A centroid for each region and a tileset for the basemap"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The notebook says a CRS determines how points on the Earth's surface map to a 2D visualization and has two parts: a 3D Earth model and a projection method. The slides present the same idea as two steps, choosing the Earth model and choosing the projection.",
+  "source": "Lecture 22 notebook, Coordinate Reference Systems; Lecture 22 slides p.14"
+ },
+ {
+  "lecture": "L22",
+  "topic": "EPSG:3347",
+  "type": "ms",
+  "stem": "Select all that apply. After the code below, which statements about the CRS now used by gdf are correct according to the lecture?",
+  "code": "gdf = gdf.to_crs('EPSG:3347')\n\nfig, ax = plt.subplots(figsize=(12, 8))\ngdf[gdf.continent == 'North America'].plot('Athletes', cmap='YlOrRd', ax=ax)",
+  "options": [
+   "It is the system used by Statistics Canada for displaying maps of Canada",
+   "It uses the North American Datum rather than WGS 84 as its Earth model",
+   "It uses a Lambert conformal conic projection",
+   "It is the only coordinate reference system that Folium can use",
+   "It is intended for showing every continent of the world equally well"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "EPSG:3347 combines the North American Datum (NAD 83), which gives better accuracy for North America, with a Lambert conformal conic projection, and is favoured by Statistics Canada. The notebook notes it looks reasonable for North America because it is intended for Canada; Folium's only CRS is EPSG:4326.",
+  "source": "Lecture 22 notebook, Additional CRS; Lecture 22 slides p.14"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Shapefiles",
+  "type": "ms",
+  "stem": "Select all that apply. Which descriptions of the files that make up a shapefile are correct?",
+  "code": null,
+  "options": [
+   ".shp contains the geometrical shapes",
+   ".dbf contains the projection and coordinate reference system",
+   ".shx contains an index into the .shp file",
+   ".dbf contains the quantitative data associated with the map",
+   ".prj is required and contains the colour map"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "A shapefile is a collection of files: .shp (shapes), .shx (index into the .shp), .dbf (associated quantitative data) and the optional .prj, which holds the projection and coordinate reference system.",
+  "source": "Lecture 22 notebook, Geographic Data Files"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Shapefiles",
+  "type": "mc",
+  "stem": "A colleague emails you only the file countries.shp. According to the lecture, why is this one file not enough to comprise the map and its data?",
+  "code": null,
+  "options": [
+   "A .shp file only stores a rasterized picture of the map",
+   "A .shp file has to be converted to GeoJSON by Folium first",
+   "A .shp file holds the data values, but the shapes live in the .prj file",
+   "A collection of files is needed: .shx indexes the shapes and .dbf holds the data"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Geographic data stored as a shapefile is really a collection of files. The .shp holds only the geometrical shapes; the .shx index and the .dbf with the associated quantitative data are also needed, with .prj optional for the CRS.",
+  "source": "Lecture 22 notebook, Geographic Data Files"
+ },
+ {
+  "lecture": "L22",
+  "topic": "GeoDataFrame slicing",
+  "type": "mc",
+  "stem": "gdf is read from a shapefile that has the columns pop_est, continent, name and geometry. What are a, b and c?",
+  "code": "gdf = gpd.read_file('countries.shp')\n\na = type(gdf[['continent', 'geometry']])\nb = type(gdf[['pop_est', 'continent', 'name']])\nc = type(gdf['geometry'])",
+  "options": [
+   "GeoDataFrame, GeoDataFrame, GeoSeries",
+   "GeoDataFrame, DataFrame, GeoSeries",
+   "DataFrame, DataFrame, Series",
+   "GeoDataFrame, DataFrame, GeoDataFrame"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Slicing operations that include the geometry column return a GeoDataFrame, whereas those that do not return a regular pandas DataFrame. Selecting the geometry column on its own gives a GeoSeries.",
+  "source": "Lecture 22 notebook, Geographic Data Files"
+ },
+ {
+  "lecture": "L22",
+  "topic": "GeoPandas basics",
+  "type": "ms",
+  "stem": "Select all that apply. Which statements about GeoPandas match the lecture?",
+  "code": null,
+  "options": [
+   "It extends the pandas DataFrame to support geographic data",
+   "Its plots are drawn with a JavaScript backend rather than Matplotlib",
+   "GeoDataFrame and GeoSeries are subclasses of the pandas DataFrame and Series",
+   "You can do everything with a GeoDataFrame that you can do with a pandas DataFrame",
+   "The geometry column stores the colour assigned to each region"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "GeoPandas adds GeoDataFrame and GeoSeries, which are pandas DataFrames and Series with a special geometry column holding each region's polygonal shape. Its plot() is built on Matplotlib; the JavaScript-based package is Folium.",
+  "source": "Lecture 22 notebook, Load Libraries and Summary"
+ },
+ {
+  "lecture": "L22",
+  "topic": "geodatasets",
+  "type": "mc",
+  "stem": "What does geodatasets.get_path('ny bb') do in this code?",
+  "code": "path = geodatasets.get_path('ny bb')\ngdf = gpd.read_file(path)",
+  "options": [
+   "Returns a GeoDataFrame of the boroughs of New York",
+   "Returns the EPSG code of the data set's coordinate reference system",
+   "Downloads the data set if needed and returns the local file path to it",
+   "Plots the data set using a default colour map"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "To load a geodatasets data set you first retrieve it from the web (if not done previously) and get the local file path; GeoPandas then reads from that path with read_file. get_path itself returns a path, not a GeoDataFrame.",
+  "source": "Lecture 22 notebook, GeoDataSets"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Writing geographic data files",
+  "type": "mc",
+  "stem": "gdf was read from a shapefile as below. Which call writes it out as a GeoJSON file, as done in the notebook?",
+  "code": "gdf = gpd.read_file('countries.shp')",
+  "options": [
+   "gdf.to_csv('countries-write.geojson', geometry=True)",
+   "gdf.to_file('countries-write.geojson', driver='GeoJSON')",
+   "gpd.write_json(gdf, 'countries-write.geojson')",
+   "gdf.to_crs('countries-write.geojson')"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "GeoDataFrame.to_file writes a shapefile by default (gdf.to_file('countries-write.shp')) and other formats when a driver is given, such as driver='GeoJSON'. to_crs changes the coordinate reference system and does not write files.",
+  "source": "Lecture 22 notebook, Geographic Data Files"
+ },
+ {
+  "lecture": "L22",
+  "topic": "GeoPandas plots are Matplotlib plots",
+  "type": "mc",
+  "stem": "gdf holds a world map in latitude and longitude. What does this code do, and why does it work?",
+  "code": "ax = gdf.plot()\n\nax.set_xlim((-180, -40))\nax.set_ylim((0, 90))",
+  "options": [
+   "It reprojects the data into a North American coordinate reference system",
+   "It filters gdf so that only the North American rows remain",
+   "It works only because Folium wraps the returned Axes object",
+   "It zooms in on North America; the plot is built on Matplotlib, so axes limits can be set"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "gdf.plot() returns a Matplotlib Axes, so all the regular Matplotlib operations apply; restricting the x and y limits zooms the view to North America. The data and its CRS are unchanged.",
+  "source": "Lecture 22 notebook, Choropleth Maps"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Merging data into a GeoDataFrame",
+  "type": "mc",
+  "stem": "gdf has one row per country on the map, and df_athletes has one row per NOC code that has competed at the Olympics. Why does the notebook use how='left' followed by fillna(0)?",
+  "code": "gdf = gdf.merge(df_athletes, on='NOC', how='left')\ngdf = gdf.fillna(0)",
+  "options": [
+   "The left merge keeps every country on the map; those without Olympic data get NaN, which is then set to 0",
+   "The left merge drops the countries without athletes; fillna then restores their geometry",
+   "The left merge keeps only the athletes' rows; fillna then removes duplicated NOC codes",
+   "The left merge changes the coordinate reference system; fillna(0) resets it to WGS 84"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "A left merge keeps all rows of the left table (the map). Countries that never participated, such as Greenland in the notebook, have missing values after the merge, and the notebook fills in 0 for them.",
+  "source": "Lecture 22 notebook, Olympic Data"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Plotting a choropleth with GeoPandas",
+  "type": "ms",
+  "stem": "Select all that apply. Which statements about this call are correct?",
+  "code": "fig, ax = plt.subplots(figsize=(12, 8))\n\ngdf.plot('normalized_athletes', cmap='YlOrRd', ax=ax)",
+  "options": [
+   "'normalized_athletes' names the column used to colour the regions",
+   "The call returns an interactive Leaflet map that can be panned",
+   "cmap='YlOrRd' selects the colour map",
+   "ax=ax draws the map on an existing Matplotlib Axes",
+   "The named column has to be categorical for a choropleth"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "To make a choropleth with GeoPandas you specify the column of the GeoDataFrame that should colour the map; cmap picks the colour map and ax the Axes to draw on. The result is a static Matplotlib plot, and a choropleth encodes a quantitative variable.",
+  "source": "Lecture 22 notebook, Olympics Choropleth Map"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Plain map vs choropleth",
+  "type": "mc",
+  "stem": "What does this code draw?",
+  "code": "gdf = gpd.read_file('countries.shp')\ngdf.plot()",
+  "options": [
+   "A choropleth coloured by the first numeric column of gdf",
+   "An interactive map with OpenStreetMap tiles underneath",
+   "Just the map: every region in one colour, no variable encoded",
+   "A proportional symbol map with one dot for each region"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "plot() with no column simply draws the shapes; the notebook remarks that so far all that has been drawn is a map. It becomes a choropleth once a column is passed to colour the regions by a quantitative variable.",
+  "source": "Lecture 22 notebook, Choropleth Maps"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Proportional symbol map",
+  "type": "mc",
+  "stem": "What kind of map does this code produce?",
+  "code": "centroid = gdf.centroid\n\nfig, ax = plt.subplots(figsize=(12, 8))\n\ngdf.plot(ax=ax, color='white', edgecolor='black')\n\ncentroid.plot(markersize=gdf['Athletes']/10,\n              color='#bb0000', edgecolor='black',\n              ax=ax)",
+  "options": [
+   "A choropleth: each country is filled with a shade of red according to its athletes",
+   "A proportional symbol map: a dot at each country's centroid, sized by its number of athletes",
+   "A dot density map: one dot per ten athletes scattered inside each country",
+   "A heat map: athlete counts binned onto a regular latitude and longitude grid"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The first plot call draws the underlying map in white with black borders; the second draws the centroids with markersize scaled by the quantitative value. The notebook calls this a proportional symbol map, in some sense a scatterplot drawn over the map.",
+  "source": "Lecture 22 notebook, Proportional Symbol Map"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Centroids",
+  "type": "mc",
+  "stem": "What does the variable centroid hold after this line?",
+  "code": "centroid = gdf.centroid",
+  "options": [
+   "A single point at the centre of the whole map",
+   "A new GeoDataFrame with all of the original columns",
+   "A list of the area of each polygon in square metres",
+   "A GeoSeries with one point per row: the centroid of each polygon"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "gdf.centroid computes the centroid of each polygon in the geometry column and returns them as a GeoSeries of points, which the notebook then plots as the locations of the proportional symbols.",
+  "source": "Lecture 22 notebook, Proportional Symbol Map"
+ },
+ {
+  "lecture": "L22",
+  "topic": "to_crs",
+  "type": "ms",
+  "stem": "Select all that apply. Before this line, gdf.crs reports WGS 84 with no projection. Which statements are true after it runs?",
+  "code": "gdf = gdf.to_crs(\"EPSG:3857\")",
+  "options": [
+   "The projection method is now Web Mercator",
+   "The values in the Athletes column are rescaled to the new units",
+   "The Earth model is still WGS 84",
+   "The coordinate values stored in the geometry column have changed",
+   "gdf.crs keeps reporting the old CRS until the file is read again"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "to_crs changes the coordinate reference system: EPSG:3857 still uses WGS 84 as its Earth model but uses Web Mercator as its projection, and the polygons in the geometry column change values to accommodate the new CRS. Other columns are untouched, and gdf.crs reports the new system.",
+  "source": "Lecture 22 notebook, Coordinate Reference Systems and Additional CRS"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Plotting without a projection",
+  "type": "mc",
+  "stem": "For the data read below, gdf.crs reports WGS 84, which contains only the 3D Earth model. What does gdf.plot() do in that case?",
+  "code": "gdf = gpd.read_file('countries.shp')\ngdf.crs\ngdf.plot()",
+  "options": [
+   "It plots the latitude and longitude coordinates directly onto an x-y plane",
+   "It applies Web Mercator, which is the default projection of GeoPandas",
+   "It draws nothing until to_crs has been called with a projection",
+   "It renders the Earth as a 3D globe that can be rotated"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The notebook notes that this CRS only contains the Earth model, so GeoPandas just plots the latitude and longitude coordinates directly into an x-y plane without doing anything more complicated.",
+  "source": "Lecture 22 notebook, Coordinate Reference Systems"
+ },
+ {
+  "lecture": "L22",
+  "topic": "CRS codes",
+  "type": "ms",
+  "stem": "Select all that apply. With gdf read as below, which calls are paired with the correct description according to the notebook?",
+  "code": "gdf = gpd.read_file('countries.shp')",
+  "options": [
+   "gdf.to_crs('EPSG:3857') reprojects to Web Mercator",
+   "gdf.to_crs('EPSG:3347') reprojects to Mollweide",
+   "gdf.to_crs('ESRI:54009') reprojects to Mollweide",
+   "gdf.to_crs('ESRI:54032') reprojects to an azimuthal equidistant projection",
+   "gdf.to_crs('EPSG:4326') reprojects to Lambert conformal conic"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "The notebook lists EPSG:3857 as Web Mercator, ESRI:54009 as Mollweide and ESRI:54032 as the global azimuthal (equidistant) projection. EPSG:3347 is the Statistics Canada system (NAD 83 with a Lambert conic projection), and EPSG:4326 is the latitude and longitude system that Folium uses.",
+  "source": "Lecture 22 notebook, Coordinate Reference Systems and Additional CRS"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Choropleth in a chosen projection",
+  "type": "mc",
+  "stem": "gdf holds the world map with an Athletes column merged in. What does the figure show?",
+  "code": "gdf = gdf.to_crs('ESRI:54009')\n\nfig, ax = plt.subplots(figsize=(12, 8))\ngdf.plot('Athletes', cmap='YlOrRd', ax=ax)",
+  "options": [
+   "A choropleth of athlete counts drawn in the Web Mercator projection",
+   "A proportional symbol map of athlete counts in the Mollweide projection",
+   "A choropleth of athlete counts drawn in the Mollweide projection",
+   "A choropleth of athlete counts drawn in an azimuthal equidistant projection"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "ESRI:54009 is the Mollweide code, so to_crs converts the geometry to WGS 84 with a Mollweide projection, and plot with a column name colours each country by Athletes. Web Mercator would be EPSG:3857 and the azimuthal projection ESRI:54032.",
+  "source": "Lecture 22 notebook, Additional CRS"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Changing CRS repeatedly",
+  "type": "mc",
+  "stem": "The notebook converts the same GeoDataFrame through several coordinate reference systems, as below, and then cautions against doing this. Why?",
+  "code": "gdf = gdf.to_crs(\"EPSG:3857\")\ngdf = gdf.to_crs('ESRI:54009')\ngdf = gdf.to_crs('ESRI:54032')\ngdf = gdf.to_crs('EPSG:3347')",
+  "options": [
+   "GeoPandas allows at most three to_crs calls on one GeoDataFrame",
+   "Repeated changes may introduce errors, seen as visual artifacts",
+   "Each conversion deletes all of the columns other than geometry",
+   "Each conversion halves the number of points in every polygon"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Each to_crs recomputes the coordinates in the geometry column. The notebook warns not to change CRS multiple times in a row as it may introduce errors, and attributes any visual artifacting in the later Folium map to these repeated changes.",
+  "source": "Lecture 22 notebook, Choropleth Maps in Folium"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Folium",
+  "type": "ms",
+  "stem": "Select all that apply. Which statements about Folium match the lecture?",
+  "code": null,
+  "options": [
+   "It is built upon Leaflet, an open-source JavaScript library",
+   "It is part of the Matplotlib ecosystem",
+   "By default its tiles use data from OpenStreetMap",
+   "Its maps can be panned and zoomed, much like Google Maps",
+   "Its coordinate reference system can be changed with to_crs"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Folium's backend is JavaScript (Leaflet), so it is not part of the Matplotlib ecosystem; its default tiles come from OpenStreetMap and the map can be panned and zoomed. A stated limitation is that Folium only uses EPSG:4326 and this cannot be customised.",
+  "source": "Lecture 22 notebook, Folium"
+ },
+ {
+  "lecture": "L22",
+  "topic": "folium.Map",
+  "type": "mc",
+  "stem": "What do the two arguments in this call specify?",
+  "code": "fmap = folium.Map(location=[47.6, -52.7], zoom_start=11)\nfmap",
+  "options": [
+   "The width and height of the map, and its resolution in dpi",
+   "The latitude and longitude limits of the map, and the number of tiles",
+   "The centre location of the map and its starting zoom level",
+   "The coordinate reference system of the map and its projection"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "folium.Map creates the map; location gives the centre (here latitude 47.6, longitude -52.7) and zoom_start the starting zoom level. The viewer can then pan and zoom away from that starting view.",
+  "source": "Lecture 22 notebook, Folium"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Folium tilesets",
+  "type": "mc",
+  "stem": "Compared with folium.Map(location=[47.6, -52.7], zoom_start=11), what does adding the tiles= argument change?",
+  "code": "fmap = folium.Map(location=[47.6, -52.7], tiles=\"Cartodb Positron\", zoom_start=11)",
+  "options": [
+   "The map uses a different tileset instead of the default OpenStreetMap one",
+   "The map is drawn with Matplotlib instead of with Leaflet",
+   "The map switches to the Mollweide projection for its tiles",
+   "The map becomes a choropleth coloured by the tile values"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Different tilesets are available in Folium. The default uses data from OpenStreetMap, and the notebook gives tiles=\"Cartodb Positron\" as another option. The backend and the CRS stay the same.",
+  "source": "Lecture 22 notebook, Folium"
+ },
+ {
+  "lecture": "L22",
+  "topic": "folium.Choropleth: key_on",
+  "type": "mc",
+  "stem": "In this code, what is the purpose of key_on=?",
+  "code": "c = folium.Choropleth(\n    geo_data=gdf,\n    name=\"choropleth\",\n    data=gdf,\n    columns=[\"NOC\", \"Athletes\"],\n    key_on=\"feature.properties.NOC\",\n    fill_color=\"YlOrRd\",\n    legend_name=\"Number of Olympics\")\n\nc.add_to(fmap)",
+  "options": [
+   "It names the column whose values set the fill colour of each region",
+   "It sets the keyboard key that toggles the layer on and off",
+   "It gives the title of the legend that is drawn on the map",
+   "It says which part of the geographic data links each shape to its data"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "key_on tells Folium which part of the GeoDataFrame or GeoJSON is used to link to the quantitative data. With a GeoDataFrame it is typically feature.properties.column_name, where the column is the identifier (here the NOC country code).",
+  "source": "Lecture 22 notebook, Choropleth Maps in Folium"
+ },
+ {
+  "lecture": "L22",
+  "topic": "folium.Choropleth: arguments",
+  "type": "ms",
+  "stem": "Select all that apply. Which statements about this code are correct?",
+  "code": "c = folium.Choropleth(\n    geo_data=gdf,\n    name=\"choropleth\",\n    data=gdf,\n    columns=[\"NOC\", \"Athletes\"],\n    key_on=\"feature.properties.NOC\",\n    fill_color=\"YlOrRd\",\n    legend_name=\"Number of Olympics\")\n\nc.add_to(fmap)",
+  "options": [
+   "geo_data= supplies the geographic shapes",
+   "data= must be a different object from the one given to geo_data=",
+   "columns= lists the identifier column and the value column taken from data=",
+   "c.add_to(fmap) is what puts the choropleth onto the map",
+   "fill_color= names the DataFrame column to colour by"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "geo_data is the geographic data and data the quantitative data; the notebook passes the same GeoDataFrame for both. columns holds the linking code and the quantitative column, and the Choropleth object must be added to the map. fill_color is the colour map name, not a column.",
+  "source": "Lecture 22 notebook, Choropleth Maps in Folium"
+ },
+ {
+  "lecture": "L22",
+  "topic": "folium.Choropleth: spotting an error",
+  "type": "mc",
+  "stem": "gdf is a GeoDataFrame with the columns NOC, Athletes and geometry. One argument below does not follow the rule given in the notebook. Which one, and how should it read?",
+  "code": "fmap = folium.Map(location=[0, 0], zoom_start=2)\n\nc = folium.Choropleth(\n    geo_data=gdf,\n    data=gdf,\n    columns=[\"NOC\", \"Athletes\"],\n    key_on=\"NOC\",\n    fill_color=\"YlOrRd\",\n    legend_name=\"Number of Olympics\")\n\nc.add_to(fmap)",
+  "options": [
+   "geo_data=gdf should be geo_data=gdf.geometry.centroid",
+   "key_on=\"NOC\" should be key_on=\"feature.properties.NOC\"",
+   "columns=[\"NOC\", \"Athletes\"] should be columns=\"Athletes\"",
+   "fill_color=\"YlOrRd\" should be fill_color=\"Athletes\""
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The notebook stresses that key_on is a critical argument and that it starts with 'feature.'; for a GeoDataFrame it is typically feature.properties.column_name. columns must list both the identifier and the value column, and fill_color is a colour map name.",
+  "source": "Lecture 22 notebook, Choropleth Maps in Folium"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Folium and coordinate reference systems",
+  "type": "mc",
+  "stem": "A student wants the Folium choropleth below to appear in the Mollweide projection, so they reproject the GeoDataFrame first. According to the lecture, will the Folium map be drawn in Mollweide?",
+  "code": "gdf = gdf.to_crs('ESRI:54009')\n\nfmap = folium.Map(location=[0, 0], zoom_start=2)\nfolium.Choropleth(geo_data=gdf, data=gdf,\n                  columns=[\"NOC\", \"Athletes\"],\n                  key_on=\"feature.properties.NOC\",\n                  fill_color=\"YlOrRd\").add_to(fmap)",
+  "options": [
+   "Yes, Folium draws whatever CRS the GeoDataFrame carries with it",
+   "Yes, but only if tiles= is also set to a Mollweide tileset",
+   "No, because Folium can only draw data stored as GeoJSON files",
+   "No, Folium only uses EPSG:4326 and this cannot be customised"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "A stated limitation of Folium is that it only uses EPSG:4326 for its CRS, with no ability to customise it, unlike plots made with GeoPandas where to_crs controls the projection. Folium can take a GeoDataFrame directly, so the file format is not the obstacle.",
+  "source": "Lecture 22 notebook, Choropleth Maps in Folium"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Preparing data for a choropleth",
+  "type": "mc",
+  "stem": "df has one row per athlete per event, with an athlete identifier ID and a country code NOC. What does df_athletes contain?",
+  "code": "df = pd.read_csv('olympic_athletes.csv')\n\ndf_athletes = (df[['ID', 'NOC']].groupby('NOC').nunique()\n               .reset_index().rename(columns={'ID': 'Athletes'}))",
+  "options": [
+   "One row per athlete, with the number of countries they competed for",
+   "One row per NOC code, with the number of unique athletes in a column named Athletes",
+   "One row per NOC code, with the total number of rows (events) in a column named ID",
+   "One row per event, with the athletes sorted by their NOC code"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Grouping by NOC and applying nunique counts the distinct athlete IDs for each country; reset_index turns NOC back into a column and rename gives the count the name Athletes. This is the table that is then merged into the GeoDataFrame on NOC.",
+  "source": "Lecture 22 notebook, Olympic Data"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Proportional symbol map: reading the code",
+  "type": "ms",
+  "stem": "Select all that apply. gdf holds one row per country with an Athletes column. Which statements about this code are correct?",
+  "code": "centroid = gdf.centroid\n\nfig, ax = plt.subplots(figsize=(12, 8))\n\ngdf.plot(ax=ax, color='white', edgecolor='black')\n\ncentroid.plot(markersize=gdf['Athletes']/10,\n              color='#bb0000', edgecolor='black',\n              ax=ax)",
+  "options": [
+   "The first plot call draws the countries in white with black borders as the underlying map",
+   "The colour of each dot varies with the number of athletes",
+   "Both layers land on the same Axes because ax=ax is passed to each plot call",
+   "A country with more athletes gets a larger dot",
+   "Each dot is placed at the capital city of its country"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "The base map is drawn first, then the centroids of the polygons are plotted on the same Axes with markersize proportional to the Athletes column. Every dot has the same colour ('#bb0000'), and the positions come from gdf.centroid, not from capital cities.",
+  "source": "Lecture 22 notebook, Proportional Symbol Map"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Merging and normalising",
+  "type": "ms",
+  "stem": "Select all that apply. gdf is the world map (one row per country, with NOC and pop_est columns) and df_athletes has the columns NOC and Athletes. Which statements about this code are correct?",
+  "code": "gdf = gdf.merge(df_athletes, on='NOC', how='left')\ngdf = gdf.fillna(0)\n\ngdf['normalized_athletes'] = gdf['Athletes'] / gdf['pop_est']",
+  "options": [
+   "Rows are matched using the NOC column that both tables contain",
+   "Countries that are missing from df_athletes are removed from the map",
+   "Countries with no Olympic data end up with Athletes equal to 0",
+   "normalized_athletes is the number of athletes per person",
+   "normalized_athletes is the number of athletes per square kilometre"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "on='NOC' links the tables, how='left' keeps every country of the map, and fillna(0) replaces the missing values of countries without Olympic data by 0. Dividing by pop_est, the population estimate, gives athletes per person, not per unit area.",
+  "source": "Lecture 22 notebook, Olympic Data and Olympics Choropleth Map"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Critiquing a choropleth",
+  "type": "ms",
+  "stem": "Select all that apply. A choropleth shows the total number of hospital beds in each Canadian province, drawn over a basemap with every highway and town name. Which criticisms follow from the lecture?",
+  "code": null,
+  "options": [
+   "Totals largely reflect how many people live in each province; a relative measure such as beds per person would be better",
+   "A choropleth cannot be used for a quantitative variable such as a count",
+   "The highways and town names add no value to the interpretation and should be left out",
+   "One colour per province assumes the value is representative of the whole province, hiding variation inside it",
+   "Provinces are not defined regions, so they cannot be used for a choropleth"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "The lecture warns against displaying data that is a consequence of population, against unnecessary geographic detail such as roads, and notes that choropleths assume each value is representative for its whole region. Provinces are exactly the kind of defined regions a choropleth colours by a quantitative variable.",
+  "source": "Lecture 22 slides p.2, p.5 and p.6"
+ },
+ {
+  "lecture": "L22",
+  "topic": "EPSG:3857",
+  "type": "ms",
+  "stem": "Select all that apply. Which statements about the CRS that gdf uses after this line match the lecture?",
+  "code": "gdf = gdf.to_crs('EPSG:3857')",
+  "options": [
+   "It is the system favoured by Statistics Canada",
+   "Its Earth model is WGS 84",
+   "Its projection is Web Mercator",
+   "It is highly accurate for the proportions of areas",
+   "Its projection is the one used by Google Maps"
+  ],
+  "answer": [
+   1,
+   2,
+   4
+  ],
+  "explanation": "EPSG:3857 combines the WGS 84 Earth model with the Web Mercator projection, the projection used by Google Maps. Statistics Canada favours EPSG:3347, and accurate proportions of areas are the property of the Mollweide projection; Mercator-type projections exaggerate areas far from the equator.",
+  "source": "Lecture 22 notebook, Coordinate Reference Systems; Lecture 22 slides p.10 and p.14"
+ },
+ {
+  "lecture": "L22",
+  "topic": "folium.Choropleth: linking columns",
+  "type": "ms",
+  "stem": "Select all that apply. Suppose the country code column of gdf were named ISO instead of NOC. Which arguments of this call would have to change?",
+  "code": "c = folium.Choropleth(\n    geo_data=gdf,\n    name=\"choropleth\",\n    data=gdf,\n    columns=[\"NOC\", \"Athletes\"],\n    key_on=\"feature.properties.NOC\",\n    fill_color=\"YlOrRd\",\n    legend_name=\"Number of Olympics\")\n\nc.add_to(fmap)",
+  "options": [
+   "geo_data=gdf",
+   "columns=[\"NOC\", \"Athletes\"]",
+   "key_on=\"feature.properties.NOC\"",
+   "fill_color=\"YlOrRd\"",
+   "legend_name=\"Number of Olympics\""
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "The identifier column is named in two places: columns, whose first entry is the code used for linking, and key_on, which points at the same property of the geographic data (feature.properties.column_name). The colour map, legend title and data source do not refer to the column name.",
+  "source": "Lecture 22 notebook, Choropleth Maps in Folium"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Projection families",
+  "type": "ms",
+  "stem": "Select all that apply. Which pairings of a projection and its description match the lecture?",
+  "code": null,
+  "options": [
+   "Mercator: a cylindrical projection",
+   "Mollweide: a pseudo-cylindrical projection",
+   "Lambert conformal: a planar projection",
+   "Azimuthal: a planar projection",
+   "Web Mercator: a conic projection"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Mercator (and Web Mercator) is cylindrical, Mollweide is pseudo-cylindrical and the azimuthal projection is planar. The Lambert conformal projection used by EPSG:3347 is conic.",
+  "source": "Lecture 22 slides p.8-12 and p.14"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Best practices: no unjustified 3D",
+  "type": "mc",
+  "stem": "According to the lecture, in the majority of cases using 3D charts for 2D data is:",
+  "code": null,
+  "options": [
+   "at best unnecessary and at worst hugely distorting",
+   "at best engaging and at worst slow to render",
+   "at best more precise and at worst harder to print",
+   "at best neutral and at worst too colourful"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The lecture says to resist the temptation to render a 2D visualization in 3D: in the majority of cases it is, at best, unnecessary and, at worst, hugely distorting. Unnecessary 3D does not help interpret the data.",
+  "source": "Lecture 23 slides p.2"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Best practices: no unjustified 3D",
+  "type": "ms",
+  "stem": "Select all that apply. Which reasons does the lecture give for avoiding unjustified 3D?",
+  "code": null,
+  "options": [
+   "In 3D, items that are closer appear larger than items further away (perspective distortion)",
+   "3D charts cannot be used to display categorical data",
+   "People are best at judging lengths in planar space, not 3D space",
+   "Unnecessarily adding 3D does not help interpret the data",
+   "3D charts always need more colours than their 2D versions"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "3D adds nothing to interpretation and can distort the perceived relative size of items through perspective, because closer items appear larger; people judge lengths best in planar space. The lecture's own bad examples are 3D bar and pie charts of categorical data, so the other statements are not its reasons.",
+  "source": "Lecture 23 slides p.2"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Best practices: no unjustified 3D",
+  "type": "mc",
+  "stem": "A budget report shows a 3D exploded pie chart tilted away from the viewer. The slice at the front is labelled 34.0% and a slice at the back is labelled 13.3%; the eight labels add up to 100%. Which criticism from the lecture applies?",
+  "code": null,
+  "options": [
+   "The percentages do not sum to 100%, so the slices are mis-sized",
+   "Perspective distortion: slices nearer the viewer look larger than they should",
+   "The chart needs a logarithmic scale because the values differ so much",
+   "The pie does not start from a zero baseline, so it is truncated"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The chart is an example of unjustified 3D: tilting and extruding the pie makes near slices appear larger and far slices smaller than the data warrant. The labels here do sum to 100%, and zero baselines and log scales are bar and axis issues.",
+  "source": "Lecture 23 slides p.2-3"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Best practices: eyes beat memory",
+  "type": "ms",
+  "stem": "Select all that apply. Which statements belong to the lecture's 'eyes beat memory' guidance?",
+  "code": null,
+  "options": [
+   "Short-term memory is a limited resource",
+   "Animating frames has a lower cognitive load than showing them all at once",
+   "Consider side-by-side displays instead of interactive switching",
+   "Try displaying a sequence of frames instead of animating them",
+   "Earlier views should be hidden so that the viewer is not distracted"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Switching between concurrently displayed views has a much lower cognitive load than comparing to a previous view held in limited short-term memory. Hence side-by-side displays instead of interactive switching, and a sequence of frames instead of animation, which allows quick visual hopping between frames.",
+  "source": "Lecture 23 slides p.4"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Best practices: eyes beat memory",
+  "type": "mc",
+  "stem": "A designer shows twelve monthly maps as an animation with a play button, and viewers struggle to compare January with July. Which change does the lecture suggest?",
+  "code": null,
+  "options": [
+   "Speed the animation up so that less has to be remembered",
+   "Render each of the maps in 3D to separate the months",
+   "Replace the twelve maps with one pie chart per month",
+   "Display the twelve frames as a sequence so the eye can hop between them"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Comparing with a previous view relies on short-term memory, a limited resource. Displaying a sequence of frames instead of animating them allows quick visual hopping between concurrently visible frames, which has a much lower cognitive load.",
+  "source": "Lecture 23 slides p.4"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Best practices: responsive interactivity",
+  "type": "mc",
+  "stem": "A chart on the slides plots a viewer's irritation level against update latency in seconds. What is the shape of the curve, and what does it mean?",
+  "code": null,
+  "options": [
+   "A straight line: every extra second of delay adds the same irritation",
+   "A curve that flattens: beyond one second viewers stop noticing delay",
+   "A curve that rises ever more steeply: irritation increases non-linearly with slowness",
+   "A falling curve: viewers become more patient the longer they wait"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The lecture states that a viewer's level of irritation will non-linearly increase with the slowness of the interactive update, and the curve bends upward. This is why the latency of interactive features is described as immensely important.",
+  "source": "Lecture 23 slides p.5"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Best practices: responsive interactivity",
+  "type": "ms",
+  "stem": "Select all that apply. Which statements about the responsiveness of interactive features match the lecture?",
+  "code": null,
+  "options": [
+   "The user should not be left wondering whether their action has completed or been registered",
+   "Visual updates should be kept to about 0.1 seconds, roughly reaction speed",
+   "Larger, complex tasks should complete within a few seconds",
+   "Any delay is acceptable provided the final plot is accurate",
+   "Latency only matters for animations, not for filtering or highlighting"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "The lecture's targets are about 0.1 seconds (reaction speed) for visual updates and a few seconds for larger, complex tasks, and the user should never be left wondering whether an action registered. It calls latency immensely important for interactive features in general.",
+  "source": "Lecture 23 slides p.5"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Best practices: responsive interactivity",
+  "type": "mc",
+  "stem": "An ipywidgets slider re-runs an expensive computation for every intermediate value while it is dragged, so the plot trails several seconds behind the mouse. Which Lecture 23 best practice does this break?",
+  "code": null,
+  "options": [
+   "Eyes beat memory",
+   "Interactivity should be responsive",
+   "Overview, zoom and filter, details",
+   "Maintain the integrity of your data"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Visual updates should take about 0.1 seconds, and irritation grows non-linearly with latency. (Lecture 21 offers remedies such as continuous_update=False or interact_manual.) The other principles concern concurrent views, context versus detail, and honesty with data.",
+  "source": "Lecture 23 slides p.5"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Best practices: overview, zoom and filter, details",
+  "type": "ms",
+  "stem": "Select all that apply. Which statements match the lecture's 'overview, zoom and filter, details' guidance?",
+  "code": null,
+  "options": [
+   "A zoomed out view of all the data is often a good first visualization",
+   "Details should be shown first, because an overview distracts from the story",
+   "An overview gives the viewer a broad awareness and overall feel of the data and context",
+   "Zooming in and filtering to specific subsets provides the specific, quantitative details of the story",
+   "Once a filter is applied, the big picture is no longer needed"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "There is often a need to balance a view of the big picture, which provides context, with the need to see details. The overview comes first and gives broad awareness; zooming and filtering then supply the specific quantitative details.",
+  "source": "Lecture 23 slides p.6"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Best practices: overview, zoom and filter, details",
+  "type": "mc",
+  "stem": "A sales dashboard opens directly on a table filtered to one store for one week. Viewers complain they cannot tell whether that week was typical. Which best practice suggests the fix?",
+  "code": null,
+  "options": [
+   "Start bar plots from zero: redraw the table as bars from a zero baseline",
+   "No unjustified 3D: remove any depth effects from the table",
+   "Overview, zoom and filter, details: begin with a zoomed out view of all the data for context",
+   "Pie charts add to 100%: show the store's share of weekly sales"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "A zoomed out view of all the data is often a good first visualization because it gives context and the overall feel of the data; zooming and filtering then provide the details. Opening on the detail leaves the viewer without the big picture.",
+  "source": "Lecture 23 slides p.6"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Best practices: logarithmic scale",
+  "type": "ms",
+  "stem": "Select all that apply. Which statements about logarithmic scales match the lecture?",
+  "code": null,
+  "options": [
+   "Quantitative data that spans multiple orders of magnitude can be difficult to visualize",
+   "Order of magnitude refers to the value scale of an item (10, 100, 1000, 1 million, ...)",
+   "On a log axis the major tick marks are separated by equal-sized intervals of value",
+   "On a base-10 log axis each major tick mark increases by a factor of 10",
+   "Log axes are a device for hiding the smallest values from the viewer"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Logarithmic scale axes increase each major tick mark by a factor of 10 (one order of magnitude) rather than by equal sized intervals, which is what makes data spanning several orders of magnitude readable. Far from hiding small values, a log axis makes them visible next to large ones.",
+  "source": "Lecture 23 slides p.7"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Best practices: logarithmic scale",
+  "type": "mc",
+  "stem": "A bar chart shows the four values 10, 100, 1,000 and 1,000,000 on a linear y axis running from 0 to 1,000,000. What does the viewer see?",
+  "code": null,
+  "options": [
+   "Four bars whose heights increase in equal steps from left to right",
+   "Only the 1,000,000 bar is clearly visible; the others are almost flat at zero",
+   "Four bars of the same height, because a linear axis rescales each bar",
+   "The three small bars are visible, but the largest is clipped at the top"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "On a linear scale the largest value sets the axis, so values several orders of magnitude smaller collapse onto the baseline. The slide's log-scale version shows all four bars, with each major tick a factor of 10 above the last.",
+  "source": "Lecture 23 slides p.7"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Best practices: logarithmic scale",
+  "type": "mc",
+  "stem": "A histogram of the number of views of trending YouTube videos on a linear x axis puts nearly every video in the first bins, followed by a long, almost empty tail reaching 100M. Redrawn with a logarithmic x axis from 1K to 100M, the histogram is roughly bell-shaped. What does this demonstrate?",
+  "code": null,
+  "options": [
+   "The log scale has removed the outliers from the data set",
+   "The linear histogram was drawn from too few of the videos",
+   "A log axis can highlight important features of such data",
+   "The log scale has converted the counts into percentages"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The data are identical in both plots; only the axis changes. Because views span many orders of magnitude, the linear axis squeezes the distribution into the first bins, while the log axis reveals its shape, illustrating that log axes may highlight important features.",
+  "source": "Lecture 23 slides p.9-11"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Best practices: logarithmic scale",
+  "type": "mc",
+  "stem": "On the log-scaled histogram of video views, two vertical lines are annotated: one sits at the peak of the bell shape and the other lies further to the right. How does the lecture label them?",
+  "code": null,
+  "options": [
+   "The line at the peak is the mean of the log values; the line to the right is the actual mean",
+   "The line at the peak is the actual mean; the line to the right is the mean of the log values",
+   "The line at the peak is the minimum; the line to the right is the maximum",
+   "The line at the peak is the mode; the line to the right is the first quartile"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The annotations read 'mean of log' at the peak and 'actual mean' further right. The ordinary mean is pulled towards the very large view counts, whereas the mean of the logged values sits at the centre of the distribution as drawn on the log axis.",
+  "source": "Lecture 23 slides p.10"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Best practices: logarithmic scale",
+  "type": "ms",
+  "stem": "Select all that apply. What does the lecture say about using log scales with different audiences?",
+  "code": null,
+  "options": [
+   "Not everyone will be comfortable understanding a log scale",
+   "Log scales can reasonably be expected to be familiar in scientific contexts",
+   "A log scale should be the default for every bar chart",
+   "For a non-technical audience, consider whether a log scale is appropriate",
+   "Human readable tick labels such as 10K, 100K, 1M and 10M can assist viewers"
+  ],
+  "answer": [
+   0,
+   1,
+   3,
+   4
+  ],
+  "explanation": "Log axes may highlight important features, but not everyone is comfortable with them: they are familiar in scientific contexts, need thought for non-technical audiences, and can be made friendlier with human readable tick labels instead of powers of ten. Nothing makes them a default.",
+  "source": "Lecture 23 slides p.11"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Best practices: logarithmic scale",
+  "type": "mc",
+  "stem": "A scatter plot of board games has average rating on the y axis and number of ratings on the x axis, whose labelled ticks read 10, 100, 1000 and 10,000 at equal spacing. What does the equal spacing tell you about the x axis?",
+  "code": null,
+  "options": [
+   "It is a linear axis with some of the tick labels left out",
+   "It is a logarithmic axis: equal distances correspond to multiplying by 10",
+   "It is a categorical axis with four bins of games",
+   "It is a reversed axis running from large values to small ones"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "On a log axis each major tick is a factor of 10 above the previous one, so 10, 100, 1000 and 10,000 are evenly spaced; the example on the slides labels its axis 'Number of ratings (log scale)'. On a linear axis those values would be at very unequal distances.",
+  "source": "Lecture 23 slides p.7-8"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Best practices: averages with a bar plot",
+  "type": "mc",
+  "stem": "A single bar shows the average of a distribution. Two points are drawn at the same distance from the top of the bar, one inside the bar and one above it. According to the lecture, how do viewers tend to judge them?",
+  "code": null,
+  "options": [
+   "The point inside the bar is judged more likely to belong to the distribution",
+   "Both are judged equally likely, since they are equally far from the mean",
+   "The point above the bar is judged more likely, since it is easier to see",
+   "Neither is judged to belong, since a bar only shows a single value"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Viewers are more likely to interpret a value as part of the underlying distribution if it lies within the bar, even though both points are equally far from the average. This is why the lecture says to be careful using a bar plot to display the average of a distribution.",
+  "source": "Lecture 23 slides p.13"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Best practices: averages with a bar plot",
+  "type": "mc",
+  "stem": "A report compares the average exam score of three classes with three bars. Which alternative follows the lecture's advice?",
+  "code": null,
+  "options": [
+   "Plot the actual distributions, for example with box or violin plots",
+   "Keep the bars but start the y axis at the lowest class average",
+   "Keep the bars but render them in 3D with a shadow",
+   "Replace the bars with a pie chart of the three averages"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The lecture recommends plotting the actual distributions instead of the averages, if possible. Truncating the axis and adding 3D both violate other best practices, and averages are not parts of a whole.",
+  "source": "Lecture 23 slides p.13"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Best practices: pie charts add to 100%",
+  "type": "mc",
+  "stem": "The pieces of a pie chart sum to only 65%. According to the lecture, how will a piece labelled 32% appear?",
+  "code": null,
+  "options": [
+   "Like roughly a third of the pie, as labelled",
+   "Like roughly half of the pie rather than a third",
+   "Like roughly two thirds of the pie",
+   "Like roughly a fifth of the pie"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "A pie always fills the full circle, so if the parts sum to 65% then 32% occupies about half of the pie. Parts that do not sum to 100% distort the part-to-whole comparison a pie chart is meant to show.",
+  "source": "Lecture 23 slides p.14"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Best practices: pie charts add to 100%",
+  "type": "ms",
+  "stem": "Select all that apply. An infographic about marine debris shows a tilted 3D pie chart with exactly six slices, labelled 32%, 9%, 8%, 6%, 6% and 5%. Which problems from the lecture does it show?",
+  "code": null,
+  "options": [
+   "The labelled percentages sum to 66%, not 100%",
+   "The x axis uses a logarithmic scale without saying so",
+   "It uses 3D that the data does not require",
+   "The 32% slice occupies far more than a third of the pie",
+   "The bars do not start from a zero baseline"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "32 + 9 + 8 + 6 + 6 + 5 = 66, so the slices are stretched to fill the circle and the 32% slice looks like about half of it; the 3D tilt adds perspective distortion on top. There are no axes or bars in a pie chart.",
+  "source": "Lecture 23 slides p.14-15"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Best practices: start bar plots from zero",
+  "type": "mc",
+  "stem": "A bar chart titled 'Retail Sales Are Up 14%' has two bars labelled $543B and $614B on a y axis that runs from 500 to 640. What is the problem?",
+  "code": null,
+  "options": [
+   "The non-zero baseline exaggerates the 14% difference between the bars",
+   "The two bars ought to be drawn as two slices of a pie chart instead",
+   "The y axis ought to use a logarithmic scale for dollar amounts",
+   "The value labels above the bars make the y axis redundant"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "With the baseline at 500 the drawn bar heights are 43 and 114 units, so the second looks well over twice as tall although the value rose by 14%. The lecture says not to start bar plots at a non-zero value because it causes misinterpretation.",
+  "source": "Lecture 23 slides p.16-17"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Best practices: start bar plots from zero",
+  "type": "ms",
+  "stem": "Select all that apply. Which statements about axis baselines match the lecture?",
+  "code": null,
+  "options": [
+   "Bar plots should not start at a non-zero value",
+   "It is ok to use other scales for line plots",
+   "It is ok to use other scales for scatter plots",
+   "Line plots must always start at zero as well",
+   "A non-zero baseline on a bar plot will cause misinterpretation"
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   4
+  ],
+  "explanation": "The rule is specific to bar plots, where the bar length encodes the value and a non-zero baseline misrepresents it. The lecture explicitly says other scales are ok for line plots and scatter plots.",
+  "source": "Lecture 23 slides p.16"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Best practices: visualization integrity",
+  "type": "ms",
+  "stem": "Select all that apply. What does the lecture say about misleading viewers and about trust?",
+  "code": null,
+  "options": [
+   "Don't mislead your viewers, either intentionally or unintentionally",
+   "Trust is hard to secure and easy to lose",
+   "Misleading viewers unintentionally is not a concern for the creator",
+   "If you lose trust, you lose your audience",
+   "A misread visualization costs the viewer nothing once it is corrected"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Securing and maintaining the trust of the audience is vital: it is hard to secure, easy to lose, and losing it means losing the audience. When a visualization is misread, either the viewer leaves with the misunderstanding or is unhappy about the effort required to correct it.",
+  "source": "Lecture 23 slides p.18"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Best practices: visualization integrity",
+  "type": "ms",
+  "stem": "Select all that apply. Which items are on the lecture's list for maintaining a visualization's integrity?",
+  "code": null,
+  "options": [
+   "Ensure consistency in how area, size, scale or colour relates to the data",
+   "Always sort the categories alphabetically",
+   "Don't truncate bar plots",
+   "Use an appropriate aspect ratio for line plots, as it affects the perceived steepness",
+   "Use a log scale so that differences look smaller",
+   "Avoid 3D unless it is required"
+  ],
+  "answer": [
+   0,
+   2,
+   3,
+   5
+  ],
+  "explanation": "The visualization should reflect the data: be consistent in how area, size, scale or colour relate to it, don't truncate bars, avoid 3D unless required, make pie charts sum to 100%, and choose an appropriate aspect ratio for line plots. Alphabetical order and shrinking differences are not on the list.",
+  "source": "Lecture 23 slides p.18"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Best practices: visualization integrity",
+  "type": "mc",
+  "stem": "A chart titled 'Gun deaths in Florida' has a y axis running from 0 at the top to 1,000 at the bottom, with the region above the line filled in red. After a law is enacted in 2005, the line moves sharply down the page. What is the problem?",
+  "code": null,
+  "options": [
+   "The x axis groups the years into decades, hiding the annual values",
+   "The inverted y axis makes a rise in deaths look like a fall, misleading the viewer",
+   "The red fill is not colour-blind safe, so the line cannot be seen",
+   "The chart is a line plot, so its y axis should not include zero"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Because the y axis is inverted, moving down the page means more deaths, yet most viewers read a falling line as a decrease. This is the lecture's example of a visualization that misleads, intentionally or not, and so loses integrity.",
+  "source": "Lecture 23 slides p.18-19"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Best practices: visualization integrity",
+  "type": "mc",
+  "stem": "A survey asks residents to rank six transport modes, where 1 is the MOST important and 6 the LEAST. A bar chart of the average rank has a y axis from 1.00 to 6.00; walking has the shortest bar (1.70) and taxis the tallest (4.20). Why is this an integrity problem?",
+  "code": null,
+  "options": [
+   "The tallest bar belongs to the least important mode, and the bars do not start at zero",
+   "The six categories should have been sorted in alphabetical order on the x axis",
+   "Average ranks cannot meaningfully be computed from the answers to a survey",
+   "A bar chart cannot display more than five categories at the same time"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Viewers read a longer bar as more of something, but the encoding is reversed (a low rank means high importance), and the baseline is 1.00 rather than zero, so bar lengths do not reflect the values. The visual impression contradicts the data.",
+  "source": "Lecture 23 slides p.18 and p.20"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Best practices: visualization integrity",
+  "type": "mc",
+  "stem": "The same time series is drawn twice as a line plot: once in a tall, narrow frame and once in a short, wide frame. According to the lecture, what changes between the two?",
+  "code": null,
+  "options": [
+   "The perceived steepness of the line",
+   "The order of the data points along the line",
+   "The values of the data that are plotted",
+   "The number of categories on the x axis"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The lecture says to use an appropriate aspect ratio for line plots, as it affects the perceived steepness. A tall narrow frame makes changes look dramatic and a wide flat one makes them look gentle, although the data are identical.",
+  "source": "Lecture 23 slides p.18"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Best practices: integrity of your data",
+  "type": "ms",
+  "stem": "Select all that apply. Which instructions appear in the lecture under maintaining the integrity of your data?",
+  "code": null,
+  "options": [
+   "Don't approximate",
+   "Smooth away anomalies so that the story is cleaner",
+   "Don't fudge numbers and don't make up data",
+   "Double check your data source",
+   "Round values so that pie charts reach exactly 100%",
+   "Double check that the data is correct and makes sense given the field"
+  ],
+  "answer": [
+   0,
+   2,
+   3,
+   5
+  ],
+  "explanation": "The list is: don't approximate, don't fudge numbers, don't make up data, double check your data source, and double check that the data is correct and makes sense given the field. Visualizations assume an inherent level of effort and trust with the creator, which must be upheld.",
+  "source": "Lecture 23 slides p.21"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Standard visualization types",
+  "type": "mc",
+  "stem": "In the lecture's grouping of standard visualization types, which pairing of chart and purpose is correct?",
+  "code": null,
+  "options": [
+   "Heat map: hierarchies",
+   "Venn diagram: trends",
+   "Radar plot: part-to-whole",
+   "Bubble plot: correlations"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Scatter and bubble plots are grouped under correlations. Heat maps and radar plots are under comparisons (with bar and polar plots), Venn diagrams under hierarchies, and line plots are the chart for trends.",
+  "source": "Lecture 23 slides p.22"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Standard visualization types",
+  "type": "ms",
+  "stem": "Select all that apply. Which of these charts does the lecture group under distributions?",
+  "code": null,
+  "options": [
+   "Histogram",
+   "Radar plot",
+   "Violin plot",
+   "Swarm plot",
+   "Dendrogram",
+   "Rug plot"
+  ],
+  "answer": [
+   0,
+   2,
+   3,
+   5
+  ],
+  "explanation": "Distributions: histogram, box plot, violin plot, strip plot, swarm plot, rug plot and contour plot. The radar plot is listed under comparisons and the dendrogram under hierarchies.",
+  "source": "Lecture 23 slides p.22"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Standard visualization types",
+  "type": "mc",
+  "stem": "Which two chart types appear in the lecture's grouping under both part-to-whole and hierarchies?",
+  "code": null,
+  "options": [
+   "Pie chart and Venn diagram",
+   "Treemap and sunburst",
+   "Dendrogram and Sankey diagram",
+   "Heat map and radar plot"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Part-to-whole lists pie chart, treemap and sunburst; hierarchies lists treemap, sunburst chart, dendrogram and Venn diagram. Treemaps and sunbursts show both the nesting of categories and their shares.",
+  "source": "Lecture 23 slides p.22"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Standard visualization types",
+  "type": "mc",
+  "stem": "Under which heading does the lecture place Sankey diagrams and chord diagrams?",
+  "code": null,
+  "options": [
+   "Spatial",
+   "Comparisons",
+   "Connections",
+   "Trends"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Sankey and chord diagrams show flows and links between entities and are grouped under connections. Spatial contains the choropleth map, comparisons the bar plot, heat map, radar and polar plots, and trends the line plot.",
+  "source": "Lecture 23 slides p.22"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Original designs",
+  "type": "mc",
+  "stem": "How does the lecture suggest thinking about the standard visualization types?",
+  "code": null,
+  "options": [
+   "As a fixed menu from which exactly one chart must be picked for each data set",
+   "As outdated forms that original designs should avoid entirely",
+   "As building blocks, like a base class you can extend for your own specific purpose",
+   "As templates that must be reproduced without any modification"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Standard types are just building blocks, and the majority of visualizations are built from them. The lecture compares them to a base class that you extend, leaving room to be creative in how they are constructed, designed or used together.",
+  "source": "Lecture 23 slides p.23"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Original designs",
+  "type": "mc",
+  "stem": "A survey graphic stacks one small circle per respondent along a 0% to 100% axis, and directly beneath the circles a thin coloured bar marks q1, the median and q3. Which two standard types does the lecture identify as combined in this design?",
+  "code": null,
+  "options": [
+   "Histogram and pie chart",
+   "Swarm plot and box plot",
+   "Scatter plot and heat map",
+   "Violin plot and line plot"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The individual circles are a swarm plot and the bar marking the quartiles and median is a box plot; the slide is annotated 'swarm + box'. It is an example of extending standard building blocks into an original design.",
+  "source": "Lecture 23 slides p.24-25"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Original designs",
+  "type": "mc",
+  "stem": "A chart of how long the nights are in New York City plots the times of sunrise, sunset and the twilight phases against the date and shades the bands between the curves, with the central band drawn as a starry night sky. Which basic technique does the lecture's annotation identify behind it?",
+  "code": null,
+  "options": [
+   "Stacking bar plots",
+   "Drawing a choropleth map",
+   "Filling between line plots",
+   "Binning a histogram"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The slide is annotated 'filling between line plots': the curves are ordinary line plots of time against date, and shading the regions between them produces the daylight, twilight and night bands. Creative styling turns a standard building block into a unique visualization.",
+  "source": "Lecture 23 slides p.26"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Composition",
+  "type": "ms",
+  "stem": "Select all that apply. The lecture says composition concerns the management of space. Which of the following are among its five key aspects of composition?",
+  "code": null,
+  "options": [
+   "Layout",
+   "Projection",
+   "Arrangement",
+   "Whitespace",
+   "Latency",
+   "Fonts"
+  ],
+  "answer": [
+   0,
+   2,
+   3,
+   5
+  ],
+  "explanation": "Composition entails the final aspects of the visualization design, and its key aspects are layout, arrangement, sizing, fonts and whitespace. Projection belongs to spatial data and latency to interactivity.",
+  "source": "Lecture 23 slides p.28"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Layout",
+  "type": "mc",
+  "stem": "A dashboard contains three charts, and the designer wants the revenue trend to be read as the key message. Following the lecture's layout guidance, what should they do?",
+  "code": null,
+  "options": [
+   "Give all three charts the same size and place the trend last",
+   "Make the trend chart larger than the others and position it on top",
+   "Put the trend chart at the bottom, next to the footnotes",
+   "Shrink the trend chart so that it fits beside the legend"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Variation in position and size implies meaning: a larger chart implies greater importance and a chart positioned on top draws extra attention. The purpose of layout is to establish a hierarchy of meaning and importance.",
+  "source": "Lecture 23 slides p.30"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Layout",
+  "type": "ms",
+  "stem": "Select all that apply. Which pieces of layout guidance come from the lecture?",
+  "code": null,
+  "options": [
+   "Interactive controls should be located close to their functions, to minimise eye and hand distance",
+   "Legends must always be placed inside the plotting frame",
+   "Legends should not hide elements of the visualization",
+   "Annotations typically should read top to bottom in order of importance",
+   "Titles and headers go at the top; footnotes and methods go at the bottom"
+  ],
+  "answer": [
+   0,
+   2,
+   3,
+   4
+  ],
+  "explanation": "Controls belong near what they control, legends must not hide elements (consider positioning them outside the frame if needed), annotations read top to bottom in order of importance, and titles go at the top with footnotes and methods at the bottom.",
+  "source": "Lecture 23 slides p.31"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Layout",
+  "type": "mc",
+  "stem": "In a grouped bar chart the legend box sits inside the axes and covers the tops of the two tallest bars. What does the lecture recommend?",
+  "code": null,
+  "options": [
+   "Leave it, since the legend matters more than the bars",
+   "Delete the legend and rely on the bar colours alone",
+   "Truncate the tall bars so that they fit beneath the legend",
+   "Move the legend so that it hides nothing, for example outside the frame"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Legends should not hide elements of the visualization, and the lecture says to consider positioning them outside the frame if needed. The finishing-touches example makes the same change, moving a legend that overlaps the plotting area to the outside.",
+  "source": "Lecture 23 slides p.31 and p.42"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Arrangement",
+  "type": "mc",
+  "stem": "In the lecture, what does arrangement refer to?",
+  "code": null,
+  "options": [
+   "The ordering and direction of your displayed data",
+   "The placement of charts relative to one another on a page",
+   "The choice of typeface used for titles and labels",
+   "The amount of empty space left between chart elements"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Arrangement is the ordering and direction of the displayed data, for example how categories are sorted. Placing charts relative to each other is layout, typeface is fonts, and empty space is whitespace.",
+  "source": "Lecture 23 slides p.34"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Arrangement",
+  "type": "ms",
+  "stem": "Select all that apply. Which statements about ways to organise categorical data match the lecture?",
+  "code": null,
+  "options": [
+   "Alphabetical sorting is often a default choice",
+   "Alphabetical sorting might be the least interesting arrangement, or it could present a neutral, unbiased view",
+   "Chronological sorting will expose patterns over time",
+   "Locational sorting only makes sense when the data is drawn on a map",
+   "Ordinal arrangement reflects the inherent ordering of the data"
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   4
+  ],
+  "explanation": "The five options are alphabetical, chronological, locational, ordinal and ranked. Locational sorting shows relative rather than fixed location relationships and is described as relevant when you are not using a spatial mapping visualization type, the opposite of the false option.",
+  "source": "Lecture 23 slides p.34"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Arrangement",
+  "type": "mc",
+  "stem": "Which arrangement of categories does the lecture call the most common and useful, and why?",
+  "code": null,
+  "options": [
+   "Alphabetical, because viewers can look up a category by its name",
+   "Chronological, because every data set has an order in time",
+   "Locational, because it keeps neighbouring places together",
+   "Ranked, because viewers can directly see which category is largest or smallest"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Ranked ordering is described as the most common and useful: viewers can easily compare the ranked ordering of categories and, for bar plots, see directly which category has the largest or smallest value.",
+  "source": "Lecture 23 slides p.34"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Arrangement",
+  "type": "mc",
+  "stem": "A bar chart of sales by T-shirt size has its bars in the order L, M, S, XL, XS. Which arrangement produced this order, and which arrangement does the lecture associate with data like sizes?",
+  "code": null,
+  "options": [
+   "Ranked produced it; chronological suits sizes",
+   "Alphabetical produced it; ordinal reflects the inherent ordering of sizes",
+   "Ordinal produced it; alphabetical suits sizes",
+   "Locational produced it; ranked reflects the inherent ordering of sizes"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "L, M, S, XL, XS is alphabetical order, the common default. Sizes are ordinal data, and an ordinal arrangement (XS, S, M, L, XL) reflects their inherent ordering, which the lecture calls particularly useful for such data.",
+  "source": "Lecture 23 slides p.34"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Arrangement",
+  "type": "mc",
+  "stem": "A bar chart of annual rainfall for the Canadian provinces orders its bars from west to east (British Columbia first, Newfoundland and Labrador last). Which arrangement is this, and what does the lecture say it is useful for?",
+  "code": null,
+  "options": [
+   "Ranked: showing which province has the most rainfall",
+   "Ordinal: reflecting an inherent ordering of the categories",
+   "Locational: showing relative, rather than fixed, location relationships",
+   "Chronological: exposing patterns over time"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Ordering categories by where they are is a locational arrangement. It conveys relative location relationships and is relevant precisely when the data is not being shown with a spatial mapping visualization type.",
+  "source": "Lecture 23 slides p.34"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Arrangement",
+  "type": "mc",
+  "stem": "A line chart has three series that repeatedly cross over each other. What does the lecture say about charts like this?",
+  "code": null,
+  "options": [
+   "They need extra attention: decide which lines go on top and avoid clutter",
+   "They are always preferable, because overlapping lines save space",
+   "They must be converted into a stacked bar chart before publication",
+   "They are acceptable only when a logarithmic scale is used"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The key takeaways are that charts with overlapping lines require extra attention, that you must decide which features are placed on top and which underneath, and that creating an arrangement that avoids visual clutter is important.",
+  "source": "Lecture 23 slides p.34"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Sizing",
+  "type": "ms",
+  "stem": "Select all that apply. Which statements about sizing match the lecture?",
+  "code": null,
+  "options": [
+   "Do not be afraid of small visualizations",
+   "Even at small resolution, variation in size, position and colour can be detected efficiently",
+   "The tradeoff of small charts is text size: small axis and value labels are harder to read",
+   "Switching views interactively is always better than showing two displays side by side",
+   "Small charts cannot convey differences in colour"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "Small visualizations still show variation in size, position and colour; what suffers is the legibility of small text. Interactivity can be great for switching views to maximise space, but the lecture says it is not always the answer, since side-by-side displays may be clearer.",
+  "source": "Lecture 23 slides p.35"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Sizing",
+  "type": "mc",
+  "stem": "A poster ranks 40 cities and draws each one as a small coral-like figure of its street network, arranged in an 8-by-5 grid, instead of offering a drop-down to view one city at a time. Which idea from the lecture supports the grid?",
+  "code": null,
+  "options": [
+   "Small charts should be avoided because their labels are hard to read",
+   "Items shown concurrently are easier to compare than remembered ones",
+   "Layout should give every chart a different size to show its importance",
+   "A sequence of frames should always be turned into an animation"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The lecture says not to be afraid of small visualizations and that it is easier to visually compare items that are concurrently displayed than to remember and compare to a previous view. A drop-down would force the viewer to rely on memory.",
+  "source": "Lecture 23 slides p.35-36"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Fonts",
+  "type": "ms",
+  "stem": "Select all that apply. Which statements about fonts match the lecture?",
+  "code": null,
+  "options": [
+   "Some fonts are more readable for text, others for numbers",
+   "Each axis label should use its own font so the labels can be told apart",
+   "Variation in size, bold, italics and capitalization suggests greater importance",
+   "Font changes should be limited where possible",
+   "Typography only concerns which words to include, not how they look"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Decisions about text concern not just what to include but how it should look. Some fonts read better for text and others for numbers; size, bold, italics and capitals signal importance just as variation in colour does; and font changes should be limited where possible.",
+  "source": "Lecture 23 slides p.37"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Fonts",
+  "type": "mc",
+  "stem": "A bar chart has a script-style title and italic tick numbers, and each of its five month labels is set differently (plain, bold, script, capitals, heavy). What is the problem according to the lecture?",
+  "code": null,
+  "options": [
+   "The variation implies differences in importance that do not exist",
+   "There are too few fonts to make the chart interesting",
+   "The month labels should have been rotated instead",
+   "Fonts have no effect on how a chart is read, so nothing is wrong"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Variation in size, bold, italics and capitalization suggests greater importance, so styling equivalent labels differently implies distinctions that are not in the data. The lecture's guidance is to limit font changes where possible.",
+  "source": "Lecture 23 slides p.37"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Whitespace",
+  "type": "ms",
+  "stem": "Select all that apply. Which statements about whitespace match the lecture?",
+  "code": null,
+  "options": [
+   "Whitespace increases the legibility of a visualization",
+   "Whitespace is wasted space and should be kept to a minimum",
+   "Information packed too densely (visual clutter) can feel overwhelming and unreadable",
+   "Empty space is like punctuation in visual language",
+   "Empty space used across larger regions can create impact"
+  ],
+  "answer": [
+   0,
+   2,
+   3,
+   4
+  ],
+  "explanation": "The lecture calls whitespace a powerful friend: it increases legibility, acts like punctuation to break up content that needs a momentary pause, and can be used more extensively across larger regions to create impact. Dense packing causes visual clutter.",
+  "source": "Lecture 23 slides p.38"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Whitespace and accessibility",
+  "type": "mc",
+  "stem": "Two versions of a stacked horizontal bar chart are shown. In one, the coloured segments of each bar touch; in the other, a thin white line separates neighbouring segments. Which does the lecture prefer, and why?",
+  "code": null,
+  "options": [
+   "The touching segments, because lines between segments add clutter",
+   "The touching segments, because they make each of the bars look longer",
+   "The white dividers, because they change the values the segments encode",
+   "The white dividers, because a little whitespace separates the segments clearly"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The slide marks the version with white divider lines as the good one. The dividers make segment boundaries visible without relying on colour differences alone, and the lecture cites the example as one way to make a design accessible to a broad audience.",
+  "source": "Lecture 23 slides p.39-40"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Accessible design",
+  "type": "ms",
+  "stem": "Select all that apply. Which points does the lecture make about accessible design?",
+  "code": null,
+  "options": [
+   "Use colour-blind safe colour palettes",
+   "Red-green palettes are recommended because the two hues are far apart",
+   "Dyslexia affects 3-7% of the population, which may factor into your use of text",
+   "Consider your use of rotated text; shorter labels may be an alternative",
+   "Decorative fonts with tight spacing make text easier to read"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "The lecture recommends colour-blind safe palettes (its example is Okabe-Ito, with red-green marked as not recommended), notes that dyslexia affects 3-7% of the population, and asks whether rotated text could be replaced by shorter labels. Dyslexia-friendly text uses clear, simple fonts with good spacing and high contrast.",
+  "source": "Lecture 23 slides p.40"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Accessible design",
+  "type": "mc",
+  "stem": "The x axis labels of a bar chart (North America, South America, Europe, Asia, Africa, Oceania) have been rotated by 45 degrees to make them fit. What alternative does the lecture suggest?",
+  "code": null,
+  "options": [
+   "Use shorter labels, such as NA, SA, EU, AS, AF and OC, so the text need not be rotated",
+   "Rotate the labels a full 90 degrees so that they take even less room",
+   "Remove the labels and explain the bars in a footnote",
+   "Switch to a decorative font that is narrower"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Under accessible design the lecture asks you to consider your choices of rotated text and whether you can use shorter labels instead; its example replaces the rotated continent names with two-letter codes.",
+  "source": "Lecture 23 slides p.40"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Accessible design",
+  "type": "mc",
+  "stem": "Two quantities A and B are shown twice: once as two horizontal bars of different length, and once as two circles of different area. The slide marks the bars as the good version. What is the most reasonable explanation?",
+  "code": null,
+  "options": [
+   "Circles cannot be labelled with letters",
+   "Bars use less ink than circles do",
+   "Circles require a 3D rendering to be read",
+   "Lengths are easier to compare accurately than areas"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "With bars sharing a baseline the ratio of A to B can be read from their lengths, whereas comparing the areas of two circles is much harder to do accurately. The lecture elsewhere notes that people are best at judging lengths in planar space.",
+  "source": "Lecture 23 slides p.41 (see also p.2)"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Finishing touches",
+  "type": "mc",
+  "stem": "At what stage do finishing touches come, according to the lecture?",
+  "code": null,
+  "options": [
+   "Before the data is collected, to fix the style in advance",
+   "While you are still choosing which story the data tells",
+   "Only if a viewer complains about the first version",
+   "After the story, the design and a working visualization are in place"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Finishing touches come after the story in the data is identified, a design is decided to communicate it, and a working visualization is implemented. They then focus on the final composition of position, arrangement, annotations, colour and other stylistic components.",
+  "source": "Lecture 23 slides p.42"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Finishing touches",
+  "type": "ms",
+  "stem": "Select all that apply. Which statements about finishing touches match the lecture?",
+  "code": null,
+  "options": [
+   "At the deepest level they involve tiny, precise judgments",
+   "They may mean nudging elements by a few pixels, resizing and realigning features",
+   "They are about changing which data the visualization shows",
+   "They can be hard work, especially with deadlines, fatigue and the desire to stop",
+   "They can increase the impact of your work"
+  ],
+  "answer": [
+   0,
+   1,
+   3,
+   4
+  ],
+  "explanation": "Finishing touches are small, precise adjustments to the final composition, not changes to the data. The lecture asks for a commitment to thoroughness and precision right through to the end, because these touches can mean the difference between clear agreement with your story and a dozen questions that derail it.",
+  "source": "Lecture 23 slides p.42"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Finishing touches",
+  "type": "mc",
+  "stem": "A 'before' chart has a crowded layout, a legend overlapping the plotting area, inconsistent alignment and typography, and heavy visual clutter. In the 'after' version the data and chart type are unchanged. Which set of changes matches the lecture's polished version?",
+  "code": null,
+  "options": [
+   "More whitespace, the legend outside the plot, and consistent typography",
+   "A 3D effect on the bars, a truncated y axis and a larger legend",
+   "A different chart type, with a new colour and font for every bar",
+   "Fewer data points, with the axis labels and the title removed"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The polished version has more whitespace and better balance, the legend placed outside the plotting area, consistent typography and alignment, and a cleaner, more focused presentation. The data are untouched; only the composition is refined.",
+  "source": "Lecture 23 slides p.42"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Standard visualization types",
+  "type": "ms",
+  "stem": "Select all that apply. Which of these charts does the lecture group under comparisons?",
+  "code": null,
+  "options": [
+   "Bar plot",
+   "Scatter plot",
+   "Heat map",
+   "Radar plot",
+   "Treemap",
+   "Polar plot"
+  ],
+  "answer": [
+   0,
+   2,
+   3,
+   5
+  ],
+  "explanation": "Comparisons: bar plot, heat map, radar plot and polar plot. The scatter plot is listed under correlations and the treemap under part-to-whole and hierarchies.",
+  "source": "Lecture 23 slides p.22"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Best practices: spotting violations",
+  "type": "ms",
+  "stem": "Select all that apply. A news graphic shows a company's profit for four quarters as 3D bars with drop shadows, on a y axis that starts at 80. All quarters are visible at once. Which of the lecture's best practices does it break?",
+  "code": null,
+  "options": [
+   "No unjustified 3D",
+   "Pie charts add to 100%",
+   "Start bar plots from zero",
+   "Eyes beat memory"
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "The 3D effect is unnecessary for 2D data and can distort the perceived bar heights, and a bar plot with a non-zero baseline exaggerates differences. There is no pie chart, and showing all four quarters concurrently is what 'eyes beat memory' recommends.",
+  "source": "Lecture 23 slides p.2, p.4 and p.16"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Layout",
+  "type": "ms",
+  "stem": "Select all that apply. What does the lecture say about position and size in the layout of a visualization?",
+  "code": null,
+  "options": [
+   "Variation in position and size implies meaning",
+   "A larger chart implies greater importance",
+   "All charts should be the same size so that no meaning is implied",
+   "A chart positioned on top draws extra attention",
+   "The purpose is to establish a hierarchy of meaning and importance"
+  ],
+  "answer": [
+   0,
+   1,
+   3,
+   4
+  ],
+  "explanation": "Layout is about the position and size of chart elements: differences in either imply meaning, larger suggests more important, and top placement draws attention. The aim is a deliberate hierarchy of meaning and importance, not uniformity.",
+  "source": "Lecture 23 slides p.30"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Best practices: logarithmic scale",
+  "type": "ms",
+  "stem": "Select all that apply. A newspaper wants a scatter plot of companies whose revenue ranges from $10 thousand to $10 billion. Which pieces of advice follow from the lecture?",
+  "code": null,
+  "options": [
+   "A log axis for revenue may highlight features that a linear axis would squash together",
+   "Cut off the largest companies so that a linear axis works",
+   "Consider whether a log scale is appropriate for this non-technical audience",
+   "Human readable tick labels such as 10K, 1M and 1B can assist viewers",
+   "Log axes should never appear outside scientific papers"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Data spanning many orders of magnitude is hard to show on a linear axis, and a log axis may highlight important features. Not everyone is comfortable with log scales, so the audience must be considered and human readable tick labels help. Removing data would break the integrity of the data.",
+  "source": "Lecture 23 slides p.7 and p.11"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Original designs",
+  "type": "ms",
+  "stem": "Select all that apply. Which statements about original designs match the lecture?",
+  "code": null,
+  "options": [
+   "The majority of visualizations are built from the standard types",
+   "Original designs have to avoid the standard types altogether",
+   "Standard types are building blocks that can be extended for a specific purpose",
+   "There is room to be creative in how standard types are constructed, designed or used together",
+   "A design only counts as original if it encodes the data in 3D"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "The lecture treats standard types as building blocks, like a base class to extend, and its examples (swarm plus box plot, filling between line plots, a KDE plot) are creative combinations and stylings of them. Nothing requires abandoning standard types, and 3D should be avoided unless justified.",
+  "source": "Lecture 23 slides p.23-27"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Rasterized graphics",
+  "type": "ms",
+  "stem": "Select all that apply. Which statements describe rasterized graphics?",
+  "code": null,
+  "options": [
+   "They are pixel based",
+   "They are described by geometric shapes such as lines and text",
+   "Images are represented as a grid of square pixels",
+   "The colour of each pixel is specified",
+   "They have no inherent resolution"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "A rasterized graphic is a grid of square pixels with the colour of each pixel specified. Being described by geometric shapes and having no inherent resolution are the defining properties of vector graphics.",
+  "source": "Lecture 24 slides p.2"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Raster file formats",
+  "type": "ms",
+  "stem": "Select all that apply. Which of these file types does the lecture list as rasterized graphics?",
+  "code": null,
+  "options": [
+   "jpg",
+   "svg",
+   "png",
+   "bmp",
+   "eps",
+   "gif"
+  ],
+  "answer": [
+   0,
+   2,
+   3,
+   5
+  ],
+  "explanation": "Jpg, png, bmp and gif are all rasterized (pixel) formats. SVG and EPS are vector graphics formats, along with PDF and AI.",
+  "source": "Lecture 24 slides p.2 and p.4"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Zooming a raster image",
+  "type": "mc",
+  "stem": "According to the lecture, what happens when you zoom in on a rasterized graphic?",
+  "code": null,
+  "options": [
+   "The image is re-rendered from its shapes, so it stays perfectly sharp",
+   "The file is converted to a vector format automatically",
+   "You lose detail: the image is resampled using interpolation and can look softer or blurred",
+   "The colours shift, because each pixel is recompressed with a lossy method"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "A raster image has a fixed number of pixels, so enlarging it means resampling with interpolation, which makes it look softer or blurred. Re-rendering from shapes at any zoom is what vector graphics do.",
+  "source": "Lecture 24 slides p.2"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Compression",
+  "type": "mc",
+  "stem": "What is the difference between lossless and lossy compression of raster images?",
+  "code": null,
+  "options": [
+   "Lossless preserves all image information; lossy reduces file size by removing some information",
+   "Lossless stores shapes instead of pixels; lossy stores pixels instead of shapes",
+   "Lossless reduces the pixel dimensions; lossy reduces the number of colours",
+   "Lossless applies to photographs only; lossy applies to plots and charts only"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Raster images are often compressed to reduce file size. Lossless compression keeps all the image information exactly, while lossy compression gets smaller files by removing some information, which can reduce visual quality.",
+  "source": "Lecture 24 slides p.3"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Compression",
+  "type": "ms",
+  "stem": "Select all that apply. Which statements about lossy compression match the lecture?",
+  "code": null,
+  "options": [
+   "It can introduce artefacts such as blockiness and blurring",
+   "It preserves all of the image information exactly",
+   "Its artefacts are especially visible in fine details and edges",
+   "It reduces file size by removing some information",
+   "It turns the pixels of the image into vector shapes"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Lossy compression removes information to shrink the file, and the price is artefacts (blockiness, blurring) that show most in fine details and edges. Preserving everything is the definition of lossless compression, and compression never converts a raster image to vector form.",
+  "source": "Lecture 24 slides p.3"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Vector graphics",
+  "type": "mc",
+  "stem": "How do vector graphics represent an image?",
+  "code": null,
+  "options": [
+   "As a grid of square pixels at a very high resolution",
+   "As a raster image together with a lossless compression table",
+   "As a set of sample points that are interpolated when the image is zoomed",
+   "As a description of the scene with geometrical shapes such as points, lines and text"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Vector graphics avoid the limitations of raster images by describing a scene with geometrical shapes, for example a square with a specified size and colour, or points, lines and text. They do not specify the colour at each pixel.",
+  "source": "Lecture 24 slides p.4; Lecture 24 notebook, introduction"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Vector graphics",
+  "type": "ms",
+  "stem": "Select all that apply. Which properties of vector graphics does the lecture state?",
+  "code": null,
+  "options": [
+   "They have no inherent pixel resolution; they are resolution free",
+   "They need to be rasterized in order to be displayed on a screen",
+   "Zooming in blurs them, because the image is interpolated",
+   "Rasterization only needs to be performed on the portion of the image that is viewed",
+   "They are always displayed at the highest resolution possible for the device"
+  ],
+  "answer": [
+   0,
+   1,
+   3,
+   4
+  ],
+  "explanation": "Vector graphics are resolution independent, but monitors and projectors have a resolution in pixels, so the graphic is rasterized for display, only for the part being viewed and at the device's highest possible resolution. Blurring through interpolation is the behaviour of raster images.",
+  "source": "Lecture 24 slides p.4"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Vector graphics",
+  "type": "mc",
+  "stem": "Why can you keep zooming into a vector graphic without it becoming blurred?",
+  "code": null,
+  "options": [
+   "The file stores the image at several zoom levels and switches between them",
+   "It has no fixed resolution; the visible part is rasterized afresh for the device",
+   "The viewer sharpens the pixels with interpolation after each zoom step",
+   "The file uses lossless rather than lossy compression for its pixels"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "A vector file holds geometric descriptions, not pixels, so there is no image-specified resolution. Whatever portion is viewed is rasterized at the highest resolution the device allows, which the lecture summarises as the implication: infinite zoom.",
+  "source": "Lecture 24 slides p.4"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Vector file formats",
+  "type": "mc",
+  "stem": "Which list contains only vector graphics formats named in the lecture?",
+  "code": null,
+  "options": [
+   "SVG, PNG, EPS, GIF",
+   "PDF, JPG, BMP, AI",
+   "SVG, PDF, EPS, AI",
+   "PNG, JPG, BMP, GIF"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The common vector formats listed are SVG, PDF, EPS and AI, which store the scene as geometric descriptions (shapes, paths, text, styles) rather than pixels. PNG, JPG, BMP and GIF are rasterized formats.",
+  "source": "Lecture 24 slides p.4"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Raster vs vector: when to use which",
+  "type": "ms",
+  "stem": "Select all that apply. For which of these does the lecture recommend raster graphics?",
+  "code": null,
+  "options": [
+   "A satellite photograph of a coastline",
+   "A bar chart of quarterly sales",
+   "A medical image such as a CT scan",
+   "A flowchart of a data pipeline",
+   "A photograph of a mountain landscape",
+   "A logo that is needed at many sizes"
+  ],
+  "answer": [
+   0,
+   2,
+   4
+  ],
+  "explanation": "Raster graphics suit continuous, real-world imagery: natural scenes and photographs, complex continuous detail such as textures and shading, and imaging data such as medical or satellite images. Charts, diagrams and logos have geometric structure and are better as vector graphics.",
+  "source": "Lecture 24 slides p.5"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Raster vs vector: when to use which",
+  "type": "mc",
+  "stem": "What is the lecture's key takeaway on choosing between raster and vector graphics?",
+  "code": null,
+  "options": [
+   "Raster for anything shown on a screen; vector for anything that is printed",
+   "Raster for plots and diagrams; vector for photographs and medical images",
+   "Raster for files that must be small; vector whenever the file would be large",
+   "Raster for real-world, detailed imagery; vector for plots and diagrams"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The slide's key takeaway is to use raster graphics for real-world, detailed imagery and vector graphics for plots, diagrams and other graphics made of geometric elements, including scalable graphics needed at multiple sizes such as slides and print.",
+  "source": "Lecture 24 slides p.5"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Matplotlib file types",
+  "type": "mc",
+  "stem": "What does this line return?",
+  "code": "plt.gcf().canvas.get_supported_filetypes()",
+  "options": [
+   "The file types the current figure has already been saved as",
+   "The file types Matplotlib can save a figure to, both vector and rasterized",
+   "The fonts that are available to the current figure's canvas",
+   "The image files found in the current working directory"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Matplotlib can save to many common file types of both vector and rasterized formats, and get_supported_filetypes() on the figure canvas lists them. It reports what is possible, not what has been saved.",
+  "source": "Lecture 24 notebook, Matplotlib File Types"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Saving a figure",
+  "type": "mc",
+  "stem": "What kind of file does the last line produce?",
+  "code": "fig, ax = plt.subplots()\n\nsns.lineplot(x='trending_month', y='views', data=df, ax=ax)\n\nfig.savefig('lineplot.pdf')",
+  "options": [
+   "A PDF file, which is a vector graphics format",
+   "A PNG file that has been renamed with a .pdf extension",
+   "A PDF file that contains only a screenshot of the notebook cell",
+   "A pickled Matplotlib Figure object that can be reloaded later"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "savefig writes the figure in the format given by the file name, and PDF is one of the vector graphics formats Matplotlib supports (with SVG and EPS). The lines, text and frame are stored as geometric objects rather than pixels.",
+  "source": "Lecture 24 notebook, Create a Matplotlib Figure; Lecture 24 slides p.6"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Vector file size",
+  "type": "mc",
+  "stem": "df_master has 72,384 rows. In the notebook the PDF written by this code is about 25 times larger than the PNG. Why?",
+  "code": "fig, ax = plt.subplots()\n\nsns.scatterplot(x='views', y='likes', data=df_master, ax=ax)\n\nfig.savefig('scatter.pdf')\nfig.savefig('scatter.png')",
+  "options": [
+   "The vector file stores the position, size and colour of every single point",
+   "PDF files always embed a copy of the DataFrame used for the plot",
+   "PNG discards most of the points before writing the image to disk",
+   "The PDF is written at 25 times the dpi of the PNG by default"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "A vector format stores the information for every plotted element, so 72,384 points mean 72,384 stored objects even though most overlap and are not visible. The PNG stores only the pixel colours of the rendered image, whose size does not depend on the number of points.",
+  "source": "Lecture 24 notebook, Mixed Vector and Rasterized Graphics"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Mixed vector and rasterized graphics",
+  "type": "mc",
+  "stem": "How is the figure stored in the file written by this code?",
+  "code": "fig, ax = plt.subplots(figsize=(9, 6))\n\nsns.scatterplot(x='views', y='likes', data=df, ax=ax, rasterized=True)\nsns.scatterplot(x='views', y='comment_count', data=df, ax=ax, rasterized=True)\n\nfig.savefig('scatter-rasterized.pdf')",
+  "options": [
+   "The whole figure is stored as a single pixel image inside the PDF",
+   "The points are stored as a pixel image embedded in the PDF; text, the frame and other elements remain vectors",
+   "The points remain vectors, while the text and frame are stored as pixels",
+   "Nothing changes: rasterized=True only affects how the figure is shown in the notebook"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "rasterized=True tells Matplotlib that those plot elements should be saved in a pixelated way when the figure is written to file. The points become an embedded image, while the text, frame box and other elements stay as vectors and keep their high resolution.",
+  "source": "Lecture 24 notebook, Mixed Vector and Rasterized Graphics"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Mixed vector and rasterized graphics",
+  "type": "ms",
+  "stem": "Select all that apply. Which statements about rasterized=True in the call below match the lecture?",
+  "code": "sns.scatterplot(x='views', y='likes', data=df, ax=ax, rasterized=True)",
+  "options": [
+   "It tells Matplotlib to save those plot elements in a pixelated way when the figure is saved",
+   "It turns the output into a PNG file whatever extension is given to savefig",
+   "Seaborn accepts the argument and passes it to the underlying Matplotlib function",
+   "It gives file size savings and quick rendering when there are very many elements",
+   "It makes the axis labels look blurred when you zoom into the saved PDF"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Rasterizing specific elements embeds them as a pixel image in the vector file, which saves file size and renders quickly for very large data sets. Seaborn simply forwards the argument to Matplotlib. The file is still a PDF, and text and axes remain sharp vectors.",
+  "source": "Lecture 24 notebook, Mixed Vector and Rasterized Graphics; Lecture 24 slides p.6"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Large data sets",
+  "type": "mc",
+  "stem": "In the notebook, df_master (72,384 rows) is enlarged as below, and two rasterized scatter plots of df are saved to one PDF. What does the notebook report about that PDF?",
+  "code": "df = pd.concat([df_master] * 100)\nlen(df)",
+  "options": [
+   "It is still only about 60 kB, because the points are stored as pixels",
+   "It is about 100 times larger than the unrasterized PDF of df_master",
+   "It cannot be written, because a PDF is limited to one million points",
+   "It is exactly the same size as df_master saved to a CSV file"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "pd.concat([df_master] * 100) makes a data set 100 times larger, yet with rasterized=True the saved PDF is still only about 60 kB. The size of the embedded pixel image does not grow with the number of points drawn.",
+  "source": "Lecture 24 notebook, Mixed Vector and Rasterized Graphics"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Pixel resolution and dpi",
+  "type": "mc",
+  "stem": "The scatter points in this figure are rasterized. What are the pixel dimensions of the rasterized image in the saved file?",
+  "code": "fig, ax = plt.subplots(figsize=(9, 6))\nsns.scatterplot(x='views', y='likes', data=df, ax=ax, rasterized=True)\n\nfig.savefig('scatter-dpi600.pdf', dpi=600)",
+  "options": [
+   "900 x 600 pixels",
+   "1,800 x 1,200 pixels",
+   "3,600 x 5,400 pixels",
+   "5,400 x 3,600 pixels"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "dpi means dots per inch, so a 9 x 6 inch figure at 600 dpi is 9*600 by 6*600 = 5,400 x 3,600 pixels. At dpi=100 the same figure would be 900 x 600 pixels.",
+  "source": "Lecture 24 notebook, Pixel Resolution"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Pixel resolution and dpi",
+  "type": "mc",
+  "stem": "Applying the lecture's rule for dpi, how many pixels does the saved image have?",
+  "code": "fig, ax = plt.subplots(figsize=(8, 4))\nsns.lineplot(x='trending_month', y='views', data=df, ax=ax)\n\nfig.savefig('lineplot.png', dpi=300)",
+  "options": [
+   "2,400 x 1,200 pixels",
+   "800 x 400 pixels",
+   "300 x 300 pixels",
+   "1,200 x 2,400 pixels"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The pixel size is the figure size in inches multiplied by the dots per inch: 8*300 = 2,400 wide and 4*300 = 1,200 high. figsize is given as (width, height), so the image is wider than it is tall.",
+  "source": "Lecture 24 notebook, Pixel Resolution"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Pixel resolution and dpi",
+  "type": "mc",
+  "stem": "Which dpi values does the lecture give as guidance?",
+  "code": null,
+  "options": [
+   "About 72 for printing and about 600 for viewing on screens",
+   "About 600 for high-quality printing and about 100-200 for everyday use",
+   "About 100 for printing and about 1,000 for everyday use",
+   "About 300 for everything, since higher values make no difference"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "A dpi of around 600 is what the printing industry uses for high-quality prints, while around 100-200 is sufficient for everyday use. Higher dpi means more pixels and a larger file.",
+  "source": "Lecture 24 notebook, Pixel Resolution"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Pixel resolution and dpi",
+  "type": "mc",
+  "stem": "The same 9 x 6 inch figure with rasterized points is saved twice, as below. What does the notebook report about the two files?",
+  "code": "fig.savefig('scatter-dpi100.pdf', dpi=100)\nfig.savefig('scatter-dpi600.pdf', dpi=600)",
+  "options": [
+   "The two files are the same size, because PDF is a vector format",
+   "The 600 dpi file is smaller, because more pixels compress better",
+   "The 600 dpi file is about 10 times larger than the 100 dpi file",
+   "The 600 dpi file is exactly 36 times larger, the ratio of the pixel counts"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The dpi sets the pixel resolution of the rasterized part (900 x 600 versus 5,400 x 3,600 pixels), which affects file size: the notebook found the 600 dpi file approximately 10 times larger. Although there are 36 times as many pixels, the file does not grow by that exact factor.",
+  "source": "Lecture 24 notebook, Pixel Resolution"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Pixel resolution and dpi",
+  "type": "mc",
+  "stem": "A student hopes that dpi=100 will shrink the very large PDF produced by this code, which plots several million points, but the file stays huge. Why?",
+  "code": "fig, ax = plt.subplots(figsize=(9, 6))\nsns.scatterplot(x='views', y='likes', data=df, ax=ax)\n\nfig.savefig('scatter.pdf', dpi=100)",
+  "options": [
+   "dpi=100 is the default value, so passing it never has an effect",
+   "savefig ignores the dpi argument for every format except PNG",
+   "Seaborn overrides dpi with the size that is given in figsize",
+   "Nothing is rasterized, so every point is still a vector object"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "dpi controls the pixel resolution of rasterized content. Without rasterized=True the scatter points are all stored as vector objects (position, size, colour for each), which is what makes the file large; rasterizing the points is the lecture's fix, and then dpi sets their resolution.",
+  "source": "Lecture 24 notebook, Mixed Vector and Rasterized Graphics and Pixel Resolution"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Choosing how to save",
+  "type": "mc",
+  "stem": "A journal wants a PDF figure with crisp text, but your scatter plot has several million points, so a fully vector PDF is very large and slow to draw. Which code follows the lecture's solution?",
+  "code": "fig, ax = plt.subplots(figsize=(9, 6))",
+  "options": [
+   "sns.scatterplot(x='views', y='likes', data=df, ax=ax); fig.savefig('fig.jpg')",
+   "sns.scatterplot(x='views', y='likes', data=df, ax=ax, rasterized=True); fig.savefig('fig.pdf')",
+   "sns.scatterplot(x='views', y='likes', data=df, ax=ax); fig.savefig('fig.pdf', dpi=10)",
+   "sns.scatterplot(x='views', y='likes', data=df.head(1000), ax=ax); fig.savefig('fig.pdf')"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Rasterizing only the points keeps the benefits of vector graphics for the text, frame and axes while giving the file size saving and quick rendering of a pixel image. A JPG loses the crisp text, dpi alone does nothing without rasterized content, and plotting 1,000 rows changes the data shown.",
+  "source": "Lecture 24 notebook, Mixed Vector and Rasterized Graphics; Lecture 24 slides p.6"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Choosing a file format",
+  "type": "mc",
+  "stem": "fig is a Matplotlib figure. Which of these calls writes a rasterized (pixel) file rather than a vector graphics file?",
+  "code": "fig, ax = plt.subplots()\nsns.scatterplot(x='views', y='likes', data=df_master, ax=ax)",
+  "options": [
+   "fig.savefig('scatter.pdf')",
+   "fig.savefig('scatter.svg')",
+   "fig.savefig('scatter.eps')",
+   "fig.savefig('scatter.png')"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "PNG is a rasterized format, like JPG, BMP and GIF. PDF, SVG and EPS are the vector graphics file types the lecture says Matplotlib can save to.",
+  "source": "Lecture 24 notebook, Mixed Vector and Rasterized Graphics; Lecture 24 slides p.2 and p.6"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Good practice when saving",
+  "type": "mc",
+  "stem": "Which piece of advice from the lecture do these two lines follow?",
+  "code": "fig.savefig('lineplot.pdf')\nfig.savefig('lineplot.png', dpi=200)",
+  "options": [
+   "Save a visualization to both a vector graphics format and a pixel format",
+   "Save every figure twice in case one of the files is corrupted",
+   "Save the PNG first, because a PDF can be regenerated from it later",
+   "Save at 200 dpi, because that is the resolution used for printing"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The lecture advises saving to both a vector graphics file format and a pixel file format (and ideally keeping the code and data too). A vector file can always be converted to a rasterized form, but the reverse is not true, and high-quality printing uses about 600 dpi.",
+  "source": "Lecture 24 slides p.6; Lecture 24 notebook, Pixel Resolution"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Matplotlib and vector graphics",
+  "type": "ms",
+  "stem": "Select all that apply. Which pieces of advice about saving visualizations match the lecture?",
+  "code": null,
+  "options": [
+   "Use vector graphics when possible; they offer the highest resolution",
+   "A vector graphic can always be converted to a rasterized form such as JPG or PNG",
+   "A JPG or PNG can equally be converted back into a vector graphic without loss",
+   "Save to both a vector graphics file format and a pixel file format",
+   "Ideally, save your code and data too"
+  ],
+  "answer": [
+   0,
+   1,
+   3,
+   4
+  ],
+  "explanation": "Conversion is one-way: vector to raster is always possible, but the reverse is not true. Hence the advice to use vector graphics when possible, save both kinds of file, and keep the code and data.",
+  "source": "Lecture 24 slides p.6"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Matplotlib and vector graphics",
+  "type": "mc",
+  "stem": "According to the lecture, what is a further benefit of having a figure in a vector graphics format after it has been saved?",
+  "code": null,
+  "options": [
+   "It can be opened in pandas to recover the original DataFrame",
+   "It can be tweaked in a vector graphics editor to add finishing touches",
+   "It can be compressed with lossy compression without any artefacts",
+   "It can be re-run as code to regenerate the plot with new data"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Vector graphics can be tweaked in a vector graphics editor to add finishing touches, such as adjusting styles, refining labels, improving the layout and adding annotations, because the elements remain separate editable objects.",
+  "source": "Lecture 24 slides p.6"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Rasterization",
+  "type": "mc",
+  "stem": "In the lecture's terminology, what is rasterization?",
+  "code": null,
+  "options": [
+   "Compressing a pixel image by removing some of its information",
+   "Increasing the dpi of an image by interpolating between its pixels",
+   "Tracing the outlines in a photograph to obtain geometric shapes",
+   "Converting vector graphics to a pixel format, as needed to display them on a screen"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Vector graphics are resolution independent; only when they are displayed on a screen, which has pixels, are they converted to a pixel format, and this process is called rasterization. Matplotlib can also rasterize selected elements when saving to a vector file.",
+  "source": "Lecture 24 notebook, introduction; Lecture 24 slides p.4"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Saving with rasterized elements and dpi",
+  "type": "ms",
+  "stem": "Select all that apply. Which statements about the file saved by this code are correct?",
+  "code": "fig, ax = plt.subplots(figsize=(9, 6))\n\nsns.scatterplot(x='views', y='likes', data=df, ax=ax, rasterized=True)\n\nfig.savefig('scatter-dpi100.pdf', dpi=100)",
+  "options": [
+   "The rasterized points are stored at 900 x 600 pixels",
+   "The file is a PNG, because a dpi was given",
+   "The axis labels and the frame remain vector elements",
+   "Saving with dpi=600 instead would give a larger file",
+   "Each point is stored as its own vector object"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "A 9 x 6 inch figure at 100 dpi gives a 900 x 600 pixel image for the rasterized points, while the text and frame stay as vectors inside the PDF. A higher dpi means more pixels and a larger file (about 10 times larger at 600 dpi in the notebook).",
+  "source": "Lecture 24 notebook, Mixed Vector and Rasterized Graphics and Pixel Resolution"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Vector files with very many elements",
+  "type": "ms",
+  "stem": "Select all that apply. df_master has 72,384 rows. Which statements about the PDF saved by this code match the notebook?",
+  "code": "fig, ax = plt.subplots()\n\nsns.scatterplot(x='views', y='likes', data=df_master, ax=ax)\n\nfig.savefig('scatter.pdf')",
+  "options": [
+   "It stores every point, even though most points overlap and are not visible",
+   "It is much larger than the same figure saved as a PNG",
+   "Its text becomes blurred when you zoom in",
+   "Passing rasterized=True to scatterplot would give a smaller file that renders quickly",
+   "It contains only the points that are visible on top"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "A vector file records the position, size and colour of all 72,384 points, which made the PDF about 25 times larger than the PNG. Rasterizing just the points gives the file size saving and quick rendering of a pixel image while text and frame stay sharp vectors.",
+  "source": "Lecture 24 notebook, Mixed Vector and Rasterized Graphics"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Zooming: raster vs vector",
+  "type": "ms",
+  "stem": "Select all that apply. The same line plot is saved as a PNG and as a PDF, and you zoom far into each. Which statements are correct?",
+  "code": null,
+  "options": [
+   "The PNG looks softer or blurred, because it is resampled by interpolation",
+   "The PNG stays perfectly sharp as long as lossless compression was used",
+   "The PDF's lines and text stay sharp, because the viewed portion is rasterized at the device's resolution",
+   "The PDF becomes blurred once you zoom past the dpi it was saved with",
+   "The PNG has a fixed grid of pixels that was set when it was saved"
+  ],
+  "answer": [
+   0,
+   2,
+   4
+  ],
+  "explanation": "A raster image has a fixed pixel grid, so zooming resamples it and loses detail; lossless compression preserves the stored pixels but does not add resolution. A vector file has no inherent pixel resolution and is rasterized for display at the highest resolution the device allows.",
+  "source": "Lecture 24 slides p.2-4"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Pixel resolution and dpi",
+  "type": "ms",
+  "stem": "Select all that apply. Which statements about the dpi argument in this call match the notebook?",
+  "code": "fig.savefig('scatter-dpi600.pdf', dpi=600)",
+  "options": [
+   "dpi stands for dots per inch",
+   "A dpi of around 600 is what the printing industry uses for high-quality prints",
+   "A dpi of 100-200 is too low for everyday use",
+   "A higher dpi gives rasterized content more pixels and a larger file",
+   "dpi changes the width and height of the figure in inches"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "dpi is dots per inch: the number of pixels per inch of figure, so the figure size in inches is unchanged while the pixel count grows. About 600 dpi is used for high-quality printing, and 100-200 is described as sufficient for everyday use.",
+  "source": "Lecture 24 notebook, Pixel Resolution"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Pixel resolution and dpi",
+  "type": "mc",
+  "stem": "The scatter points in fig are rasterized. Which argument completes the call so that they are saved at the resolution the notebook associates with high-quality printing?",
+  "code": "fig.savefig('scatter-print.pdf', ______)",
+  "options": [
+   "dpi=600",
+   "rasterized=600",
+   "figsize=600",
+   "dpi=100"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "savefig's dpi argument sets the dots per inch of rasterized content, and around 600 dpi is what the printing industry uses for high-quality prints. A dpi of 100 is in the everyday range, rasterized is a True/False switch on plot elements, and figsize sets the size in inches when the figure is created.",
+  "source": "Lecture 24 notebook, Pixel Resolution"
+ },
+ {
+  "lecture": "A6",
+  "topic": "Q1: reconciling coordinate reference systems",
+  "type": "mc",
+  "stem": "In Assignment 6 Question 1, the universities data uses EPSG:4326 (latitude and longitude) and the Canada shapefile uses EPSG:3347 (Lambert conformal conic, units in metres). What goes wrong with this code?",
+  "code": "canada = gpd.read_file('canada.shp')            # EPSG:3347\nuni = gpd.read_file('universities.geojson')     # EPSG:4326\n\nax = canada.plot(color='#FFFFE5', edgecolor='gray')\nuni.plot(ax=ax, color='#A50F15')",
+  "options": [
+   "The layers use different coordinate systems (degrees versus metres), so the points miss the map",
+   "read_file cannot open a GeoJSON file, so the uni table is empty and nothing is drawn",
+   "A second plot call always erases whatever was drawn first on the same Axes",
+   "The hex colour codes are not accepted by the GeoPandas plot method"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Plotting draws the raw coordinates of each layer on the same Axes. Canada's coordinates are in metres in EPSG:3347 while the universities are in degrees, so the two layers do not line up; the assignment says you need to reconcile the differences between the coordinate reference systems.",
+  "source": "Assignment 6, Question 1"
+ },
+ {
+  "lecture": "A6",
+  "topic": "Q1: reconciling coordinate reference systems",
+  "type": "mc",
+  "stem": "The universities GeoDataFrame uni is in EPSG:4326 and the Canada map is in EPSG:3347. Which line, added before plotting, puts the universities into the map's coordinate reference system, using the method from Lecture 22?",
+  "code": "canada = gpd.read_file('canada.shp')\nuni = gpd.read_file('universities.geojson')",
+  "options": [
+   "uni = uni.merge(canada, on='geometry')",
+   "uni = uni.fillna('EPSG:3347')",
+   "uni = uni.to_crs('EPSG:3347')",
+   "uni = uni.plot('EPSG:3347')"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "to_crs changes the coordinate reference system of a GeoDataFrame and recomputes the geometry column, so the points are expressed in the same metre-based system as the Canada map. merge joins tables, fillna fills missing values, and plot's first argument is a column to colour by.",
+  "source": "Assignment 6, Question 1; Lecture 22 notebook, Coordinate Reference Systems"
+ },
+ {
+  "lecture": "A6",
+  "topic": "Q1: proportional symbol map",
+  "type": "mc",
+  "stem": "Assignment 6 Question 1 shows each university as a point whose size corresponds to its number of students. Why is this kind of map, rather than a choropleth, the natural choice for these data?",
+  "code": null,
+  "options": [
+   "Choropleths can only be drawn with Folium, which Question 1 does not use",
+   "Choropleths cannot be drawn in the EPSG:3347 coordinate reference system",
+   "Universities are point locations with a quantity, not regions that partition the map",
+   "Student numbers are categorical, and choropleths need quantitative data"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "A choropleth colours defined regions that together form the landscape, each by a quantitative variable. Universities are individual locations, so a proportional symbol map, a dot at each location with its size scaled to the value, suits them.",
+  "source": "Assignment 6, Question 1; Lecture 22 notebook, Proportional Symbol Map"
+ },
+ {
+  "lecture": "A6",
+  "topic": "Q1: proportional symbol map",
+  "type": "mc",
+  "stem": "uni is the universities GeoDataFrame, already in the map's coordinate reference system, with the student numbers in a column named here total_students. Following the proportional symbol example from Lecture 22, which argument makes each point's size reflect its number of students?",
+  "code": "ax = canada.plot(color='#FFFFE5', edgecolor='gray')\nuni.plot(ax=ax, color='#A50F15', edgecolor='black', ______)",
+  "options": [
+   "cmap=uni['total_students'] / 50",
+   "markersize=uni['total_students'] / 50",
+   "edgecolor=uni['total_students'] / 50",
+   "figsize=uni['total_students'] / 50"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "In the lecture's proportional symbol map the dots are drawn with markersize set to the quantitative column divided by a constant, so the dot size scales with the value. cmap chooses a colour map, edgecolor the outline colour, and figsize the size of the whole figure.",
+  "source": "Assignment 6, Question 1; Lecture 22 notebook, Proportional Symbol Map"
+ },
+ {
+  "lecture": "A6",
+  "topic": "Q1: inset zoom",
+  "type": "mc",
+  "stem": "The Question 1 map of Canada includes an inset titled 'Ontario Zoom-In' containing seven universities in Southern Ontario. What is the design reason for the inset?",
+  "code": null,
+  "options": [
+   "Southern Ontario lies outside the area covered by the Canada shapefile",
+   "The seven universities use a different coordinate reference system",
+   "An inset is required whenever a map of a country has a main title",
+   "The universities there are so dense that their symbols overlap at national scale"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The assignment describes the inset as a close-up view of Southern Ontario, where there is a high density of universities. On the national map their symbols pile on top of each other; the inset gives the detail while the overview provides context.",
+  "source": "Assignment 6, Question 1"
+ },
+ {
+  "lecture": "A6",
+  "topic": "Q1: requirements",
+  "type": "ms",
+  "stem": "Select all that apply. Which of these are stated requirements of the Assignment 6 Question 1 map?",
+  "code": null,
+  "options": [
+   "The point size of each university is scaled to its total number of students",
+   "The universities are coloured by research funding using a sequential colour map",
+   "The borders of each province and territory are highlighted",
+   "Titles are included for both the visualization and the Ontario inset",
+   "The map is drawn interactively with Folium"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Question 1 asks for a GeoPandas proportional symbol map with point size scaled to the total number of students, a pale yellow Canada (#FFFFE5) with highlighted provincial and territorial borders, red universities (#A50F15), and titles for the map and the inset. All universities share one colour, and Folium is used only in Question 3.",
+  "source": "Assignment 6, Question 1"
+ },
+ {
+  "lecture": "A6",
+  "topic": "Q2: selecting the shadows",
+  "type": "mc",
+  "stem": "In umbra_lo.shp each row holds the location of the Moon's shadow at intervals of 10 seconds, but the Question 2 figure shows the shadow at 3-minute intervals. Starting from a row at one of the displayed times, which slice keeps one shadow every 3 minutes?",
+  "code": "umbra = gpd.read_file('umbra_lo.shp')",
+  "options": [
+   "umbra.iloc[::3]",
+   "umbra.iloc[::10]",
+   "umbra.iloc[::18]",
+   "umbra.iloc[::180]"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Three minutes is 180 seconds, and with one row every 10 seconds that is every 18th row. A step of 3 would give 30-second intervals, a step of 10 gives 100-second intervals, and a step of 180 gives 30-minute intervals.",
+  "source": "Assignment 6, Data and Question 2"
+ },
+ {
+  "lecture": "A6",
+  "topic": "Q2: reading the eclipse map",
+  "type": "mc",
+  "stem": "In the Assignment 6 eclipse map the shadows of the Moon appear as ellipses rather than perfect circles. What does the assignment say this reflects?",
+  "code": null,
+  "options": [
+   "The 10-second sampling of the shadow positions",
+   "The partial transparency used to draw the shadows",
+   "The curvature of the Earth",
+   "The speed of the Moon in its orbit"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The assignment states that the shadows not being perfect circles is a reflection of the curvature of the Earth: the shadow falls on a curved surface, which is then drawn on a flat map.",
+  "source": "Assignment 6, Question 2"
+ },
+ {
+  "lecture": "A6",
+  "topic": "Q2: choosing the coordinate reference system",
+  "type": "mc",
+  "stem": "Question 2 says to use the coordinate reference system associated with the umbra_lo.shp data set, while the Canada shapefile is in EPSG:3347. Which line follows that instruction before both layers are plotted on one Axes?",
+  "code": "canada = gpd.read_file('canada.shp')\numbra = gpd.read_file('umbra_lo.shp')",
+  "options": [
+   "umbra = umbra.to_crs('EPSG:3347')",
+   "canada = canada.to_crs('EPSG:3857')",
+   "umbra = umbra.fillna(canada.crs)",
+   "canada = canada.to_crs(umbra.crs)"
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Both layers must share one CRS, and the instruction fixes it as the umbra data's, so it is the Canada map that is reprojected with to_crs, using the CRS reported by umbra.crs. Converting the umbra data to EPSG:3347 would be the opposite of what is asked.",
+  "source": "Assignment 6, Question 2; Lecture 22 notebook, Coordinate Reference Systems"
+ },
+ {
+  "lecture": "A6",
+  "topic": "Q2: drawing the shadows",
+  "type": "mc",
+  "stem": "Question 2 asks for the shadows to be a partially transparent black, so that the land (coloured '#9B9E7F') stays visible underneath. Which Matplotlib argument, passed through the GeoPandas plot call, completes the line?",
+  "code": "ax = canada.plot(color='#9B9E7F', edgecolor='black')\numbra_3min.plot(ax=ax, color='black', ______)",
+  "options": [
+   "alpha=0.5",
+   "zorder=0.5",
+   "cmap='gray'",
+   "rasterized=True"
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "alpha sets the opacity of the drawn shapes, so a value between 0 and 1 gives partial transparency, and overlapping shadows appear darker. zorder controls drawing order, cmap maps a data column to colours, and rasterized affects how elements are stored when saving.",
+  "source": "Assignment 6, Question 2"
+ },
+ {
+  "lecture": "A6",
+  "topic": "Q3: Folium requirements",
+  "type": "ms",
+  "stem": "Select all that apply. Which of these are stated in Assignment 6 Question 3, the interactive eclipse path?",
+  "code": null,
+  "options": [
+   "It is made with Folium, with a hint to try Folium's GeoJson() function",
+   "The tile set is 'ESRI WorldTopoMap' rather than the default OpenStreetMap",
+   "The shadows are an opaque black so that the basemap is hidden",
+   "The map should be initially centred on the Atlantic Canadian provinces",
+   "The shadows are spaced one hour apart"
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Question 3 recreates the eclipse path in Folium with the ESRI WorldTopoMap tile set, shadows filled with a partially transparent grey, the same shadow timing as Question 2 (3-minute intervals), and the map initially centred on the Atlantic provinces.",
+  "source": "Assignment 6, Question 3"
+ },
+ {
+  "lecture": "A6",
+  "topic": "Q3: creating the Folium map",
+  "type": "mc",
+  "stem": "For Question 3 the map should initially be centred on the Atlantic Canadian provinces. Which pair of arguments, as used in Lecture 22, completes the call so that the starting centre and zoom are set?",
+  "code": "fmap = folium.Map(______)",
+  "options": [
+   "center=[47, -62], scale=5",
+   "xlim=[47, -62], ylim=5",
+   "location=[47, -62], zoom_start=5",
+   "key_on=[47, -62], columns=5"
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "folium.Map takes location (the centre as latitude and longitude) and zoom_start (the starting zoom level). xlim and ylim belong to Matplotlib Axes, and key_on and columns are arguments of folium.Choropleth.",
+  "source": "Assignment 6, Question 3; Lecture 22 notebook, Folium"
+ },
+ {
+  "lecture": "A6",
+  "topic": "Q2 vs Q3: GeoPandas and Folium",
+  "type": "ms",
+  "stem": "Select all that apply. Assignment 6 draws the eclipse path twice, with GeoPandas and Matplotlib (Question 2) and with Folium (Question 3). Based on Lecture 22, which statements about the two versions are true?",
+  "code": null,
+  "options": [
+   "The Folium map can be panned and zoomed; the GeoPandas plot is a static Matplotlib figure",
+   "Both versions are drawn onto a Matplotlib Axes object",
+   "The Folium version gets a detailed basemap from a tile set",
+   "With GeoPandas the coordinate reference system can be chosen; Folium only uses EPSG:4326",
+   "Only the GeoPandas version can show partially transparent shapes"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "GeoPandas plots are built on Matplotlib and let you pick the CRS with to_crs, whereas Folium is built on the JavaScript library Leaflet, works like Google Maps with tile sets, and only uses EPSG:4326. Both questions ask for partially transparent shadows.",
+  "source": "Assignment 6, Questions 2 and 3; Lecture 22 notebook, Folium"
+ },
+ {
+  "lecture": "A6",
+  "topic": "Data files",
+  "type": "mc",
+  "stem": "The assignment provides universities.geojson, canada.shp and umbra_lo.shp 'along with their associated shape files'. Based on Lecture 22, which statement about loading these files is correct?",
+  "code": null,
+  "options": [
+   "Each needs a different reader: pd.read_json for GeoJSON and pd.read_csv for .shp",
+   "gpd.read_file reads all three, and each .shp relies on companion files such as .shx and .dbf",
+   "Only the .shp files can be read; a GeoJSON file must first be converted by Folium",
+   "gpd.read_file reads all three, and the .shp files work alone because .dbf and .shx are optional"
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "GeoPandas reads both shapefiles and GeoJSON with read_file. A shapefile is a collection of files: .shp holds the shapes, .shx an index into it and .dbf the associated data, with only .prj (projection and CRS) described as optional.",
+  "source": "Assignment 6, Data; Lecture 22 notebook, Geographic Data Files"
+ },
+ {
+  "lecture": "A6",
+  "topic": "Data sets",
+  "type": "ms",
+  "stem": "Select all that apply. Which statements about the Assignment 6 data sets are correct?",
+  "code": null,
+  "options": [
+   "universities.geojson uses EPSG:4326, which is based on latitude and longitude",
+   "The coordinates in canada.shp are in degrees",
+   "canada.shp uses EPSG:3347: the North American Datum with a Lambert conformal conic projection",
+   "umbra_lo.shp comes from NASA and gives the Moon's shadow in intervals of 10 seconds",
+   "universities.geojson contains the boundaries of the provinces"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "The universities file is in EPSG:4326 (latitude and longitude) and holds student numbers, research funding and location; the Statistics Canada map is in EPSG:3347 with units in metres; the NASA umbra file has one shadow location every 10 seconds. The provincial boundaries come from canada.shp.",
+  "source": "Assignment 6, Data and Question 1"
+ },
+ {
+  "lecture": "A6",
+  "topic": "Q2: requirements",
+  "type": "ms",
+  "stem": "Select all that apply. Which of these are stated requirements of Assignment 6 Question 2, the GeoPandas eclipse map?",
+  "code": null,
+  "options": [
+   "The shadows are drawn at 3-minute intervals",
+   "The map uses the 'ESRI WorldTopoMap' tile set",
+   "Each shadow has text giving its timestamp",
+   "The land areas are coloured '#9B9E7F'",
+   "Everything is reprojected to EPSG:3347"
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Question 2 asks for a GeoPandas and Matplotlib map with land in '#9B9E7F', partially transparent black shadows at 3-minute intervals, a timestamp on each shadow and a title, using the coordinate reference system associated with the umbra data set. The tile set belongs to the Folium map of Question 3.",
+  "source": "Assignment 6, Question 2"
+ }
+]

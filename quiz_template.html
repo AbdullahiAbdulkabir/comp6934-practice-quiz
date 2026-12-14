@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COMP 6934 practice questions</title>
+<style>
+:root {
+  --bg: #f6f5f1; --panel: #ffffff; --ink: #1d1f24; --muted: #646973; --line: #dcdad3;
+  --accent: #1f5fbf; --accent-ink: #ffffff; --good: #18794e; --good-bg: #e3f4ea;
+  --bad: #b3261e; --bad-bg: #fbe6e4; --warn-bg: #fff3d6; --code-bg: #f0efe9;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15171b; --panel: #1e2126; --ink: #e8e9ec; --muted: #9aa0aa; --line: #343841;
+    --accent: #6ea8ff; --accent-ink: #0d1626; --good: #5fd39a; --good-bg: #173326;
+    --bad: #ff8a80; --bad-bg: #3a1d1b; --warn-bg: #3a3118; --code-bg: #262a31;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 24px 18px 80px; }
+h1 { font-size: 1.5rem; margin: 0 0 4px; }
+h2 { font-size: 1.1rem; margin: 26px 0 10px; }
+p.sub { color: var(--muted); margin: 0 0 18px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; }
+button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--panel); color: var(--ink); padding: 8px 14px; }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+button:disabled { opacity: .45; cursor: default; }
+button.link { border: none; background: none; color: var(--accent); padding: 0 4px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 6px 14px; }
+.lec { display: flex; gap: 8px; align-items: baseline; padding: 3px 0; }
+.lec label { flex: 1; cursor: pointer; }
+.lec .n { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+.bar { height: 5px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.bar > div { height: 100%; background: var(--accent); width: 0; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { border: none; border-radius: 0; border-right: 1px solid var(--line); }
+.seg button:last-child { border-right: none; }
+.seg button.on { background: var(--accent); color: var(--accent-ink); }
+.field { margin: 12px 0; }
+.field > span { display: inline-block; min-width: 130px; color: var(--muted); }
+.meta { display: flex; justify-content: space-between; color: var(--muted); font-size: .9rem; margin-bottom: 8px; gap: 12px; flex-wrap: wrap; }
+.tag { display: inline-block; font-size: .78rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); margin-right: 6px; }
+.tag.ms { border-color: var(--accent); color: var(--accent); }
+.stem { font-size: 1.08rem; font-weight: 550; margin: 10px 0 12px; white-space: pre-wrap; }
+pre { background: var(--code-bg); border-radius: 8px; padding: 12px 14px; overflow-x: auto;
+  font: 13.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin: 0 0 14px; }
+.opt { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px 12px; margin: 8px 0; cursor: pointer; }
+.opt:hover { border-color: var(--accent); }
+.opt input { margin-top: 5px; }
+.opt .k { color: var(--muted); font-size: .85rem; min-width: 14px; margin-top: 2px; }
+.opt .t { flex: 1; white-space: pre-wrap; }
+.opt.sel { border-color: var(--accent); }
+.opt.right { border-color: var(--good); background: var(--good-bg); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.opt.missed { border-color: var(--good); border-style: dashed; }
+.opt .mark { font-size: .82rem; font-weight: 600; white-space: nowrap; }
+.opt.right .mark, .opt.missed .mark { color: var(--good); }
+.opt.wrong .mark { color: var(--bad); }
+.locked .opt { cursor: default; }
+.fb { border-radius: 10px; padding: 12px 14px; margin-top: 14px; }
+.fb.ok { background: var(--good-bg); } .fb.no { background: var(--bad-bg); }
+.fb b.h { display: block; margin-bottom: 4px; }
+.fb .src { color: var(--muted); font-size: .85rem; margin-top: 6px; }
+.actions { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); font-size: .95rem; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.big { font-size: 2.2rem; font-weight: 700; }
+.hint { color: var(--muted); font-size: .85rem; }
+.review-item { border-top: 1px solid var(--line); padding: 14px 0; }
+.hidden { display: none !important; }
+.timer { font-variant-numeric: tabular-nums; font-weight: 600; }
+.nav-dots { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 14px; }
+.nav-dots button { padding: 2px 0; width: 34px; font-size: .8rem; }
+.nav-dots button.ans { background: var(--code-bg); }
+.nav-dots button.cur { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+  <section id="home">
+    <h1>COMP 6934 practice questions</h1>
+    <p class="sub">Introduction to Data Visualization, Lectures 1 to 24 and Assignments 1 to 6. <span id="totals"></span></p>
+
+    <div class="panel">
+      <div class="row" style="justify-content:space-between">
+        <h2 style="margin:0">What to practise</h2>
+        <div><button class="link" id="selAll">all</button><button class="link" id="selNone">none</button><button class="link" id="selWeak">weakest five</button></div>
+      </div>
+      <div class="lec-grid" id="lecs" style="margin-top:10px"></div>
+    </div>
+
+    <div class="panel">
+      <div class="field"><span>Mode</span>
+        <div class="seg" id="mode"><button data-v="practice" class="on">Practice (answer shown each time)</button><button data-v="exam">Exam (timed, marked at the end)</button></div>
+      </div>
+      <div class="field"><span>Question type</span>
+        <div class="seg" id="qtype"><button data-v="all" class="on">Both</button><button data-v="mc">Multiple choice</button><button data-v="ms">Multi-select</button></div>
+      </div>
+      <div class="field"><span>Pool</span>
+        <div class="seg" id="pool"><button data-v="all" class="on">Everything</button><button data-v="new">Not seen yet</button><button data-v="missed">Ones I got wrong</button></div>
+      </div>
+      <div class="field"><span>How many</span>
+        <div class="seg" id="count"><button data-v="10">10</button><button data-v="25" class="on">25</button><button data-v="50">50</button><button data-v="100">100</button><button data-v="0">All</button></div>
+      </div>
+      <div class="row" style="margin-top:16px; justify-content:space-between">
+        <span class="hint" id="avail"></span>
+        <button class="primary" id="start">Start</button>
+      </div>
+    </div>
+    <p class="hint">Progress is saved in this browser only. Keys: 1 to 6 pick an option, Enter submits or moves on. <button class="link" id="reset">Reset my progress</button></p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="meta">
+      <span id="pos"></span>
+      <span><span id="score"></span> <span class="timer" id="timer"></span></span>
+    </div>
+    <div class="bar"><div id="prog"></div></div>
+    <div class="panel" style="margin-top:14px">
+      <div><span class="tag" id="qlec"></span><span class="tag" id="qtopic"></span><span class="tag" id="qkind"></span></div>
+      <div class="stem" id="stem"></div>
+      <pre id="code" class="hidden"></pre>
+      <div id="opts"></div>
+      <div id="fb"></div>
+      <div class="actions">
+        <div class="row"><button id="quit">End session</button><button id="prev" class="hidden">Back</button></div>
+        <button class="primary" id="go">Submit</button>
+      </div>
+      <div class="nav-dots hidden" id="dots"></div>
+    </div>
+  </section>
+
+  <section id="done" class="hidden">
+    <h1>Session result</h1>
+    <div class="panel">
+      <div class="big" id="final"></div>
+      <div class="hint" id="finalNote"></div>
+      <h2>By lecture</h2>
+      <table id="byLec"></table>
+      <div class="row" style="margin-top:16px">
+        <button class="primary" id="again">New session</button>
+        <button id="retry">Redo the ones I missed</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">Review</h2>
+        <div class="seg" id="revFilter"><button data-v="wrong" class="on">Missed</button><button data-v="all">All</button></div></div>
+      <div id="review"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const QUESTIONS = /*__QUESTIONS__*/[];
+const TITLES = /*__TITLES__*/{};
+const STORE = 'comp6934-practice-v1';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+let stats = {};
+try { stats = JSON.parse(localStorage.getItem(STORE) || '{}'); } catch (e) { stats = {}; }
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(stats)); } catch (e) {} };
+
+const lecOrder = l => (l[0] === 'L' ? 0 : 100) + parseInt(l.slice(1), 10);
+const LECS = [...new Set(QUESTIONS.map(q => q.lecture))].sort((a, b) => lecOrder(a) - lecOrder(b));
+const cfg = { mode: 'practice', qtype: 'all', pool: 'all', count: 25, lecs: new Set(LECS) };
+
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function lecStat(l) {
+  const qs = QUESTIONS.filter(q => q.lecture === l);
+  let seen = 0, right = 0;
+  for (const q of qs) { const s = stats[q.id]; if (s) { seen++; if (s.last) right++; } }
+  return { total: qs.length, seen, right };
+}
+function candidates() {
+  return QUESTIONS.filter(q => cfg.lecs.has(q.lecture)
+    && (cfg.qtype === 'all' || q.type === cfg.qtype)
+    && (cfg.pool === 'all' || (cfg.pool === 'new' ? !stats[q.id] : (stats[q.id] && !stats[q.id].last))));
+}
+
+function renderHome() {
+  const box = $('lecs'); box.innerHTML = '';
+  for (const l of LECS) {
+    const s = lecStat(l);
+    const d = document.createElement('div'); d.className = 'lec';
+    const pct = s.seen ? Math.round(100 * s.right / s.seen) + '%' : 'new';
+    d.innerHTML = `<input type="checkbox" id="c_${l}" ${cfg.lecs.has(l) ? 'checked' : ''}>
+      <label for="c_${l}"><b>${l}</b> ${esc(TITLES[l] || '')}</label>
+      <span class="n" title="seen / total, and how many of the seen you last got right">${s.seen}/${s.total} · ${pct}</span>`;
+    d.querySelector('input').onchange = e => { e.target.checked ? cfg.lecs.add(l) : cfg.lecs.delete(l); updateAvail(); };
+    box.appendChild(d);
+  }
+  const seen = QUESTIONS.filter(q => stats[q.id]).length;
+  const right = QUESTIONS.filter(q => stats[q.id] && stats[q.id].last).length;
+  $('totals').textContent = `${QUESTIONS.length} questions; you have tried ${seen} and last got ${right} right.`;
+  updateAvail();
+}
+function updateAvail() {
+  const n = candidates().length;
+  $('avail').textContent = n + ' question' + (n === 1 ? '' : 's') + ' match';
+  $('start').disabled = n === 0;
+}
+function seg(id, key, conv) {
+  $(id).onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    [...$(id).children].forEach(x => x.classList.toggle('on', x === b));
+    cfg[key] = conv ? conv(b.dataset.v) : b.dataset.v; updateAvail();
+  };
+}
+seg('mode', 'mode'); seg('qtype', 'qtype'); seg('pool', 'pool'); seg('count', 'count', Number);
+$('selAll').onclick = () => { cfg.lecs = new Set(LECS); renderHome(); };
+$('selNone').onclick = () => { cfg.lecs = new Set(); renderHome(); };
+$('selWeak').onclick = () => {
+  const scored = LECS.map(l => { const s = lecStat(l); return { l, v: s.seen ? s.right / s.seen : -1 }; });
+  scored.sort((a, b) => a.v - b.v);
+  cfg.lecs = new Set(scored.slice(0, 5).map(x => x.l)); renderHome();
+};
+$('reset').onclick = () => {
+  if ($('reset').dataset.arm) { stats = {}; save(); delete $('reset').dataset.arm; $('reset').textContent = 'Reset my progress'; renderHome(); }
+  else { $('reset').dataset.arm = 1; $('reset').textContent = 'Click again to erase all progress'; }
+};
+
+let S = null, tick = null;
+function startSession(list) {
+  if (!list.length) return;
+  const qs = shuffle(list.slice());
+  const n = cfg.count && cfg.count < qs.length ? cfg.count : qs.length;
+  S = { mode: cfg.mode, i: 0, items: qs.slice(0, n).map(q => ({ q, order: shuffle(q.options.map((_, k) => k)), picked: new Set(), done: false, ok: null })), t0: Date.now() };
+  if (S.mode === 'exam') { S.limit = Math.max(60, Math.round(n * 72)); }
+  show('quiz'); clearInterval(tick); tick = setInterval(drawTimer, 1000); drawTimer(); drawQ();
+}
+function drawTimer() {
+  if (!S) return;
+  const el = Math.floor((Date.now() - S.t0) / 1000);
+  const fmt = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  if (S.mode === 'exam') {
+    const left = S.limit - el;
+    $('timer').textContent = left > 0 ? fmt(left) + ' left' : 'time is up';
+    if (left <= 0) finish();
+  } else $('timer').textContent = fmt(el);
+}
+function show(id) { for (const s of ['home', 'quiz', 'done']) $(s).classList.toggle('hidden', s !== id); window.scrollTo(0, 0); }
+function grade(it) {
+  const a = new Set(it.q.answer);
+  it.ok = a.size === it.picked.size && [...a].every(x => it.picked.has(x));
+  it.done = true;
+  const s = stats[it.q.id] || { n: 0, r: 0 };
+  s.n++; if (it.ok) s.r++; s.last = it.ok ? 1 : 0; stats[it.q.id] = s; save();
+}
+function optHtml(it, locked) {
+  const q = it.q, a = new Set(q.answer), multi = q.type === 'ms';
+  return it.order.map((k, pos) => {
+    let cls = 'opt', mark = '';
+    const picked = it.picked.has(k);
+    if (locked) {
+      if (a.has(k) && picked) { cls += ' right'; mark = 'correct'; }
+      else if (a.has(k)) { cls += ' missed'; mark = multi ? 'should be ticked' : 'correct answer'; }
+      else if (picked) { cls += ' wrong'; mark = 'not correct'; }
+    } else if (picked) cls += ' sel';
+    return `<label class="${cls}" data-k="${k}"><input type="${multi ? 'checkbox' : 'radio'}" name="o" ${picked ? 'checked' : ''} ${locked ? 'disabled' : ''}>
+      <span class="k">${pos + 1}</span><span class="t">${esc(q.options[k])}</span><span class="mark">${mark}</span></label>`;
+  }).join('');
+}
+function fbHtml(it) {
+  const q = it.q;
+  return `<div class="fb ${it.ok ? 'ok' : 'no'}"><b class="h">${it.ok ? 'Correct' : (it.picked.size ? 'Not quite' : 'Not answered')}</b>${esc(q.explanation)}
+    ${q.source ? `<div class="src">Where to revise: ${esc(q.source)}</div>` : ''}</div>`;
+}
+function drawQ() {
+  const it = S.items[S.i], q = it.q, exam = S.mode === 'exam';
+  $('pos').textContent = `Question ${S.i + 1} of ${S.items.length}`;
+  const done = S.items.filter(x => x.done);
+  $('score').textContent = exam ? `${S.items.filter(x => x.picked.size).length} answered ·` : `${done.filter(x => x.ok).length}/${done.length} correct ·`;
+  $('prog').style.width = (100 * (exam ? S.i + 1 : done.length) / S.items.length) + '%';
+  $('qlec').textContent = q.lecture + ' ' + (TITLES[q.lecture] || '');
+  $('qtopic').textContent = q.topic || '';
+  $('qtopic').classList.toggle('hidden', !q.topic);
+  $('qkind').textContent = q.type === 'ms' ? 'Select all that apply' : 'One answer';
+  $('qkind').className = 'tag ' + q.type;
+  $('stem').textContent = q.stem;
+  $('code').classList.toggle('hidden', !q.code); $('code').textContent = q.code || '';
+  const locked = it.done && !exam;
+  $('opts').className = locked ? 'locked' : '';
+  $('opts').innerHTML = optHtml(it, locked);
+  $('fb').innerHTML = locked ? fbHtml(it) : '';
+  $('prev').classList.toggle('hidden', !exam || S.i === 0);
+  $('dots').classList.toggle('hidden', !exam);
+  if (exam) {
+    $('go').textContent = S.i === S.items.length - 1 ? 'Finish and mark' : 'Next';
+    $('go').disabled = false;
+    $('dots').innerHTML = S.items.map((x, j) => `<button data-j="${j}" class="${x.picked.size ? 'ans' : ''} ${j === S.i ? 'cur' : ''}">${j + 1}</button>`).join('');
+  } else {
+    $('go').textContent = locked ? (S.i === S.items.length - 1 ? 'See result' : 'Next') : 'Submit';
+    $('go').disabled = !locked && it.picked.size === 0;
+  }
+}
+function pick(k) {
+  const it = S.items[S.i];
+  if (it.done && S.mode !== 'exam') return;
+  if (it.q.type === 'ms') { it.picked.has(k) ? it.picked.delete(k) : it.picked.add(k); }
+  else { it.picked = new Set([k]); }
+  drawQ();
+}
+$('opts').addEventListener('click', e => {
+  const l = e.target.closest('.opt'); if (!l) return;
+  e.preventDefault(); pick(Number(l.dataset.k));
+});
+$('dots').onclick = e => { const b = e.target.closest('button'); if (b) { S.i = Number(b.dataset.j); drawQ(); } };
+$('prev').onclick = () => { if (S.i > 0) { S.i--; drawQ(); } };
+function advance() {
+  const it = S.items[S.i];
+  if (S.mode === 'exam') { if (S.i === S.items.length - 1) finish(); else { S.i++; drawQ(); } return; }
+  if (!it.done) { if (it.picked.size === 0) return; grade(it); drawQ(); return; }
+  if (S.i === S.items.length - 1) finish(); else { S.i++; drawQ(); }
+}
+$('go').onclick = advance;
+$('quit').onclick = () => finish();
+document.addEventListener('keydown', e => {
+  if (!S || $('quiz').classList.contains('hidden')) return;
+  if (e.key >= '1' && e.key <= '9') { const it = S.items[S.i]; const k = it.order[Number(e.key) - 1]; if (k !== undefined) pick(k); }
+  else if (e.key === 'Enter') { e.preventDefault(); advance(); }
+});
+
+let lastItems = [];
+function finish() {
+  clearInterval(tick);
+  if (S.mode === 'exam') S.items.forEach(it => { if (!it.done) grade(it); });
+  const items = S.mode === 'exam' ? S.items : S.items.filter(x => x.done);
+  lastItems = items; S = null;
+  const ok = items.filter(x => x.ok).length;
+  $('final').textContent = items.length ? `${ok} / ${items.length}  (${Math.round(100 * ok / items.length)}%)` : 'No questions answered';
+  $('finalNote').textContent = 'Multi-select questions are marked all-or-nothing here; the real exam may give part marks.';
+  const by = {};
+  for (const it of items) { const b = by[it.q.lecture] = by[it.q.lecture] || { n: 0, r: 0 }; b.n++; if (it.ok) b.r++; }
+  $('byLec').innerHTML = '<tr><th>Lecture</th><th class="num">Right</th><th class="num">Asked</th><th class="num">%</th></tr>' +
+    Object.keys(by).sort((a, b) => lecOrder(a) - lecOrder(b)).map(l => `<tr><td><b>${l}</b> ${esc(TITLES[l] || '')}</td><td class="num">${by[l].r}</td><td class="num">${by[l].n}</td><td class="num">${Math.round(100 * by[l].r / by[l].n)}</td></tr>`).join('');
+  $('retry').disabled = !items.some(x => !x.ok);
+  drawReview('wrong'); show('done');
+}
+function drawReview(which) {
+  [...$('revFilter').children].forEach(x => x.classList.toggle('on', x.dataset.v === which));
+  const list = lastItems.filter(x => which === 'all' || !x.ok);
+  $('review').innerHTML = list.length ? list.map(it => `<div class="review-item locked">
+    <div><span class="tag">${it.q.lecture}</span><span class="tag">${esc(it.q.topic || '')}</span><span class="tag ${it.q.type}">${it.q.type === 'ms' ? 'Select all that apply' : 'One answer'}</span></div>
+    <div class="stem">${esc(it.q.stem)}</div>${it.q.code ? `<pre>${esc(it.q.code)}</pre>` : ''}${optHtml(it, true)}${fbHtml(it)}</div>`).join('')
+    : '<p class="hint">Nothing missed in this session.</p>';
+}
+$('revFilter').onclick = e => { const b = e.target.closest('button'); if (b) drawReview(b.dataset.v); };
+$('again').onclick = () => { renderHome(); show('home'); };
+$('retry').onclick = () => { const qs = lastItems.filter(x => !x.ok).map(x => x.q); const c = cfg.count; cfg.count = 0; startSession(qs); cfg.count = c; };
+$('start').onclick = () => startSession(candidates());
+renderHome();
+</script>
+</body>
+</html>
