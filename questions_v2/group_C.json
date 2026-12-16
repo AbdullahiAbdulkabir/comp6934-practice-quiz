@@ -1,0 +1,980 @@
+[
+ {
+  "lecture": "L9",
+  "topic": "Four design stages",
+  "type": "ms",
+  "stem": "Which of the following correctly match a stage of the four-stage visualization design process with what happens in it?",
+  "code": null,
+  "options": [
+   "Formulating your brief: the stage of planning, defining and initiating your project.",
+   "Establishing your editorial thinking: the stage of writing the plotting code and delivering the finished chart.",
+   "Working with data: the stage of gathering, handling and preparing the data.",
+   "Developing the design solution: the stage of implementing and delivering the visualization."
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Editorial thinking is defining your story and what you will show your audience. Implementing and delivering belong to the fourth stage, developing the design solution.",
+  "source": "Lecture 9 slides"
+ },
+ {
+  "lecture": "L9",
+  "topic": "Iterative process",
+  "type": "ms",
+  "stem": "The design process can be drawn as a path from a spark of curiosity, through wrangling data and experimentation, to a finished product, with arrows that also loop back to earlier steps. Which of the following statements about this view are true?",
+  "code": null,
+  "options": [
+   "Each step is completed once and never revisited, because returning to an earlier step means the process has failed.",
+   "Experimentation can send you back to wrangling the data, or even back to the original curiosity.",
+   "Experimentation with chart designs comes first, and the data is gathered and wrangled only after a final design is chosen.",
+   "The process is iterative: even a finished product can lead back to further experimentation."
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "The forward order is curiosity, wrangling data, experimentation, finished product, and the return arrows show that every step can lead back to an earlier one. Going back is a normal part of the process, not a failure.",
+  "source": "Lecture 9 slides"
+ },
+ {
+  "lecture": "L9",
+  "topic": "Reducing randomness",
+  "type": "ms",
+  "stem": "Which of the following describe how following a design process reduces the randomness of your approach?",
+  "code": null,
+  "options": [
+   "It breaks the work into key stages that form a connected system of thinking, which helps the work progress and stay cohesive.",
+   "It leads you towards a solution incrementally, instead of relying on a great solution happening by chance.",
+   "It removes the need for judgement, because each stage dictates exactly which chart type must be produced.",
+   "It helps with knowing how to start and when you have finished, when the number of things to consider feels overwhelming."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "A process is a connected system of thinking that incrementally leads you to a solution. It is a framework for decision making, not a set of instructions followed without thought, so it never dictates the chart.",
+  "source": "Lecture 9 slides"
+ },
+ {
+  "lecture": "L9",
+  "topic": "Time management",
+  "type": "ms",
+  "stem": "A designer has a fixed deadline four weeks away. How does following a design process help with time management?",
+  "code": null,
+  "options": [
+   "It guarantees the project will finish early, so no time needs to be set aside for review or revisions.",
+   "It postpones all planning of time until the design stage, since the earlier stages take a negligible share of the project.",
+   "It helps anticipate how much time to allocate to each activity, so realistic durations can be set and progress monitored.",
+   "It fixes the same number of days for every stage, whatever the size or difficulty of the project."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Following a process helps you anticipate how much time to allocate to the different activities (allocate time, set realistic durations, prioritize, monitor progress). It guarantees nothing and does not fix equal time per stage.",
+  "source": "Lecture 9 slides"
+ },
+ {
+  "lecture": "L9",
+  "topic": "Reflecting on process",
+  "type": "ms",
+  "stem": "After delivering a visualization project, which of the following are part of reflecting on your process?",
+  "code": null,
+  "options": [
+   "Identifying what worked well and is worth keeping, such as good decisions and effective use of time.",
+   "Skipping the review whenever the deadline was met, since reflection is only useful after a failed project.",
+   "Considering what you would do differently next time, such as a different approach or an alternative design.",
+   "Learning from others, for example by discussing with peers and mentors how they do what they do."
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Reflection asks what worked well, what you would do differently, and what you can learn from others, after every project. It is not reserved for projects that went wrong.",
+  "source": "Lecture 9 slides"
+ },
+ {
+  "lecture": "L9",
+  "topic": "Defining the deliverables",
+  "type": "ms",
+  "stem": "A team is defining the deliverables for a visualization project. Which of the following questions belong to this step?",
+  "code": null,
+  "options": [
+   "In what setting will the work be viewed, such as a meeting, a report or a website?",
+   "On what medium will it be displayed, such as presentation slides, print or a dashboard?",
+   "How many deliverables are being made, such as a single visualization or a set with supporting materials?",
+   "How frequently must they be produced, such as one-off, recurring or updated in real time?"
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four are correct. The deliverables questions are: in what setting, on what medium, how many, and how frequently.",
+  "source": "Lecture 9 slides"
+ },
+ {
+  "lecture": "L9",
+  "topic": "Editorial thinking",
+  "type": "mc",
+  "stem": "What is the main idea of editorial thinking in the visualization design process?",
+  "code": null,
+  "options": [
+   "Choosing the plotting library and writing the code that will build the final chart for the audience.",
+   "Gathering as much data as possible, so that every available variable can be shown to the audience at once.",
+   "Deciding what you will show rather than how you will build it, by identifying key messages and choosing what to include.",
+   "Proofreading the titles, labels and annotations for spelling and grammar before the chart is published."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Editorial thinking is about deciding what you will show, not how you will build it: identify key messages, choose what to include, keep it focused. You can rarely show everything.",
+  "source": "Lecture 9 slides"
+ },
+ {
+  "lecture": "L9",
+  "topic": "Relevancy of a chart",
+  "type": "ms",
+  "stem": "A manager asks, \"Which products contribute most to our sales?\" An analyst responds with a bar chart of all 20 products in alphabetical order, titled \"Sales by Product\". Thinking about relevancy, what should the analyst do?",
+  "code": null,
+  "options": [
+   "Keep the chart as it is, because any accurate chart of the sales data is relevant to the manager.",
+   "Redesign it to answer the question directly, for example by showing the top products and their share of total sales.",
+   "Add every other available variable to the chart, since relevancy increases with the amount of data shown.",
+   "Replace the question with one that the existing chart already answers, to avoid redoing the work."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Relevancy is your why: the chart must help answer the originating curiosity and be useful to the audience. Just turning data into a visualization has no relevance.",
+  "source": "Lecture 9 slides"
+ },
+ {
+  "lecture": "L9",
+  "topic": "Phases of understanding",
+  "type": "ms",
+  "stem": "Which of the following correctly match a phase of understanding with the question a viewer is asking in that phase?",
+  "code": null,
+  "options": [
+   "Perceiving: \"What do I see, and how is the data represented?\"",
+   "Perceiving: \"What have I learned, and what do I now do with this?\"",
+   "Interpreting: \"What does it mean, and which features are interesting, unexpected or important?\"",
+   "Comprehending: \"What does it mean to me, and what do I feel about it?\""
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Perceiving is seeing the visual elements, interpreting is making sense of what they mean, comprehending is what it means to me. What have I learned and what do I now do belong to comprehending.",
+  "source": "Lecture 9 slides"
+ },
+ {
+  "lecture": "L9",
+  "topic": "Designer's control",
+  "type": "mc",
+  "stem": "Over which of the three phases of understanding does the designer of a visualization have the least control?",
+  "code": null,
+  "options": [
+   "Perceiving, because viewers choose for themselves which bars, lines and colours they are going to see.",
+   "Interpreting, because design choices cannot affect which patterns and comparisons stand out to a viewer.",
+   "All three equally, because the chart type alone determines what every viewer takes away from it.",
+   "Comprehending, because viewers take meaning to themselves, so the same chart can impress one person and bore another."
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "You control how viewers perceive and interpret, but have limited control over how they comprehend: one person's \"wow\" is another person's \"I knew that\" is another person's \"I don't care\".",
+  "source": "Lecture 9 slides"
+ },
+ {
+  "lecture": "L9",
+  "topic": "Reading and feeling tone",
+  "type": "ms",
+  "stem": "Which of the following statements about the reading tone and the feeling tone of a visualization are true?",
+  "code": null,
+  "options": [
+   "A reading tone makes it easy to determine the magnitude of values and the relationships between them.",
+   "A feeling tone gives a general, at-a-glance sense of the major patterns rather than precise values.",
+   "A feeling tone can suit stories with strong emotions attached, or concepts that are inherently imprecise.",
+   "The reading tone is ubiquitous in scientific and analytic plots, and most visualizations you make will have it."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four are correct. Reading tone answers \"What is the size of that value?\"; feeling tone imparts a general sense of the major patterns and suits emotional or imprecise subjects.",
+  "source": "Lecture 9 slides"
+ },
+ {
+  "lecture": "L9",
+  "topic": "Exploratory experience",
+  "type": "ms",
+  "stem": "Which of the following statements about exploratory visualizations are true?",
+  "code": null,
+  "options": [
+   "They help viewers discover and form their own interpretations, so the responsibility for interpreting lies with the user.",
+   "They are built around one take-away message, and use focus to guide every viewer to that message.",
+   "They often rely on interactive elements that let the viewer explore or filter the visuals.",
+   "They are the type most often made; most visualizations you create will be exploratory rather than explanatory."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "A take-away message with focus guiding the viewer describes an explanatory visualization, and most visualizations you make will be explanatory. Exploratory ones leave the interpretation to the user and are often interactive.",
+  "source": "Lecture 9 slides"
+ },
+ {
+  "lecture": "L10",
+  "topic": "Purpose of flow plots",
+  "type": "mc",
+  "stem": "What is the main purpose of a flow plot such as a Sankey diagram or a chord diagram?",
+  "code": null,
+  "options": [
+   "To show quantities moving between categories or stages, with each flow drawn as a band whose thickness reflects its size.",
+   "To show the distribution of one quantitative variable, by counting the observations that fall in ordered bins.",
+   "To show the levels of a hierarchy as nested rectangles, whose areas add up to the area of the whole.",
+   "To show the relationship between two quantitative variables, by plotting one point for each observation."
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Flow plots show quantities moving between categories or stages, with thickness proportional to the flow value. The other options describe a histogram, a tree map and a scatter plot.",
+  "source": "Lecture 10 slides"
+ },
+ {
+  "lecture": "L10",
+  "topic": "Nodes and flows",
+  "type": "ms",
+  "stem": "Which of the following correctly match a term used for Sankey diagrams with its meaning?",
+  "code": null,
+  "options": [
+   "Node: the place in the middle of the diagram where two bands cross over each other.",
+   "Node: a category or stage that flows enter and leave.",
+   "Flow: a band joining two nodes, with a thickness proportional to the quantity moving between them.",
+   "Flow: the vertical gap that separates two neighbouring nodes on the same side of the diagram."
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "Nodes are the categories or stages; flows are the bands between nodes, with thickness proportional to value. Crossings and gaps carry no meaning.",
+  "source": "Lecture 10 slides"
+ },
+ {
+  "lecture": "L10",
+  "topic": "Minard's map",
+  "type": "ms",
+  "stem": "Minard's map of the French army's Russian campaign of 1812 to 1813 is a classic early flow diagram. Which of the following statements about it are true?",
+  "code": null,
+  "options": [
+   "The width of the band represents the number of men remaining in the army at that point of the route.",
+   "The number of men is encoded by the colour of the band, and the band's width is purely decorative.",
+   "The band narrows along the route, which shows the army's successive losses.",
+   "It works on the same principle as a Sankey diagram: the thickness of a flow is proportional to its value."
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "On Minard's map the band's width is the number of men, so the band thins as the army shrinks. That is the Sankey idea: thickness proportional to value.",
+  "source": "Lecture 10 slides"
+ },
+ {
+  "lecture": "L10",
+  "topic": "Matplotlib Sankey class",
+  "type": "ms",
+  "stem": "Which of the following statements about building a Sankey diagram with Matplotlib's Sankey class are true?",
+  "code": null,
+  "options": [
+   "The diagram is built layer by layer, and each call to .add() adds one layer of flows.",
+   "In a layer's flows list, positive values are inflows and negative values are outflows.",
+   "The scale argument reduces the drawn size, which helps when the flow values are large numbers.",
+   "Calling .finish() completes the diagram once all the layers have been added."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four are correct. Matplotlib builds Sankey diagrams layer by layer with .add(), using signed flows (positive in, negative out), an optional scale, and .finish() at the end.",
+  "source": "Lecture 10 notebook"
+ },
+ {
+  "lecture": "L10",
+  "topic": "Connecting Sankey layers",
+  "type": "mc",
+  "stem": "With Matplotlib's Sankey class, a second layer is added using .add(flows=..., prior=0, connect=(1, 1)). What do prior and connect specify?",
+  "code": null,
+  "options": [
+   "prior is the number of flows in the earlier layer, and connect gives the x and y position of the new layer.",
+   "prior is the index of the existing layer to attach to, and connect says which flow of that layer joins which flow of the new one.",
+   "prior sets the order in which the bands are drawn, and connect gives the two colours blended along the joined band.",
+   "prior is the size of the first inflow, and connect gives the number of inflows and outflows in the new layer."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "prior is a layer index (the first layer added is 0). connect=(prev, this) is a pair of flow indices: which flow of the prior layer joins which flow of the current layer.",
+  "source": "Lecture 10 notebook"
+ },
+ {
+  "lecture": "L10",
+  "topic": "SankeyFlow library",
+  "type": "ms",
+  "stem": "How does the SankeyFlow library compare with Matplotlib's built-in Sankey class?",
+  "code": null,
+  "options": [
+   "SankeyFlow has a simpler API: it takes a list of (source, target, value) flows and can work out the nodes itself.",
+   "SankeyFlow needs each layer to be added by hand, with signed values for the inflows and outflows.",
+   "SankeyFlow cannot draw onto Matplotlib Axes, because it replaces Matplotlib with its own rendering engine.",
+   "SankeyFlow is more restricted in layout: its flows run from left to right."
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "SankeyFlow has a simpler API than Matplotlib but is restricted to left-to-right flows. It still draws onto a Matplotlib Axes (s.draw(ax)); signed per-layer flow lists are the Matplotlib way.",
+  "source": "Lecture 10 slides"
+ },
+ {
+  "lecture": "L10",
+  "topic": "Matplotlib Sankey limits",
+  "type": "ms",
+  "stem": "Which of the following are limitations of drawing Sankey diagrams with Matplotlib's built-in Sankey class?",
+  "code": null,
+  "options": [
+   "It cannot be drawn onto an existing Axes, so it cannot share a figure with other plots.",
+   "It is limited to two layers, so a flow through three or more stages cannot be drawn.",
+   "It is a cumbersome, manual process: the flows, orientations and connections of every layer are specified by hand.",
+   "It cannot attach text labels to flows, so every label has to be added afterwards in an image editor."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The notebook calls it a cumbersome, manual process. It does accept ax=, more than two layers, and labels=.",
+  "source": "Lecture 10 notebook"
+ },
+ {
+  "lecture": "L10",
+  "topic": "Chord versus Sankey",
+  "type": "ms",
+  "stem": "How does a chord diagram differ from a Sankey diagram?",
+  "code": null,
+  "options": [
+   "A chord diagram places the items around a circle, while a Sankey diagram usually lays its nodes out in successive stages.",
+   "In a chord diagram the thickness of a band has no meaning, while in a Sankey diagram it encodes the flow.",
+   "A chord diagram can show the flow between every pair of items, including a flow from an item back to itself.",
+   "A chord diagram shows the parent and child levels of a hierarchy, while a Sankey diagram shows flows."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Sankey: flows between successive stages. Chord: flows between every pair of items on a circle, including an item with itself. Thickness encodes the flow in both.",
+  "source": "Lecture 10 slides"
+ },
+ {
+  "lecture": "L10",
+  "topic": "Tapered chords",
+  "type": "ms",
+  "stem": "In a directed chord diagram of customers switching between phone brands, the chord joining brands A and B is clearly wider at one end than at the other. What does this show?",
+  "code": null,
+  "options": [
+   "The same number of customers switched in each direction, and the taper is only a drawing style.",
+   "The chord represents customers who stayed loyal to brand A rather than switching.",
+   "The data for one of the two brands is incomplete, so the chord is drawn fading out.",
+   "More customers switched in one direction than in the other, so the flows between the two brands are asymmetric."
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "A tapered chord reveals an asymmetry: more respondents switched to one brand from the other than the reverse. Loyal customers would be a chord returning to the same brand.",
+  "source": "Lecture 10 slides"
+ },
+ {
+  "lecture": "L10",
+  "topic": "Directed chords",
+  "type": "ms",
+  "stem": "The chord_diagram() function of the mpl-chord-diagram library draws bidirectional chords by default. What does passing directed=True change?",
+  "code": null,
+  "options": [
+   "The items are re-ordered around the circle, from the largest total flow to the smallest.",
+   "Each chord then shows the flow in one direction only, so the two directions between a pair of items are drawn separately.",
+   "The chords become straight arrows, whose widths no longer depend on the flow values.",
+   "Chords that start and end on the same item are removed from the diagram."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "By default each chord represents the flow to and from a pair of items. directed=True separates the chords so that each is in one direction only.",
+  "source": "Lecture 10 notebook"
+ },
+ {
+  "lecture": "L10",
+  "topic": "Adjacency matrix",
+  "type": "ms",
+  "stem": "Which of the following statements about the adjacency matrix used as the input for a chord diagram are true?",
+  "code": null,
+  "options": [
+   "It is a square table with one row and one column for each item placed on the circle.",
+   "Each entry gives the size of the flow between the item of its row and the item of its column.",
+   "It must be symmetric, because the flow from one item to another always equals the flow in the reverse direction.",
+   "An entry on the diagonal is an item's flow to itself, drawn as a chord that returns to the same arc."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "The adjacency matrix (matrix of fluxes) is a square lookup table of flows between every pair of items. It need not be symmetric: the flow from A to B can differ from B to A.",
+  "source": "Lecture 10 slides"
+ },
+ {
+  "lecture": "L10",
+  "topic": "Data suited to flows",
+  "type": "ms",
+  "stem": "Which of the following data sets are naturally shown with a flow plot (a Sankey or chord diagram)?",
+  "code": null,
+  "options": [
+   "The energy moving from fuel sources, through sectors such as industry and transport, to its end uses.",
+   "The number of people migrating between, and within, the regions of the world over a period.",
+   "The share of customers who switched from each phone brand to each of the other brands.",
+   "A company's revenue as it splits into costs, expenses, taxes and net income."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four are correct. Each describes a quantity moving between categories or stages, which is what Sankey and chord diagrams show.",
+  "source": "Lecture 10 slides"
+ },
+ {
+  "lecture": "L11",
+  "topic": "Cartesian and radial designs",
+  "type": "ms",
+  "stem": "Which of the following chart types are radial designs rather than Cartesian designs?",
+  "code": null,
+  "options": [
+   "A pie chart, in which the slices are arranged around a centre point.",
+   "A scatter plot, in which each point is placed by its x and y values.",
+   "A sunburst chart, in which each level of a hierarchy forms a ring.",
+   "A chord diagram, in which the items sit on a circle and are joined by bands."
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "The lecture groups scatter, line and bar plots as Cartesian designs, and pie, sunburst and chord charts as radial designs.",
+  "source": "Lecture 11 slides"
+ },
+ {
+  "lecture": "L11",
+  "topic": "Polar coordinates",
+  "type": "mc",
+  "stem": "In polar coordinates, how is the position of a point described?",
+  "code": null,
+  "options": [
+   "By its horizontal distance x and its vertical distance y, both measured from the origin.",
+   "By its distance r from the centre and an angle theta measured around the centre.",
+   "By its angle theta alone, since every point lies at the same distance from the centre.",
+   "By its row number and column number in a grid of equally sized cells."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Polar coordinates replace (x, y) with (r, theta): a distance from the centre and an angle.",
+  "source": "Lecture 11 slides"
+ },
+ {
+  "lecture": "L11",
+  "topic": "Bar chart to radar",
+  "type": "ms",
+  "stem": "A bar chart with n categories is redrawn as a radar plot. Which of the following statements about the conversion are true?",
+  "code": null,
+  "options": [
+   "The categories are placed on spokes at evenly spaced angles, with category i at (i / n) x 360 degrees.",
+   "Each value becomes the angle between two neighbouring spokes, so larger values get wider gaps.",
+   "Each value becomes the distance of a point from the centre, measured along that category's spoke.",
+   "The points on neighbouring spokes are joined by a line to form the outline of the radar plot."
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "In a radar plot the angle only identifies the category (evenly spaced), the value is the distance from the centre, and the points are joined.",
+  "source": "Lecture 11 slides"
+ },
+ {
+  "lecture": "L11",
+  "topic": "Radar versus polar bar",
+  "type": "ms",
+  "stem": "How does a radar plot differ from a polar (circular) bar plot of the same data?",
+  "code": null,
+  "options": [
+   "A radar plot encodes each value as an angle, while a polar bar plot encodes it as a distance from the centre.",
+   "A radar plot can show only one category, while a polar bar plot can show many categories.",
+   "A radar plot joins the values on neighbouring spokes with a line, while a polar bar plot draws a separate wedge or bar for each category.",
+   "A radar plot is drawn on ordinary Cartesian Axes, while a polar bar plot needs polar Axes."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Both use radial distance for the value and both need polar Axes. The difference is the mark: a joined line in a radar plot, a separate wedge or bar per category in a polar plot.",
+  "source": "Lecture 11 slides"
+ },
+ {
+  "lecture": "L11",
+  "topic": "Wedge area",
+  "type": "ms",
+  "stem": "In a polar bar plot whose wedges all start at the centre and have the same angle, the radius of each wedge shows its value. Which of the following statements are true?",
+  "code": null,
+  "options": [
+   "A wedge's area grows with the square of its value, so a value twice as large covers four times the area.",
+   "A wedge's area is directly proportional to its value, exactly as for the bars of an ordinary bar chart.",
+   "Large values are visually exaggerated, because their wedges take up a disproportionately large share of the plot's area.",
+   "Doubling a value doubles the angle of its wedge, while the wedge's radius stays the same."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "With wedges from the centre, area is proportional to the value squared, so twice the value gives four times the area. The angle is the same for every wedge.",
+  "source": "Lecture 11 slides"
+ },
+ {
+  "lecture": "L11",
+  "topic": "Polar projection",
+  "type": "ms",
+  "stem": "Which of the following statements about drawing radar and polar plots with Matplotlib and Seaborn are true?",
+  "code": null,
+  "options": [
+   "Neither library has a dedicated radar or polar plotting function; the plot is drawn on Axes that use polar coordinates.",
+   "Polar Axes can be created with plt.subplots(subplot_kw=dict(projection='polar')).",
+   "Each point's angle and radius must be converted to x and y positions by hand, because Matplotlib Axes cannot use polar coordinates.",
+   "Without a projection argument, the Axes are rectilinear, with ordinary x and y coordinates."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "There are no intrinsic radar or polar plotting functions in Matplotlib or Seaborn. Instead you set the coordinate system: projection='polar' rather than the default rectilinear.",
+  "source": "Lecture 11 slides"
+ },
+ {
+  "lecture": "L11",
+  "topic": "Angle and radius",
+  "type": "mc",
+  "stem": "On Matplotlib polar Axes, how are the x and y values given to a plotting function interpreted?",
+  "code": null,
+  "options": [
+   "x is the radius and y is the angle, with the angle given in degrees from 0 to 360.",
+   "x and y are still horizontal and vertical positions; only the gridlines are drawn as circles.",
+   "x is the category number and y is the area of the wedge, which Matplotlib converts to a radius.",
+   "x is the angle (theta), given in radians from 0 to 2 pi, and y is the radius."
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "On polar Axes Matplotlib treats x data as the angle (theta) and y data as the radius. Angles are in radians, 0 to 2 pi.",
+  "source": "Lecture 11 notebook"
+ },
+ {
+  "lecture": "L11",
+  "topic": "Radians not degrees",
+  "type": "ms",
+  "stem": "A student plots counts for the seven days of the week on Matplotlib polar Axes, computing each angle as day / 7 x 360. The points land at the wrong angles around the circle. Which of the following explains the problem?",
+  "code": null,
+  "options": [
+   "Polar Axes can show at most six categories, so the seventh day wraps around the circle.",
+   "Matplotlib expects angles in radians, so the angles should be computed as day / 7 x 2 pi instead.",
+   "The counts must be converted to percentages before they can be used as radii.",
+   "Days of the week are not periodic, so they cannot be placed around a circle."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Angles on polar Axes are in radians: a full turn is 2 pi (about 6.28), not 360. Day of week is periodic, which is why a radial layout suits it.",
+  "source": "Lecture 11 notebook"
+ },
+ {
+  "lecture": "L11",
+  "topic": "Circular bar plot",
+  "type": "ms",
+  "stem": "A student wants a circular bar plot of counts per weekday on Matplotlib polar Axes, and finds that sns.barplot() does not work well with polar coordinates. Which of the following should they do?",
+  "code": null,
+  "options": [
+   "Give up on polar Axes, because no bar plotting function is able to draw on them.",
+   "Use sns.lineplot() instead, since a line on polar Axes is the same thing as a circular bar plot.",
+   "Use Matplotlib's own ax.bar() with the angles and the counts, which works well on polar Axes.",
+   "Use plt.pie() instead, because a pie chart also encodes each value in the length of its wedge."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Seaborn's bar plot does not work well with polar coordinates, but Matplotlib's built-in ax.bar() does. A line on polar Axes is a radar chart, and a pie encodes values by angle.",
+  "source": "Lecture 11 notebook"
+ },
+ {
+  "lecture": "L11",
+  "topic": "Tidying polar Axes",
+  "type": "ms",
+  "stem": "A radar chart of video counts per weekday has been drawn on Matplotlib polar Axes. Which of the following statements about tidying it up are true?",
+  "code": null,
+  "options": [
+   "ax.set_xticks() sets the positions of the angular ticks, for example one tick at each weekday's angle.",
+   "ax.set_xticklabels() can replace the angle labels with names such as 'Mon' to 'Sun'.",
+   "ax.set_ylim() sets the range of the radial axis, for example from 0 to 25.",
+   "ax.set_yticklabels('') removes the labels of the radial axis."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four are correct. On polar Axes x is the angle and y is the radius, so the x methods act on the angular ticks and the y methods on the radial axis.",
+  "source": "Lecture 11 notebook"
+ },
+ {
+  "lecture": "L11",
+  "topic": "Periodic data",
+  "type": "ms",
+  "stem": "An analyst has the number of traffic collisions for each hour of the day and wants to emphasise that the 24 hours form a repeating cycle. Which of the following would be appropriate?",
+  "code": null,
+  "options": [
+   "A polar bar plot with one wedge per hour, with each wedge's length showing the number of collisions.",
+   "A dendrogram with one leaf per hour, with branches joining the neighbouring hours.",
+   "A radar plot with one spoke per hour, with the hourly values joined by a line.",
+   "A Venn diagram with one circle per hour, overlapping where two hours share collisions."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Hours of the day are periodic, so radial designs suit them: a polar bar plot (one wedge per hour) or a radar plot (points joined around the clock). Dendrograms show tree structure and Venn diagrams show set overlap.",
+  "source": "Lecture 11 slides"
+ },
+ {
+  "lecture": "L11",
+  "topic": "Polar Axes behaviour",
+  "type": "ms",
+  "stem": "Which of the following statements about Matplotlib polar Axes are true?",
+  "code": null,
+  "options": [
+   "By default 0 degrees is at the right and 90 degrees at the top, so angles increase counter-clockwise.",
+   "Polar Axes can only display angles from 0 to 180 degrees, so a full cycle needs two Axes.",
+   "Many Matplotlib functions work as usual, but their data are read as angle and radius instead of x and y position.",
+   "Fine-tuning a radial design usually takes more manual work, and the documentation for polar plotting is not robust."
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Polar Axes cover the full circle, with 0 degrees at the right and 90 degrees at the top. Many functions work as usual with angle and radius, but polar plotting is a manual process without robust documentation.",
+  "source": "Lecture 11 notebook"
+ },
+ {
+  "lecture": "L12",
+  "topic": "Jitter in strip plots",
+  "type": "mc",
+  "stem": "What is the purpose of jitter in a strip plot?",
+  "code": null,
+  "options": [
+   "To offset the points by a small random amount around the baseline, so that points with similar values are easier to see.",
+   "To add random noise to the data values themselves, so that the exact values of individual observations stay private.",
+   "To encode a second quantitative variable in the distance of each point from the baseline.",
+   "To sort the points from the smallest value to the largest value along the length of the strip."
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Jitter is random noise added around the baseline to avoid overlapping points. It has no meaning and does not change the values on the quantitative axis.",
+  "source": "Lecture 12 slides"
+ },
+ {
+  "lecture": "L12",
+  "topic": "Boxen plot options",
+  "type": "ms",
+  "stem": "Which of the following statements about the options of sns.boxenplot() are true?",
+  "code": null,
+  "options": [
+   "With width_method='exponential', the width of each box is proportional to the number of data points it contains.",
+   "With k_depth='tukey', only the single box covering the middle 50% of the data is drawn, exactly as in a standard box plot.",
+   "With width_method='linear', the width of each further box is reduced by a constant linear factor.",
+   "With k_depth='full', all of the boxes are drawn, instead of stopping before the most extreme data points."
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "width_method sets the box widths (exponential, linear, area) and k_depth sets the number of boxes. 'tukey' still draws many boxes, leaving out only the last 5 to 8 data points; 'full' draws all boxes.",
+  "source": "Lecture 12 notebook"
+ },
+ {
+  "lecture": "L12",
+  "topic": "Plot names",
+  "type": "ms",
+  "stem": "Which of the following correctly match a distribution plot with another name or description used for it?",
+  "code": null,
+  "options": [
+   "Rug plot: also called a barcode plot, because each data point is a short tick along the axis.",
+   "Strip plot: a one-dimensional scatter plot of a single quantitative variable.",
+   "Swarm plot: also called a letter-value plot, because each point is labelled with its value.",
+   "Boxen plot: also called an enhanced box plot or letter-value plot, because it adds further levels of boxes."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Rug plot = barcode plot, strip plot = 1D scatter plot, boxen plot = enhanced box plot = letter-value plot. Letter-value plot is not a name for the swarm plot.",
+  "source": "Lecture 12 slides"
+ },
+ {
+  "lecture": "L12",
+  "topic": "Showing every observation",
+  "type": "ms",
+  "stem": "Which of the following plots draw a separate mark for every individual observation?",
+  "code": null,
+  "options": [
+   "A rug plot, which draws a short tick on the axis at each value.",
+   "A strip plot, which draws a dot for each value with some jitter around a baseline.",
+   "A boxen plot, which draws one small box for each value in the tails.",
+   "A swarm plot, which draws a dot for each value and arranges the dots to avoid overlap."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Rug, strip and swarm plots draw every data point. A boxen plot summarizes the data with boxes at successive quantiles; it does not draw every point.",
+  "source": "Lecture 12 slides"
+ },
+ {
+  "lecture": "L12",
+  "topic": "Boxen percentiles",
+  "type": "mc",
+  "stem": "In a boxen plot, the first box runs from the 25th to the 75th percentile. Between which percentiles does the second level of boxes extend?",
+  "code": null,
+  "options": [
+   "From the 10th to the 90th percentile, so the first two levels together cover 80% of the data.",
+   "From the 5th to the 95th percentile, so the first two levels together cover 90% of the data.",
+   "From the 12.5th to the 87.5th percentile, so the first two levels together cover 75% of the data.",
+   "From the 0th to the 100th percentile, so the first two levels together cover all of the data."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Each further level adds half of the remaining data. Level 2 adds 25%, taking the covered range from the 12.5th to the 87.5th percentile (75% of the data).",
+  "source": "Lecture 12 slides"
+ },
+ {
+  "lecture": "L12",
+  "topic": "Boxen arguments",
+  "type": "mc",
+  "stem": "In sns.boxenplot(), what do the width_method and k_depth arguments control?",
+  "code": null,
+  "options": [
+   "width_method sets the width of the figure in inches, and k_depth sets the number of categories drawn.",
+   "width_method sets how far the whiskers extend, and k_depth sets the smoothing bandwidth of the boxes.",
+   "width_method sets how many boxes are drawn, and k_depth sets how the widths of the boxes are determined.",
+   "width_method sets how the widths of the boxes are determined, and k_depth sets how many boxes are drawn."
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "width_method controls the width of the boxes (exponential, linear or area); k_depth controls the number of boxes (tukey, proportion, trustworthy or full).",
+  "source": "Lecture 12 notebook"
+ },
+ {
+  "lecture": "L12",
+  "topic": "When boxen plots help",
+  "type": "ms",
+  "stem": "For which of the following data sets is a boxen plot likely to be more informative than a standard box plot?",
+  "code": null,
+  "options": [
+   "A very large data set, where a standard box plot would draw a great many points beyond the whiskers as outliers.",
+   "A data set of only ten observations, where there are too few points to describe the tails.",
+   "A distribution whose inter-quartile range is narrow compared with its full range, so the standard box is a thin sliver.",
+   "A nominal variable such as country of origin, where there is no quantitative axis on which to draw boxes."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Boxen plots work well for distributions with a large number of data points, or with a narrow inter-quartile range compared to the full range. They need a quantitative variable and plenty of data.",
+  "source": "Lecture 12 notebook"
+ },
+ {
+  "lecture": "L12",
+  "topic": "Reading a swarmplot call",
+  "type": "ms",
+  "stem": "A DataFrame df_cars has a numeric column price and categorical columns brand and transmission. Which of the following statements about the plot drawn by the code below are true?",
+  "code": "sns.swarmplot(x='price', y='brand', hue='transmission', data=df_cars)",
+  "options": [
+   "There is one swarm of points for each brand, arranged along the y-axis.",
+   "Each point's position along the x-axis shows the price of one car.",
+   "Within each swarm, a point's vertical offset from the baseline shows the car's transmission type.",
+   "The points are coloured according to the car's transmission type."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "x= is the quantitative variable, y= gives one swarm per category, and hue= colours the points. The offset from the baseline has no meaning; it only keeps points from overlapping.",
+  "source": "Lecture 12 notebook"
+ },
+ {
+  "lecture": "L12",
+  "topic": "Combining rug and violin",
+  "type": "ms",
+  "stem": "An analyst wants a violin plot of car prices with a rug plot of the individual prices along the bottom of the same plot. How is this done with Seaborn?",
+  "code": null,
+  "options": [
+   "It cannot be done, because a rug plot needs an axis scale of its own in a separate figure.",
+   "Call sns.violinplot() and sns.rugplot() for the same variable, passing both the same Axes through ax=.",
+   "Convert the violin plot to a histogram first, because a rug plot can only be paired with a histogram.",
+   "Increase the height of the rug ticks until the ticks themselves trace out the shape of the violin."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Rug plots are typically coupled with other distribution plots by drawing both on the same Axes (ax=ax). Tick height has no meaning.",
+  "source": "Lecture 12 notebook"
+ },
+ {
+  "lecture": "L12",
+  "topic": "Seaborn API",
+  "type": "ms",
+  "stem": "Which of the following statements about Seaborn's rugplot(), stripplot(), swarmplot() and boxenplot() functions are true?",
+  "code": null,
+  "options": [
+   "They use the same syntax as other Seaborn plots: a DataFrame is passed as data= and columns are named for x= or y=.",
+   "The hue= argument splits the marks by a categorical column, and palette= sets the colours used.",
+   "They can draw onto an existing Axes through ax=, which is how they are combined with other plots.",
+   "In stripplot() and swarmplot(), giving a quantitative x= and a categorical y= draws one strip or swarm per category."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four are correct. These functions use the same API as the other Seaborn functions: x=, y=, data=, hue=, palette= and ax=.",
+  "source": "Lecture 12 notebook"
+ },
+ {
+  "lecture": "L12",
+  "topic": "Strip plots",
+  "type": "ms",
+  "stem": "Which of the following statements about strip plots are true?",
+  "code": null,
+  "options": [
+   "Several categories can be compared by drawing one strip per category along a shared quantitative axis.",
+   "With no jitter at all, observations with the same or nearly the same value are drawn on top of one another.",
+   "A strip plot requires two quantitative variables, one for each axis, like an ordinary scatter plot.",
+   "Seaborn's stripplot() adds some spacing around the baseline, and the jitter= argument adjusts its size."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "A strip plot shows one quantitative variable (a 1D scatter plot), with multiple categories as multiple strips. Seaborn adds jitter around the baseline, adjustable with jitter=, to reduce overlap.",
+  "source": "Lecture 12 notebook"
+ },
+ {
+  "lecture": "L12",
+  "topic": "Reading a rug plot",
+  "type": "ms",
+  "stem": "A violin plot of a quantitative variable is drawn with a rug plot along the bottom of the same Axes. The rug ticks are much more tightly packed in one region than elsewhere. Which of the following statements are true?",
+  "code": null,
+  "options": [
+   "Many observations have values in that region, which is why the ticks there are crowded together.",
+   "The ticks in that region must be taller, because the height of a tick shows how often a value occurs.",
+   "The violin should be wide around that region, since both plots describe the same data.",
+   "The crowding is random jitter added by the rug plot, and says nothing about the data."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Each tick marks the location of one data value, so crowded ticks mean many observations, which is also where the violin is wide. Tick height has no meaning and a rug plot adds no jitter.",
+  "source": "Lecture 12 slides"
+ },
+ {
+  "lecture": "A3",
+  "topic": "Diverging versus stacked",
+  "type": "ms",
+  "stem": "A survey asks people in 27 countries how important an issue is, with four possible answers from \"Not at all important\" to \"Very important\". Why can a diverging stacked bar plot communicate the results better than a standard single-direction stacked bar chart?",
+  "code": null,
+  "options": [
+   "Negative answers extend to one side of a baseline and positive answers to the other, so the balance of opinion in each country is clear at a glance.",
+   "It can hold more answer categories, because a single-direction stacked bar is limited to two segments.",
+   "The boundary between negative and positive answers sits at the same position in every bar, so the total positive share can be compared across countries.",
+   "It needs no legend or colours, because the direction of a bar is enough to identify every answer category."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "A diverging bar plot has bars extending in either direction around a baseline, so the negative and positive totals each start from a common baseline. It still needs colours for the categories on each side, and holds the same categories as a stacked bar.",
+  "source": "Assignment 3"
+ },
+ {
+  "lecture": "A3",
+  "topic": "Neutral category",
+  "type": "mc",
+  "stem": "A diverging stacked bar plot shows survey answers from \"Not at all important\" to \"Very important\", plus a neutral \"Don't know\" category. Where does the neutral category sit in the design used in the assignment?",
+  "code": null,
+  "options": [
+   "At the far left end of each bar, beyond the most negative answers.",
+   "At the far right end of each bar, beyond the most positive answers.",
+   "In the middle of each bar, centred across the zero baseline with half on each side.",
+   "In a separate bar chart, because a neutral answer cannot be drawn on a diverging axis."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The neutral \"Don't know\" category is centred across the zero baseline, with the negative answers to its left and the positive answers to its right.",
+  "source": "Assignment 3"
+ },
+ {
+  "lecture": "A3",
+  "topic": "Waffles versus pies",
+  "type": "ms",
+  "stem": "For each of 14 occupations, 300 AI-generated images are classified as man, woman or ambiguous. Why does one waffle chart per occupation communicate this better than one pie chart per occupation?",
+  "code": null,
+  "options": [
+   "Each square stands for a fixed unit (one image), so shares can be read by counting squares instead of judging angles.",
+   "Waffles with the same grid are easy to compare side by side, while comparing slice angles across many separate pies is hard.",
+   "A waffle chart does not need its parts to add up to the whole, so incomplete data can be shown.",
+   "A group with only a few images still appears as individual squares, whereas in a pie chart it becomes a thin slice that is hard to see."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "In a waffle chart each square is one unit, so proportions can be counted and compared across identical grids; angles are harder to judge than counts or lengths. Like a pie, the parts of a waffle must still add up to the whole.",
+  "source": "Assignment 3"
+ }
+]

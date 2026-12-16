@@ -2,3 +2,5 @@ materials/
 text/
 .DS_Store
 __pycache__/
+past_quizzes/
+questions_v2/blind/

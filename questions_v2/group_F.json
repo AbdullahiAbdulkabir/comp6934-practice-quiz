@@ -1,0 +1,1477 @@
+[
+ {
+  "lecture": "L21",
+  "topic": "interact function",
+  "type": "mc",
+  "stem": "What is the main job of the interact function in ipywidgets?",
+  "code": null,
+  "options": [
+   "It turns a Jupyter notebook into a standalone web application by pre-calculating every cell and showing the results as a webpage.",
+   "It switches Matplotlib into an interactive mode, so that the user can pan, scroll and zoom inside the figure itself.",
+   "It creates UI widgets in the notebook and connects them to a function, so that the widget values are passed to the function as its arguments.",
+   "It arranges widgets that already exist into rows, columns or tabs, without connecting them to any function."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "interact builds the widgets and hooks them to a function, passing their values as its arguments. Turning a notebook into a web application is Voilà, panning and zooming inside the figure is Matplotlib's own interactivity, and arranging widgets is the job of the container widgets.",
+  "source": "Lecture 21-1 notebook"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Inferred widget types",
+  "type": "ms",
+  "stem": "In its abbreviated form, interact infers which widget to create from the type of value given for an argument. Which of the following correctly match a value with the widget that is created?",
+  "code": null,
+  "options": [
+   "A tuple of two numbers such as (0, 50) creates a drop-down menu that offers those two numbers as its options.",
+   "A boolean such as True creates a checkbox that the user can tick or untick.",
+   "A list such as ['apple', 'orange', 'banana'] creates a drop-down menu of the items in the list.",
+   "A string such as \"Hello Widget\" creates a text box that the user can type into."
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "Boolean: checkbox; list: drop-down menu; string: text box. A tuple (min, max) does not give a drop-down: it sets the range of a slider.",
+  "source": "Lecture 21-1 notebook"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Default slider range",
+  "type": "mc",
+  "stem": "The call interact(f, x=10) is made in a notebook. Which widget appears by default?",
+  "code": null,
+  "options": [
+   "An integer slider running from 0 to 10, because the number given is used as the maximum of the slider.",
+   "An integer slider running from -10 to 30, because a single number x gives the default range [-x, 3x].",
+   "A numeric text box with a spin box, showing 10 as its starting value.",
+   "A float slider running from 0 to 100, because numbers are always converted to floating point values."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "An integer gives an integer slider, and by default the range is [-x, 3x], so -10 to 30. A tuple (min, max) or a triple (min, max, step) is needed to set the range yourself.",
+  "source": "Lecture 21-1 notebook"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Dictionary drop-down",
+  "type": "ms",
+  "stem": "Which of the following statements about passing a dictionary to interact, as in interact(f, x={'Orange': 1, 'Yellow': 2, 'Green': 3}), are true?",
+  "code": null,
+  "options": [
+   "It creates a set of radio buttons, with one button for each key of the dictionary.",
+   "It creates a drop-down menu, the same kind of widget that a list of items creates.",
+   "The function receives the label that the user chose, and the values are used only to set the order of the menu.",
+   "The keys are shown to the user as labels, and the value that belongs to the chosen label is passed to the function."
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "A dictionary gives a drop-down menu in which the label is displayed and the value is passed, so choosing Green passes 3. Radio buttons are never inferred; they have to be created explicitly.",
+  "source": "Lecture 21-1 notebook"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Using interact",
+  "type": "ms",
+  "stem": "Which of the following statements about how interact is used are true?",
+  "code": null,
+  "options": [
+   "It takes the function as its first parameter, followed by the function's arguments as keywords, as in interact(f, x=10).",
+   "It can be used as a decorator, which may read better but has to be placed together with the declaration of the function.",
+   "Passing y=widgets.fixed(20) creates a slider for y that is displayed but locked at the value 20.",
+   "A function with several arguments can be given several widgets at once, by supplying a value for each argument in the same interact call."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "widgets.fixed stops a widget from being created for that argument at all; y is simply always 20. The other three describe the direct form, the decorator form and multiple widgets.",
+  "source": "Lecture 21-1 notebook"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Filtering and highlighting",
+  "type": "ms",
+  "stem": "Which of the following statements about filtering and highlighting interactive experiences are true?",
+  "code": null,
+  "options": [
+   "Filtering is about selecting which data is displayed, in other words what is in frame.",
+   "Highlighting removes the unselected data from the plot, while filtering only changes how the selected data is styled.",
+   "Highlighting is about which data elements or values are given emphasis, for example by drawing a selected month larger or in colour while the rest is gray.",
+   "A drop-down menu that redraws a scatter plot with only the chosen channel is an example of a filtering experience."
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Filtering chooses what is in frame; highlighting gives emphasis to some of the data that stays in view. Highlighting does not remove the unselected data; removing data from view is filtering.",
+  "source": "Lecture 21-1 notebook"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Choosing combinations",
+  "type": "ms",
+  "stem": "A scatter plot shows four channels, and the analyst wants the user to be able to display any combination of them (any one, two, three or all four). Which of the following would be appropriate?",
+  "code": null,
+  "options": [
+   "A single drop-down menu with one entry for each channel plus an 'All' entry at the top.",
+   "A set of radio buttons with one button per channel, since several radio buttons can be selected at once.",
+   "One checkbox per channel, so that each channel can be turned on or off individually.",
+   "A dictionary passed to interact that maps each channel name to a number, since a dictionary lets the user tick several labels."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Four channels have 16 on/off combinations. A drop-down (which is also what a dictionary gives) and radio buttons pick only one item, whereas checkboxes toggle each channel separately.",
+  "source": "Lecture 21-1 notebook"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Colours changing",
+  "type": "ms",
+  "stem": "In an interactive Seaborn scatter plot, the user turns categories on and off with checkboxes and notices that the colour of a given category changes as others are toggled. Which of the following statements about this are true?",
+  "code": null,
+  "options": [
+   "It happens because a differently filtered DataFrame is passed to Seaborn each time, so the data it colours is different.",
+   "It happens because each ipywidgets checkbox carries its own colour setting, which overrides the Seaborn palette.",
+   "It can only be fixed by replacing the checkboxes with a single drop-down menu.",
+   "It can be fixed by explicitly creating the palette, so that each category keeps the same colour whichever categories are on display."
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "Seaborn assigns colours to whatever data it is given, and the filtered data differs each time. An explicit palette ties each category to one colour; the widget type has nothing to do with it.",
+  "source": "Lecture 21-1 notebook"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Abbreviated versus explicit",
+  "type": "ms",
+  "stem": "Which of the following statements about the abbreviated form of interact and explicitly created widgets (such as widgets.Dropdown or widgets.IntSlider) are true?",
+  "code": null,
+  "options": [
+   "The abbreviated form can create every widget type in the library, so creating widgets explicitly only changes how they look.",
+   "The abbreviated form, in which interact chooses the widget from the type of the value, is well suited to exploratory coding and initial prototyping.",
+   "An explicitly created widget cannot be passed to interact and has to be connected with interactive_output instead.",
+   "Creating a widget explicitly gives access to its other arguments, such as description= to set the label shown to the user."
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "The abbreviated form is for quick prototyping; explicit widgets give more control (for example description=) and open up many more widget types, such as radio buttons. They are passed to interact in the same way.",
+  "source": "Lecture 21-1 notebook"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Radio buttons or drop-down",
+  "type": "mc",
+  "stem": "A designer needs one control for choosing among 'All' plus four channels, and another for choosing one of twelve months. Based on the lecture, which choice is the most suitable?",
+  "code": null,
+  "options": [
+   "Radio buttons for the twelve months and a drop-down menu for the channels, since radio buttons work best for long lists of options.",
+   "Radio buttons for both controls, since radio buttons never take up more space than a drop-down menu.",
+   "An integer slider for the channels and a checkbox for the months, since those are the widgets interact infers from a list.",
+   "Radio buttons for the five channel options and a drop-down menu for the months, since twelve radio buttons would be too cluttered."
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Radio buttons suit a short list such as 'All' plus four channels, but for twelve months they are too cluttered, so a drop-down is the better choice there.",
+  "source": "Lecture 21-1 notebook"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Slow functions",
+  "type": "ms",
+  "stem": "A slider created with interact is connected to a function that is expensive to run. Which of the following statements are true?",
+  "code": null,
+  "options": [
+   "Dragging the slider calls the function for numerous values between the start and end positions, which creates a lag between input and output.",
+   "Creating the slider explicitly with continuous_update=False makes the function run only when the mouse click is released.",
+   "Wrapping the argument in widgets.fixed keeps the slider on screen but makes it update only once per second.",
+   "Using interact_manual instead of interact adds a button that the user must click to trigger the function."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "The two remedies for lag are continuous_update=False (update on mouse release) and interact_manual (a Run Interact button). widgets.fixed removes the widget altogether.",
+  "source": "Lecture 21-1 notebook"
+ },
+ {
+  "lecture": "L21",
+  "topic": "More widget types",
+  "type": "ms",
+  "stem": "Which of the following correctly match an ipywidgets widget with what it does?",
+  "code": null,
+  "options": [
+   "IntRangeSlider: has two handles for choosing a minimum and a maximum, and passes the range to the function as a tuple.",
+   "RadioButtons: lets the user tick any number of the listed options at the same time.",
+   "BoundedIntText: a numeric text box with a spin box, whose minimum and maximum are set with min= and max=.",
+   "SelectMultiple: lets the user pick several items from a list of options."
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Radio buttons pick exactly one item from a list. A range slider passes a (min, max) tuple, the bounded text boxes take min= and max=, and SelectMultiple allows several items.",
+  "source": "Lecture 21-2 notebook"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Widget placement",
+  "type": "ms",
+  "stem": "Which of the following statements about controlling the placement of widgets are true?",
+  "code": null,
+  "options": [
+   "By default, interact stacks the widgets one on top of the other.",
+   "Container widgets such as HBox and VBox lay widgets out horizontally or vertically, and containers can be nested inside each other.",
+   "interactive_output takes the function and a dictionary that maps each argument name to the widget connected to it.",
+   "A container can also hold the output, which makes it possible to place the controls beside the figure."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four are true. For custom placement you create each widget explicitly, put them in a container, connect them with interactive_output and then display the container and the output.",
+  "source": "Lecture 21-2 notebook"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Widgets as objects",
+  "type": "ms",
+  "stem": "Which of the following statements about widgets as objects are true?",
+  "code": null,
+  "options": [
+   "A widget can be created and stored in a variable, and until it is connected to something, for example by passing it to interact, its output does not go anywhere.",
+   "A widget has only one state even if it is displayed several times, so the same widget should not be reused in different places.",
+   "Widgets have an event system, so an event such as a button click can be registered to a function, for example with on_click.",
+   "The visual look of widgets can be heavily customized, although this moves into the territory of HTML and CSS."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four are true: these are the points the lecture makes about stored widgets, their single state, the event system and styling.",
+  "source": "Lecture 21-2 notebook"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Limitation of ipywidgets",
+  "type": "ms",
+  "stem": "Which of the following are limitations of ipywidgets for building interactive visualizations?",
+  "code": null,
+  "options": [
+   "The widgets sit outside the visualization, so users do not interact directly with its elements, and effects such as mouse-over or panning inside a Matplotlib figure are hard to create.",
+   "It offers only sliders and checkboxes, so drop-down menus and text boxes have to be written by hand.",
+   "Its widgets work only with Seaborn plots and cannot be connected to an ordinary Python function.",
+   "A function can be connected to at most one widget, so only one argument can be made interactive."
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The limitation is that the UI elements are outside the physical space of the visualization. ipywidgets has many widget types, works with any function and can attach a widget to each argument.",
+  "source": "Lecture 21-1 notebook"
+ },
+ {
+  "lecture": "L21",
+  "topic": "Matplotlib interactivity, Voilà",
+  "type": "ms",
+  "stem": "Which of the following statements about Matplotlib's own interactivity and Voilà are true?",
+  "code": null,
+  "options": [
+   "Matplotlib's interactive mode, which by default relies on the ipympl library, adds panning, scrolling and zooming inside the figure.",
+   "Matplotlib's interactive mode behaves identically in every environment, whatever the library versions or backend in use.",
+   "Voilà turns a notebook into a standalone web application by pre-calculating the code in its cells and presenting the results as a formatted webpage.",
+   "Voilà is a container widget that places the controls and the figure side by side inside the notebook."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Matplotlib's native interactivity adds panning, scrolling and zooming but can act differently depending on versions and backend. Voilà is not a widget: it runs a notebook as a web application.",
+  "source": "Lecture 21-2 notebook"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Choropleth maps",
+  "type": "ms",
+  "stem": "Which of the following statements about choropleth maps are true?",
+  "code": null,
+  "options": [
+   "The space is partitioned into distinct, defined regions with a clear boundary, such as countries, provinces or cities.",
+   "The regions are collectively arranged so that together they form the entire landscape.",
+   "Each region is coloured according to the value of a quantitative variable for that region.",
+   "They are useful for seeing spatial patterns, but less useful for reading precise values."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four are true: defined regions that cover the landscape, colour encoding a quantitative variable, and a strength in spatial patterns rather than precise values.",
+  "source": "Lecture 22 slides"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Choropleth good practice",
+  "type": "ms",
+  "stem": "Which of the following statements about designing a choropleth map are true?",
+  "code": null,
+  "options": [
+   "Labelling each region directly with its value is an option when the regions are few and space permits.",
+   "A detailed road map should always be drawn in the background, since extra geographic detail makes the regions easier to compare.",
+   "Geographic details that add no value to the interpretation, such as roads, should be left out.",
+   "A choropleth is mainly the right choice when readers need to read off the exact value for every region."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Value labels are an option when regions are few, and unnecessary geographic detail should be left out. Choropleths are for spatial patterns, not for reading exact values.",
+  "source": "Lecture 22 slides"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Granularity",
+  "type": "ms",
+  "stem": "Which of the following statements about the granularity of a choropleth map are true?",
+  "code": null,
+  "options": [
+   "A map drawn with a few large regions is always more accurate than one with many small regions, because each value is based on more data.",
+   "Each data value is assumed to be representative for the whole of its region, so a map with finer regions can show variation that a coarser map hides.",
+   "Granularity affects only how the borders look; the spatial pattern that readers see is the same at every level.",
+   "Within a region, the colour fades gradually to show how the value changes from one side of the region to the other."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "A choropleth gives each region one colour and assumes that value represents the whole region. Finer regions (counties rather than states) reveal variation the coarse map cannot show.",
+  "source": "Lecture 22 slides"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Relative versus absolute",
+  "type": "ms",
+  "stem": "An analyst colours the counties of a state by the total number of cases of an illness. The map lights up only the counties that contain the big cities and looks just like a population map. What should they do?",
+  "code": null,
+  "options": [
+   "Show a relative value instead, such as cases divided by population, so the map is not just a consequence of where people live.",
+   "Keep the totals but switch to a projection that gives high accuracy for the proportions of areas.",
+   "Keep the totals, because absolute values are the better choice for a choropleth and relative values would hide the big cities.",
+   "Merge the counties into a few larger regions, so that the differences in population are averaged away."
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Avoid displaying data that is the consequence of population: use a relative value such as a rate per person. A different projection or coarser regions does not remove the population effect.",
+  "source": "Lecture 22 slides"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Projection",
+  "type": "ms",
+  "stem": "Which of the following statements about map projections are true?",
+  "code": null,
+  "options": [
+   "Flattening the Earth's curved surface so that it can be drawn on a plane is called projection.",
+   "There are many ways to handle projection, and the choice influences how the final map looks.",
+   "A well-chosen projection reproduces the curved surface on a flat plane without distortion of any kind.",
+   "Mathematically mapping the curved surface to a flat Cartesian coordinate system can introduce errors."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "The Earth's surface is a curved 2D surface in 3D space; flattening it is projection, there are many ways to do it and each can introduce errors. No projection is free of distortion.",
+  "source": "Lecture 22 slides"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Projection families",
+  "type": "mc",
+  "stem": "Which of the following lists the three families of map projection shown in the lecture?",
+  "code": null,
+  "options": [
+   "Mercator, Mollweide and azimuthal, according to which part of the world is placed at the centre of the map.",
+   "Cylindrical, conic and planar, according to whether the globe is projected onto a cylinder, a cone or a plane.",
+   "Raster, vector and tiled, according to how the finished map image is stored and displayed.",
+   "Ellipsoidal, spherical and geodetic, according to the shape that is used as the model of the Earth."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The families are named after the surface the globe is projected onto: a cylinder, a cone or a plane. Mercator, Mollweide and azimuthal are individual projections within those families.",
+  "source": "Lecture 22 slides"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Projections and properties",
+  "type": "ms",
+  "stem": "Which of the following correctly match a projection with its description?",
+  "code": null,
+  "options": [
+   "Mercator: a cylindrical projection in which the cylinder's surface is unrolled into a flat surface, and Antarctica appears exaggerated.",
+   "Mollweide: a pseudo-cylindrical projection with high accuracy for the proportions of areas, compressed near the north and south poles.",
+   "Lambert conformal conic: a planar projection, and the one that Google Maps uses.",
+   "Azimuthal: a planar projection in which all points are drawn at proportionally correct distances from a chosen centre point."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Lambert conformal conic is a conic projection (the one in EPSG:3347); Google Maps uses Web Mercator. The other three descriptions are as given in the lecture.",
+  "source": "Lecture 22 slides"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Choosing a projection",
+  "type": "mc",
+  "stem": "An analyst wants a world map on which the proportions of the areas of regions are shown with high accuracy. Which of the projections covered in the lecture is the best fit?",
+  "code": null,
+  "options": [
+   "Mercator, because unrolling the cylinder keeps every region at its true relative size.",
+   "Azimuthal, because every region is shown at its true size whatever its distance from the centre.",
+   "Web Mercator, because it is the projection that Google Maps uses.",
+   "Mollweide, because it is a pseudo-cylindrical projection with high accuracy for the proportions of areas."
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Mollweide is the one noted for the proportions of areas. Mercator exaggerates regions such as Antarctica, and an azimuthal map is severely distorted in its outer regions.",
+  "source": "Lecture 22 slides"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Azimuthal projection",
+  "type": "ms",
+  "stem": "Which of the following statements about the azimuthal projection are true?",
+  "code": null,
+  "options": [
+   "It is a pseudo-cylindrical projection valued for its high accuracy for the proportions of areas.",
+   "It is formed by unrolling a cylinder wrapped around the globe into a flat surface.",
+   "Regions far from the centre are shown most accurately, while regions near the centre are severely distorted.",
+   "Regions near the chosen centre point are reasonably accurate, while the outer regions are severely distorted."
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The azimuthal projection is planar: inner regions are reasonably accurate and outer regions severely distorted. High accuracy for areas is Mollweide, and the unrolled cylinder is Mercator.",
+  "source": "Lecture 22 slides"
+ },
+ {
+  "lecture": "L22",
+  "topic": "WGS 84",
+  "type": "ms",
+  "stem": "Which of the following statements about WGS 84 (World Geodetic System) are true?",
+  "code": null,
+  "options": [
+   "It is a cylindrical projection that maps the surface of the Earth onto a flat image.",
+   "It is one of the most common Earth models and is the system used by GPS.",
+   "It applies corrections to an ellipsoid, and the corrections are determined by measuring local gravity.",
+   "It is globally consistent to within about 1 m."
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "WGS 84 is an Earth model, not a projection: an ellipsoid with gravity-based corrections, used by GPS and consistent to within 1 m. With only WGS 84, latitude and longitude are plotted directly.",
+  "source": "Lecture 22 slides"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Shape of the Earth",
+  "type": "ms",
+  "stem": "The Earth is spherical but not a perfect sphere. Which of the following statements about this are true?",
+  "code": null,
+  "options": [
+   "The polar radius is slightly larger than the equatorial radius, so the Earth is stretched towards the poles.",
+   "The difference between the two radii is so small that it can be ignored for any kind of map.",
+   "The equatorial radius is slightly larger than the polar radius, and this difference of about 0.4% matters greatly for the precise position of cities, roads, buildings and satellites.",
+   "Because of this, every Earth model has to treat the Earth as a perfect sphere centred on its centre of mass."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The Earth is slightly flattened at the poles (equatorial radius larger). The roughly 0.4% difference matters for precise positions, which is why Earth models such as WGS 84 start from an ellipsoid.",
+  "source": "Lecture 22 slides"
+ },
+ {
+  "lecture": "L22",
+  "topic": "CRS identifiers",
+  "type": "ms",
+  "stem": "Which of the following statements about coordinate reference systems (CRS) and their identifiers are true?",
+  "code": null,
+  "options": [
+   "Making a spatial visualization involves choosing an Earth model and a projection that maps the 3D model to a 2D image.",
+   "The two choices are often mixed together under one identifier: EPSG:3857 is WGS 84 with a Web Mercator projection.",
+   "EPSG:3347, used by Statistics Canada for maps of Canada, combines the North American Datum with a Lambert conformal conic projection.",
+   "The choice of Earth model and projection affects only the numbers stored in the file, not how the map looks."
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "An identifier such as EPSG:3857 or EPSG:3347 bundles an Earth model with a projection, and that choice changes how the visualization looks.",
+  "source": "Lecture 22 slides"
+ },
+ {
+  "lecture": "L22",
+  "topic": "NAD versus WGS 84",
+  "type": "mc",
+  "stem": "How does the North American Datum (NAD) differ from WGS 84?",
+  "code": null,
+  "options": [
+   "WGS 84 gives globally balanced accuracy, while NAD gives better accuracy specifically for North America.",
+   "NAD is a projection while WGS 84 is an Earth model, so the two always have to be used together.",
+   "NAD treats the Earth as a perfect sphere, while WGS 84 treats the Earth as a flat plane.",
+   "WGS 84 can only be used for maps of Canada, while NAD is the system used by GPS."
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Both are Earth models (datums). WGS 84 is globally balanced and used by GPS; NAD is more accurate for North America, which is why EPSG:3347 uses it.",
+  "source": "Lecture 22 slides"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Shapefile parts",
+  "type": "ms",
+  "stem": "Geographic data is commonly stored as a shapefile, which is really a collection of files. Which of the following correctly match a file with what it contains?",
+  "code": null,
+  "options": [
+   "The .shp file contains the geometrical shapes of the map.",
+   "The .shx file contains the colour map that is used to fill each region.",
+   "The .dbf file contains any quantitative data associated with the geographic map.",
+   "The .prj file, which is optional, contains the projection and coordinate reference system of the map."
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "The .shx file is an index into the .shp file; colours are not stored in a shapefile. Only .prj is optional.",
+  "source": "Lecture 22 notebook"
+ },
+ {
+  "lecture": "L22",
+  "topic": "GeoDataFrames",
+  "type": "ms",
+  "stem": "Which of the following statements about GeoPandas GeoDataFrames are true?",
+  "code": null,
+  "options": [
+   "A GeoDataFrame is a pandas DataFrame with a special geometry column, so everything that can be done with a DataFrame can be done with it.",
+   "The geometry column holds the polygonal shape of each geographic region.",
+   "Selecting several columns that include geometry, as in gdf[['continent', 'geometry']], returns a GeoDataFrame, while a selection without it returns a regular pandas DataFrame.",
+   "Its plot() method is built on Matplotlib, so the usual Matplotlib operations, such as setting the axes limits to zoom in, still apply."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four are true. GeoDataFrame and GeoSeries are subclasses of the pandas classes, with geometry as the special column, and plotting goes through Matplotlib.",
+  "source": "Lecture 22 notebook"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Changing the CRS",
+  "type": "ms",
+  "stem": "Which of the following statements about changing the coordinate reference system of a GeoDataFrame with gdf.to_crs() are true?",
+  "code": null,
+  "options": [
+   "It only changes the label reported by gdf.crs; the values in the geometry column stay exactly the same.",
+   "The polygons in the geometry column change their values to accommodate the new CRS.",
+   "Changing the CRS several times in a row should be avoided, because it may introduce errors.",
+   "It can be used only once on a data set, after which the CRS is locked."
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "to_crs() recalculates the geometry values for the new CRS. It can be called again, but repeated changes may introduce errors (visual artifacts).",
+  "source": "Lecture 22 notebook"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Plotting a choropleth",
+  "type": "mc",
+  "stem": "Calling gdf.plot() with no arguments on a GeoDataFrame draws just the map, with every region in the same colour. What makes the plot colour each region by a quantitative variable?",
+  "code": null,
+  "options": [
+   "Changing the coordinate reference system with to_crs() before the plot is drawn.",
+   "Passing edgecolor='black', so that the boundary of every region is drawn.",
+   "Naming the column that holds the quantitative variable to colour by, as in gdf.plot('column', cmap='YlOrRd').",
+   "Calling gdf.centroid first, so that each region is reduced to a single point."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "You only need to specify the column of the GeoDataFrame used to colour the map (optionally with a colour map). The other options change the projection, the borders or give points for a proportional symbol map.",
+  "source": "Lecture 22 notebook"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Proportional symbol maps",
+  "type": "ms",
+  "stem": "How does a proportional symbol map differ from a choropleth map?",
+  "code": null,
+  "options": [
+   "It fills each region with a colour that encodes the value, while a choropleth draws a dot of fixed size in each region.",
+   "It needs no underlying map, because the dots alone show where the regions are.",
+   "It draws the underlying map and places a dot in each region whose size is scaled to the quantitative value, like a scatter plot drawn over the map.",
+   "It can show only categorical variables, because the size of a dot cannot encode a quantity."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "A proportional symbol map keeps the underlying map and encodes the value in the size of a dot (for example at each region's centroid). Filling regions with colour is what a choropleth does.",
+  "source": "Lecture 22 notebook"
+ },
+ {
+  "lecture": "L22",
+  "topic": "Folium",
+  "type": "ms",
+  "stem": "Which of the following statements about Folium are true?",
+  "code": null,
+  "options": [
+   "It is built on Leaflet, a JavaScript library, so it is not part of the Matplotlib ecosystem.",
+   "Its maps can be panned and zoomed, much like Google Maps, and by default use tiles from OpenStreetMap.",
+   "Like GeoPandas, it lets you choose any coordinate reference system for the map.",
+   "A map is created with folium.Map(), where the centre location and the starting zoom level can be given."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "One limitation of Folium is that it only uses EPSG:4326; unlike GeoPandas plots, the CRS cannot be customized. The other three are true.",
+  "source": "Lecture 22 notebook"
+ },
+ {
+  "lecture": "L22",
+  "topic": "folium.Choropleth",
+  "type": "ms",
+  "stem": "Which of the following statements about the arguments of folium.Choropleth are true?",
+  "code": null,
+  "options": [
+   "geo_data= gives the geographic shapes, and data= gives the quantitative data used to colour them.",
+   "fill_color= takes the name of the data column whose values are used to colour the regions.",
+   "key_on= says which part of the geographic data is used to link the shapes to the quantitative data.",
+   "Creating the Choropleth object is enough to display it; it does not need to be added to a map."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "fill_color= takes a colour map name such as 'YlOrRd'; the identifier and value columns go in columns=. The Choropleth object has to be added to the map with add_to().",
+  "source": "Lecture 22 notebook"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Unjustified 3D",
+  "type": "ms",
+  "stem": "Which of the following statements about rendering a 2D visualization in 3D are true?",
+  "code": null,
+  "options": [
+   "In the majority of cases a 3D chart is at best unnecessary and at worst hugely distorting.",
+   "3D can cause perspective distortion, in that items that are closer appear larger than items further away.",
+   "Adding depth to a 2D chart helps viewers interpret the data, because depth gives an extra cue for comparing sizes.",
+   "People are best at judging lengths in planar space, not in 3D space."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Unnecessary 3D does not help interpret the data and can distort the perceived relative size of items, so avoid 3D unless it is required.",
+  "source": "Lecture 23 slides"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Eyes beat memory",
+  "type": "ms",
+  "stem": "A designer wants viewers to compare several views of the same data. According to the principle that eyes beat memory, which of the following statements are true?",
+  "code": null,
+  "options": [
+   "Switching between views that are displayed at the same time has a much lower cognitive load than comparing to a previous view, because short-term memory is a limited resource.",
+   "Interactive switching between views is preferable to a side-by-side display, because only one view has to be looked at at a time.",
+   "Displaying a sequence of frames instead of animating them allows quick visual hopping between the frames.",
+   "An animation has a lower cognitive load than a sequence of frames, because the viewer does not have to move their eyes."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Comparing views shown together is easier than remembering a previous view, so prefer side-by-side displays to interactive switching and a sequence of frames to animation.",
+  "source": "Lecture 23 slides"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Responsive interactivity",
+  "type": "ms",
+  "stem": "Which of the following statements about the responsiveness of interactive features are true?",
+  "code": null,
+  "options": [
+   "Latency matters little, as long as the visualization that finally appears is correct.",
+   "A viewer's level of irritation increases non-linearly with the slowness of the interactive update.",
+   "The user should not be left wondering whether their action has completed or been registered.",
+   "Visual updates should be kept to about 0.1 seconds, while larger, complex tasks should finish within a few seconds."
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "The latency of interactive features is immensely important: about 0.1 s (reaction speed) for visual updates and a few seconds for larger tasks.",
+  "source": "Lecture 23 slides"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Overview, zoom, details",
+  "type": "ms",
+  "stem": "Which of the following statements about the 'overview, zoom and filter, details' practice are true?",
+  "code": null,
+  "options": [
+   "A zoomed out view of all the data is often a good first visualization, giving a broad awareness and overall feel of the data.",
+   "The most detailed view should come first, because the big picture only distracts from the story.",
+   "Zooming in and filtering to specific subsets of the data provides the specific, quantitative details of the story.",
+   "Once an overview has been shown, detailed views are unnecessary, because the overview already contains every detail."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "There is a need to balance the big picture, which gives context, with the need to see details: overview first, then zoom and filter for the details.",
+  "source": "Lecture 23 slides"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Logarithmic scale",
+  "type": "ms",
+  "stem": "Which of the following statements about logarithmic scale axes are true?",
+  "code": null,
+  "options": [
+   "They help with quantitative data that spans multiple orders of magnitude, which can be difficult to visualize on a linear scale.",
+   "Each major tick mark increases by a factor of 10 (one order of magnitude), rather than by an equal sized interval.",
+   "Not everyone is comfortable reading a log scale, so for a non-technical audience it is worth considering whether it is appropriate.",
+   "Human readable tick mark labels such as 10K, 100K, 1M and 10M can assist viewers."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four are true. Log scales can be expected to be familiar in scientific contexts, but a general audience may need help such as human readable tick labels.",
+  "source": "Lecture 23 slides"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Log axis, skewed data",
+  "type": "mc",
+  "stem": "A histogram of view counts on a linear axis has almost every video in the first bin, because a few videos have far more views than the rest. What is the main effect of redrawing it with a logarithmic x-axis?",
+  "code": null,
+  "options": [
+   "The few largest values dominate the plot even more, because a log axis stretches large values further apart.",
+   "The underlying data are changed, so that the mean of the views becomes equal to the mean of their logarithms.",
+   "The values are spread across the orders of magnitude, so the shape of the distribution becomes visible.",
+   "Nothing changes in how it is read: equal distances along the axis still stand for equal differences in the number of views."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "On a log axis each major tick is a factor of 10, so data spanning many orders of magnitude is spread out and its shape can be seen. The data are unchanged, and the actual mean lies to the right of the mean of the logs.",
+  "source": "Lecture 23 slides"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Averages with bars",
+  "type": "ms",
+  "stem": "An analyst uses a bar plot to display the average of a distribution for each group. Which of the following concerns about this were raised in the lecture?",
+  "code": null,
+  "options": [
+   "Bars cannot be drawn for averages, because the height of a bar has to represent a count.",
+   "Viewers are more likely to judge a value as part of the underlying distribution if it lies within the bar, so the actual distributions should be plotted where possible.",
+   "Viewers assume that the top of the bar is the maximum of the data, so the bar should start from the minimum value instead of zero.",
+   "A bar plot of averages hides the mean, so a pie chart of the averages should be used instead."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Be careful using a bar plot for an average: a value inside the bar is judged more likely to belong to the distribution than one the same distance above it. Plot the actual distributions if possible.",
+  "source": "Lecture 23 slides"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Pie charts and 100%",
+  "type": "mc",
+  "stem": "A pie chart is drawn from categories whose percentages sum to only 65%. What is the main problem?",
+  "code": null,
+  "options": [
+   "There is no problem, as long as each slice is labelled with its percentage.",
+   "Each slice looks like a smaller share of the whole than it really is, so large categories are underestimated.",
+   "The slices can no longer be told apart by colour, because the missing share has no colour of its own.",
+   "The meaning is distorted: each slice looks like a larger share of the whole than it is, so a 32% slice looks like about half of the pie."
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Pie charts and other part-to-whole comparisons that show percentages need to add to 100%. If the pieces sum to 65%, a 32% piece looks like half rather than a third.",
+  "source": "Lecture 23 slides"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Bar plot baseline",
+  "type": "ms",
+  "stem": "Which of the following statements about where the value axis of a plot should start are true?",
+  "code": null,
+  "options": [
+   "A bar plot should not start at a non-zero value, because a non-zero baseline will cause misinterpretation.",
+   "Line plots and scatter plots must also start at zero, for the same reason as bar plots.",
+   "It is fine to use other scales, not starting at zero, for line plots or scatter plots.",
+   "A bar plot may start at any value, provided that the axis ticks are clearly labelled."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Don't truncate bar plots: the length of a bar is read from zero. Line and scatter plots are read by position, so other scales are fine for them.",
+  "source": "Lecture 23 slides"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Visualization integrity",
+  "type": "ms",
+  "stem": "Which of the following statements about maintaining the integrity of a visualization are true?",
+  "code": null,
+  "options": [
+   "The aspect ratio of a line plot is a purely stylistic choice, because it has no effect on how steep the lines look.",
+   "Viewers should not be misled, whether intentionally or unintentionally.",
+   "Trust is hard to secure and easy to lose, and if you lose trust you lose your audience.",
+   "There should be consistency in how area, size, scale or colour relates to the data."
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "An appropriate aspect ratio matters for line plots because it affects the perceived steepness. The other three are the lecture's integrity points.",
+  "source": "Lecture 23 slides"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Inverted axis",
+  "type": "mc",
+  "stem": "A chart of yearly deaths is drawn with the y-axis inverted, so that zero is at the top and larger values are lower down. Why does this threaten the visualization's integrity?",
+  "code": null,
+  "options": [
+   "An inverted axis makes the chart three-dimensional, which causes perspective distortion.",
+   "A rise in the values looks like a fall, so viewers can come away with the opposite of what the data say.",
+   "The values no longer add up to 100%, which distorts the meaning of the chart.",
+   "Inverting the axis changes the underlying data, so the chart is no longer based on its source."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The data are unchanged, but the chart can be misread: an increase appears as a drop. Misleading viewers, even unintentionally, costs their trust.",
+  "source": "Lecture 23 slides"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Data integrity",
+  "type": "ms",
+  "stem": "While preparing a chart, an analyst finds that a few numbers in the data look implausible for the field. Following the lecture's advice on the integrity of data, what should they do?",
+  "code": null,
+  "options": [
+   "Adjust the numbers towards what was expected, so that the chart tells a cleaner story.",
+   "Replace them with made-up values that fit the trend of the other points.",
+   "Round them heavily, so that the approximate values draw less attention.",
+   "Double check the data source, and check that the data is correct and makes sense given the field."
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Don't approximate, don't fudge numbers and don't make up data. Double check the source and that the data is correct and makes sense given the field.",
+  "source": "Lecture 23 slides"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Standard visualization types",
+  "type": "ms",
+  "stem": "Which of the following correctly match a task with the standard visualization types for it?",
+  "code": null,
+  "options": [
+   "Trends are the standard task for histograms and box plots.",
+   "Connections are the standard task for Sankey diagrams and chord diagrams.",
+   "Part-to-whole relationships are the standard task for scatter plots and bubble plots.",
+   "Distributions are the standard task for line plots and choropleth maps."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Trends: line plot. Correlations: scatter and bubble plots. Distributions: histogram, box, violin and similar. Part-to-whole: pie, treemap, sunburst. Connections: Sankey and chord. Spatial: choropleth.",
+  "source": "Lecture 23 slides"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Original designs",
+  "type": "ms",
+  "stem": "How should the standard visualization types be regarded when creating an original design?",
+  "code": null,
+  "options": [
+   "As building blocks, like a base class that can be extended and combined creatively for your own specific purpose.",
+   "As fixed templates that should be used exactly as they are, since changing them confuses viewers.",
+   "As something to avoid, since an original design should not be built from standard chart types.",
+   "As suitable only for exploratory work, since explanatory visualizations always need a new chart type."
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Standard types are just building blocks and the majority of visualizations are built from them, for example a swarm plot combined with a box plot.",
+  "source": "Lecture 23 slides"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Composition",
+  "type": "ms",
+  "stem": "Which of the following statements about composition are true?",
+  "code": null,
+  "options": [
+   "Composition entails the final aspects of a visualization design and concerns the management of space.",
+   "Its key aspects are layout, arrangement, sizing, fonts and whitespace.",
+   "It is the first stage of the design, carried out before the story in the data has been identified.",
+   "In a layout, a larger chart implies greater importance, and a chart positioned on top of another draws extra attention."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Composition comes at the end of the design, not the start. Position and size imply meaning, and the purpose of layout is to establish a hierarchy of meaning and importance.",
+  "source": "Lecture 23 slides"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Layout",
+  "type": "ms",
+  "stem": "Which of the following are good practices for the layout of a visualization?",
+  "code": null,
+  "options": [
+   "Locate interactive controls close to their functions, to minimize eye and hand distance.",
+   "Make sure legends do not hide elements of the visualization, positioning them outside the frame if needed.",
+   "Have annotations read from top to bottom in order of importance.",
+   "Place titles and headers at the top, and footnotes and methods at the bottom."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four are the layout practices given in the lecture.",
+  "source": "Lecture 23 slides"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Layout versus arrangement",
+  "type": "mc",
+  "stem": "How does arrangement differ from layout in the composition of a visualization?",
+  "code": null,
+  "options": [
+   "Arrangement is the ordering and direction of the displayed data, while layout uses the position and size of charts to establish a hierarchy of meaning and importance.",
+   "Arrangement is the choice of fonts for the text, while layout is the amount of whitespace left between elements.",
+   "Arrangement sets the position and size of each chart on the page, while layout sets the order of the categories within a chart.",
+   "They are two names for the same thing, namely the order in which the bars of a bar plot are drawn."
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Layout is about the position and size of charts and other elements; arrangement is about the order of the data (alphabetical, chronological, locational, ordinal or ranked).",
+  "source": "Lecture 23 slides"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Arrangement",
+  "type": "ms",
+  "stem": "Which of the following correctly match a way of arranging categorical data with its description?",
+  "code": null,
+  "options": [
+   "Alphabetical: often the default choice; it may be the least interesting arrangement, or it could present a neutral, unbiased view.",
+   "Chronological: an arrangement that will expose patterns over time.",
+   "Locational: an arrangement that is relevant only when the data is drawn on a spatial map.",
+   "Ranked: the most common and useful; in a bar plot it lets the viewer directly tell which category has the largest or smallest values."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Locational sorting shows relative location relationships and is relevant when a spatial map is NOT being used. The fifth arrangement, ordinal, reflects the inherent ordering of ordinal data.",
+  "source": "Lecture 23 slides"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Sizing",
+  "type": "ms",
+  "stem": "Which of the following statements about the sizing of visualizations are true?",
+  "code": null,
+  "options": [
+   "Small visualizations should be avoided, because variation in position and colour cannot be detected at small sizes.",
+   "Even at small resolution it is possible to efficiently detect variation in size, position and colour.",
+   "The trade-off of a small visualization is text size, since small text for axis and value labels is harder to read.",
+   "Using interactivity to switch between views is always better than placing two displays side by side."
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "Do not be afraid of small visualizations; the cost is text size. Interactivity can maximize space but is not always the answer: side-by-side displays may be clearer or more accessible.",
+  "source": "Lecture 23 slides"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Fonts and whitespace",
+  "type": "ms",
+  "stem": "Which of the following statements about fonts and whitespace are true?",
+  "code": null,
+  "options": [
+   "Some fonts are more readable for text and others for numbers, and font changes should be limited where possible.",
+   "Bold, italics, capitalization and larger sizes have no effect on how important text seems, so they can be mixed freely.",
+   "Empty space is wasted space, so information should be packed as densely as the page allows.",
+   "Whitespace increases legibility and works like punctuation, breaking up content that needs a momentary pause."
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "Variation in size, bold, italics and capitalization suggests greater importance, just like variation in colour. Densely packed information is visual clutter; whitespace makes a design more legible.",
+  "source": "Lecture 23 slides"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Accessible design",
+  "type": "ms",
+  "stem": "Which of the following would make a visualization more accessible to a broad audience?",
+  "code": null,
+  "options": [
+   "Using a colour-blind safe palette, such as Okabe-Ito, rather than a red-green one.",
+   "Using clear, simple fonts with good spacing and high contrast, which helps readers with dyslexia.",
+   "Using shorter labels in place of rotated text on an axis.",
+   "Adding white divider lines between the segments of stacked bars."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four are accessibility measures from the lecture: white divider lines, colour-blind safe palettes, dyslexia-friendly text and avoiding rotated text.",
+  "source": "Lecture 23 slides"
+ },
+ {
+  "lecture": "L23",
+  "topic": "Finishing touches",
+  "type": "ms",
+  "stem": "Which of the following statements about finishing touches are true?",
+  "code": null,
+  "options": [
+   "They come after you have identified the story in the data, decided on a design and implemented a working visualization.",
+   "They involve tiny, precise judgments, such as nudging elements by a few pixels, resizing and realigning features.",
+   "They are quick, optional extras, since they make no difference to how viewers receive the work.",
+   "They can increase the impact of the work, and may be the difference between clear agreement with your story and questions that derail your meaning."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Finishing touches can be hard work, especially with deadlines and fatigue, but they increase the impact of the work, so thoroughness and precision should be kept up to the end.",
+  "source": "Lecture 23 slides"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Rasterized graphics",
+  "type": "ms",
+  "stem": "Which of the following statements about rasterized graphics are true?",
+  "code": null,
+  "options": [
+   "They are pixel based: the image is a grid of square pixels, and the colour of each pixel is specified.",
+   "jpg, png, bmp and gif are all rasterized graphics formats.",
+   "They store the scene as geometric shapes such as lines and text, so they have no inherent resolution.",
+   "Zooming in loses detail, because the image is resampled using interpolation, which can make it look softer or blurred."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Storing geometric shapes with no inherent resolution is what vector graphics do. Raster images are pixel grids, so zooming in means interpolating between pixels.",
+  "source": "Lecture 24 slides"
+ },
+ {
+  "lecture": "L24",
+  "topic": "File formats",
+  "type": "ms",
+  "stem": "Which of the following correctly classify file formats as rasterized or vector?",
+  "code": null,
+  "options": [
+   "PNG and JPG are rasterized (pixel) formats.",
+   "GIF and BMP are vector graphics formats.",
+   "SVG, PDF and EPS are vector graphics formats.",
+   "PDF is a rasterized format, so a figure saved as a PDF is always stored pixel by pixel."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Raster: jpg, png, bmp, gif. Vector: SVG, PDF, EPS, AI.",
+  "source": "Lecture 24 slides"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Raster compression",
+  "type": "ms",
+  "stem": "Raster images are often compressed to reduce file size. Which of the following statements about compression are true?",
+  "code": null,
+  "options": [
+   "Lossless compression removes the fine details first, so its artefacts appear mainly at edges.",
+   "Lossless compression preserves all of the image information.",
+   "Lossy compression reduces file size by removing some information.",
+   "Lossy compression can introduce artefacts such as blockiness or blurring, especially visible in fine details and edges."
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "Lossless compression removes nothing, so it has no artefacts. Lossy compression gives up some information for a smaller file, which can reduce visual quality.",
+  "source": "Lecture 24 slides"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Rasterization",
+  "type": "mc",
+  "stem": "What is rasterization?",
+  "code": null,
+  "options": [
+   "Compressing a pixel image by removing some of its information to reduce the file size.",
+   "Converting vector graphics to a pixel format, as is needed in order to display them on a screen.",
+   "Converting a pixel image into geometric shapes, so that it can be zoomed without limit.",
+   "Resampling a pixel image with interpolation when the viewer zooms in on it."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Displays have a resolution in pixels, so vector graphics have to be converted to pixels to be shown: that conversion is rasterization. Removing information to shrink a file is lossy compression, and interpolation is what happens when a raster image is zoomed.",
+  "source": "Lecture 24 slides"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Vector graphics",
+  "type": "ms",
+  "stem": "Which of the following statements about vector graphics are true?",
+  "code": null,
+  "options": [
+   "They describe a scene with geometrical shapes and objects, such as points, lines and text, each with properties like size and colour.",
+   "They do not have an inherent pixel resolution; they are resolution free.",
+   "Because monitors and projectors have a resolution in pixels, vector graphics need to be rasterized in order to be displayed.",
+   "Rasterization only needs to be done on the portion of the image being viewed, at the highest resolution possible for the device, which implies infinite zoom."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four are true: geometric descriptions rather than pixels, no image-specified resolution, rasterized only for display and therefore sharp at any zoom.",
+  "source": "Lecture 24 slides"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Zooming",
+  "type": "mc",
+  "stem": "What happens when a viewer zooms far into a vector graphic, compared with a rasterized graphic?",
+  "code": null,
+  "options": [
+   "Both lose detail in the same way, because both are stored as a grid of pixels.",
+   "The vector graphic becomes blocky because of lossy compression, while the rasterized graphic stays sharp.",
+   "The vector graphic turns blurred because it is resampled by interpolation, while the rasterized graphic is redrawn from its shapes.",
+   "The vector graphic is rasterized again for the portion being viewed, so it stays sharp, while the rasterized graphic is resampled by interpolation and can look blurred."
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "A vector graphic is always displayed at the highest resolution possible for the device (infinite zoom). A raster image has a fixed grid of pixels, so zooming interpolates and softens it.",
+  "source": "Lecture 24 slides"
+ },
+ {
+  "lecture": "L24",
+  "topic": "When to use raster",
+  "type": "ms",
+  "stem": "For which of the following would raster graphics be the appropriate choice?",
+  "code": null,
+  "options": [
+   "A photograph of a natural scene, such as a landscape, with complex continuous detail like textures and shading.",
+   "A line chart with axis labels that will be shown at several sizes in slides and in print.",
+   "Imaging data, such as medical images or satellite imagery.",
+   "A flowchart or network diagram made of clean shapes, lines and text."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Use raster graphics for continuous, real-world imagery and vector graphics for plots, diagrams and other graphics with geometric structure.",
+  "source": "Lecture 24 slides"
+ },
+ {
+  "lecture": "L24",
+  "topic": "When to use vector",
+  "type": "ms",
+  "stem": "For which of the following would vector graphics be the appropriate choice?",
+  "code": null,
+  "options": [
+   "Plots and charts, such as line, bar, scatter and pie charts.",
+   "Graphics with clean shapes, lines and text, such as logos and icons.",
+   "Photographs of people and objects, with continuous shading.",
+   "Scalable graphics needed at multiple sizes, such as for slides and print."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Photographs are continuous, real-world imagery, which is what raster graphics are for. Plots, diagrams, logos and anything that must scale are vector territory.",
+  "source": "Lecture 24 slides"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Saving visualizations",
+  "type": "ms",
+  "stem": "Which of the following statements about saving visualizations are true?",
+  "code": null,
+  "options": [
+   "Vector graphics should be used when possible, since they offer the highest resolution.",
+   "It is good practice to save both a vector graphics file and a pixel file, and ideally the code and data too.",
+   "A rasterized file such as a PNG can always be converted back into a vector format, so saving only the PNG loses nothing.",
+   "A vector graphics file can be tweaked in a vector graphics editor to add finishing touches, such as refining labels or adding annotations."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Conversion is one-way: a vector file can always be converted to a rasterized form (JPG, PNG), but the reverse is not true.",
+  "source": "Lecture 24 slides"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Large vector files",
+  "type": "mc",
+  "stem": "A scatter plot with tens of thousands of heavily overlapping points is saved as both a PDF and a PNG, and the PDF turns out to be far larger. Why?",
+  "code": null,
+  "options": [
+   "The vector format stores the position, size and colour of every single point, even those hidden behind other points.",
+   "The PDF is saved at a higher dpi than the PNG, so it contains many more pixels.",
+   "The PDF uses lossy compression, which adds artefacts that take up extra space.",
+   "The PNG leaves out the axis labels and title, which make up most of the file."
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "A vector file describes every element, so many elements mean a large file that is expensive to draw. The PNG only stores the pixels of the final image.",
+  "source": "Lecture 24 notebook"
+ },
+ {
+  "lecture": "L24",
+  "topic": "rasterized=True",
+  "type": "ms",
+  "stem": "A figure is drawn with rasterized=True passed to the plotting call for its points and is then saved as a PDF. Which of the following statements are true?",
+  "code": null,
+  "options": [
+   "The whole figure, including the axis labels and title, is converted to pixels, so the PDF is no different from a PNG.",
+   "The points are saved in a pixelated way and embedded in the vector graphics file.",
+   "The text, frame box and other elements are still stored as vectors and keep their high resolution properties.",
+   "For very large data sets this gives big savings in file size and quicker rendering."
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "Only the elements marked rasterized=True become pixels; everything else stays vector. This keeps the benefits of vector graphics while cutting the file size.",
+  "source": "Lecture 24 notebook"
+ },
+ {
+  "lecture": "L24",
+  "topic": "dpi",
+  "type": "ms",
+  "stem": "Which of the following statements about the dpi= argument used when saving a figure are true?",
+  "code": null,
+  "options": [
+   "dpi stands for dots per inch, and it sets the pixel resolution of the rasterized content written to the file.",
+   "A dpi of around 600 is used for high-quality printing, while around 100 to 200 is sufficient for everyday use.",
+   "A figure of 9 x 6 inches saved with dpi=100 has rasterized content of 900 x 600 pixels.",
+   "A higher dpi means more pixels in the rasterized content, and so a larger file size."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four are true: pixels = inches x dpi, so 600 dpi gives 5,400 x 3,600 pixels for the same figure and a file about 10 times larger in the lecture's example.",
+  "source": "Lecture 24 notebook"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Huge scatter plot",
+  "type": "ms",
+  "stem": "A designer has a scatter plot with millions of points. It must go into a report as a file with text that stays sharp at any zoom level, but with a small file size. What should they do?",
+  "code": null,
+  "options": [
+   "Save everything as vector elements in a PDF and raise the dpi, since a higher dpi shrinks a vector file.",
+   "Save the figure as a JPG with strong lossy compression, since lossy compression keeps text sharp at any zoom.",
+   "Rasterize the points with rasterized=True and save to a vector format such as PDF, so that the text and axes stay as vectors.",
+   "Save the figure as a PNG at a very low dpi, since a PNG is resolution free."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Selective rasterization inside a vector file gives the file size saving of pixels for the points while the text and frame keep their vector sharpness.",
+  "source": "Lecture 24 notebook"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Vector versus raster",
+  "type": "ms",
+  "stem": "How do vector graphics differ from rasterized graphics?",
+  "code": null,
+  "options": [
+   "Vector graphics store geometric descriptions (shapes, paths, text, styles), while rasterized graphics store the colour of each pixel in a grid.",
+   "Vector graphics store a colour for every pixel, while rasterized graphics store shapes, paths and text.",
+   "Vector graphics have a fixed pixel resolution chosen when the file is saved, while rasterized graphics are resolution free.",
+   "Vector graphics are best suited to photographs, while rasterized graphics are best suited to plots and diagrams."
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The other three options each swap the two: it is raster that stores pixels, has a fixed resolution and suits photographs.",
+  "source": "Lecture 24 slides"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Artefacts",
+  "type": "ms",
+  "stem": "A photograph is compressed to make its file much smaller, and afterwards blocky patches appear around edges and fine details. Which of the following explain this?",
+  "code": null,
+  "options": [
+   "Lossless compression, which preserves all the image information but rearranges the pixels into blocks.",
+   "Lossy compression, which reduces file size by removing some information and can introduce artefacts such as blockiness.",
+   "Rasterization of a vector image, which always leaves blocks around the edges of shapes.",
+   "The image being resolution free, so that the display cannot decide which pixels to show."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Artefacts (blockiness, blurring), especially in fine details and edges, are the cost of lossy compression. Lossless compression preserves everything.",
+  "source": "Lecture 24 slides"
+ },
+ {
+  "lecture": "L24",
+  "topic": "Matplotlib file types",
+  "type": "ms",
+  "stem": "Which of the following statements about saving figures from Matplotlib are true?",
+  "code": null,
+  "options": [
+   "Matplotlib can save to common vector graphics file types such as PDF, SVG and EPS, as well as to rasterized formats such as PNG.",
+   "fig.savefig('plot.pdf') stores the whole figure as a grid of pixels at the resolution of the screen.",
+   "When saving to a vector graphics format, Matplotlib can also rasterize some elements of the figure.",
+   "rasterized=True cannot be used with Seaborn plots, because Seaborn does not pass it on to Matplotlib."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Saving to .pdf gives a vector file. Seaborn accepts rasterized=True and passes it to the underlying Matplotlib function.",
+  "source": "Lecture 24 slides and notebook"
+ },
+ {
+  "lecture": "A6",
+  "topic": "Proportional symbols, inset",
+  "type": "ms",
+  "stem": "A proportional symbol map shows universities across a country, with a zoomed-in inset over one region where many universities are close together. Which of the following statements about this design are true?",
+  "code": null,
+  "options": [
+   "Each university is drawn as a point whose size is scaled to a quantitative value, such as its number of students.",
+   "The symbols are drawn on top of an underlying map of the country, which gives them their geographic context.",
+   "Each province is filled with a colour that encodes its total number of students.",
+   "The inset relieves crowding: where symbols would pile up on the full map, the close-up lets them be told apart."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Size, not fill colour, carries the value in a proportional symbol map; colouring regions by value would be a choropleth. The inset is there because of the high density of points in one area.",
+  "source": "Assignment 6"
+ },
+ {
+  "lecture": "A6",
+  "topic": "Shared CRS",
+  "type": "mc",
+  "stem": "Point data stored in EPSG:4326 (latitude and longitude) is to be plotted on top of a map stored in EPSG:3347 (Lambert conformal conic, in metres). What needs to be done first, and why?",
+  "code": null,
+  "options": [
+   "Nothing, because GeoPandas automatically reconciles different CRS when two layers are drawn on the same Axes.",
+   "The points must be converted to a raster format, because vector layers with different CRS cannot share an Axes.",
+   "One layer must be converted with to_crs() so that both share the same CRS; otherwise their coordinates are on different scales and the layers will not line up.",
+   "Both layers must be written out as shapefiles again, because only .shp files can store coordinates in metres."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Degrees of latitude and longitude and metres in a conic projection are different coordinate systems, so the layers have to be reconciled into one CRS (with to_crs()) before they are plotted together.",
+  "source": "Assignment 6"
+ },
+ {
+  "lecture": "A6",
+  "topic": "Folium versus GeoPandas",
+  "type": "ms",
+  "stem": "How does an interactive map made with Folium differ from a static map made with GeoPandas?",
+  "code": null,
+  "options": [
+   "The Folium map can be panned and zoomed over a tile set, while the GeoPandas map is a static plot built on Matplotlib.",
+   "Folium is built on Matplotlib, so its maps are zoomed by setting the limits of the Axes.",
+   "Folium only uses EPSG:4326, while GeoPandas data can be converted to other coordinate reference systems with to_crs().",
+   "Folium can only place point markers, so shapes held in a GeoDataFrame cannot be drawn on a Folium map."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Folium is built on Leaflet (JavaScript), not Matplotlib, and it can draw shapes from a GeoDataFrame or GeoJSON. Its CRS is fixed at EPSG:4326.",
+  "source": "Assignment 6 and Lecture 22 notebook"
+ }
+]

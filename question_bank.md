@@ -1,4 +1,4 @@
-# COMP 6934 practice question bank
+# COMP 6934 drill bank
 
 
 ## L1 Introduction
@@ -10,7 +10,7 @@
 - C) The screen size
 - D) The colour palette
 
-**2.** Which of these libraries appear on the Lecture 1 'Learning Goals' slide as tools used in this course? Select all that apply.  *(multi-select)*
+**2.** Which of these libraries appear on the Lecture 1 'Learning Goals' slide as tools used in this course? Select all that apply.  *(select all that apply)*
 
 - A) d3.js
 - B) seaborn
@@ -40,7 +40,7 @@
 - C) The tissue volume changed a great deal between the repeated scans
 - D) The repeated measurements of that tissue agreed closely relative to their mean
 
-**6.** A Lecture 1 figure titled 'ALLSKM_NOARMS - Volume CV vs. Baseline Volume' shows blue and red x markers, a legend with 'M - Volume CV' and 'F - Volume CV', an x-axis of baseline volume (cm³) and a y-axis of coefficient of variation (%). Which statements about this figure are correct? Select all that apply.  *(multi-select)*
+**6.** A Lecture 1 figure titled 'ALLSKM_NOARMS - Volume CV vs. Baseline Volume' shows blue and red x markers, a legend with 'M - Volume CV' and 'F - Volume CV', an x-axis of baseline volume (cm³) and a y-axis of coefficient of variation (%). Which statements about this figure are correct? Select all that apply.  *(select all that apply)*
 
 - A) The x-axis shows the time at which each scan was taken
 - B) Marker colour separates male and female participants
@@ -69,7 +69,7 @@
 - C) Scatter plots, because the timepoints on the x-axis have no meaningful order
 - D) Bar plots, because the tissue types are categories that need to be ranked
 
-**10.** A Lecture 1 line chart is titled 'Percent change in volume over time of multiple tissue types'. Its y-axis is 'Percent change in volume from baseline', its x-axis is timepoints 1 to 5, and each coloured line carries a text label such as 'SAT' or 'Liver' in the same colour. Which statements are correct? Select all that apply.  *(multi-select)*
+**10.** A Lecture 1 line chart is titled 'Percent change in volume over time of multiple tissue types'. Its y-axis is 'Percent change in volume from baseline', its x-axis is timepoints 1 to 5, and each coloured line carries a text label such as 'SAT' or 'Liver' in the same colour. Which statements are correct? Select all that apply.  *(select all that apply)*
 
 - A) The coloured text labels identify each line directly on the chart
 - B) Every line starts at 0% at timepoint 1 because change is measured from baseline
@@ -91,7 +91,7 @@
 - C) Bar plot
 - D) Line plot
 
-**13.** A Lecture 1 figure is a grid whose rows are age ranges (55-60 up to 90-95) and whose columns are diagnostic groups. Each cell is filled with a colour taken from a colourbar running from 0 to 1 and has a number printed in it; adding the numbers down a column gives that group's size. Which statements are correct? Select all that apply.  *(multi-select)*
+**13.** A Lecture 1 figure is a grid whose rows are age ranges (55-60 up to 90-95) and whose columns are diagnostic groups. Each cell is filled with a colour taken from a colourbar running from 0 to 1 and has a number printed in it; adding the numbers down a column gives that group's size. Which statements are correct? Select all that apply.  *(select all that apply)*
 
 - A) Cell colour encodes the value of the measure, such as a score or accuracy
 - B) A blank white cell means the measure there is exactly zero
@@ -99,7 +99,7 @@
 - D) The printed number is the count of images that fall in that cell
 - E) Cell area encodes the number of images that fall in that cell
 
-**14.** The Lecture 1 'Z-scape' figure is a large heatmap with brain regions of interest (ROIs) listed down the left side, patients arranged along the horizontal axis in diagnostic groups (sNC, uNC, sMCI, ...), and a colourbar from -5 to 5. Which statements are correct? Select all that apply.  *(multi-select)*
+**14.** The Lecture 1 'Z-scape' figure is a large heatmap with brain regions of interest (ROIs) listed down the left side, patients arranged along the horizontal axis in diagnostic groups (sNC, uNC, sMCI, ...), and a colourbar from -5 to 5. Which statements are correct? Select all that apply.  *(select all that apply)*
 
 - A) Colour shows the number of patients in each group
 - B) Each column is one patient
@@ -114,7 +114,7 @@
 - C) r = 0.1300, because it has the most points
 - D) r = 0.2526, because its line is the longest
 
-**16.** According to the project requirements shown in Lecture 1, which statements describe what the plots in the final report must do? Select all that apply.  *(multi-select)*
+**16.** According to the project requirements shown in Lecture 1, which statements describe what the plots in the final report must do? Select all that apply.  *(select all that apply)*
 
 - A) Each plot must support a specific point, investigation or inference
 - B) Together the plots must cover at least five distinct plot types
@@ -136,7 +136,7 @@
 - C) Edward Tufte, The Visual Display of Quantitative Information
 - D) Andy Kirk, Data Visualisation: A Handbook for Data Driven Design
 
-**19.** Which of the following chart types did the lecturer name while annotating the research figures in Lecture 1? Select all that apply.  *(multi-select)*
+**19.** Which of the following chart types did the lecturer name while annotating the research figures in Lecture 1? Select all that apply.  *(select all that apply)*
 
 - A) Line plots
 - B) Pie charts
@@ -145,7 +145,7 @@
 - E) 2D scatter plot
 - F) Heatmaps
 
-**20.** A Lecture 1 slide shows four line-chart panels, one per patient, each plotting percent change in volume for the same tissue types. The y-axes run from about -60% to 160%, -50% to 250%, -20% to 80% and -100% to 350%. Which statements are correct? Select all that apply.  *(multi-select)*
+**20.** A Lecture 1 slide shows four line-chart panels, one per patient, each plotting percent change in volume for the same tissue types. The y-axes run from about -60% to 160%, -50% to 250%, -20% to 80% and -100% to 350%. Which statements are correct? Select all that apply.  *(select all that apply)*
 
 - A) Each panel repeats the same chart design for a different patient
 - B) Line heights cannot be compared directly across panels because the y-ranges differ
@@ -176,7 +176,7 @@
 - C) The DataFrame itself, which stores the plot as a column
 - D) A Figure object that you must pass in as the first argument
 
-**24.** Which statements about Matplotlib's object-oriented API match Lecture 2? Select all that apply.  *(multi-select)*
+**24.** Which statements about Matplotlib's object-oriented API match Lecture 2? Select all that apply.  *(select all that apply)*
 
 - A) Most functional plotting functions are mirrored one-to-one by object methods
 - B) You explicitly create the Figure and Axes objects yourself
@@ -184,7 +184,7 @@
 - D) It has all the same capability as the functional interface
 - E) It can draw only one Axes in each Figure
 
-**25.** Which statements about Figure and Axes match the Lecture 2 'anatomy of a Matplotlib plot' slide and notebook? Select all that apply.  *(multi-select)*
+**25.** Which statements about Figure and Axes match the Lecture 2 'anatomy of a Matplotlib plot' slide and notebook? Select all that apply.  *(select all that apply)*
 
 - A) An Axes holds the elements of one plot
 - B) A Figure exists only when the object-oriented API is used
@@ -211,7 +211,7 @@ plt.plot(df['views'], df['likes'])
 - C) Creates a grid of 6 rows and 3 columns of Axes
 - D) Sets the figure to 6 inches high and 3 inches wide
 
-**28.** According to the Lecture 2 notebook, which factors should guide the choice of figure size? Select all that apply.  *(multi-select)*
+**28.** According to the Lecture 2 notebook, which factors should guide the choice of figure size? Select all that apply.  *(select all that apply)*
 
 - A) The medium the image is designed for and where users will view it
 - B) Whether the data or plot type works better at a particular aspect ratio
@@ -226,7 +226,7 @@ plt.plot(df['views'], df['likes'])
 - C) Social media: any shape at all; PowerPoint: portrait (tall)
 - D) Social media: widescreen (landscape); PowerPoint: portrait (tall)
 
-**30.** Which statements about this snippet are correct? Select all that apply.  *(multi-select)*
+**30.** Which statements about this snippet are correct? Select all that apply.  *(select all that apply)*
 
 ```python
 fig = plt.figure(figsize=(6,4))
@@ -252,7 +252,7 @@ ax = fig.add_axes([0.0, 0.0, 1.0, 1.0])
 - C) At the bottom-left corner, filling 100% of the figure's width and height
 - D) At the top-right corner, with a width and height of exactly one inch
 
-**32.** Which pairs correctly match a functional-API call with its object-oriented counterpart as used in Lecture 2? Select all that apply.  *(multi-select)*
+**32.** Which pairs correctly match a functional-API call with its object-oriented counterpart as used in Lecture 2? Select all that apply.  *(select all that apply)*
 
 - A) plt.savefig('p.pdf') and fig.savefig('p.pdf')
 - B) plt.legend(loc='upper left') and ax.set_legend(loc='upper left')
@@ -315,7 +315,7 @@ ax2.set_ylabel('Comments')
 - C) Two stacked panels: a dashed red likes line on top and a dotted purple comments line below
 - D) Two stacked panels: a dotted purple comments line on top and a dashed red likes line below
 
-**37.** Which of these are benefits of the object-oriented approach given in Lecture 2? Select all that apply.  *(multi-select)*
+**37.** Which of these are benefits of the object-oriented approach given in Lecture 2? Select all that apply.  *(select all that apply)*
 
 - A) A plot can be built up over several notebook cells because fig and ax are variables
 - B) It renders figures noticeably faster than the functional interface
@@ -348,7 +348,7 @@ fig, ax = create_my_plot(df, color='red')
 - C) The plot from cell 1 does not gain the labels or title; each cell's changes are lost outside it
 - D) The plot from cell 1 is redrawn after each cell with the new labels and title added to it
 
-**40.** Which statements about plt.gcf() and plt.gca() match Lecture 2? Select all that apply.  *(multi-select)*
+**40.** Which statements about plt.gcf() and plt.gca() match Lecture 2? Select all that apply.  *(select all that apply)*
 
 - A) They are the only way to create Figure and Axes objects
 - B) plt.gca() returns the current Axes used by the functional API
@@ -356,7 +356,7 @@ fig, ax = create_my_plot(df, color='red')
 - D) They retrieve the plot only when called in the same cell as the plotting calls
 - E) plt.gcf() returns the current Figure used by the functional API
 
-**41.** Which statements about fig.tight_layout() match the Lecture 2 notebook? Select all that apply.  *(multi-select)*
+**41.** Which statements about fig.tight_layout() match the Lecture 2 notebook? Select all that apply.  *(select all that apply)*
 
 - A) It writes the figure to a file with tight margins
 - B) It readjusts the size and position of Axes so their content fits inside the Figure
@@ -412,7 +412,7 @@ ax.set_xticklabels(new_xticklabels)
 - C) ax1.set_yticks([0, 200000, 400000, 600000]) then ax1.set_yticklabels(['0', '200K', '400K', '600K'])
 - D) ax1.set_yticklabels([0, 200000, 400000, 600000]) then ax1.set_yticks(['0', '200K', '400K', '600K'])
 
-**47.** Which keyword arguments did the Lecture 2 notebook pass to plot() to style or label a line? Select all that apply.  *(multi-select)*
+**47.** Which keyword arguments did the Lecture 2 notebook pass to plot() to style or label a line? Select all that apply.  *(select all that apply)*
 
 - A) linestyle=
 - B) linewidth=
@@ -472,7 +472,7 @@ plt.ylim((0, 650000))
 - C) Pro: it is interactive by default. Con: it cannot save static image files
 - D) Pro: plots look polished by default. Con: only a few elements can be changed
 
-**53.** Lecture 2 showed a map of the Python plotting-library landscape with handwritten notes. Which statements match it? Select all that apply.  *(multi-select)*
+**53.** Lecture 2 showed a map of the Python plotting-library landscape with handwritten notes. Which statements match it? Select all that apply.  *(select all that apply)*
 
 - A) pandas was noted as the tool for structured/tabular data manipulation
 - B) Matplotlib was shown as being built on top of plotly
@@ -487,7 +487,7 @@ plt.ylim((0, 650000))
 - C) Its matrix-only data model
 - D) Its MATLAB-style API
 
-**55.** Which elements were labelled on the Lecture 2 'anatomy of a plot' slide (a line chart titled 'Student Interest Through the Term')? Select all that apply.  *(multi-select)*
+**55.** Which elements were labelled on the Lecture 2 'anatomy of a plot' slide (a line chart titled 'Student Interest Through the Term')? Select all that apply.  *(select all that apply)*
 
 - A) x-axis and y-axis labels
 - B) x-axis and y-axis ticks
@@ -510,7 +510,7 @@ plt.ylim((0, 650000))
 - C) For plots that are passed between several functions
 - D) For plots that are built up over many notebook cells
 
-**58.** Which statements about the figure produced by this snippet are correct? Select all that apply.  *(multi-select)*
+**58.** Which statements about the figure produced by this snippet are correct? Select all that apply.  *(select all that apply)*
 
 ```python
 fig, ax = plt.subplots(1, 1, figsize=(6,4))
@@ -528,7 +528,7 @@ fig.savefig('my_plot.pdf')
 - D) The figure is written to a PDF file
 - E) A legend in the upper-left corner lists 'Likes' and 'Comments'
 
-**59.** Which of these lines use Matplotlib's object-oriented API, i.e. call a method on a Figure or Axes object held in a variable? Select all that apply.  *(multi-select)*
+**59.** Which of these lines use Matplotlib's object-oriented API, i.e. call a method on a Figure or Axes object held in a variable? Select all that apply.  *(select all that apply)*
 
 - A) plt.ylim((0, 650000))
 - B) plt.xlabel('Views')
@@ -537,7 +537,7 @@ fig.savefig('my_plot.pdf')
 - E) fig.savefig('my_plot.pdf')
 - F) ax.set_xticks(new_xticks)
 
-**60.** All four lines are run in the same notebook cell. Which statements are correct? Select all that apply.  *(multi-select)*
+**60.** All four lines are run in the same notebook cell. Which statements are correct? Select all that apply.  *(select all that apply)*
 
 ```python
 plt.plot(df['views'], df['likes'])
@@ -552,7 +552,7 @@ ax.set_xlabel('Views')
 - D) plt.gca() adds a second, empty Axes to the figure
 - E) fig is the Figure that plt.plot() drew on
 
-**61.** ax1 already shows a line plot. Which statements about these two calls match the Lecture 2 notebook? Select all that apply.  *(multi-select)*
+**61.** ax1 already shows a line plot. Which statements about these two calls match the Lecture 2 notebook? Select all that apply.  *(select all that apply)*
 
 ```python
 ax1_xticks = ax1.get_xticks()
@@ -582,7 +582,7 @@ ax1_xticklabels = ax1.get_xticklabels()
 - C) They are the only three plot types that Matplotlib is able to draw
 - D) They are the only plot types that never need axis labels or legends
 
-**64.** Which statements about line plots match the Lecture 3 slides? Select all that apply.  *(multi-select)*
+**64.** Which statements about line plots match the Lecture 3 slides? Select all that apply.  *(select all that apply)*
 
 - A) The x variable needs to have a meaningful order
 - B) The x variable may be an unordered set of categories
@@ -590,7 +590,7 @@ ax1_xticklabels = ax1.get_xticklabels()
 - D) They show the trend of y with regard to x
 - E) Points are sometimes joined with curved lines
 
-**65.** Which statements about scatter plots match the Lecture 3 slides? Select all that apply.  *(multi-select)*
+**65.** Which statements about scatter plots match the Lecture 3 slides? Select all that apply.  *(select all that apply)*
 
 - A) The length of a bar encodes each value
 - B) Consecutive points are joined to show the trend
@@ -598,14 +598,14 @@ ax1_xticklabels = ax1.get_xticklabels()
 - D) The x variable need not be ordered
 - E) They show the relationship between x and y
 
-**66.** On a Lecture 3 slide the same straight line from (1, 1) to (5, 5) is drawn three times: in a tall, narrow frame, in a square frame and in a wide frame. Which statements are correct? Select all that apply.  *(multi-select)*
+**66.** On a Lecture 3 slide the same straight line from (1, 1) to (5, 5) is drawn three times: in a tall, narrow frame, in a square frame and in a wide frame. Which statements are correct? Select all that apply.  *(select all that apply)*
 
 - A) In the narrow frame the slope appears steeper
 - B) Changing the aspect ratio changes the plotted data values
 - C) In the wide frame the slope appears flatter
 - D) The plotted data are identical in all three frames
 
-**67.** A Financial Times line chart shown in Lecture 3 is titled 'Alastair Cook towers above all other English test batsmen'. It plots cumulative runs by date for all English batsmen: a few players are drawn as thick coloured lines with their names beside them, and the rest as thin grey lines. Which statements are correct? Select all that apply.  *(multi-select)*
+**67.** A Financial Times line chart shown in Lecture 3 is titled 'Alastair Cook towers above all other English test batsmen'. It plots cumulative runs by date for all English batsmen: a few players are drawn as thick coloured lines with their names beside them, and the rest as thin grey lines. Which statements are correct? Select all that apply.  *(select all that apply)*
 
 - A) The grey lines give context while attention stays on the highlighted players
 - B) The highlighted lines are labelled directly on the chart
@@ -613,7 +613,7 @@ ax1_xticklabels = ax1.get_xticklabels()
 - D) A player's line can fall as well as rise because runs are cumulative
 - E) The title states the message that the chart visually supports
 
-**68.** A line chart from The Economist shown in Lecture 3 plots Antarctic sea-ice extent through the year in 'standard deviations relative to 1991-2020'. Earlier years are faint lines clustered around 0, and the highlighted 2023 line falls to about -6 in July. Which statements are correct? Select all that apply.  *(multi-select)*
+**68.** A line chart from The Economist shown in Lecture 3 plots Antarctic sea-ice extent through the year in 'standard deviations relative to 1991-2020'. Earlier years are faint lines clustered around 0, and the highlighted 2023 line falls to about -6 in July. Which statements are correct? Select all that apply.  *(select all that apply)*
 
 - A) At its lowest, 2023 was about 6 percent below the 1991-2020 mean
 - B) The y-axis is a z-score: how many standard deviations a value lies from the mean
@@ -655,7 +655,7 @@ ax2.plot(df['views'], df['comment_count'], label="Comments", color='purple', lin
 - C) .plot(), .points(), .barv(), .barh()
 - D) .line(), .dots(), .vbar(), .bar()
 
-**73.** An NPR scatter plot shown in Lecture 3 has the average income of the top 1% on the x-axis and the average income of the bottom 90% on the y-axis. Each point is one year, labelled with that year. From the 1930s to the 1970s the points climb almost straight up; after 1980 they run almost straight to the right. Which statements are correct? Select all that apply.  *(multi-select)*
+**73.** An NPR scatter plot shown in Lecture 3 has the average income of the top 1% on the x-axis and the average income of the bottom 90% on the y-axis. Each point is one year, labelled with that year. From the 1930s to the 1970s the points climb almost straight up; after 1980 they run almost straight to the right. Which statements are correct? Select all that apply.  *(select all that apply)*
 
 - A) In the horizontal stretch, mainly the top 1% saw their incomes rise
 - B) Time is on neither axis; it is carried by the labels on the points
@@ -663,7 +663,7 @@ ax2.plot(df['views'], df['comment_count'], label="Comments", color='purple', lin
 - D) The horizontal stretch shows the incomes of both groups falling
 - E) The x-axis of this scatter plot shows the calendar year
 
-**74.** A Washington Post scatter plot shown in Lecture 3 has 'percentage of healthy years' on the x-axis and life expectancy on the y-axis. Points are coloured by continent according to a legend, and short text notes point at the United States, China and Haiti. Which statements are correct? Select all that apply.  *(multi-select)*
+**74.** A Washington Post scatter plot shown in Lecture 3 has 'percentage of healthy years' on the x-axis and life expectancy on the y-axis. Points are coloured by continent according to a legend, and short text notes point at the United States, China and Haiti. Which statements are correct? Select all that apply.  *(select all that apply)*
 
 - A) Points are connected in order of life expectancy
 - B) Annotations draw attention to individual points such as an outlier
@@ -671,7 +671,7 @@ ax2.plot(df['views'], df['comment_count'], label="Comments", color='purple', lin
 - D) Each point is a country
 - E) Colour encodes life expectancy on a continuous scale
 
-**75.** Lecture 3 showed a scatter plot of Old Faithful geyser eruptions: eruption duration in minutes on the x-axis and waiting time between eruptions on the y-axis. The points form two separate clouds, one at short durations and short waits, one at long durations and long waits. Which statements are correct? Select all that apply.  *(multi-select)*
+**75.** Lecture 3 showed a scatter plot of Old Faithful geyser eruptions: eruption duration in minutes on the x-axis and waiting time between eruptions on the y-axis. The points form two separate clouds, one at short durations and short waits, one at long durations and long waits. Which statements are correct? Select all that apply.  *(select all that apply)*
 
 - A) Longer eruptions tend to go with longer waiting times
 - B) The lecturer noted that the dependent variable is placed on y
@@ -865,7 +865,7 @@ ax.barh(top10_channels.channel_title, top10_channels.video_id)
 - C) Alphabetical ordering, since names are easy to find
 - D) Quantitative ('ranked') ordering, sorted by value
 
-**94.** Which of these are bar-plot practices recommended in Lecture 3 (slides or notebook)? Select all that apply.  *(multi-select)*
+**94.** Which of these are bar-plot practices recommended in Lecture 3 (slides or notebook)? Select all that apply.  *(select all that apply)*
 
 - A) Start the value axis at zero
 - B) Use horizontal bars when long category labels overlap
@@ -873,7 +873,7 @@ ax.barh(top10_channels.channel_title, top10_channels.video_id)
 - D) Order the bars by value rather than alphabetically
 - E) Join the tops of the bars with a line to show the trend
 
-**95.** A chart shown in Lecture 3 has one horizontal bar per EU member state. Each bar is split into coloured segments for 'Not at all important', 'Not very important', 'Don't know', 'Fairly important' and 'Very important' that add up to 100%. The 'not important' segments extend to the left of a central 0% line and the 'important' segments to the right. Which statements are correct? Select all that apply.  *(multi-select)*
+**95.** A chart shown in Lecture 3 has one horizontal bar per EU member state. Each bar is split into coloured segments for 'Not at all important', 'Not very important', 'Don't know', 'Fairly important' and 'Very important' that add up to 100%. The 'not important' segments extend to the left of a central 0% line and the 'important' segments to the right. Which statements are correct? Select all that apply.  *(select all that apply)*
 
 - A) The lecturer called this a diverging and stacked bar plot
 - B) The length of each bar encodes the population of the country
@@ -888,7 +888,7 @@ ax.barh(top10_channels.channel_title, top10_channels.video_id)
 - C) About 0.5 billion
 - D) About 4 billion
 
-**97.** df has one row for each day a video was trending. Which statements about this Lecture 3 pipeline are correct? Select all that apply.  *(multi-select)*
+**97.** df has one row for each day a video was trending. Which statements about this Lecture 3 pipeline are correct? Select all that apply.  *(select all that apply)*
 
 ```python
 df_videocounts = (df[['video_id', 'channel_title']]
@@ -929,7 +929,7 @@ df['video_id'].value_counts()
 - C) A line plot of weight in order of enrolment
 - D) A stacked bar plot of height and weight
 
-**101.** a, b, c and d are the rows of df for four different channels. Which statements about the result are correct? Select all that apply.  *(multi-select)*
+**101.** a, b, c and d are the rows of df for four different channels. Which statements about the result are correct? Select all that apply.  *(select all that apply)*
 
 ```python
 fig, ax = plt.subplots()
@@ -946,7 +946,7 @@ ax.legend()
 - D) The points of each group are joined by a line
 - E) Four groups of points are drawn on one Axes
 
-**102.** top10_channels holds ten channels (channel_title) and their number of unique trending videos (video_id). Which statements about this snippet are correct? Select all that apply.  *(multi-select)*
+**102.** top10_channels holds ten channels (channel_title) and their number of unique trending videos (video_id). Which statements about this snippet are correct? Select all that apply.  *(select all that apply)*
 
 ```python
 top10_channels = top10_channels.sort_values(by='video_id')
@@ -962,7 +962,7 @@ ax.set_title('Unique Number of Trending Videos')
 - E) Bar length shows each channel's number of videos
 - F) The bars are horizontal
 
-**103.** Which statements about keyword arguments of scatter() and plot() match the Lecture 3 notebook? Select all that apply.  *(multi-select)*
+**103.** Which statements about keyword arguments of scatter() and plot() match the Lecture 3 notebook? Select all that apply.  *(select all that apply)*
 
 - A) marker='s' in scatter() sets the size of the points
 - B) s='*' in scatter() draws star-shaped points
@@ -980,7 +980,7 @@ ax.set_title('Unique Number of Trending Videos')
 - C) Information that has been summarised
 - D) Any sort of recorded information
 
-**105.** According to the Lecture 4 'Working with data' slide, which choices are tied to the data you have? Select all that apply.  *(multi-select)*
+**105.** According to the Lecture 4 'Working with data' slide, which choices are tied to the data you have? Select all that apply.  *(select all that apply)*
 
 - A) The Python version to install
 - B) The plot types
@@ -989,7 +989,7 @@ ax.set_title('Unique Number of Trending Videos')
 - E) The perspective of the story to tell
 - F) The statistical analyses to use
 
-**106.** Which properties did Lecture 4 attach to raw (underlying) data? Select all that apply.  *(multi-select)*
+**106.** Which properties did Lecture 4 attach to raw (underlying) data? Select all that apply.  *(select all that apply)*
 
 - A) It may reduce the scope of analysis
 - B) It allows for wider exploration
@@ -997,7 +997,7 @@ ax.set_title('Unique Number of Trending Videos')
 - D) It is the most detailed, granular form
 - E) It can be rebuilt from a summary table
 
-**107.** Which properties did Lecture 4 attach to summarized data? Select all that apply.  *(multi-select)*
+**107.** Which properties did Lecture 4 attach to summarized data? Select all that apply.  *(select all that apply)*
 
 - A) It provides different data characteristics, such as counts and totals
 - B) It lets every individual record be recovered
@@ -1023,7 +1023,7 @@ df.groupby('Company').count().reset_index()
 - C) Raw data: one row per movie, with Company moved to the index
 - D) Melted data: rows of company with variable and value columns
 
-**110.** On the Lecture 4 'Derived Data' slide, raw data passes through a transform to give derived data. Which of these were shown as examples of derived data? Select all that apply.  *(multi-select)*
+**110.** On the Lecture 4 'Derived Data' slide, raw data passes through a transform to give derived data. Which of these were shown as examples of derived data? Select all that apply.  *(select all that apply)*
 
 - A) Percentage
 - B) Time elapsed
@@ -1039,7 +1039,7 @@ df.groupby('Company').count().reset_index()
 - C) Continuous data is the raw form and categorical data is the summarized form of the same information
 - D) Continuous is quantitative with an infinite set of values; categorical is qualitative with a finite set
 
-**112.** The Lecture 4 movie table has the columns Original Title, Company (Marvel or DC), Rating (e.g. 7.6) and Gross Worldwide (e.g. 863756051). Which columns did the lecture mark as categorical? Select all that apply.  *(multi-select)*
+**112.** The Lecture 4 movie table has the columns Original Title, Company (Marvel or DC), Rating (e.g. 7.6) and Gross Worldwide (e.g. 863756051). Which columns did the lecture mark as categorical? Select all that apply.  *(select all that apply)*
 
 - A) Rating
 - B) Gross Worldwide
@@ -1079,7 +1079,7 @@ ax.plot(df['Rating'], df['Original Title'])
 - C) Edward Tufte
 - D) Stanley Stevens
 
-**117.** Which of these definitions match Lecture 4's TNOIR scale? Select all that apply.  *(multi-select)*
+**117.** Which of these definitions match Lecture 4's TNOIR scale? Select all that apply.  *(select all that apply)*
 
 - A) Ordinal: categorical data with order
 - B) Nominal: categorical data without order
@@ -1087,7 +1087,7 @@ ax.plot(df['Rating'], df['Original Title'])
 - D) Interval: continuous data with a true zero
 - E) Textual: human language, unstructured
 
-**118.** Which TNOIR types did Lecture 4 label as quantitative? Select all that apply.  *(multi-select)*
+**118.** Which TNOIR types did Lecture 4 label as quantitative? Select all that apply.  *(select all that apply)*
 
 - A) Interval
 - B) Textual
@@ -1102,7 +1102,7 @@ ax.plot(df['Rating'], df['Original Title'])
 - C) Nothing: the text can be placed directly on a plot axis
 - D) A conversion of every word into an ordinal rank value
 
-**120.** Which of these did Lecture 4 give as examples of nominal data? Select all that apply.  *(multi-select)*
+**120.** Which of these did Lecture 4 give as examples of nominal data? Select all that apply.  *(select all that apply)*
 
 - A) Meals available on a restaurant menu
 - B) Gender of a survey participant
@@ -1132,7 +1132,7 @@ ax.plot(df['Rating'], df['Original Title'])
 - C) Ordinal, because temperatures can be ranked but not subtracted
 - D) Ratio, because a forecast of 20°C is twice as hot as one of 10°C
 
-**124.** Which statements about interval data match Lecture 4? Select all that apply.  *(multi-select)*
+**124.** Which statements about interval data match Lecture 4? Select all that apply.  *(select all that apply)*
 
 - A) It can have negative values
 - B) Consecutive values are separated by equal, consistent amounts
@@ -1140,7 +1140,7 @@ ax.plot(df['Rating'], df['Original Title'])
 - D) Ratios between values are meaningful
 - E) It is a qualitative type of data
 
-**125.** Which of these did Lecture 4 classify as ratio data? Select all that apply.  *(multi-select)*
+**125.** Which of these did Lecture 4 classify as ratio data? Select all that apply.  *(select all that apply)*
 
 - A) Forecast amount of rainfall (mm)
 - B) Age in years
@@ -1149,7 +1149,7 @@ ax.plot(df['Rating'], df['Original Title'])
 - E) Latitude and longitude
 - F) Distance of a winning long jump (m)
 
-**126.** Which of these are part of the definition of tidy data used in Lecture 4? Select all that apply.  *(multi-select)*
+**126.** Which of these are part of the definition of tidy data used in Lecture 4? Select all that apply.  *(select all that apply)*
 
 - A) Every row is an observation
 - B) Every column is numeric
@@ -1206,7 +1206,7 @@ ax.plot(df['Rating'], df['Original Title'])
 - C) id_vars: the rows of the table that are kept; value_vars: the rows of the table that are dropped
 - D) id_vars: the columns turned into key-value pairs; value_vars: the identifier columns kept as they are
 
-**134.** df is the tidy movie table with 14 rows and the columns Original Title, Company, Rating and Gross Worldwide. Which statements about df_melt are correct? Select all that apply.  *(multi-select)*
+**134.** df is the tidy movie table with 14 rows and the columns Original Title, Company, Rating and Gross Worldwide. Which statements about df_melt are correct? Select all that apply.  *(select all that apply)*
 
 ```python
 df_melt = df.melt(id_vars=['Original Title'],
@@ -1350,7 +1350,7 @@ df_melt.pivot(index=['Original Title'], columns='variable', values='value').rese
 - C) A table with one row per company, because pivot() groups the movies by their company
 - D) A table with a single row, because pivot() aggregates all of the values into totals
 
-**146.** In the movie table every Original Title is unique, but Company is either Marvel or DC. Which statements about this 'dangerous melt' match Lecture 4? Select all that apply.  *(multi-select)*
+**146.** In the movie table every Original Title is unique, but Company is either Marvel or DC. Which statements about this 'dangerous melt' match Lecture 4? Select all that apply.  *(select all that apply)*
 
 ```python
 df_melt = df.melt(id_vars=['Company'],
@@ -1374,7 +1374,7 @@ df_melt.pivot(index='Company', columns='variable', values='value')
 - C) pivot() only works on numbers, and the value column also contains the movie titles
 - D) reset_index() is missing, and without it pivot() always returns an empty table
 
-**148.** According to the Lecture 4 summary and slides, which statements about melt() and pivot() are correct? Select all that apply.  *(multi-select)*
+**148.** According to the Lecture 4 summary and slides, which statements about melt() and pivot() are correct? Select all that apply.  *(select all that apply)*
 
 - A) They may help rearrange data to match the API of another library
 - B) pivot() is the tool for aggregating duplicate entries
@@ -1382,7 +1382,7 @@ df_melt.pivot(index='Company', columns='variable', values='value')
 - D) melt() is used to delete columns that are not needed
 - E) They are useful for managing the shape of your data
 
-**149.** Which statements about the three arguments in this call match the Lecture 4 notebook? Select all that apply.  *(multi-select)*
+**149.** Which statements about the three arguments in this call match the Lecture 4 notebook? Select all that apply.  *(select all that apply)*
 
 ```python
 df_melt.pivot(index=['Original Title'], columns='variable', values='value')
@@ -1394,7 +1394,7 @@ df_melt.pivot(index=['Original Title'], columns='variable', values='value')
 - D) values= names a function for combining duplicate rows
 - E) columns= names the column that contains the key names
 
-**150.** df is the tidy movie table with 14 movies. Which statements about the last line are correct? Select all that apply.  *(multi-select)*
+**150.** df is the tidy movie table with 14 movies. Which statements about the last line are correct? Select all that apply.  *(select all that apply)*
 
 ```python
 df2 = df.melt(id_vars=['Original Title'],
@@ -1408,7 +1408,7 @@ df2[df2.variable == 'Rating']
 - D) The result has a column named Rating
 - E) It returns 14 rows, one for each movie
 
-**151.** Which of these did Lecture 4 give as examples of ordinal data? Select all that apply.  *(multi-select)*
+**151.** Which of these did Lecture 4 give as examples of ordinal data? Select all that apply.  *(select all that apply)*
 
 - A) T-shirt colours
 - B) Satisfaction rating (1 to 5 stars)
@@ -1417,7 +1417,7 @@ df2[df2.variable == 'Rating']
 - E) Latitude and longitude
 - F) Age in years
 
-**152.** Following Lecture 4's distinction between interval and ratio data, which of these statements are valid? Select all that apply.  *(multi-select)*
+**152.** Following Lecture 4's distinction between interval and ratio data, which of these statements are valid? Select all that apply.  *(select all that apply)*
 
 - A) The step from 10°C to 20°C is the same size as the step from 20°C to 30°C
 - B) A rainfall of 0 mm means there was no rain at all
@@ -1428,7 +1428,7 @@ df2[df2.variable == 'Rating']
 
 ## L5 Matplotlib customizations
 
-**153.** The lecture states that in Matplotlib "everything is customizable". Which points, including the handwritten caveats, appear on that slide? Select all that apply.  *(multi-select)*
+**153.** The lecture states that in Matplotlib "everything is customizable". Which points, including the handwritten caveats, appear on that slide? Select all that apply.  *(select all that apply)*
 
 - A) You have complete control over the visualization
 - B) Really creative designs are possible, but they require trial and error
@@ -1443,7 +1443,7 @@ df2[df2.variable == 'Rating']
 - C) A mirrored, smoothed density plot
 - D) A histogram with equal-width bins
 
-**155.** In the lecture's sleep chart, each age bracket becomes a bar group. Select all that apply to how those bars are built in the notebook.  *(multi-select)*
+**155.** In the lecture's sleep chart, each age bracket becomes a bar group. Select all that apply to how those bars are built in the notebook.  *(select all that apply)*
 
 - A) All bars have equal width and the x tick spacing is varied instead
 - B) The bar width is the span of the age bracket (max age minus min age)
@@ -1476,7 +1476,7 @@ ax.bar(row['x_pos'], width=row['x_width'],
 - C) From 0 up to upper minus lower
 - D) From lower up to upper
 
-**158.** Select all statements that correctly describe the ax.bar arguments used to build the sleep chart.  *(multi-select)*
+**158.** Select all statements that correctly describe the ax.bar arguments used to build the sleep chart.  *(select all that apply)*
 
 - A) width= sets the individual width of each bar
 - B) hatch= fills the bar with a line pattern such as diagonal stripes
@@ -1491,7 +1491,7 @@ ax.bar(row['x_pos'], width=row['x_width'],
 - C) By taking the first six colours of a Seaborn palette
 - D) By sampling them from the original image in an image editor
 
-**160.** fig and ax come from fig, ax = plt.subplots(). Select all correct statements about these two lines.  *(multi-select)*
+**160.** fig and ax come from fig, ax = plt.subplots(). Select all correct statements about these two lines.  *(select all that apply)*
 
 ```python
 fig.patch.set_facecolor("#0c3759")
@@ -1527,7 +1527,7 @@ ax.set_yticklabels([0] + ['']*5 + [6] + [''] + [8] + [''] + [10] + ['']
 - C) Tick marks only at 0, 6, 8, 10, 12, 18 and 24, each with a number
 - D) A tick mark at every hour from 0 to 24, with numbers shown only at chosen hours
 
-**163.** Consider how the x-axis labels of the sleep chart are built. Select all that apply.  *(multi-select)*
+**163.** Consider how the x-axis labels of the sleep chart are built. Select all that apply.  *(select all that apply)*
 
 ```python
 ax.set_xticks([1, 6, 12, 18, 65])
@@ -1554,7 +1554,7 @@ ax.yaxis.set_label_coords(-0.07, 0.58)
 - C) Move it inside the plotting area at the data point (-0.07, 0.58)
 - D) Create two separate labels, one at the top and one at the bottom of the axis
 
-**165.** Select all that apply to the effect of these two lines on the sleep chart.  *(multi-select)*
+**165.** Select all that apply to the effect of these two lines on the sleep chart.  *(select all that apply)*
 
 ```python
 ax.spines['left'].set_position(('outward', 8))
@@ -1620,7 +1620,7 @@ for i in range(24):
 - C) Scatter markers cannot be placed on an axes with hidden spines
 - D) Bold text cannot be drawn on an axes that has a custom facecolor
 
-**171.** The figure background is #0c3759. Select all that apply to this snippet.  *(multi-select)*
+**171.** The figure background is #0c3759. Select all that apply to this snippet.  *(select all that apply)*
 
 ```python
 ax_age = fig.add_axes((0.4, 0, 0.32, 0.1))
@@ -1649,7 +1649,7 @@ ax_age.scatter(0.2, 0.45, color='#f3e2c0', linewidth=0.5, marker='<', s=8)
 - C) A small left-pointing triangle that acts as the arrowhead
 - D) A second line segment that extends the first one leftward
 
-**173.** Which elements of the re-created sleep chart were built in the way stated, according to the lecture's notebook? Select all that apply.  *(multi-select)*
+**173.** Which elements of the re-created sleep chart were built in the way stated, according to the lecture's notebook? Select all that apply.  *(select all that apply)*
 
 - A) Range labels such as '9-12': individual ax.text calls
 - B) The hatched band: an area fill between two curves
@@ -1657,7 +1657,7 @@ ax_age.scatter(0.2, 0.45, color='#f3e2c0', linewidth=0.5, marker='<', s=8)
 - D) The centre of the sun: a scatter plot of a single point
 - E) The sun's rays: a series of line plots
 
-**174.** According to the summary of the Matplotlib customization lecture, which statements hold? Select all that apply.  *(multi-select)*
+**174.** According to the summary of the Matplotlib customization lecture, which statements hold? Select all that apply.  *(select all that apply)*
 
 - A) Most of the code was calls to text(), plot() and scatter()
 - B) The re-creation matched the original in every minor detail
@@ -1689,7 +1689,7 @@ ax_age.scatter(0.2, 0.45, color='#f3e2c0', linewidth=0.5, marker='<', s=8)
 - C) The manual effort needed for decent plots, while keeping fine-grain control
 - D) The dependence on Axes objects, while keeping its colour palettes
 
-**178.** Which of the following are listed in the lecture as advantages of Seaborn? Select all that apply.  *(multi-select)*
+**178.** Which of the following are listed in the lecture as advantages of Seaborn? Select all that apply.  *(select all that apply)*
 
 - A) Independence from Matplotlib's Axes objects
 - B) Opinionated default parameters
@@ -1705,7 +1705,7 @@ ax_age.scatter(0.2, 0.45, color='#f3e2c0', linewidth=0.5, marker='<', s=8)
 - C) Every style argument must be given explicitly in each call
 - D) Default values are fixed and cannot be changed by the user
 
-**180.** The slide of Seaborn's advantages has a handwritten note beside each item. Which pairings of advantage and note are correct? Select all that apply.  *(multi-select)*
+**180.** The slide of Seaborn's advantages has a handwritten note beside each item. Which pairings of advantage and note are correct? Select all that apply.  *(select all that apply)*
 
 - A) Close integration with pandas: column names can be passed directly
 - B) Built on Matplotlib: creates modifiable Matplotlib objects
@@ -1800,7 +1800,7 @@ sns.lineplot(x='trending_month', y='views', hue='channel_title', data=df)
 - C) Raises an error asking for the data to be aggregated first
 - D) Draws their sum as the line and shades the minimum to maximum range
 
-**188.** The lecture draws the same 'average views per month' line plot first with Matplotlib and then with Seaborn. In which ways did the Seaborn version differ, according to the notebook? Select all that apply.  *(multi-select)*
+**188.** The lecture draws the same 'average views per month' line plot first with Matplotlib and then with Seaborn. In which ways did the Seaborn version differ, according to the notebook? Select all that apply.  *(select all that apply)*
 
 - A) Seaborn calculated the monthly averages itself
 - B) It added shading for the 95% confidence interval of the average
@@ -1808,7 +1808,7 @@ sns.lineplot(x='trending_month', y='views', hue='channel_title', data=df)
 - D) It plotted the median of the views instead of the mean
 - E) It required the data to be averaged per month beforehand
 
-**189.** Select all correct statements about the parameters of sns.lineplot as described in the lecture.  *(multi-select)*
+**189.** Select all correct statements about the parameters of sns.lineplot as described in the lecture.  *(select all that apply)*
 
 - A) x= and y= can be column names of the DataFrame passed to data=
 - B) data= accepts only NumPy arrays, so DataFrames must be converted
@@ -1816,14 +1816,14 @@ sns.lineplot(x='trending_month', y='views', hue='channel_title', data=df)
 - D) hue= takes a single colour name that is applied to every line
 - E) x= and y= can also be given arrays of data such as pandas Series
 
-**190.** The lecture highlights two important features of how Seaborn integrates with Matplotlib. Select both.  *(multi-select)*
+**190.** The lecture highlights two important features of how Seaborn integrates with Matplotlib. Select both.  *(select all that apply)*
 
 - A) Matplotlib methods stop working on an Axes once Seaborn has drawn on it
 - B) Seaborn figures must be saved with a Seaborn function, not Matplotlib
 - C) Seaborn plotting functions return a Matplotlib Axes object
 - D) Seaborn can draw onto an existing Axes passed with ax=
 
-**191.** Select all that apply to the plot produced by this code.  *(multi-select)*
+**191.** Select all that apply to the plot produced by this code.  *(select all that apply)*
 
 ```python
 ax = sns.lineplot(x='trending_month', y='views', data=df,
@@ -1851,7 +1851,7 @@ sns.lineplot(x='trending_month', y='views', data=df,
 - C) subplot=2
 - D) fig=fig
 
-**193.** Select all that apply to this call.  *(multi-select)*
+**193.** Select all that apply to this call.  *(select all that apply)*
 
 ```python
 sns.lineplot(x=df.trending_month, y='views', data=df,
@@ -1871,7 +1871,7 @@ sns.lineplot(x=df.trending_month, y='views', data=df,
 - C) One row per channel, with a separate views column for each month
 - D) One row per month, with a separate views column for each channel
 
-**195.** df has one row per video with columns views, likes and channel_title, and ax is an existing Axes. Select all that apply to this scatter plot.  *(multi-select)*
+**195.** df has one row per video with columns views, likes and channel_title, and ax is an existing Axes. Select all that apply to this scatter plot.  *(select all that apply)*
 
 ```python
 sns.scatterplot(x='views', y='likes', data=df,
@@ -1891,7 +1891,7 @@ sns.scatterplot(x='views', y='likes', data=df,
 - C) Call sns.set_palette('log') before drawing the scatter plot
 - D) Call ax.set_xscale('log') and ax.set_yscale('log') on the Axes
 
-**197.** Which statements match the lecture's summary of Seaborn? Select all that apply.  *(multi-select)*
+**197.** Which statements match the lecture's summary of Seaborn? Select all that apply.  *(select all that apply)*
 
 - A) It lets you skip many common, tedious tasks
 - B) It should be used instead of pandas for loading and cleaning data
@@ -1923,7 +1923,7 @@ sns.scatterplot(x='views', y='likes', data=df,
 - C) Standard deviation: square root of the sum of squared deviations over n - 1
 - D) Standard deviation: the sum of absolute deviations from the mean over n
 
-**201.** A summary table of used-car prices shows count 99187, mean 16805, std 9866, min 450, 25% 9999, 50% 14495, 75% 20870, max 159999. Which readings match the lecture's annotations? Select all that apply.  *(multi-select)*
+**201.** A summary table of used-car prices shows count 99187, mean 16805, std 9866, min 450, 25% 9999, 50% 14495, 75% 20870, max 159999. Which readings match the lecture's annotations? Select all that apply.  *(select all that apply)*
 
 - A) The std row is the number of cars in the data set
 - B) The 25% to 75% rows give the "typical" price range
@@ -1938,7 +1938,7 @@ sns.scatterplot(x='views', y='likes', data=df,
 - C) It is similar, but its y-axis is categorical instead of quantitative
 - D) It is identical, except that its bars are drawn touching each other
 
-**203.** Three histograms show the same Hyundai used-car prices with 20 bins, 100 bins and 1000 bins. Which statements match the lecture's discussion? Select all that apply.  *(multi-select)*
+**203.** Three histograms show the same Hyundai used-car prices with 20 bins, 100 bins and 1000 bins. Which statements match the lecture's discussion? Select all that apply.  *(select all that apply)*
 
 - A) The number of bins changes only the y-axis labels, not the apparent shape
 - B) More bins are always better because no information is lost
@@ -1971,7 +1971,7 @@ ax.hist(x, bins=100, density=True)
 - C) The bars are replaced by a smooth mirrored density shape
 - D) Each bar shows the running total of all bars to its left
 
-**207.** Select all correct statements about Matplotlib's .hist(x, bins=n) as summarised on the lecture slide.  *(multi-select)*
+**207.** Select all correct statements about Matplotlib's .hist(x, bins=n) as summarised on the lecture slide.  *(select all that apply)*
 
 - A) hue= splits x into one histogram per category
 - B) cumulative=True plots the cumulative distribution
@@ -1979,7 +1979,7 @@ ax.hist(x, bins=100, density=True)
 - D) bins can be the number of bins
 - E) bins can be a list of bin edges, which allows variable widths
 
-**208.** Besides bins, the lecture slide lists several useful options of sns.histplot(). Which of these are on that list? Select all that apply.  *(multi-select)*
+**208.** Besides bins, the lecture slide lists several useful options of sns.histplot(). Which of these are on that list? Select all that apply.  *(select all that apply)*
 
 - A) binwidth
 - B) multiple
@@ -1988,7 +1988,7 @@ ax.hist(x, bins=100, density=True)
 - E) stat
 - F) inner
 
-**209.** Select all statements that are true of the standard box plot as annotated in the lecture.  *(multi-select)*
+**209.** Select all statements that are true of the standard box plot as annotated in the lecture.  *(select all that apply)*
 
 - A) The whiskers are based on 1.5 times the inter-quartile range
 - B) The line inside the box marks the mean
@@ -2011,7 +2011,7 @@ ax.hist(x, bins=100, density=True)
 - C) One cumulative histogram of all seven brands pooled together
 - D) A pie chart of each brand's share of the total sales value
 
-**212.** The Washington Post chart "Ranking the Ivies" shows one horizontal box per university for annual earnings 10 years after starting school, with a "How to read" key. Select all statements that are true of this chart as shown in the lecture.  *(multi-select)*
+**212.** The Washington Post chart "Ranking the Ivies" shows one horizontal box per university for annual earnings 10 years after starting school, with a "How to read" key. Select all statements that are true of this chart as shown in the lecture.  *(select all that apply)*
 
 - A) The whisker lengths follow the 1.5 x IQR rule of the standard box plot
 - B) The whiskers end in circles at the 10th and 90th percentiles
@@ -2019,7 +2019,7 @@ ax.hist(x, bins=100, density=True)
 - D) Individual graduates beyond the whiskers are plotted as outlier points
 - E) The universities are ordered from top earners down to bottom earners
 
-**213.** The lecture contrasts how box plots of several categories are made in Matplotlib and in Seaborn. Select all correct statements.  *(multi-select)*
+**213.** The lecture contrasts how box plots of several categories are made in Matplotlib and in Seaborn. Select all correct statements.  *(select all that apply)*
 
 - A) sns.boxplot(): adding hue= gives nested grouping within each category
 - B) Matplotlib's .boxplot(x): pass the category column to hue=
@@ -2038,7 +2038,7 @@ sns.boxplot(x='price', y='brand', hue='transmission', data=df)
 - C) Horizontal boxes: one box per brand, coloured by its most common transmission type
 - D) Vertical boxes: for each price level, one box per brand in different colours
 
-**215.** Which statements about violin plots match the lecture? Select all that apply.  *(multi-select)*
+**215.** Which statements about violin plots match the lecture? Select all that apply.  *(select all that apply)*
 
 - A) The usual violin shape is mirrored about its central axis
 - B) Like box plots, violins are excellent for comparing multiple categories
@@ -2046,7 +2046,7 @@ sns.boxplot(x='price', y='brand', hue='transmission', data=df)
 - D) A violin shows the cumulative count up to each value
 - E) A violin hides the shape of the distribution, as a box plot does
 
-**216.** Hyundai used-car prices have two distinct peaks. Which of these plots can reveal the two peaks, according to the lecture? Select all that apply.  *(multi-select)*
+**216.** Hyundai used-car prices have two distinct peaks. Which of these plots can reveal the two peaks, according to the lecture? Select all that apply.  *(select all that apply)*
 
 - A) A histogram with a very coarse bin size
 - B) A bar plot of the mean price
@@ -2100,7 +2100,7 @@ sns.barplot(x='trending_month', y='views', data=df_nba)
 - C) sns.barplot(x='trending_month', y='views', data=df_nba)
 - D) sns.boxplot(x='trending_month', y='views', data=df_nba)
 
-**223.** The same average monthly views of four channels are drawn twice: as a grouped bar plot with four bars per month (first call), and as a line plot with one line per channel and shaded bands (second call). Which statements reflect the opinion given in the lecture's notebook? Select all that apply.  *(multi-select)*
+**223.** The same average monthly views of four channels are drawn twice: as a grouped bar plot with four bars per month (first call), and as a line plot with one line per channel and shaded bands (second call). Which statements reflect the opinion given in the lecture's notebook? Select all that apply.  *(select all that apply)*
 
 ```python
 sns.barplot(x='trending_month', y='views', data=df, hue='channel_title')
@@ -2113,7 +2113,7 @@ sns.lineplot(x='trending_month', y='views', data=df, hue='channel_title')
 - D) The bar plot may be best for comparing channels within a single month
 - E) The bar plot contains averages that the line plot leaves out
 
-**224.** Select all correct statements about the stat= parameter of sns.histplot as described in the lecture.  *(multi-select)*
+**224.** Select all correct statements about the stat= parameter of sns.histplot as described in the lecture.  *(select all that apply)*
 
 - A) stat='density' normalizes so that the total area of the histogram is 1
 - B) stat='count' must be requested explicitly because it is not the default
@@ -2159,7 +2159,7 @@ sns.histplot(x='views', data=df_two, hue='channel_title',
 - C) They were drawn with a smaller bin width than the other months
 - D) They had their outliers removed by Seaborn before plotting
 
-**229.** Select all correct statements about sns.violinplot arguments as used in the lecture's notebook.  *(multi-select)*
+**229.** Select all correct statements about sns.violinplot arguments as used in the lecture's notebook.  *(select all that apply)*
 
 - A) inner='quartiles' replaces the mini box plot with lines at the quartiles
 - B) density_norm='width' makes every violin have the same area
@@ -2179,7 +2179,7 @@ sns.violinplot(x='trending_quarter', y='views', data=df_two,
 - C) Each channel gets its own subplot with one violin per quarter
 - D) Each violin is cut at its median and only the upper part is drawn
 
-**231.** Select all correct statements about colour palettes in Seaborn as covered in the lecture.  *(multi-select)*
+**231.** Select all correct statements about colour palettes in Seaborn as covered in the lecture.  *(select all that apply)*
 
 - A) palette= in a plot call accepts a palette name, a palette object or a list of colours
 - B) sns.color_palette() with no arguments returns the current palette
@@ -2206,7 +2206,7 @@ sns.boxplot(x='trending_month', y='views', data=df_nba,
 - C) x=, y=, data=, hue= and palette=
 - D) labels=, explode=, rows= and columns=
 
-**234.** df_two contains the videos of two channels. Select all that apply to the plot this call draws.  *(multi-select)*
+**234.** df_two contains the videos of two channels. Select all that apply to the plot this call draws.  *(select all that apply)*
 
 ```python
 sns.histplot(x='views', data=df_two, hue='channel_title', bins=40)
@@ -2225,7 +2225,7 @@ sns.histplot(x='views', data=df_two, hue='channel_title', bins=40)
 - C) sns.histplot(x='views', data=df_nba, bins=60)
 - D) sns.barplot(x='views', data=df_nba)
 
-**236.** df_two holds one row per trending video from two channels. Select all that apply to the plot this call draws.  *(multi-select)*
+**236.** df_two holds one row per trending video from two channels. Select all that apply to the plot this call draws.  *(select all that apply)*
 
 ```python
 sns.boxplot(x='trending_month', y='views', data=df_two, hue='channel_title')
@@ -2247,7 +2247,7 @@ sns.boxplot(x='trending_month', y='views', data=df_two, hue='channel_title')
 
 ## L8 Hierarchical plots
 
-**238.** Which of these chart types appear on the lecture's overview slide of hierarchical plots? Select all that apply.  *(multi-select)*
+**238.** Which of these chart types appear on the lecture's overview slide of hierarchical plots? Select all that apply.  *(select all that apply)*
 
 - A) Dendrogram
 - B) Venn diagram
@@ -2256,7 +2256,7 @@ sns.boxplot(x='trending_month', y='views', data=df_two, hue='channel_title')
 - E) Marimekko chart
 - F) Waffle chart
 
-**239.** Which statements about what pie charts are good for match the lecture? Select all that apply.  *(multi-select)*
+**239.** Which statements about what pie charts are good for match the lecture? Select all that apply.  *(select all that apply)*
 
 - A) It is visually easier to compare one or more parts against all than one part against another
 - B) They are the best choice for ranking twenty or more categories
@@ -2278,7 +2278,7 @@ sns.boxplot(x='trending_month', y='views', data=df_two, hue='channel_title')
 - C) About 30.4%
 - D) About 42.2%
 
-**242.** A pie chart shows medal-winning athletes for the top 20 countries, with many thin slices and crowded labels; next to it the same data is drawn as a sorted horizontal bar chart. Which statements match the lecture's discussion? Select all that apply.  *(multi-select)*
+**242.** A pie chart shows medal-winning athletes for the top 20 countries, with many thin slices and crowded labels; next to it the same data is drawn as a sorted horizontal bar chart. Which statements match the lecture's discussion? Select all that apply.  *(select all that apply)*
 
 - A) A bar chart may be better than a pie chart for comparing many items
 - B) People gauge angles less easily than they gauge lengths
@@ -2293,7 +2293,7 @@ sns.boxplot(x='trending_month', y='views', data=df_two, hue='channel_title')
 - C) Nest numbers are rising over the season
 - D) Nest counts vary widely between beaches
 
-**244.** Which statements about donut charts match the lecture? Select all that apply.  *(multi-select)*
+**244.** Which statements about donut charts match the lecture? Select all that apply.  *(select all that apply)*
 
 - A) A donut chart is a "hollowed out" pie chart
 - B) The hole in the centre encodes a second level of the hierarchy
@@ -2308,7 +2308,7 @@ sns.boxplot(x='trending_month', y='views', data=df_two, hue='channel_title')
 - C) A tree map whose rectangles are bent around a central circle
 - D) A pie chart whose slices are pulled apart to highlight one category
 
-**246.** A sunburst chart has a centre labelled Root, an inner ring with segments A, B and C, and an outer ring with segments A1, A2, B1, B2, C1 and C2. Select all statements that hold, according to the lecture.  *(multi-select)*
+**246.** A sunburst chart has a centre labelled Root, an inner ring with segments A, B and C, and an outer ring with segments A1, A2, B1, B2, C1 and C2. Select all statements that hold, according to the lecture.  *(select all that apply)*
 
 - A) A, B and C together make up 100%
 - B) The inner ring is tier 1 and holds the parents of the outer ring
@@ -2316,7 +2316,7 @@ sns.boxplot(x='trending_month', y='views', data=df_two, hue='channel_title')
 - D) A1 and A2 may be placed anywhere along the outer ring
 - E) The outer ring totals 200% because each parent is counted twice
 
-**247.** Which statements about Venn diagrams match the lecture? Select all that apply.  *(multi-select)*
+**247.** Which statements about Venn diagrams match the lecture? Select all that apply.  *(select all that apply)*
 
 - A) Each region's area must be proportional to the number of items in it
 - B) The size of each contained area is usually not important
@@ -2345,7 +2345,7 @@ sns.boxplot(x='trending_month', y='views', data=df_two, hue='channel_title')
 - C) It needs 14 regions, and each one must be drawn with an area equal to its count
 - D) It needs 7 regions, which is too few to show any of the pairwise overlaps
 
-**251.** Which statements about tree maps appear in the lecture? Select all that apply.  *(multi-select)*
+**251.** Which statements about tree maps appear in the lecture? Select all that apply.  *(select all that apply)*
 
 - A) Rectangles in a tier are always ordered left to right by value
 - B) Rectangles must be scaled consistently
@@ -2375,7 +2375,7 @@ sns.boxplot(x='trending_month', y='views', data=df_two, hue='channel_title')
 - C) Each tier of a tree map needs its own colour
 - D) Colour can be used to highlight particular tiles
 
-**255.** A waffle chart is a 10 by 10 grid of equal squares coloured in three groups A, B and C. Which statements match the lecture? Select all that apply.  *(multi-select)*
+**255.** A waffle chart is a 10 by 10 grid of equal squares coloured in three groups A, B and C. Which statements match the lecture? Select all that apply.  *(select all that apply)*
 
 - A) A square's area grows with the value of its category
 - B) A group's share can be found by counting its squares against the total
@@ -2397,7 +2397,7 @@ sns.boxplot(x='trending_month', y='views', data=df_two, hue='channel_title')
 - C) They are identical, except that waffle maps require two or more tiers of hierarchy
 - D) They are unrelated, because waffle maps show distributions of a quantitative variable
 
-**258.** The lecture labels the parts of a dendrogram (a tree diagram). Select all correct statements.  *(multi-select)*
+**258.** The lecture labels the parts of a dendrogram (a tree diagram). Select all correct statements.  *(select all that apply)*
 
 - A) The lines that connect the nodes are called tiers
 - B) The end items with no children are the leaves (leaf nodes)
@@ -2419,7 +2419,7 @@ sns.boxplot(x='trending_month', y='views', data=df_two, hue='channel_title')
 - C) A dendrogram
 - D) A pie chart
 
-**261.** The lecture notebook builds its hierarchical plots on Matplotlib, mostly with external libraries. Which pairings are correct? Select all that apply.  *(multi-select)*
+**261.** The lecture notebook builds its hierarchical plots on Matplotlib, mostly with external libraries. Which pairings are correct? Select all that apply.  *(select all that apply)*
 
 - A) Matplotlib itself (ax.pie): pie charts
 - B) squarify: tree maps
@@ -2452,7 +2452,7 @@ counts = (df[['NOC', 'ID']].drop_duplicates()
 - C) So that the count() step returns medals instead of athletes
 - D) So that each athlete is counted only once in their country's total
 
-**264.** counts has one row per country with the columns NOC and ID (number of medal-winning athletes), sorted largest first with index 0, 1, 2, ... Select all correct statements about df2 after these two lines.  *(multi-select)*
+**264.** counts has one row per country with the columns NOC and ID (number of medal-winning athletes), sorted largest first with index 0, 1, 2, ... Select all correct statements about df2 after these two lines.  *(select all that apply)*
 
 ```python
 df2 = counts.head(8).copy()
@@ -2465,7 +2465,7 @@ df2.loc[8, :] = ["Other", counts['ID'][8:].sum()]
 - D) It keeps the 8 countries with the most medal-winning athletes
 - E) It gains a ninth row labelled "Other"
 
-**265.** df2 has nine rows with a country code in NOC and an athlete count in ID; the last row is "Other". Select all that apply to this call.  *(multi-select)*
+**265.** df2 has nine rows with a country code in NOC and an athlete count in ID; the last row is "Other". Select all that apply to this call.  *(select all that apply)*
 
 ```python
 fig, ax = plt.subplots(figsize=(9, 6))
@@ -2479,7 +2479,7 @@ ax.pie(df2.ID, labels=df2.NOC,
 - D) The labels are drawn inside the pie, at 0.7 of the radius
 - E) Each wedge's size is proportional to its value in df2.ID
 
-**266.** squarify has been imported. df2 has a country code in NOC and an athlete count in ID. Select all that apply to this code.  *(multi-select)*
+**266.** squarify has been imported. df2 has a country code in NOC and an athlete count in ID. Select all that apply to this code.  *(select all that apply)*
 
 ```python
 fig, ax = plt.subplots(figsize=(9, 6))
@@ -2517,7 +2517,7 @@ Waffle.make_waffle(ax=ax, rows=30, columns=26,
 - C) 100
 - D) 56
 
-**269.** df2 has a country code in NOC and an athlete count in ID. Select all correct statements about the arguments in this call.  *(multi-select)*
+**269.** df2 has a country code in NOC and an athlete count in ID. Select all correct statements about the arguments in this call.  *(select all that apply)*
 
 ```python
 Waffle.make_waffle(ax=ax, rows=30, columns=26,
@@ -2533,7 +2533,7 @@ Waffle.make_waffle(ax=ax, rows=30, columns=26,
 - E) rows= and columns= set the dimensions of the grid of squares
 - F) values= must already be percentages that sum to exactly 100
 
-**270.** matplotlib_venn is imported as venn, as in the lecture notebook, and df has one row per athlete entry with columns ID and Year. Select all that apply to the diagram this code draws.  *(multi-select)*
+**270.** matplotlib_venn is imported as venn, as in the lecture notebook, and df has one row per athlete entry with columns ID and Year. Select all that apply to the diagram this code draws.  *(select all that apply)*
 
 ```python
 athletes2016 = set(df[df.Year == 2016].ID)
@@ -2606,7 +2606,7 @@ title={'label': 'Number of Medal-Winning Athletes at the 2016 Olympics',
 - C) Names the output file and saves it to a folder called left
 - D) Sets the chart's title text and aligns it to the left
 
-**278.** matplotlib_venn is imported as venn, as in the lecture notebook, and the three athletes variables are Python sets of athlete IDs. Select all that apply to this code.  *(multi-select)*
+**278.** matplotlib_venn is imported as venn, as in the lecture notebook, and the three athletes variables are Python sets of athlete IDs. Select all that apply to this code.  *(select all that apply)*
 
 ```python
 fig, ax = plt.subplots(figsize=(9, 6))
@@ -2656,7 +2656,7 @@ ax.pie(df2.ID, labels=df2.NOC, explode=[0, 0, 0.1])
 - C) The stages can be done in any order, since no stage depends on the one that comes before it
 - D) The stages have a forward order, but you often loop back to earlier stages as you learn more
 
-**283.** According to the lecture, "perfect does not exist in data visualization" because you will always have constraints. Which of the following constraints does the lecture name? Select all that apply.  *(multi-select)*
+**283.** According to the lecture, "perfect does not exist in data visualization" because you will always have constraints. Which of the following constraints does the lecture name? Select all that apply.  *(select all that apply)*
 
 - A) The audience's knowledge of the subject
 - B) A ban on revisiting earlier decisions
@@ -2672,7 +2672,7 @@ ax.pie(df2.ID, labels=df2.NOC, explode=[0, 0, 0.1])
 - C) A fixed checklist of steps that produces the same kind of chart for every dataset
 - D) A formal sign-off procedure that stakeholders use to approve a finished chart
 
-**285.** Which of the following does the lecture give as reasons for working with a design process? Select all that apply.  *(multi-select)*
+**285.** Which of the following does the lecture give as reasons for working with a design process? Select all that apply.  *(select all that apply)*
 
 - A) Great solutions do not happen by chance, so it helps avoid chaotic and confused working practices
 - B) The quality of decision-making determines whether a visualization succeeds or fails
@@ -2687,7 +2687,7 @@ ax.pie(df2.ID, labels=df2.NOC, explode=[0, 0, 0.1])
 - C) Establishing your editorial thinking; formulating your brief; working with data; developing the design solution
 - D) Formulating your brief; establishing your editorial thinking; working with data; developing the design solution
 
-**287.** Which pairings of a design-process stage with its description match the lecture? Select all that apply.  *(multi-select)*
+**287.** Which pairings of a design-process stage with its description match the lecture? Select all that apply.  *(select all that apply)*
 
 - A) Working with data: gathering, handling and preparing
 - B) Working with data: implementing and delivering
@@ -2695,7 +2695,7 @@ ax.pie(df2.ID, labels=df2.NOC, explode=[0, 0, 0.1])
 - D) Developing the design solution: planning, defining and initiating your project
 - E) Formulating your brief: planning, defining and initiating your project
 
-**288.** The lecture lists six elements of a good design process. Which of the following are on that list? Select all that apply.  *(multi-select)*
+**288.** The lecture lists six elements of a good design process. Which of the following are on that list? Select all that apply.  *(select all that apply)*
 
 - A) Time management
 - B) Documentation
@@ -2725,7 +2725,7 @@ ax.pie(df2.ID, labels=df2.NOC, explode=[0, 0, 0.1])
 - C) It guarantees that each of the activities will take the same amount of time
 - D) It helps you anticipate how much time to allocate to the different activities
 
-**292.** The lecture says to record the sources of the data you are using (attributions). Which details does it list for a source? Select all that apply.  *(multi-select)*
+**292.** The lecture says to record the sources of the data you are using (attributions). Which details does it list for a source? Select all that apply.  *(select all that apply)*
 
 - A) Source or link
 - B) License or usage terms
@@ -2734,7 +2734,7 @@ ax.pie(df2.ID, labels=df2.NOC, explode=[0, 0, 0.1])
 - E) Chart type used to plot it
 - F) Date accessed
 
-**293.** Which of these documentation habits does the lecture recommend during a project? Select all that apply.  *(multi-select)*
+**293.** Which of these documentation habits does the lecture recommend during a project? Select all that apply.  *(select all that apply)*
 
 - A) Make notes on goals and next steps
 - B) Delete early sketches once a design is chosen
@@ -2749,7 +2749,7 @@ ax.pie(df2.ID, labels=df2.NOC, explode=[0, 0, 0.1])
 - C) Confirmation bias
 - D) Survivorship bias
 
-**295.** Which statements reflect the lecture's advice on discipline in the design process? Select all that apply.  *(multi-select)*
+**295.** Which statements reflect the lecture's advice on discipline in the design process? Select all that apply.  *(select all that apply)*
 
 - A) Do not be stubborn: avoid falling victim to the sunk cost fallacy
 - B) Never drop a design once stakeholders have seen an early draft of it
@@ -2757,7 +2757,7 @@ ax.pie(df2.ID, labels=df2.NOC, explode=[0, 0, 0.1])
 - D) Discipline means keeping to the first idea until the deadline arrives
 - E) Pouring time into a failing design prevents you from pursuing other ideas
 
-**296.** Which of the following are part of the lecture's guidance on reflecting on your process? Select all that apply.  *(multi-select)*
+**296.** Which of the following are part of the lecture's guidance on reflecting on your process? Select all that apply.  *(select all that apply)*
 
 - A) Avoid discussing your approach with peers or mentors
 - B) Learn from how others do what they do
@@ -2779,7 +2779,7 @@ ax.pie(df2.ID, labels=df2.NOC, explode=[0, 0, 0.1])
 - C) Choose a more advanced chart type, since the result that is expected is rarely interesting
 - D) Ask why they want it, so you understand the root desire and can develop the correct solution
 
-**299.** The lecture frames a project's circumstances with three questions. Which of the following are among them? Select all that apply.  *(multi-select)*
+**299.** The lecture frames a project's circumstances with three questions. Which of the following are among them? Select all that apply.  *(select all that apply)*
 
 - A) What are your deliverables?
 - B) Which colour palette do you prefer?
@@ -2794,7 +2794,7 @@ ax.pie(df2.ID, labels=df2.NOC, explode=[0, 0, 0.1])
 - C) People who have a vested interest in the project and its outcomes
 - D) People who collected the raw data used in the project
 
-**301.** In the lecture's breakdown of people involved in a project, which points are listed under the audience? Select all that apply.  *(multi-select)*
+**301.** In the lecture's breakdown of people involved in a project, which points are listed under the audience? Select all that apply.  *(select all that apply)*
 
 - A) They will use the visualization to learn, make decisions or take action
 - B) They collaborate on ideas, analysis and design
@@ -2810,7 +2810,7 @@ ax.pie(df2.ID, labels=df2.NOC, explode=[0, 0, 0.1])
 - C) Timescales
 - D) Pressures
 
-**303.** Which of the following does the lecture list as technological constraints? Select all that apply.  *(multi-select)*
+**303.** Which of the following does the lecture list as technological constraints? Select all that apply.  *(select all that apply)*
 
 - A) Platform requirements such as web, mobile or offline
 - B) Time for review and feedback
@@ -2833,7 +2833,7 @@ ax.pie(df2.ID, labels=df2.NOC, explode=[0, 0, 0.1])
 - C) Deciding who approves the design, not what it contains
 - D) Deciding what you will show, not how you will build it
 
-**306.** Which of the following are the steps the lecture gives for taking an editorial perspective? Select all that apply.  *(multi-select)*
+**306.** Which of the following are the steps the lecture gives for taking an editorial perspective? Select all that apply.  *(select all that apply)*
 
 - A) Identify key messages from your analysis results
 - B) Keep it focused by editing out less important details
@@ -2841,7 +2841,7 @@ ax.pie(df2.ID, labels=df2.NOC, explode=[0, 0, 0.1])
 - D) Show every analysis you ran so that nothing is hidden
 - E) Choose the analyses and information that best support your message
 
-**307.** The lecture describes editorial thinking through angle, frame and focus. Which definitions match the lecture? Select all that apply.  *(multi-select)*
+**307.** The lecture describes editorial thinking through angle, frame and focus. Which definitions match the lecture? Select all that apply.  *(select all that apply)*
 
 - A) Angle: the viewpoint or story you take
 - B) Focus: the viewpoint or story you take
@@ -2884,7 +2884,7 @@ ax.pie(df2.ID, labels=df2.NOC, explode=[0, 0, 0.1])
 - C) A bar chart is always the more relevant choice whenever the data being shown is quantitative
 - D) The second graphic is wrong, because it leaves out the pay values of the athletes entirely
 
-**313.** Which statements about relevancy match the lecture? Select all that apply.  *(multi-select)*
+**313.** Which statements about relevancy match the lecture? Select all that apply.  *(select all that apply)*
 
 - A) A relevant visualization is one that is useful to your audience
 - B) Relevance increases with the number of data points that are shown
@@ -2913,7 +2913,7 @@ ax.pie(df2.ID, labels=df2.NOC, explode=[0, 0, 0.1])
 - C) Comprehending, then perceiving, then interpreting
 - D) Interpreting, then perceiving, then comprehending
 
-**317.** Which of these viewer questions does the lecture place in the perceiving phase? Select all that apply.  *(multi-select)*
+**317.** Which of these viewer questions does the lecture place in the perceiving phase? Select all that apply.  *(select all that apply)*
 
 - A) Which features are unexpected?
 - B) What do I see?
@@ -2957,7 +2957,7 @@ ax.pie(df2.ID, labels=df2.NOC, explode=[0, 0, 0.1])
 - C) Experience (reading or feeling) and tone (exploratory or explanatory)
 - D) Angle (exploratory or explanatory) and frame (reading or feeling)
 
-**323.** Which statements describe explanatory visualizations as presented in the lecture? Select all that apply.  *(multi-select)*
+**323.** Which statements describe explanatory visualizations as presented in the lecture? Select all that apply.  *(select all that apply)*
 
 - A) Viewers are guided to the message by a focus on specific elements
 - B) They often assume the audience knows more than the creator
@@ -2966,7 +2966,7 @@ ax.pie(df2.ID, labels=df2.NOC, explode=[0, 0, 0.1])
 - E) Most visualizations you will make are of this kind
 - F) The responsibility for interpretation rests on the user
 
-**324.** Which statements describe exploratory visualizations as presented in the lecture? Select all that apply.  *(multi-select)*
+**324.** Which statements describe exploratory visualizations as presented in the lecture? Select all that apply.  *(select all that apply)*
 
 - A) They help the viewer discover and form their own interpretations
 - B) They guide every viewer to the same conclusion by annotation
@@ -2981,7 +2981,7 @@ ax.pie(df2.ID, labels=df2.NOC, explode=[0, 0, 0.1])
 - C) Feeling: users get an emotional impression without being able to read any values
 - D) Explanatory: users are led to one take-away message that the designer has chosen
 
-**326.** Which statements about the reading tone match the lecture? Select all that apply.  *(multi-select)*
+**326.** Which statements about the reading tone match the lecture? Select all that apply.  *(select all that apply)*
 
 - A) It aims for an at-a-glance impression rather than precise values
 - B) It is intended for stories about inherently imprecise concepts
@@ -2997,7 +2997,7 @@ ax.pie(df2.ID, labels=df2.NOC, explode=[0, 0, 0.1])
 - C) Exploratory tone: it leaves the user to filter the data interactively
 - D) Reading tone: it makes the magnitude of each value easy to determine
 
-**328.** According to the lecture, in which situations might a feeling tone be appropriate? Select all that apply.  *(multi-select)*
+**328.** According to the lecture, in which situations might a feeling tone be appropriate? Select all that apply.  *(select all that apply)*
 
 - A) Readers must compare exact magnitudes across categories
 - B) The subject relates to inherently imprecise concepts
@@ -3029,7 +3029,7 @@ ax.pie(df2.ID, labels=df2.NOC, explode=[0, 0, 0.1])
 - C) Strip plots and swarm plots
 - D) Treemaps and sunburst charts
 
-**332.** Lecture 10 begins with a recap slide that groups the charts covered so far. On that slide, which chart types appear in both the hierarchy group and the part-to-whole group? Select all that apply.  *(multi-select)*
+**332.** Lecture 10 begins with a recap slide that groups the charts covered so far. On that slide, which chart types appear in both the hierarchy group and the part-to-whole group? Select all that apply.  *(select all that apply)*
 
 - A) Dendrogram
 - B) Venn diagram
@@ -3059,7 +3059,7 @@ ax.pie(df2.ID, labels=df2.NOC, explode=[0, 0, 0.1])
 - C) The migration of people between continents during the nineteenth century
 - D) The thermal efficiency of steam engines, as flows of energy through the plant
 
-**336.** A slide shows an energy Sankey diagram with energy sources as nodes on one side and the uses of that energy on the other, joined by bands. Which statements match the lecture's annotations on this diagram? Select all that apply.  *(multi-select)*
+**336.** A slide shows an energy Sankey diagram with energy sources as nodes on one side and the uses of that energy on the other, joined by bands. Which statements match the lecture's annotations on this diagram? Select all that apply.  *(select all that apply)*
 
 - A) Link colour must encode the flow value on a sequential scale
 - B) It is a two-sided parallel display, with inputs on one side and outputs on the other
@@ -3067,7 +3067,7 @@ ax.pie(df2.ID, labels=df2.NOC, explode=[0, 0, 0.1])
 - D) Link thickness is proportional to the flow value
 - E) Nodes must be sorted alphabetically from top to bottom
 
-**337.** Which statements describe how Sankey diagrams are built with Matplotlib, according to the lecture and notebook? Select all that apply.  *(multi-select)*
+**337.** Which statements describe how Sankey diagrams are built with Matplotlib, according to the lecture and notebook? Select all that apply.  *(select all that apply)*
 
 - A) Nodes are inferred from a list of (source, target, value) tuples
 - B) The whole diagram is described by a single adjacency matrix
@@ -3096,7 +3096,7 @@ flows08 = [incoming08, -1 * out_continue08, -1 * outgoing08]
 - C) Negative values are drawn below the trunk and positive values above it
 - D) Positive values are inflows and negative values are outflows of the layer
 
-**340.** athletes2008 and athletes2012 are Python sets of athlete IDs. Which statements about the code are correct? Select all that apply.  *(multi-select)*
+**340.** athletes2008 and athletes2012 are Python sets of athlete IDs. Which statements about the code are correct? Select all that apply.  *(select all that apply)*
 
 ```python
 a = len(athletes2008.intersection(athletes2012))
@@ -3148,7 +3148,7 @@ sankey.finish();
 - C) orientations= needs a fourth entry, because the trunk itself counts as one flow
 - D) ax=ax cannot be given to Sankey, which always has to create a figure of its own
 
-**344.** flows08 holds one inflow followed by two outflows. Using the notebook's description of orientation values, which statements about this code are correct? Select all that apply.  *(multi-select)*
+**344.** flows08 holds one inflow followed by two outflows. Using the notebook's description of orientation values, which statements about this code are correct? Select all that apply.  *(select all that apply)*
 
 ```python
 fig, ax = plt.subplots(figsize=(9,6))
@@ -3247,7 +3247,7 @@ venn.venn3(subsets=[athletes2008, athletes2012, athletes2016],
 - C) A three-layer Sankey diagram of athletes flowing from the 2008 to the 2016 Olympics
 - D) A chord diagram with three arcs, one for each of the Olympics, joined by chords
 
-**351.** Which statements compare the SankeyFlow library with Matplotlib's Sankey class as the lecture and notebook do? Select all that apply.  *(multi-select)*
+**351.** Which statements compare the SankeyFlow library with Matplotlib's Sankey class as the lecture and notebook do? Select all that apply.  *(select all that apply)*
 
 - A) The notebook calls the Matplotlib approach a cumbersome, manual process
 - B) SankeyFlow cannot draw onto a Matplotlib Axes
@@ -3292,7 +3292,7 @@ fig, ax = plt.subplots(figsize=(16, 9))
 - C) Like a radar chart laid over a donut chart, showing a single value for each of the items
 - D) Like a sunburst chart with its inner rings removed, showing the hierarchy between items
 
-**355.** Which statements about the data behind the notebook's chord diagram are correct? Select all that apply.  *(multi-select)*
+**355.** Which statements about the data behind the notebook's chord diagram are correct? Select all that apply.  *(select all that apply)*
 
 - A) Each chord is one (source, target, value) tuple in a list
 - B) Each item of the donut has its own row in the matrix
@@ -3328,7 +3328,7 @@ chord_diagram(df, ax=ax, ______ );
 - C) names=df.columns
 - D) set_labels=df.values
 
-**358.** The notebook draws the migration chord diagram both ways (on separate Axes). Which statements are correct? Select all that apply.  *(multi-select)*
+**358.** The notebook draws the migration chord diagram both ways (on separate Axes). Which statements are correct? Select all that apply.  *(select all that apply)*
 
 ```python
 chord_diagram(df, ax=ax, names=df.columns)                 # version 1
@@ -3340,7 +3340,7 @@ chord_diagram(df, ax=ax, names=df.columns, directed=True)  # version 2
 - C) In version 1 no chords are drawn, because directed= has not been set
 - D) In version 1 the chords are bidirectional: each represents the flow to and from a pair of regions
 
-**359.** Which statements about the arguments of chord_diagram() match the notebook? Select all that apply.  *(multi-select)*
+**359.** Which statements about the arguments of chord_diagram() match the notebook? Select all that apply.  *(select all that apply)*
 
 ```python
 fig, ax = plt.subplots(figsize=(9,6))
@@ -3363,7 +3363,7 @@ chord_diagram(df, ax=ax, names=df.columns, pad=10,
 - C) Flows that were too small to be drawn between two different regions
 - D) Rounding error that is left over once the other chords have been drawn
 
-**361.** A chord diagram shows switching between phone brands. Each brand has an arc on the circle. The chord between Nokia and Samsung is wide at the Nokia end and narrow at the other: 12% of respondents switched from Nokia to Samsung, but only 2% switched from Samsung to Nokia. Which statements about this diagram are correct? Select all that apply.  *(multi-select)*
+**361.** A chord diagram shows switching between phone brands. Each brand has an arc on the circle. The chord between Nokia and Samsung is wide at the Nokia end and narrow at the other: 12% of respondents switched from Nokia to Samsung, but only 2% switched from Samsung to Nokia. Which statements about this diagram are correct? Select all that apply.  *(select all that apply)*
 
 - A) A tapered chord means more respondents switched in one direction than in the other
 - B) The chords are directed
@@ -3385,7 +3385,7 @@ chord_diagram(df, ax=ax, names=df.columns, pad=10,
 - C) A Sankey diagram, with nodes for each stage and link thickness for the quantity
 - D) A dendrogram, with branches for each stage and branch height for the quantity
 
-**364.** Which statements about the arguments in this notebook code are correct? Select all that apply.  *(multi-select)*
+**364.** Which statements about the arguments in this notebook code are correct? Select all that apply.  *(select all that apply)*
 
 ```python
 sankey = Sankey(scale=0.001, ax=ax)
@@ -3405,7 +3405,7 @@ sankey.finish();
 - E) labels= sets the colour used to draw each flow
 - F) flows= is a list of inflow and outflow sizes for one layer
 
-**365.** Each variable on the right-hand side is a Python set of athlete IDs for one Olympics. Which statements about flows12 are correct? Select all that apply.  *(multi-select)*
+**365.** Each variable on the right-hand side is a Python set of athlete IDs for one Olympics. Which statements about flows12 are correct? Select all that apply.  *(select all that apply)*
 
 ```python
 incoming12 = len(athletes2012.difference(athletes2008))
@@ -3423,7 +3423,7 @@ flows12 = [incoming12, in_continue12,
 - D) The layer has two inflows followed by two outflows
 - E) in_continue12 counts athletes who competed in both 2008 and 2012
 
-**366.** Lecture 10 uses three tools for flow plots. Which pairings of a tool with the input it takes are correct? Select all that apply.  *(multi-select)*
+**366.** Lecture 10 uses three tools for flow plots. Which pairings of a tool with the input it takes are correct? Select all that apply.  *(select all that apply)*
 
 - A) SankeyFlow: a list of (source, target, value) tuples
 - B) SankeyFlow: a square adjacency matrix with a zero diagonal
@@ -3434,7 +3434,7 @@ flows12 = [incoming12, in_continue12,
 
 ## L11 Radar and polar plots
 
-**367.** Lecture 11 contrasts Cartesian designs with radial designs. Which of the following does the lecture give as examples of radial designs? Select all that apply.  *(multi-select)*
+**367.** Lecture 11 contrasts Cartesian designs with radial designs. Which of the following does the lecture give as examples of radial designs? Select all that apply.  *(select all that apply)*
 
 - A) Bar plot
 - B) Pie chart
@@ -3464,7 +3464,7 @@ flows12 = [incoming12, in_continue12,
 - C) 90 degrees
 - D) 180 degrees
 
-**371.** A radar chart has 12 spokes, one for each pillar of a competitiveness index (Institutions, Infrastructure, Health and primary education, Market size, Innovation and so on), with rings marking scores from 1 to 7. A blue outline shows Canada and a grey filled shape shows the average for Europe and North America. Which statements about reading this chart are correct? Select all that apply.  *(multi-select)*
+**371.** A radar chart has 12 spokes, one for each pillar of a competitiveness index (Institutions, Infrastructure, Health and primary education, Market size, Innovation and so on), with rings marking scores from 1 to 7. A blue outline shows Canada and a grey filled shape shows the average for Europe and North America. Which statements about reading this chart are correct? Select all that apply.  *(select all that apply)*
 
 - A) Where the blue outline lies outside the grey shape, Canada scores above the regional average
 - B) The angle between two neighbouring spokes encodes how strongly those pillars are correlated
@@ -3584,7 +3584,7 @@ df['publish_dayofweek'] = df.publish_time.dt.dayofweek
 - C) Day of the month as an integer, from 1 up to 31
 - D) Integers from 1 to 7, where 1 is Sunday and 7 is Saturday
 
-**384.** Which statements about this notebook code are correct? Select all that apply.  *(multi-select)*
+**384.** Which statements about this notebook code are correct? Select all that apply.  *(select all that apply)*
 
 ```python
 fig, ax = plt.subplots(subplot_kw=dict(projection='polar'))
@@ -3660,7 +3660,7 @@ sns.lineplot(x='angle', y='count', data=df_nba, ax=ax)     # call 1
 - C) Call 1 gives a chord diagram; call 2 gives a polar chart with a hole
 - D) Call 1 gives a radar chart; call 2 gives a pie chart with equal slices
 
-**390.** Which statements summarise what the notebook says about working with polar coordinates in Matplotlib? Select all that apply.  *(multi-select)*
+**390.** Which statements summarise what the notebook says about working with polar coordinates in Matplotlib? Select all that apply.  *(select all that apply)*
 
 - A) There is not robust documentation for polar plotting, and it is very much a manual process
 - B) Polar Axes close a line plot back onto its first point automatically
@@ -3707,7 +3707,7 @@ ax.set_xticklabels(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'])
 - C) Multiply the angle column by 360 so that it is expressed in degrees
 - D) Create the Axes with subplot_kw=dict(projection='polar') in plt.subplots
 
-**394.** Which statements describe how the data is interpreted on these polar Axes, according to the notebook? Select all that apply.  *(multi-select)*
+**394.** Which statements describe how the data is interpreted on these polar Axes, according to the notebook? Select all that apply.  *(select all that apply)*
 
 ```python
 fig, ax = plt.subplots(subplot_kw=dict(projection='polar'))
@@ -3722,7 +3722,7 @@ sns.lineplot(x='angle', y='count', data=df_nba, ax=ax)
 - E) Angles are specified in radians
 - F) The y data is treated as the radius
 
-**395.** A radial bar chart is drawn around an empty circle, so every bar starts at an inner radius y0 and not at the centre. Using the lecture's formulas for wedge area, which statements are correct? Select all that apply.  *(multi-select)*
+**395.** A radial bar chart is drawn around an empty circle, so every bar starts at an inner radius y0 and not at the centre. Using the lecture's formulas for wedge area, which statements are correct? Select all that apply.  *(select all that apply)*
 
 - A) With no hole, the area of a wedge is proportional to y squared
 - B) With a hole, the area can be written as y times (y + 2 y0)
@@ -3730,7 +3730,7 @@ sns.lineplot(x='angle', y='count', data=df_nba, ax=ax)
 - D) With a hole, the area is proportional to (y + y0) squared minus y0 squared
 - E) With a hole, the area is proportional to y cubed
 
-**396.** The lecture shows Florence Nightingale's "Diagram of the Causes of Mortality in the Army in the East". Which statements about this diagram are correct? Select all that apply.  *(multi-select)*
+**396.** The lecture shows Florence Nightingale's "Diagram of the Causes of Mortality in the Army in the East". Which statements about this diagram are correct? Select all that apply.  *(select all that apply)*
 
 - A) The angle of each wedge is proportional to the number of deaths
 - B) The points for each month are joined into one closed outline
@@ -3738,7 +3738,7 @@ sns.lineplot(x='angle', y='count', data=df_nba, ax=ax)
 - D) The coloured wedges for the different causes of death are each measured from the centre
 - E) Each wedge stands for one month
 
-**397.** df_nba and df_sportsnet each hold one channel's weekly counts with an 'angle' column. Which statements about this notebook code are correct? Select all that apply.  *(multi-select)*
+**397.** df_nba and df_sportsnet each hold one channel's weekly counts with an 'angle' column. Which statements about this notebook code are correct? Select all that apply.  *(select all that apply)*
 
 ```python
 df2 = pd.concat([df_nba, df_sportsnet]).reset_index(drop=True)
@@ -3754,7 +3754,7 @@ ax = sns.lineplot(x='angle', y='count', data=df2,
 - D) A single line shows the sum of the two channels' counts
 - E) hue='channel_title' draws a separately coloured line for each channel
 
-**398.** The notebook tries each of these calls (in separate cells) on polar Axes. Which statements match what the notebook reports? Select all that apply.  *(multi-select)*
+**398.** The notebook tries each of these calls (in separate cells) on polar Axes. Which statements match what the notebook reports? Select all that apply.  *(select all that apply)*
 
 ```python
 fig, ax = plt.subplots(subplot_kw=dict(projection='polar'))
@@ -3770,7 +3770,7 @@ ax.bar(df_nba['angle'], df_nba['count'])                 # call 3
 - D) Call 1 fails, because no Seaborn function can draw on polar Axes
 - E) Call 3 works well: the built-in Matplotlib bar plot handles polar coordinates
 
-**399.** Which statements correctly compare radar plots and polar plots as Lecture 11 presents them? Select all that apply.  *(multi-select)*
+**399.** Which statements correctly compare radar plots and polar plots as Lecture 11 presents them? Select all that apply.  *(select all that apply)*
 
 - A) Both place each category at its own angle around a centre
 - B) A radar plot joins the points on neighbouring spokes with a line
@@ -3789,7 +3789,7 @@ ax.bar(df_nba['angle'], df_nba['count'])                 # call 3
 - C) It draws a small tick for each data point along a quantitative axis
 - D) It draws a bar for each bin, with the bar height giving the count
 
-**401.** Which statements about rug plots match the lecture and notebook? Select all that apply.  *(multi-select)*
+**401.** Which statements about rug plots match the lecture and notebook? Select all that apply.  *(select all that apply)*
 
 - A) They replace the need for any other distribution plot
 - B) They are usually found along the bottom of a figure, paired with another distribution plot
@@ -3864,7 +3864,7 @@ sns.stripplot(x='price', data=df_cars, ______ )
 - C) spread=0.05
 - D) bw_adjust=0.05
 
-**408.** Which statements correctly compare strip plots and swarm plots, according to the lecture and notebook? Select all that apply.  *(multi-select)*
+**408.** Which statements correctly compare strip plots and swarm plots, according to the lecture and notebook? Select all that apply.  *(select all that apply)*
 
 - A) A swarm plot summarises the data into quartile boxes
 - B) A swarm plot spaces the points so that they avoid overlapping each other
@@ -3891,7 +3891,7 @@ sns.______(x='price', data=df_cars)
 - C) swarmplot
 - D) rugplot
 
-**411.** df_cars holds BMW and Hyundai cars. Which statements about this notebook call are correct? Select all that apply.  *(multi-select)*
+**411.** df_cars holds BMW and Hyundai cars. Which statements about this notebook call are correct? Select all that apply.  *(select all that apply)*
 
 ```python
 sns.swarmplot(x='price', data=df_cars, y='brand',
@@ -3930,7 +3930,7 @@ sns.stripplot(x='price', y='brand', data=df_cars)
 - C) A strip plot: random jitter hides the shape of each group's distribution
 - D) A rug plot: the height of each tick shows how many households it stands for
 
-**415.** Which statements about boxen plots match the lecture and notebook? Select all that apply.  *(multi-select)*
+**415.** Which statements about boxen plots match the lecture and notebook? Select all that apply.  *(select all that apply)*
 
 - A) They are a modification of box plots that adds boxes at further quantiles
 - B) They show only the median and the two quartiles
@@ -3939,7 +3939,7 @@ sns.stripplot(x='price', y='brand', data=df_cars)
 - E) They are also described as enhanced box plots
 - F) They draw one point for every observation in the data
 
-**416.** According to the notebook, for which kinds of distribution do boxen plots work well? Select all that apply.  *(multi-select)*
+**416.** According to the notebook, for which kinds of distribution do boxen plots work well? Select all that apply.  *(select all that apply)*
 
 - A) Distributions whose values are all exactly the same
 - B) Distributions of a categorical variable with no order
@@ -3975,7 +3975,7 @@ sns.boxenplot(x='price', data=df, width_method='exponential',
 - C) Fills each box with a solid colour and no outline
 - D) Draws the boxes across the full width of the Axes
 
-**420.** The notebook lists four settings for the k_depth= argument of sns.boxenplot(). Which pairings of a setting with its meaning are correct? Select all that apply.  *(multi-select)*
+**420.** The notebook lists four settings for the k_depth= argument of sns.boxenplot(). Which pairings of a setting with its meaning are correct? Select all that apply.  *(select all that apply)*
 
 - A) 'proportion': draw up to 0.7% of the data
 - B) 'trustworthy': draw boxes as long as the 95% CI of each quantile does not overlap the next
@@ -3997,7 +3997,7 @@ sns.boxenplot(x='price', data=df, width_method='exponential',
 - C) With many data points a box plot labels a mass of tail values as outliers, while a boxen plot shows the tail's shape
 - D) With many data points a box plot becomes more accurate, while a boxen plot hides the values in the tails of the data
 
-**423.** Lecture 12 introduces four Seaborn functions. Which pairings of a function with what it draws are correct? Select all that apply.  *(multi-select)*
+**423.** Lecture 12 introduces four Seaborn functions. Which pairings of a function with what it draws are correct? Select all that apply.  *(select all that apply)*
 
 - A) sns.stripplot(): a 1D scatter plot with jitter around a baseline
 - B) sns.boxenplot(): a letter-value plot with boxes at further quantiles
@@ -4005,7 +4005,7 @@ sns.boxenplot(x='price', data=df, width_method='exponential',
 - D) sns.stripplot(): stepped boxes that each hold half the remaining data
 - E) sns.rugplot(): small ticks along an axis, one for each data value
 
-**424.** These four calls all follow the notebook. Which statements about them are correct? Select all that apply.  *(multi-select)*
+**424.** These four calls all follow the notebook. Which statements about them are correct? Select all that apply.  *(select all that apply)*
 
 ```python
 sns.rugplot(x='price', data=df_cars, hue='brand', ax=ax)
@@ -4034,7 +4034,7 @@ sns.boxenplot(x='price', data=df)
 - C) A boxen plot with k_depth='full', drawn over the top of the violin
 - D) A second violin plot drawn over the first, in a contrasting colour
 
-**427.** In the lecture's boxen plot, box i encompasses (1 - 2^(-i)) x 100% of the data and runs from the 2^(-(i+1)) x 100 percentile to the (1 - 2^(-(i+1))) x 100 percentile. Which statements follow? Select all that apply.  *(multi-select)*
+**427.** In the lecture's boxen plot, box i encompasses (1 - 2^(-i)) x 100% of the data and runs from the 2^(-(i+1)) x 100 percentile to the (1 - 2^(-(i+1))) x 100 percentile. Which statements follow? Select all that apply.  *(select all that apply)*
 
 - A) Box 4 adds a further 6.25% of the data beyond box 3
 - B) Box 2 encompasses 75% of the data
@@ -4042,7 +4042,7 @@ sns.boxenplot(x='price', data=df)
 - D) Box 1 holds the middle 50% of the data, like an ordinary box plot
 - E) Box 2 runs from the 25th to the 75th percentile
 
-**428.** df holds the prices of all cars in a large used-car data set, and the two calls are run in separate cells. Which statements match what the notebook shows and says? Select all that apply.  *(multi-select)*
+**428.** df holds the prices of all cars in a large used-car data set, and the two calls are run in separate cells. Which statements match what the notebook shows and says? Select all that apply.  *(select all that apply)*
 
 ```python
 sns.boxplot(x='price', data=df)     # plot 1
@@ -4055,7 +4055,7 @@ sns.boxenplot(x='price', data=df)   # plot 2
 - D) In plot 2, each subsequent box contains half of the remaining data
 - E) Plot 2 shows a smooth density curve mirrored about the axis
 
-**429.** The notebook lists three settings for width_method=. Which pairings of a setting with its meaning are correct? Select all that apply.  *(multi-select)*
+**429.** The notebook lists three settings for width_method=. Which pairings of a setting with its meaning are correct? Select all that apply.  *(select all that apply)*
 
 ```python
 sns.boxenplot(x='price', data=df, width_method=______, ax=ax)
@@ -4080,7 +4080,7 @@ sns.boxenplot(x='price', data=df, ______, k_depth='full', ax=ax)
 - C) width_method='exponential'
 - D) width_method='linear'
 
-**431.** Which of the plots covered in Lecture 12 and its notebook draw a separate mark for every individual data point? Select all that apply.  *(multi-select)*
+**431.** Which of the plots covered in Lecture 12 and its notebook draw a separate mark for every individual data point? Select all that apply.  *(select all that apply)*
 
 - A) Strip plot
 - B) Violin plot
@@ -4128,7 +4128,7 @@ ______
 - C) A PMF and a PDF are the same function; the name depends only on whether bars or a line are drawn.
 - D) A PMF may be negative for unlikely outcomes; a PDF must lie between 0 and 1 at every point.
 
-**435.** A discrete random variable X takes the values 2.3, 5.1, 6 and 9 with probabilities 1/4, 1/2, 1/8 and 1/8 (the PMF example in Lecture 13). Which statements are correct? Select all that apply.  *(multi-select)*
+**435.** A discrete random variable X takes the values 2.3, 5.1, 6 and 9 with probabilities 1/4, 1/2, 1/8 and 1/8 (the PMF example in Lecture 13). Which statements are correct? Select all that apply.  *(select all that apply)*
 
 - A) The most likely single value of X is 5.1.
 - B) p(4) = 0, because 4 is not a possible value of X.
@@ -4150,7 +4150,7 @@ ______
 - C) 8/9
 - D) 1/9
 
-**438.** Which of the following are properties of a probability density function p(x) of a continuous random variable, as defined in Lecture 13? Select all that apply.  *(multi-select)*
+**438.** Which of the following are properties of a probability density function p(x) of a continuous random variable, as defined in Lecture 13? Select all that apply.  *(select all that apply)*
 
 - A) p(x) ≥ 0 for every x.
 - B) The values of p at the observed data points must sum to 1.
@@ -4158,7 +4158,7 @@ ______
 - D) The integral of p(x) over the whole real line equals 1.
 - E) p(x) can never be larger than 1 at any point.
 
-**439.** A Lecture 13 slide plots four Gaussian densities with mean μ = 0 and standard deviations σ = 0.5, 1, 3 and 5 on the same axes. Which statements about the figure are correct? Select all that apply.  *(multi-select)*
+**439.** A Lecture 13 slide plots four Gaussian densities with mean μ = 0 and standard deviations σ = 0.5, 1, 3 and 5 on the same axes. Which statements about the figure are correct? Select all that apply.  *(select all that apply)*
 
 - A) The area under each of the four curves is 1.
 - B) The σ = 0.5 curve is the tallest and the narrowest.
@@ -4180,7 +4180,7 @@ ______
 - C) A probability mass function (PMF)
 - D) A cumulative distribution function (CDF)
 
-**442.** Lecture 13 writes the kernel density estimate as p(x) = (1/n) Σ K_h(x - x_i) and builds one from six data points, usually with the Gaussian kernel K_h(x - x_i) = N(x; x_i, h²). Which statements describe this construction? Select all that apply.  *(multi-select)*
+**442.** Lecture 13 writes the kernel density estimate as p(x) = (1/n) Σ K_h(x - x_i) and builds one from six data points, usually with the Gaussian kernel K_h(x - x_i) = N(x; x_i, h²). Which statements describe this construction? Select all that apply.  *(select all that apply)*
 
 - A) Each data point gets its own bandwidth, taken from the count in its bin.
 - B) The bandwidth h plays the role of the standard deviation of each kernel.
@@ -4188,7 +4188,7 @@ ______
 - D) One Gaussian kernel is centred on each data point x_i.
 - E) One Gaussian kernel is centred on the midpoint of each histogram bin.
 
-**443.** A Lecture 13 figure shows three KDEs of the same sample, each drawn over a dotted 'true density' that has two peaks. The left KDE is jagged with many narrow spikes, the middle one follows the dotted curve closely, and the right one is a single low, wide hump. Which statements are correct? Select all that apply.  *(multi-select)*
+**443.** A Lecture 13 figure shows three KDEs of the same sample, each drawn over a dotted 'true density' that has two peaks. The left KDE is jagged with many narrow spikes, the middle one follows the dotted curve closely, and the right one is a single low, wide hump. Which statements are correct? Select all that apply.  *(select all that apply)*
 
 - A) The left panel is the most accurate, since it shows the most detail.
 - B) A larger bandwidth gives a smoother estimate.
@@ -4203,7 +4203,7 @@ ______
 - C) Lower the smoothing bandwidth, e.g. set bw_adjust below 1
 - D) Add clip= to truncate the two tails of the curve
 
-**445.** The Lecture 13 notebook draws the same price histogram with the default bins, with 6 bins and with 250 bins. Which statements match what the notebook says about histograms? Select all that apply.  *(multi-select)*
+**445.** The Lecture 13 notebook draws the same price histogram with the default bins, with 6 bins and with 250 bins. Which statements match what the notebook says about histograms? Select all that apply.  *(select all that apply)*
 
 ```python
 sns.histplot(x='price', data=df)
@@ -4229,7 +4229,7 @@ sns.histplot(x='price', data=df, stat='probability')
 - C) 'density' shows the raw count per bin; 'probability' shows the cumulative count.
 - D) 'density' overlays a KDE curve on the bars; 'probability' removes that curve again.
 
-**447.** According to the Lecture 13 notebook, which of these Seaborn calls involve a kernel density estimate? Select all that apply.  *(multi-select)*
+**447.** According to the Lecture 13 notebook, which of these Seaborn calls involve a kernel density estimate? Select all that apply.  *(select all that apply)*
 
 - A) sns.histplot(x='price', data=df, kde=True)
 - B) sns.violinplot(x='price', data=df)
@@ -4278,7 +4278,7 @@ sns.kdeplot(x='price', data=df, bw_adjust=3, fill=True)
 - C) It divides the bandwidth chosen by bw_method by 3, so the curve has more detail.
 - D) It multiplies the bandwidth chosen by bw_method by 3, so the curve is smoother.
 
-**452.** Which statements about the bandwidth arguments used in the Lecture 13 notebook are correct? Select all that apply.  *(multi-select)*
+**452.** Which statements about the bandwidth arguments used in the Lecture 13 notebook are correct? Select all that apply.  *(select all that apply)*
 
 ```python
 sns.kdeplot(x='price', data=df, bw_method='scott')
@@ -4317,7 +4317,7 @@ sns.kdeplot(x='price', data=df, bw_method=0.5, clip=(0, 80000))
 - C) clip caps the smoothing bandwidth so that it cannot exceed 80000 price units.
 - D) Without clip, Seaborn would draw a histogram behind the curve as well as the KDE.
 
-**455.** Which statements about truncating a KDE drawn with sns.kdeplot() match the Lecture 13 notebook? Select all that apply.  *(multi-select)*
+**455.** Which statements about truncating a KDE drawn with sns.kdeplot() match the Lecture 13 notebook? Select all that apply.  *(select all that apply)*
 
 ```python
 sns.kdeplot(x='price', data=df, bw_method=0.5, clip=(0, 80000))
@@ -4339,7 +4339,7 @@ sns.kdeplot(x='price', y='mileage', data=df)
 - C) A heat map of the average mileage of the cars in each price bin
 - D) Two overlaid one-dimensional density curves, one for price and one for mileage
 
-**457.** Which statements about the arguments in this two-dimensional KDE call are correct, according to the Lecture 13 notebook? Select all that apply.  *(multi-select)*
+**457.** Which statements about the arguments in this two-dimensional KDE call are correct, according to the Lecture 13 notebook? Select all that apply.  *(select all that apply)*
 
 ```python
 sns.kdeplot(x='price', y='mileage', data=df, fill=True, levels=6, hue='transmission')
@@ -4351,7 +4351,7 @@ sns.kdeplot(x='price', y='mileage', data=df, fill=True, levels=6, hue='transmiss
 - D) hue='transmission' colours the density by transmission category.
 - E) levels=6 multiplies the smoothing bandwidth by 6.
 
-**458.** The Lecture 13 notebook runs the three calls below on the filtered Toyota data. Which findings does the notebook report? Select all that apply.  *(multi-select)*
+**458.** The Lecture 13 notebook runs the three calls below on the filtered Toyota data. Which findings does the notebook report? Select all that apply.  *(select all that apply)*
 
 ```python
 sns.scatterplot(x='price', y='mileage', data=df)
@@ -4397,7 +4397,7 @@ df.transmission.unique()
 - C) The distinct values that appear in the transmission column
 - D) True if every row has a different transmission value
 
-**462.** Lecture 13 introduces contour plots with a topographic map and a function f(x, y) that has two peaks. Which statements about contour plots are correct? Select all that apply.  *(multi-select)*
+**462.** Lecture 13 introduces contour plots with a topographic map and a function f(x, y) that has two peaks. Which statements about contour plots are correct? Select all that apply.  *(select all that apply)*
 
 - A) Contour lines for different values cross one another at each peak.
 - B) A surface with two peaks shows up as two sets of closed curves, one around each peak.
@@ -4419,7 +4419,7 @@ df.transmission.unique()
 - C) μ is the mean vector and Σ is the bandwidth vector; the peak is at (0, 0).
 - D) μ is the kernel centre and Σ is the sample size; the surface has two peaks.
 
-**465.** According to the Lecture 13 notebook, what can go wrong when the smoothing bandwidth of a KDE is badly chosen? Select all that apply.  *(multi-select)*
+**465.** According to the Lecture 13 notebook, what can go wrong when the smoothing bandwidth of a KDE is badly chosen? Select all that apply.  *(select all that apply)*
 
 - A) Too large: impossible values, such as negative prices, can get non-zero density.
 - B) Too large: the shape of the distribution is lost as all the points are blended together.
@@ -4430,7 +4430,7 @@ df.transmission.unique()
 
 ## L14 Colour
 
-**466.** Lecture 14 opens with three things that colours do in a visualization. Which are they? Select all that apply.  *(multi-select)*
+**466.** Lecture 14 opens with three things that colours do in a visualization. Which are they? Select all that apply.  *(select all that apply)*
 
 - A) Imply significance
 - B) Guarantee the chart suits colour-blind readers
@@ -4445,7 +4445,7 @@ df.transmission.unique()
 - C) Sequential, diverging and qualitative
 - D) Nominal, ordinal and quantitative
 
-**468.** In the additive (RGB) model, which mixtures of light at full intensity are correct, according to Lecture 14? Select all that apply.  *(multi-select)*
+**468.** In the additive (RGB) model, which mixtures of light at full intensity are correct, according to Lecture 14? Select all that apply.  *(select all that apply)*
 
 - A) Red + green = yellow
 - B) Red + green = cyan
@@ -4453,7 +4453,7 @@ df.transmission.unique()
 - D) Red + blue = magenta
 - E) Red + green + blue = black
 
-**469.** Which statements about the additive (RGB) colour model are correct, according to Lecture 14? Select all that apply.  *(multi-select)*
+**469.** Which statements about the additive (RGB) colour model are correct, according to Lecture 14? Select all that apply.  *(select all that apply)*
 
 - A) The absence of colour, written (0, 0, 0), is black.
 - B) Mixing all three primary colours at full intensity produces white.
@@ -4468,7 +4468,7 @@ df.transmission.unique()
 - C) (136, 0, 136)
 - D) (0, 136, 0)
 
-**471.** Which statements about hex colour codes of the form #RRGGBB are correct, according to Lecture 14? Select all that apply.  *(multi-select)*
+**471.** Which statements about hex colour codes of the form #RRGGBB are correct, according to Lecture 14? Select all that apply.  *(select all that apply)*
 
 - A) Each channel can take 256 values, from 00 to FF.
 - B) #FFFF00 is pure blue.
@@ -4487,7 +4487,7 @@ plt.plot(x, y, color='#00FF00')
 - C) Yellow
 - D) Pure blue
 
-**473.** In the subtractive model each ink absorbs part of the light: cyan absorbs red, magenta absorbs green and yellow absorbs blue. Which ink mixtures are correct, according to Lecture 14? Select all that apply.  *(multi-select)*
+**473.** In the subtractive model each ink absorbs part of the light: cyan absorbs red, magenta absorbs green and yellow absorbs blue. Which ink mixtures are correct, according to Lecture 14? Select all that apply.  *(select all that apply)*
 
 - A) Cyan + magenta = blue
 - B) Magenta + yellow = red
@@ -4495,7 +4495,7 @@ plt.plot(x, y, color='#00FF00')
 - D) Cyan + magenta = green
 - E) Cyan + yellow = green
 
-**474.** Which statements about the subtractive (CMYK) colour model are correct, according to Lecture 14? Select all that apply.  *(multi-select)*
+**474.** Which statements about the subtractive (CMYK) colour model are correct, according to Lecture 14? Select all that apply.  *(select all that apply)*
 
 - A) Magenta ink absorbs blue light.
 - B) Mixing all the inks produces white, just as with light.
@@ -4511,7 +4511,7 @@ plt.plot(x, y, color='#00FF00')
 - C) White
 - D) A mid grey with no colour
 
-**476.** Which statements about the HSL model match Lecture 14? Select all that apply.  *(multi-select)*
+**476.** Which statements about the HSL model match Lecture 14? Select all that apply.  *(select all that apply)*
 
 - A) Hue is the 'colour' itself, given as an angle from 0° to 360°.
 - B) Lightness runs from 0% (black) through 50% (mid tone) to 100% (white).
@@ -4520,7 +4520,7 @@ plt.plot(x, y, color='#00FF00')
 - E) A hue of 240° is blue, and hues of 0° and 360° are both red.
 - F) Saturation is the 'colourfulness' of the hue, from 0% (no colour) to 100% (pure colour).
 
-**477.** Lecture 14 groups several colour models as intuitive or perceptual. Which of these belong to that group? Select all that apply.  *(multi-select)*
+**477.** Lecture 14 groups several colour models as intuitive or perceptual. Which of these belong to that group? Select all that apply.  *(select all that apply)*
 
 - A) HCL (hue, chroma, luminance)
 - B) CMYK (cyan, magenta, yellow, black)
@@ -4549,7 +4549,7 @@ plt.plot(x, y, color='#00FF00')
 - C) A rainbow scale: each value is given a hue of its own
 - D) A diverging scale: two hues that get darker away from the average
 
-**481.** Which statements about diverging colour scales are correct, according to Lecture 14? Select all that apply.  *(multi-select)*
+**481.** Which statements about diverging colour scales are correct, according to Lecture 14? Select all that apply.  *(select all that apply)*
 
 - A) The central value is often zero, but can be an average or another meaningful value.
 - B) The two sides must always have the same number of classes.
@@ -4585,7 +4585,7 @@ plt.plot(x, y, color='#00FF00')
 - C) The cells use only a narrow part of the scale, so they look much more alike.
 - D) The cells are unchanged, since the colour bar limits do not affect the cells.
 
-**486.** What does Lecture 14 say about using hue (a 'rainbow' scale) to represent quantitative data? Select all that apply.  *(multi-select)*
+**486.** What does Lecture 14 say about using hue (a 'rainbow' scale) to represent quantitative data? Select all that apply.  *(select all that apply)*
 
 - A) It is the preferred choice, since more hues let readers judge values more precisely.
 - B) It can cause misinterpretation or difficulty interpreting meaning.
@@ -4619,7 +4619,7 @@ sns.heatmap(data=df_hm, cmap=...)
 - C) The grey version hides the data, so the multi-hue version is the better one.
 - D) The multi-hue version is the better one, since it suits colour-blind readers.
 
-**490.** Which statements about colouring categorical (nominal) data match Lecture 14? Select all that apply.  *(multi-select)*
+**490.** Which statements about colouring categorical (nominal) data match Lecture 14? Select all that apply.  *(select all that apply)*
 
 - A) Variation in hue is typically the approach for distinguishing categories.
 - B) A converging scale of one hue is the usual choice for nominal categories.
@@ -4634,7 +4634,7 @@ sns.heatmap(data=df_hm, cmap=...)
 - C) About 20 to 25
 - D) About 10 to 12
 
-**492.** A chart has 25 categories, far more than the number of hues people can tell apart. Which remedies does Lecture 14 suggest? Select all that apply.  *(multi-select)*
+**492.** A chart has 25 categories, far more than the number of hues people can tell apart. Which remedies does Lecture 14 suggest? Select all that apply.  *(select all that apply)*
 
 - A) Map the categories onto a continuous rainbow scale.
 - B) Revisit the data to see whether you can filter or group differently.
@@ -4656,7 +4656,7 @@ sns.heatmap(data=df_hm, cmap=...)
 - C) A rainbow scale running from red to violet
 - D) One colour for all answers, with text labels
 
-**495.** Which statements about colouring ordinal categorical data match Lecture 14? Select all that apply.  *(multi-select)*
+**495.** Which statements about colouring ordinal categorical data match Lecture 14? Select all that apply.  *(select all that apply)*
 
 - A) Ordinal data are categorical data that can be ordered, such as Low < Medium < High.
 - B) Lightness must be avoided, exactly as for nominal categories.
@@ -4664,7 +4664,7 @@ sns.heatmap(data=df_hm, cmap=...)
 - D) Because the data are ordered, colour choice can work much as it does for quantitative data.
 - E) Each level should get an unrelated hue so that no order is implied.
 
-**496.** What does Lecture 14 say about using colour to direct attention? Select all that apply.  *(multi-select)*
+**496.** What does Lecture 14 say about using colour to direct attention? Select all that apply.  *(select all that apply)*
 
 - A) Grey should be avoided, because it carries no information.
 - B) Grey can be powerful for de-emphasizing categories.
@@ -4680,7 +4680,7 @@ sns.heatmap(data=df_hm, cmap=...)
 - C) Distinguishing seven nominal categories by giving each a hue
 - D) Bringing focus to one category while grey de-emphasizes the rest
 
-**498.** Which techniques does Lecture 14 show for making colour choices work for colour-blind readers? Select all that apply.  *(multi-select)*
+**498.** Which techniques does Lecture 14 show for making colour choices work for colour-blind readers? Select all that apply.  *(select all that apply)*
 
 - A) Use a rainbow scale so that every value has its own hue.
 - B) Use different marker shapes or line styles for each group.
@@ -4696,7 +4696,7 @@ sns.heatmap(data=df_hm, cmap=...)
 - C) Sequential, diverging and qualitative
 - D) Light, medium and dark
 
-**500.** Lecture 14 shows Matplotlib's 'perceptually uniform sequential' colormaps. Which of these are in that group? Select all that apply.  *(multi-select)*
+**500.** Lecture 14 shows Matplotlib's 'perceptually uniform sequential' colormaps. Which of these are in that group? Select all that apply.  *(select all that apply)*
 
 - A) jet
 - B) cividis
@@ -4740,7 +4740,7 @@ sns.scatterplot(x='price', y='mileage', hue='brand', data=df, palette=...)
 
 ## L15 Annotations
 
-**504.** Lecture 15 labels the common annotation devices on an example sales chart. Which of the following are among them? Select all that apply.  *(multi-select)*
+**504.** Lecture 15 labels the common annotation devices on an example sales chart. Which of the following are among them? Select all that apply.  *(select all that apply)*
 
 - A) User guide
 - B) Kernel bandwidth
@@ -4756,7 +4756,7 @@ sns.scatterplot(x='price', y='mileage', hue='brand', data=df, palette=...)
 - C) Question
 - D) Artistic
 
-**506.** Which pairings of title and title style match the sales example in Lecture 15? Select all that apply.  *(multi-select)*
+**506.** Which pairings of title and title style match the sales example in Lecture 15? Select all that apply.  *(select all that apply)*
 
 - A) 'The April High': statement
 - B) 'Monthly Sales from January to June': descriptive
@@ -4764,7 +4764,7 @@ sns.scatterplot(x='price', y='mileage', hue='brand', data=df, palette=...)
 - D) 'Why Did Sales Drop After April?': question
 - E) 'Sales Peaked in April, Then Declined': descriptive
 
-**507.** Lecture 15 classifies the titles of several published graphics. Which pairings match the lecture? Select all that apply.  *(multi-select)*
+**507.** Lecture 15 classifies the titles of several published graphics. Which pairings match the lecture? Select all that apply.  *(select all that apply)*
 
 - A) 'An Interactive Visualization of Every Line in Hamilton': descriptive
 - B) 'What's Really Warming the World?': descriptive
@@ -4808,7 +4808,7 @@ ax.set_title('Used Car Prices Rise With Brand Prestige')
 - C) Remove the tick labels and rely on gridlines
 - D) Use labels such as 300K, 600K, 1.2M and 1.8M
 
-**512.** Lecture 15 compares two versions of a scatterplot's x-axis. One has a tick label at every 0.1 from 0.0 to 1.7 with a small '1e6' at the end of the axis; the other has ticks at 0, 300K, 600K and so on up to 1.8M. Which statements match the lecture? Select all that apply.  *(multi-select)*
+**512.** Lecture 15 compares two versions of a scatterplot's x-axis. One has a tick label at every 0.1 from 0.0 to 1.7 with a small '1e6' at the end of the axis; the other has ticks at 0, 300K, 600K and so on up to 1.8M. Which statements match the lecture? Select all that apply.  *(select all that apply)*
 
 - A) Crowding of tick marks should be reduced by using fewer ticks.
 - B) Scientific notation such as '1e6' is hard to parse.
@@ -4816,7 +4816,7 @@ ax.set_title('Used Car Prices Rise With Brand Prestige')
 - D) Tick labels should be dropped whenever an axis has a label.
 - E) Adding more tick marks always makes a chart easier to read.
 
-**513.** Lecture 15 shows several ways of providing a legend. Which approaches are named in the lecture? Select all that apply.  *(multi-select)*
+**513.** Lecture 15 shows several ways of providing a legend. Which approaches are named in the lecture? Select all that apply.  *(select all that apply)*
 
 - A) A legend in the footnote, listed with the data source
 - B) An in-place legend, with labels placed next to the data
@@ -4839,7 +4839,7 @@ ax.set_title('Used Car Prices Rise With Brand Prestige')
 - C) A user guide
 - D) A legend in the title
 
-**516.** Which of the following does Lecture 15 present under 'chart guidelines'? Select all that apply.  *(multi-select)*
+**516.** Which of the following does Lecture 15 present under 'chart guidelines'? Select all that apply.  *(select all that apply)*
 
 - A) Tick marks
 - B) Gridlines on one or both axes
@@ -4860,7 +4860,7 @@ ax.axhline(60, color='red', linestyle='--')
 - C) A tick mark: one extra tick placed at 60
 - D) A callout: a text box with an arrow at 60
 
-**518.** months and sales hold the six monthly values of Lecture 15's sales example. Which annotation devices from the lecture does this code add to the line chart? Select all that apply.  *(multi-select)*
+**518.** months and sales hold the six monthly values of Lecture 15's sales example. Which annotation devices from the lecture does this code add to the line chart? Select all that apply.  *(select all that apply)*
 
 ```python
 fig, ax = plt.subplots()
@@ -4892,7 +4892,7 @@ ax.set_ylabel('Sales (in 000s)')
 - C) Instructions on how to read the plot or use its interactivity features
 - D) A text label attached to one data point by a line or arrow
 
-**521.** Which statements about user guides are correct, according to Lecture 15? Select all that apply.  *(multi-select)*
+**521.** Which statements about user guides are correct, according to Lecture 15? Select all that apply.  *(select all that apply)*
 
 - A) They should repeat the data source and the date of production.
 - B) They can explain interactions such as hover, drag and scroll.
@@ -4907,7 +4907,7 @@ ax.set_ylabel('Sales (in 000s)')
 - C) A footnote
 - D) A statement title
 
-**523.** Which statements about captions match Lecture 15? Select all that apply.  *(multi-select)*
+**523.** Which statements about captions match Lecture 15? Select all that apply.  *(select all that apply)*
 
 - A) Bold font can be used inside an explanatory caption to stress a key phrase.
 - B) Captions in scientific papers can be quite explanatory.
@@ -4934,7 +4934,7 @@ ax.annotate('Peak: 85', xy=(3, 85), xytext=(4, 95),
 - C) A new data point at (3, 85), joined to (4, 95) by a line segment
 - D) The text 'Peak: 85' in the legend, next to an arrow symbol
 
-**526.** According to Lecture 15, which kinds of information belong in footnotes? Select all that apply.  *(multi-select)*
+**526.** According to Lecture 15, which kinds of information belong in footnotes? Select all that apply.  *(select all that apply)*
 
 - A) Instructions for hovering, dragging and zooming
 - B) Time or date stamps indicating the moment of production
@@ -4950,7 +4950,7 @@ ax.annotate('Peak: 85', xy=(3, 85), xytext=(4, 95),
 - C) Usage, since it states the copyright terms of the chart
 - D) Credit, since it lists the authors who made the chart
 
-**528.** You are finishing a sales chart. Which pairings of content and annotation device follow Lecture 15? Select all that apply.  *(multi-select)*
+**528.** You are finishing a sales chart. Which pairings of content and annotation device follow Lecture 15? Select all that apply.  *(select all that apply)*
 
 - A) 'Sales Peaked in April, Then Declined' above the plot: a footnote
 - B) 'Hover: see value. Scroll: zoom.' in a small box: a user guide
@@ -4958,7 +4958,7 @@ ax.annotate('Peak: 85', xy=(3, 85), xytext=(4, 95),
 - D) 'Peak: 85' with an arrow to the April point: a callout
 - E) 'Source: Company Report, 2025' under the figure: a footnote
 
-**529.** Which statements about fonts in annotations match Lecture 15? Select all that apply.  *(multi-select)*
+**529.** Which statements about fonts in annotations match Lecture 15? Select all that apply.  *(select all that apply)*
 
 - A) Choice of font affects legibility and coordination with the visualization.
 - B) Changing fonts too often introduces visual complexity.
@@ -4981,7 +4981,7 @@ ax.annotate('Peak: 85', xy=(3, 85), xytext=(4, 95),
 - C) Acting as the chart's legend for the bar shading
 - D) Showing that 'DOCTOR' is a different type of data
 
-**532.** Under 'Audience', which considerations does Lecture 15 list for deciding how to annotate? Select all that apply.  *(multi-select)*
+**532.** Under 'Audience', which considerations does Lecture 15 list for deciding how to annotate? Select all that apply.  *(select all that apply)*
 
 - A) Knowledge of the subject matter
 - B) Which colour palette the audience likes best
@@ -4989,7 +4989,7 @@ ax.annotate('Peak: 85', xy=(3, 85), xytext=(4, 95),
 - D) Ability to interpret the meaning of the data
 - E) Familiarity with the chart type (how hard is it to learn?)
 
-**533.** Which statements match the general advice on annotation at the end of Lecture 15? Select all that apply.  *(multi-select)*
+**533.** Which statements match the general advice on annotation at the end of Lecture 15? Select all that apply.  *(select all that apply)*
 
 - A) Explanatory purpose: use more annotations to achieve the intended message.
 - B) Reading tone: use more annotations for precise value reading.
@@ -5059,7 +5059,7 @@ fig.text(0.01, 0.01, 'Source: Company Report, 2025', fontsize=8)
 
 ## L16 Heat and cluster maps
 
-**540.** Which statements about heat maps match Lecture 16? Select all that apply.  *(multi-select)*
+**540.** Which statements about heat maps match Lecture 16? Select all that apply.  *(select all that apply)*
 
 - A) They mainly give an overall sense of patterns or order of magnitude.
 - B) Each cell of the table is coloured to indicate its value.
@@ -5074,7 +5074,7 @@ fig.text(0.01, 0.01, 'Source: Company Report, 2025', fontsize=8)
 - C) Giving an overall sense of patterns or order of magnitude
 - D) Comparing the parts of a whole across categories
 
-**542.** According to Lecture 16, which statements about the pattern that emerges in a heat map are correct? Select all that apply.  *(multi-select)*
+**542.** According to Lecture 16, which statements about the pattern that emerges in a heat map are correct? Select all that apply.  *(select all that apply)*
 
 - A) It is fixed by the data, so re-ordering rows cannot change it.
 - B) It is strongly affected by the sorting of values along each axis.
@@ -5096,7 +5096,7 @@ fig.text(0.01, 0.01, 'Source: Company Report, 2025', fontsize=8)
 - C) The second has its rows and columns sorted by value.
 - D) The second shows averages where the first shows counts.
 
-**545.** A heat map of average daily births has the days 1 to 31 as rows and the twelve months as columns; darker cells mean more births. The darkest cells are in the second half of the September column, and a few cells are blank, such as row 30 in the February column. Which readings are sound? Select all that apply.  *(multi-select)*
+**545.** A heat map of average daily births has the days 1 to 31 as rows and the twelve months as columns; darker cells mean more births. The darkest cells are in the second half of the September column, and a few cells are blank, such as row 30 in the February column. Which readings are sound? Select all that apply.  *(select all that apply)*
 
 - A) The blank cells are days on which no babies were born.
 - B) The blank cells are dates that do not exist, such as 30 February.
@@ -5125,7 +5125,7 @@ fig.text(0.01, 0.01, 'Source: Company Report, 2025', fontsize=8)
 - C) A colour bar is added beside the cells.
 - D) The values are printed inside every cell.
 
-**549.** Which statements about cluster maps match Lecture 16? Select all that apply.  *(multi-select)*
+**549.** Which statements about cluster maps match Lecture 16? Select all that apply.  *(select all that apply)*
 
 - A) The pattern in the heat map is reinforced by the hierarchical clustering shown in the dendrogram.
 - B) The dendrograms show the hierarchical connections between the items of the heat map.
@@ -5180,7 +5180,7 @@ df_hm = df_hm[['brand', 'year', 'price']].groupby(['brand', 'year']).mean().rese
 - C) df_hm.pivot(index='brand', columns='year', values='price')
 - D) df_hm.pivot(index='brand', columns='price', values='year')
 
-**555.** After the three lines below from the Lecture 16 notebook, which statements about df_hm are correct? Select all that apply.  *(multi-select)*
+**555.** After the three lines below from the Lecture 16 notebook, which statements about df_hm are correct? Select all that apply.  *(select all that apply)*
 
 ```python
 df_hm = df[(df.year >= 2009) & (df.year <= 2019)]
@@ -5194,7 +5194,7 @@ df_hm = df_hm.pivot(index='brand', columns='year', values='price')
 - D) Each row is a car brand.
 - E) It has three columns: brand, year and price.
 
-**556.** df is the raw used-cars table (one row per car) and df_hm is the pivoted table of average prices (brands by years). According to the Lecture 16 notebook, which of these calls are written correctly for these functions? Select all that apply.  *(multi-select)*
+**556.** df is the raw used-cars table (one row per car) and df_hm is the pivoted table of average prices (brands by years). According to the Lecture 16 notebook, which of these calls are written correctly for these functions? Select all that apply.  *(select all that apply)*
 
 - A) sns.heatmap(data=df_hm)
 - B) sns.heatmap(data=df_hm, cmap='mako')
@@ -5241,7 +5241,7 @@ ax.set_title('Used Car Prices')
 - C) They add a legend, a caption and a footnote to the figure.
 - D) They remove the two axis labels and add the title 'Used Car Prices'.
 
-**560.** df_hm has brands as rows and the years 2009 to 2019 as columns. Which statements about this line from the Lecture 16 notebook are correct? Select all that apply.  *(multi-select)*
+**560.** df_hm has brands as rows and the years 2009 to 2019 as columns. Which statements about this line from the Lecture 16 notebook are correct? Select all that apply.  *(select all that apply)*
 
 ```python
 df_hm = df_hm.sort_values(by=2019, ascending=False)
@@ -5265,7 +5265,7 @@ sns.heatmap(data=df_hm, cmap='mako')
 - C) Alphabetical order gives the clearest pattern of all.
 - D) The cheapest brands have the most cars for sale.
 
-**562.** Compared with sns.heatmap(data=df_hm, cmap='mako'), what does this call from the Lecture 16 notebook add or change? Select all that apply.  *(multi-select)*
+**562.** Compared with sns.heatmap(data=df_hm, cmap='mako'), what does this call from the Lecture 16 notebook add or change? Select all that apply.  *(select all that apply)*
 
 ```python
 sns.clustermap(data=df_hm, cmap='mako')
@@ -5288,7 +5288,7 @@ sns.clustermap(data=df_hm, cmap='mako')
 - C) Mercedes, Audi and BMW form one cluster; the other brands form a second.
 - D) The brands cluster by the first letter of their name.
 
-**564.** The Lecture 16 notebook draws the dendrogram on its own with this cell. Which statements are correct? Select all that apply.  *(multi-select)*
+**564.** The Lecture 16 notebook draws the dendrogram on its own with this cell. Which statements are correct? Select all that apply.  *(select all that apply)*
 
 ```python
 from scipy.cluster.hierarchy import dendrogram, linkage
@@ -5328,7 +5328,7 @@ sns.heatmap(data=df_hm, cmap='mako')
 - C) A pivot() that arranges the averages as a brand-by-year table
 - D) A sort_values() call, since a heat map needs sorted rows
 
-**567.** Which statements match the Lecture 16 notebook on preparing data for heat maps and cluster maps? Select all that apply.  *(multi-select)*
+**567.** Which statements match the Lecture 16 notebook on preparing data for heat maps and cluster maps? Select all that apply.  *(select all that apply)*
 
 ```python
 df_hm = df[(df.year >= 2009) & (df.year <= 2019)]
@@ -5353,7 +5353,7 @@ sns.heatmap(data=df_hm, cmap='mako')
 - C) A dashboard of independent charts that the viewer filters in order to find a story of their own in the data
 - D) A written report on one topic in which the supporting charts are collected together in an appendix at the end
 
-**569.** According to the lecture, in which situations is an infographic an appropriate choice? Select all that apply.  *(multi-select)*
+**569.** According to the lecture, in which situations is an infographic an appropriate choice? Select all that apply.  *(select all that apply)*
 
 - A) When your medium permits the space to tell a more complete story
 - B) When the viewer will only glance at the figure for a few seconds
@@ -5368,7 +5368,7 @@ sns.heatmap(data=df_hm, cmap='mako')
 - C) A slide deck
 - D) A data table
 
-**571.** Which of the following are typical elements of an infographic named in the lecture? Select all that apply.  *(multi-select)*
+**571.** Which of the following are typical elements of an infographic named in the lecture? Select all that apply.  *(select all that apply)*
 
 - A) A title for the composition
 - B) A dropdown menu that filters every chart at once
@@ -5404,7 +5404,7 @@ sns.heatmap(data=df_hm, cmap='mako')
 - C) Angle, the perspective or main message
 - D) Navigation, the order the sections are read in
 
-**576.** Which statements match the lecture's advice 'Be creative, but keep it clear' for infographics? Select all that apply.  *(multi-select)*
+**576.** Which statements match the lecture's advice 'Be creative, but keep it clear' for infographics? Select all that apply.  *(select all that apply)*
 
 - A) Infographics can be artistic and creative
 - B) Because an infographic is closer to art, accurate encodings matter less than visual appeal
@@ -5412,14 +5412,14 @@ sns.heatmap(data=df_hm, cmap='mako')
 - D) Avoid visual fluff that harms data integrity or makes the graphic hard to interpret
 - E) Decorative 3D effects are encouraged whenever they make the poster more striking
 
-**577.** A bar chart in an infographic is drawn with 3D bars, a gold ribbon wrapped around them, stars scattered over the plot area and a crown on the tallest bar. The lecture shows a chart like this under the label 'Visually Busy (Avoid)'. Which pieces of the lecture's advice does it go against? Select all that apply.  *(multi-select)*
+**577.** A bar chart in an infographic is drawn with 3D bars, a gold ribbon wrapped around them, stars scattered over the plot area and a crown on the tallest bar. The lecture shows a chart like this under the label 'Visually Busy (Avoid)'. Which pieces of the lecture's advice does it go against? Select all that apply.  *(select all that apply)*
 
 - A) Avoid visual fluff that harms data integrity or makes the chart hard to interpret
 - B) Still use compelling, clear, accessible visualizations
 - C) An infographic should contain at least three different chart types
 - D) An infographic should not use bar charts for categorical comparisons
 
-**578.** A poster places a line chart, a pie chart, a map and a bar chart in four separate boxes in a two-by-two grid. Nothing links the boxes: there is no reading order, no connecting text and no shared message. The lecture labels a layout like this 'Disconnected Pieces (Avoid)'. Which of its recommendations would address the problem? Select all that apply.  *(multi-select)*
+**578.** A poster places a line chart, a pie chart, a map and a bar chart in four separate boxes in a two-by-two grid. Nothing links the boxes: there is no reading order, no connecting text and no shared message. The lecture labels a layout like this 'Disconnected Pieces (Avoid)'. Which of its recommendations would address the problem? Select all that apply.  *(select all that apply)*
 
 - A) Make the components fit together and complement each other
 - B) Replace the four charts with one chart type repeated four times
@@ -5455,7 +5455,7 @@ sns.heatmap(data=df_hm, cmap='mako')
 - C) Use a different colour map for every chart on the page
 - D) Arrange pieces so they work together and are easy to navigate
 
-**583.** Which statements match the lecture's advice on angle, frame and focus in an infographic? Select all that apply.  *(multi-select)*
+**583.** Which statements match the lecture's advice on angle, frame and focus in an infographic? Select all that apply.  *(select all that apply)*
 
 - A) Decide what elements should be in focus
 - B) Give every element the same emphasis so that nothing is overlooked
@@ -5470,7 +5470,7 @@ sns.heatmap(data=df_hm, cmap='mako')
 - C) Feature creep, since three different chart types are used on a single poster
 - D) Filtering, since each of the charts displays a different subset of the dataset
 
-**585.** An infographic titled 'I'm Awake at 4:20am Wondering How To Move On' contains: the title; a paragraph explaining that the numbers are search interest relative to the peak value of 100; a line chart, a bar chart and a radial chart of search popularity through the day; short text notes beside the charts; and a footer reading 'Datasource: Google Trends | Viz By: ...'. Which of the lecture's typical infographic elements are present? Select all that apply.  *(multi-select)*
+**585.** An infographic titled 'I'm Awake at 4:20am Wondering How To Move On' contains: the title; a paragraph explaining that the numbers are search interest relative to the peak value of 100; a line chart, a bar chart and a radial chart of search popularity through the day; short text notes beside the charts; and a footer reading 'Datasource: Google Trends | Viz By: ...'. Which of the lecture's typical infographic elements are present? Select all that apply.  *(select all that apply)*
 
 - A) A title for the composition
 - B) Sentences or paragraphs providing auxiliary context
@@ -5485,7 +5485,7 @@ sns.heatmap(data=df_hm, cmap='mako')
 - C) Don't, because infographics are only suitable for printed media
 - D) Do it, because an infographic is always clearer than a single chart
 
-**587.** The lecture opens with a 'Sales Performance' infographic: a line chart of sales by quarter, a pie chart of sales by region, a heat map of product performance by quarter and a 'Key Insights' bullet list, all with arrows pointing to a central message, 'Strong Growth in Q4'. Which characteristics of an infographic does it show? Select all that apply.  *(multi-select)*
+**587.** The lecture opens with a 'Sales Performance' infographic: a line chart of sales by quarter, a pie chart of sales by region, a heat map of product performance by quarter and a 'Key Insights' bullet list, all with arrows pointing to a central message, 'Strong Growth in Q4'. Which characteristics of an infographic does it show? Select all that apply.  *(select all that apply)*
 
 - A) Multiple visualizations combined in a single composition
 - B) A story on a single topic
@@ -5493,7 +5493,7 @@ sns.heatmap(data=df_hm, cmap='mako')
 - D) Text that states key points alongside the charts
 - E) One chart type repeated as small multiples
 
-**588.** Which statements match the lecture's advice 'Arrange pieces so they work together' for infographics? Select all that apply.  *(multi-select)*
+**588.** Which statements match the lecture's advice 'Arrange pieces so they work together' for infographics? Select all that apply.  *(select all that apply)*
 
 - A) The arrangement of pieces is important
 - B) There is room to be creative in how you use your visualizations
@@ -5511,7 +5511,7 @@ sns.heatmap(data=df_hm, cmap='mako')
 - C) Datasets were too small for interaction to reveal anything new
 - D) Interactive charts were considered less accurate than printed ones
 
-**590.** The lecture's introduction lists things that interactivity makes possible. Which of these are on that list? Select all that apply.  *(multi-select)*
+**590.** The lecture's introduction lists things that interactivity makes possible. Which of these are on that list? Select all that apply.  *(select all that apply)*
 
 - A) Letting the user change the angle, frame or focus of the visualization
 - B) Facilitating manipulation, such as choosing which variables go on the axes
@@ -5533,7 +5533,7 @@ sns.heatmap(data=df_hm, cmap='mako')
 - C) Annotation, because extra detail is shown about each point
 - D) Facilitating manipulation, because the user controls what is plotted
 
-**593.** The lecture's introduction groups several things under 'dynamic displays'. Which of these are among them? Select all that apply.  *(multi-select)*
+**593.** The lecture's introduction groups several things under 'dynamic displays'. Which of these are among them? Select all that apply.  *(select all that apply)*
 
 - A) Animation, to show change over time
 - B) Transitions, for smooth updates
@@ -5541,7 +5541,7 @@ sns.heatmap(data=df_hm, cmap='mako')
 - D) Real-time updates, to see new data as it arrives
 - E) Static annotation, for fixed text labels
 
-**594.** Which statements match the lecture's principles for using interactivity? Select all that apply.  *(multi-select)*
+**594.** Which statements match the lecture's principles for using interactivity? Select all that apply.  *(select all that apply)*
 
 - A) Not everything can, will or should be interactive
 - B) A visualization shown on a screen should have at least one interactive feature
@@ -5557,7 +5557,7 @@ sns.heatmap(data=df_hm, cmap='mako')
 - C) Static charts need effort to read, while interactive charts allow discovery without any effort
 - D) Discovery belongs to exploratory analysis only, and effort belongs to explanatory graphics only
 
-**596.** A designer has one clear finding to communicate. They publish a chart in which the finding only appears after the reader picks the right options in three dropdown menus. Which points from the lecture apply to this design? Select all that apply.  *(multi-select)*
+**596.** A designer has one clear finding to communicate. They publish a chart in which the finding only appears after the reader picks the right options in three dropdown menus. Which points from the lecture apply to this design? Select all that apply.  *(select all that apply)*
 
 - A) If you have a particular interpretation to impart, it is your responsibility to make it clear
 - B) Do not put unnecessary effort onto your users
@@ -5565,7 +5565,7 @@ sns.heatmap(data=df_hm, cmap='mako')
 - D) Interactivity should be used with purpose, to add clarity, insight and value
 - E) A digital chart needs several controls to justify being published online
 
-**597.** Which of the following appear in the lecture's overview of interactive elements? Select all that apply.  *(multi-select)*
+**597.** Which of the following appear in the lecture's overview of interactive elements? Select all that apply.  *(select all that apply)*
 
 - A) Slider
 - B) Radio button
@@ -5588,7 +5588,7 @@ sns.heatmap(data=df_hm, cmap='mako')
 - C) Highlighting
 - D) Annotating
 
-**600.** Which of the following are among the six interactive experiences named in the lecture? Select all that apply.  *(multi-select)*
+**600.** Which of the following are among the six interactive experiences named in the lecture? Select all that apply.  *(select all that apply)*
 
 - A) Annotating
 - B) Aggregating
@@ -5604,7 +5604,7 @@ sns.heatmap(data=df_hm, cmap='mako')
 - C) Both change the framing, and only annotation creates focus
 - D) Both create focus, and only navigation changes the framing
 
-**602.** Which are common interactive elements for filtering, according to the lecture? Select all that apply.  *(multi-select)*
+**602.** Which are common interactive elements for filtering, according to the lecture? Select all that apply.  *(select all that apply)*
 
 - A) Toggle selection of categorical items
 - B) Play and pause buttons
@@ -5626,7 +5626,7 @@ sns.heatmap(data=df_hm, cmap='mako')
 - C) Annotating, because extra details are shown on demand
 - D) Navigating, because the user moves to a different view
 
-**605.** Which statements about highlighting match the lecture? Select all that apply.  *(multi-select)*
+**605.** Which statements about highlighting match the lecture? Select all that apply.  *(select all that apply)*
 
 - A) It adds visual emphasis on selected data items or values of interest
 - B) It removes the non-selected data items from the display
@@ -5648,7 +5648,7 @@ sns.heatmap(data=df_hm, cmap='mako')
 - C) Annotating, because feedback text appears after the drawing
 - D) Participating, because viewers contribute data to what is shown
 
-**608.** Which pairings of an interactive experience with one of its common interactive elements match the lecture? Select all that apply.  *(multi-select)*
+**608.** Which pairings of an interactive experience with one of its common interactive elements match the lecture? Select all that apply.  *(select all that apply)*
 
 - A) Animating: play/pause buttons
 - B) Participating: panning around the data
@@ -5663,7 +5663,7 @@ sns.heatmap(data=df_hm, cmap='mako')
 - C) They give users 'on demand' temporary displays of information
 - D) They present the transition of temporal data over time
 
-**610.** Which are common interactive elements for annotating, according to the lecture? Select all that apply.  *(multi-select)*
+**610.** Which are common interactive elements for annotating, according to the lecture? Select all that apply.  *(select all that apply)*
 
 - A) Mouse-over popup dialogs
 - B) Sliders to adjust the position in time
@@ -5678,7 +5678,7 @@ sns.heatmap(data=df_hm, cmap='mako')
 - C) Navigating, since the user moves through a sequence of pages
 - D) Annotating, since details about the item are shown on demand
 
-**612.** Which statements about animated interactive experiences match the lecture? Select all that apply.  *(multi-select)*
+**612.** Which statements about animated interactive experiences match the lecture? Select all that apply.  *(select all that apply)*
 
 - A) They use temporal data to present the transition of data over time
 - B) Many animations are not interactive
@@ -5700,7 +5700,7 @@ sns.heatmap(data=df_hm, cmap='mako')
 - C) Limitations of attention, by letting users emphasize the items they choose
 - D) Limitations of colour, by letting users switch between several colour maps
 
-**615.** Which are common interactive elements for navigating, according to the lecture? Select all that apply.  *(multi-select)*
+**615.** Which are common interactive elements for navigating, according to the lecture? Select all that apply.  *(select all that apply)*
 
 - A) Panning or scrolling around data
 - B) Typing a name to colour one line
@@ -5722,7 +5722,7 @@ sns.heatmap(data=df_hm, cmap='mako')
 - C) Digital visualizations cannot be used in infographics
 - D) Digital media make static charts harder to interpret
 
-**618.** The lecture discusses visualization type as a consideration for interactivity. Which statements match what it says? Select all that apply.  *(multi-select)*
+**618.** The lecture discusses visualization type as a consideration for interactivity. Which statements match what it says? Select all that apply.  *(select all that apply)*
 
 - A) Some visualization types are inherently more visually complex
 - B) Chord diagrams and Sankey diagrams often have lines that cross each other
@@ -5730,14 +5730,14 @@ sns.heatmap(data=df_hm, cmap='mako')
 - D) Bar charts and line charts should never be given interactive features
 - E) Complex chart types should be animated so that their lines stop crossing
 
-**619.** A team adds 3D rotation and animated transitions to a bar chart of four values because their plotting library makes it easy. Which of the lecture's considerations apply? Select all that apply.  *(multi-select)*
+**619.** A team adds 3D rotation and animated transitions to a bar chart of four values because their plotting library makes it easy. Which of the lecture's considerations apply? Select all that apply.  *(select all that apply)*
 
 - A) Avoid feature creep: just because you can doesn't mean you should
 - B) Don't get distracted by features that are cool or fancy
 - C) A digital medium implies interactivity, so viewers expect such features
 - D) Use interactivity only when it enhances your visualization
 
-**620.** Which of these are among the considerations for interactivity that close the lecture? Select all that apply.  *(multi-select)*
+**620.** Which of these are among the considerations for interactivity that close the lecture? Select all that apply.  *(select all that apply)*
 
 - A) Medium: digital does not automatically imply interactive
 - B) Visualization type: some types are inherently more visually complex
@@ -5763,7 +5763,7 @@ sns.heatmap(data=df_hm, cmap='mako')
 - C) Plotly is like pandas, and Plotly Express is like ipywidgets
 - D) Plotly is like ipywidgets, and Plotly Express is like pandas
 
-**623.** Which of these are features of Plotly Express listed in the lecture? Select all that apply.  *(multi-select)*
+**623.** Which of these are features of Plotly Express listed in the lecture? Select all that apply.  *(select all that apply)*
 
 - A) Close integration with pandas (and GeoPandas)
 - B) Sensible, over-ridable default values
@@ -5804,7 +5804,7 @@ sns.scatterplot(x='views', y='likes', data=df, hue='channel_title')
 - C) px.line_polar()
 - D) px.sunburst()
 
-**628.** Assume px is plotly.express. Which function-to-plot pairings match the lecture's list of Plotly Express plot types? Select all that apply.  *(multi-select)*
+**628.** Assume px is plotly.express. Which function-to-plot pairings match the lecture's list of Plotly Express plot types? Select all that apply.  *(select all that apply)*
 
 - A) px.imshow() for heat maps
 - B) px.heatmap() for heat maps
@@ -5825,7 +5825,7 @@ px.scatter(x='views', y='likes', data_frame=df,
 - C) Each channel gets its own colour and marker symbol, and a legend is added
 - D) Each channel is filtered in turn, with a dropdown to switch between them
 
-**630.** A Plotly Express scatter plot is created with color='channel_title' and no other customization. Which interactive features does the lecture point out in this plot? Select all that apply.  *(multi-select)*
+**630.** A Plotly Express scatter plot is created with color='channel_title' and no other customization. Which interactive features does the lecture point out in this plot? Select all that apply.  *(select all that apply)*
 
 - A) Hovering over a point displays its values and the channel it belongs to
 - B) Clicking a channel in the legend turns that channel on or off
@@ -5852,7 +5852,7 @@ px.scatter(x='views', y='likes', data_frame=df,
 - C) hover_name='title'
 - D) hover_data='title'
 
-**633.** Assume px is plotly.express. Which statements about the hover popups produced by this call are correct? Select all that apply.  *(multi-select)*
+**633.** Assume px is plotly.express. Which statements about the hover popups produced by this call are correct? Select all that apply.  *(select all that apply)*
 
 ```python
 px.scatter(x='views', y='likes', data_frame=df,
@@ -5884,7 +5884,7 @@ px.scatter(x='views', y='likes', data_frame=df,
 - C) The video title and the comment count only
 - D) Nothing at all, because hover popups are switched off
 
-**635.** Assume px is plotly.express. df holds trending YouTube videos with a trending_month column. Which statements about this call are correct? Select all that apply.  *(multi-select)*
+**635.** Assume px is plotly.express. df holds trending YouTube videos with a trending_month column. Which statements about this call are correct? Select all that apply.  *(select all that apply)*
 
 ```python
 px.histogram(x='views', data_frame=df, histnorm='probability',
@@ -5925,7 +5925,7 @@ px.histogram(x='views', data_frame=df, histnorm='probability',
 - C) fig.write_image('scatter.html')
 - D) px.export(fig, 'scatter.html')
 
-**639.** A figure is exported with fig.write_html('scatter.html'). According to the lecture, which statements about the exported visualization are correct? Select all that apply.  *(multi-select)*
+**639.** A figure is exported with fig.write_html('scatter.html'). According to the lecture, which statements about the exported visualization are correct? Select all that apply.  *(select all that apply)*
 
 - A) It does not need Python or a Jupyter notebook to be viewed
 - B) It includes the data represented and the visual style
@@ -5933,7 +5933,7 @@ px.histogram(x='views', data_frame=df, histnorm='probability',
 - D) It can be embedded in HTML and put online on a website
 - E) It can only be produced once the kaleido package is installed
 
-**640.** Which statements about exporting a Plotly figure to a static image match the lecture? Select all that apply.  *(multi-select)*
+**640.** Which statements about exporting a Plotly figure to a static image match the lecture? Select all that apply.  *(select all that apply)*
 
 - A) It requires the kaleido Python package to be installed
 - B) It is done with fig.write_image(), for example fig.write_image('test.pdf')
@@ -5961,7 +5961,7 @@ fig.savefig('scatter.png')
 - C) The notebook file, since Plotly figures only run inside Jupyter
 - D) A PNG made with plt.savefig(), since PNG files can be zoomed
 
-**643.** Assume px is plotly.express. df has one row per games console, with its Company, Platform and Units sold. Which statements about the chart made by this call are correct? Select all that apply.  *(multi-select)*
+**643.** Assume px is plotly.express. df has one row per games console, with its Company, Platform and Units sold. Which statements about the chart made by this call are correct? Select all that apply.  *(select all that apply)*
 
 ```python
 px.sunburst(data_frame=df, path=['Company', 'Platform'],
@@ -5986,7 +5986,7 @@ px.sunburst(data_frame=df, path=['Company', 'Platform'],
 - C) Replace px.sunburst with px.treemap and keep path= and values= as they are
 - D) Add line_close=True, because the rectangles of a treemap must be closed
 
-**645.** Assume px is plotly.express. You have console sales with a Company column and a Platform column, and want one figure that shows platforms nested inside companies. Which Plotly Express functions shown in the lecture take a path= argument for such a hierarchy? Select all that apply.  *(multi-select)*
+**645.** Assume px is plotly.express. You have console sales with a Company column and a Platform column, and want one figure that shows platforms nested inside companies. Which Plotly Express functions shown in the lecture take a path= argument for such a hierarchy? Select all that apply.  *(select all that apply)*
 
 - A) px.sunburst()
 - B) px.bar_polar()
@@ -6006,7 +6006,7 @@ px.line_polar(r='video_id', theta='publish_dayname', data_frame=df_sports,
 - C) It stops the viewer from zooming or panning on the polar plot
 - D) It joins the last point back to the first, closing the radar plot's loop
 
-**647.** Assume px is plotly.express. df_sports holds the number of videos (video_id) that two channels published on each day of the week. Which statements about this call are correct? Select all that apply.  *(multi-select)*
+**647.** Assume px is plotly.express. df_sports holds the number of videos (video_id) that two channels published on each day of the week. Which statements about this call are correct? Select all that apply.  *(select all that apply)*
 
 ```python
 px.line_polar(r='video_id', theta='publish_dayname', data_frame=df_sports,
@@ -6057,7 +6057,7 @@ px.imshow(df_hm)
 - C) It converts the clarity columns from text into numeric values
 - D) It renames the clarity columns to shorter labels for the axis
 
-**651.** Assume px is plotly.express. Which statements about the two ways of making heat maps shown in the lecture, px.density_heatmap() and px.imshow(), are correct? Select all that apply.  *(multi-select)*
+**651.** Assume px is plotly.express. Which statements about the two ways of making heat maps shown in the lecture, px.density_heatmap() and px.imshow(), are correct? Select all that apply.  *(select all that apply)*
 
 - A) px.density_heatmap() can take x, y and z column names and aggregate with histfunc
 - B) px.imshow() treats its input as a 2D pixel display
@@ -6065,7 +6065,7 @@ px.imshow(df_hm)
 - D) px.density_heatmap() needs the data pivoted into a grid beforehand
 - E) px.imshow() aggregates a long-format DataFrame by itself
 
-**652.** Which statements about pandas plotting match the lecture? Select all that apply.  *(multi-select)*
+**652.** Which statements about pandas plotting match the lecture? Select all that apply.  *(select all that apply)*
 
 ```python
 pd.set_option('plotting.backend', 'plotly')
@@ -6092,7 +6092,7 @@ df.plot(kind='scatter', x='Height', y='Weight')
 - C) Because each viewer's browser starts a Python kernel to redraw them
 - D) Because they are converted into animated GIF images when exported
 
-**655.** Which plot types does the lecture single out as difficult to make with Matplotlib but easy with Plotly Express? Select all that apply.  *(multi-select)*
+**655.** Which plot types does the lecture single out as difficult to make with Matplotlib but easy with Plotly Express? Select all that apply.  *(select all that apply)*
 
 - A) Sunburst charts
 - B) Scatter plots
@@ -6114,7 +6114,7 @@ df.plot(kind='scatter', x='Height', y='Weight')
 - C) The chart must be a static image placed in a printed report
 - D) The chart must be created with a single line of plotting code
 
-**658.** The Plotly Express features shown in the lecture can be matched to the interactive experiences from the interactivity lecture. Which pairings are correct? Select all that apply.  *(multi-select)*
+**658.** The Plotly Express features shown in the lecture can be matched to the interactive experiences from the interactivity lecture. Which pairings are correct? Select all that apply.  *(select all that apply)*
 
 - A) Hover popups showing a point's values: annotating
 - B) Clicking a legend entry to turn a channel off: filtering
@@ -6122,7 +6122,7 @@ df.plot(kind='scatter', x='Height', y='Weight')
 - D) Playing through the values of animation_frame: participating
 - E) Panning and zooming the plot: animating
 
-**659.** Which statements match the lecture's summary of Plotly Express? Select all that apply.  *(multi-select)*
+**659.** Which statements match the lecture's summary of Plotly Express? Select all that apply.  *(select all that apply)*
 
 - A) It is a high-level API to Plotly
 - B) It can create interactive plots for nearly all the standard visualization types in the course
@@ -6140,7 +6140,7 @@ df.plot(kind='scatter', x='Height', y='Weight')
 
 ## L20 Plotly Dash
 
-**661.** Which statements about Dash match the lecture? Select all that apply.  *(multi-select)*
+**661.** Which statements about Dash match the lecture? Select all that apply.  *(select all that apply)*
 
 - A) It is a library for creating Plotly dashboards
 - B) It combines Plotly visualizations with HTML elements
@@ -6148,7 +6148,7 @@ df.plot(kind='scatter', x='Height', y='Weight')
 - D) It provides a way to create web-based dashboards in Python
 - E) It is a tool for exporting Plotly figures as static images
 
-**662.** According to the lecture, a basic Dash dashboard has three components. Which are they? Select all that apply.  *(multi-select)*
+**662.** According to the lecture, a basic Dash dashboard has three components. Which are they? Select all that apply.  *(select all that apply)*
 
 - A) The Dash object, which is the dashboard
 - B) A Matplotlib canvas that renders each graph
@@ -6314,7 +6314,7 @@ def update_graph(yaxis):
 - C) The function should be named update_figure so that Dash is able to find it
 - D) The Output id 'graph' does not match the dcc.Graph's id, 'graph-content'
 
-**675.** Which statements about Input() and Output() in a Dash callback decorator match the lecture? Select all that apply.  *(multi-select)*
+**675.** Which statements about Input() and Output() in a Dash callback decorator match the lecture? Select all that apply.  *(select all that apply)*
 
 - A) Each one references the id of a component in the layout
 - B) Each one references a specific field of that component, such as 'value' or 'children'
@@ -6322,7 +6322,7 @@ def update_graph(yaxis):
 - D) For an Output, that field is set from what the callback function returns
 - E) The id given must start with the type of the component, such as 'graph-'
 
-**676.** Assume Dash, html, dcc, callback, Output and Input are imported from dash and px is plotly.express. The layout has an html.H1 with id 'dashboard-title', a dcc.Dropdown with id 'dropdown-selection', a dcc.Input text box with id 'text-input' and a dcc.Graph with id 'graph-content'. Which statements about this callback are correct? Select all that apply.  *(multi-select)*
+**676.** Assume Dash, html, dcc, callback, Output and Input are imported from dash and px is plotly.express. The layout has an html.H1 with id 'dashboard-title', a dcc.Dropdown with id 'dropdown-selection', a dcc.Input text box with id 'text-input' and a dcc.Graph with id 'graph-content'. Which statements about this callback are correct? Select all that apply.  *(select all that apply)*
 
 ```python
 @callback(
@@ -6376,7 +6376,7 @@ def update_graph(yaxis, title):
 - C) Give the text box the same id as the dropdown, so that both feed one function argument
 - D) Nothing: Dash links any new widget in the layout to the nearest header automatically
 
-**680.** Which pairings of a widget with its Dash core component match the lecture? Select all that apply.  *(multi-select)*
+**680.** Which pairings of a widget with its Dash core component match the lecture? Select all that apply.  *(select all that apply)*
 
 - A) Dropdown menus: dcc.Dropdown()
 - B) Checkboxes: dcc.Checkbox()
@@ -6392,7 +6392,7 @@ def update_graph(yaxis, title):
 - C) dcc.RangeSlider()
 - D) dcc.Input()
 
-**682.** The lecture imports Dash, html, dcc, callback, Output and Input from dash. Which of these component references are used in the lecture's dashboards? Select all that apply.  *(multi-select)*
+**682.** The lecture imports Dash, html, dcc, callback, Output and Input from dash. Which of these component references are used in the lecture's dashboards? Select all that apply.  *(select all that apply)*
 
 - A) html.Div
 - B) dcc.Graph
@@ -6401,7 +6401,7 @@ def update_graph(yaxis, title):
 - E) dcc.Div
 - F) dcc.Input
 
-**683.** Which statements about dcc.Dropdown() properties match the lecture? Select all that apply.  *(multi-select)*
+**683.** Which statements about dcc.Dropdown() properties match the lecture? Select all that apply.  *(select all that apply)*
 
 - A) multi=True allows multiple selections from the list of options
 - B) clearable=True adds a small x to clear a selection from the menu
@@ -6463,7 +6463,7 @@ def update_graph(month):
 - C) Animating: the scatter plot plays through the selected months in sequence
 - D) Participating: the user contributes new data points to the scatter plot
 
-**687.** Which statements about arranging components in a Dash dashboard match the lecture? Select all that apply.  *(multi-select)*
+**687.** Which statements about arranging components in a Dash dashboard match the lecture? Select all that apply.  *(select all that apply)*
 
 - A) By default, Dash positions components in vertical order, similar to ipywidgets
 - B) In an HTML table, html.Tr is a row and html.Td is an individual cell
@@ -6491,7 +6491,7 @@ html.Td(dcc.Dropdown(['views', 'likes', 'comment_count'],
 - C) app.layout.render()
 - D) Dash.display(app)
 
-**690.** According to the lecture, what do you do to run a Dash dashboard outside of a Jupyter notebook? Select all that apply.  *(multi-select)*
+**690.** According to the lecture, what do you do to run a Dash dashboard outside of a Jupyter notebook? Select all that apply.  *(select all that apply)*
 
 - A) Copy the code that creates the dashboard into a Python script, for example app.py
 - B) Execute the script, for example with python app.py
@@ -6507,7 +6507,7 @@ html.Td(dcc.Dropdown(['views', 'likes', 'comment_count'],
 - C) A scatter plot with hover_data= set to the chosen column name
 - D) A pandas plot made with the plotting backend set to plotly
 
-**692.** Which statements match the lecture's summary of Dash? Select all that apply.  *(multi-select)*
+**692.** Which statements match the lecture's summary of Dash? Select all that apply.  *(select all that apply)*
 
 - A) It is a way to build a visualization dashboard from Plotly visualizations
 - B) Getting its full power requires familiarity with HTML and CSS
@@ -6557,7 +6557,7 @@ html.Td(dcc.Dropdown(['views', 'likes', 'comment_count'],
 - C) Because Dash requires every viewer to have Jupyter installed
 - D) Because Plotly stores each figure as a page of a PDF document
 
-**699.** Consider the pieces of the lecture's basic dashboard. Which descriptions of what each piece does are correct? Select all that apply.  *(multi-select)*
+**699.** Consider the pieces of the lecture's basic dashboard. Which descriptions of what each piece does are correct? Select all that apply.  *(select all that apply)*
 
 - A) app = Dash(__name__) creates the dashboard object
 - B) app.layout holds the components that are shown on the page
@@ -6610,7 +6610,7 @@ widgets.interact(f, x=10);
 - C) -10 to 10
 - D) -10 to 30
 
-**704.** Select all that apply. Which statements about the argument passed for x in calls like the one below are correct for the abbreviated form of interact?  *(multi-select)*
+**704.** Select all that apply. Which statements about the argument passed for x in calls like the one below are correct for the abbreviated form of interact?  *(select all that apply)*
 
 ```python
 widgets.interact(f, x=(10, 100, 5));
@@ -6622,7 +6622,7 @@ widgets.interact(f, x=(10, 100, 5));
 - D) A single positive number x gives a default range of [-x, 3x]
 - E) A boolean creates a slider with two positions, off and on
 
-**705.** Select all that apply. Which pairings of an abbreviated interact argument and the widget it creates are correct?  *(multi-select)*
+**705.** Select all that apply. Which pairings of an abbreviated interact argument and the widget it creates are correct?  *(select all that apply)*
 
 - A) x=True creates a checkbox
 - B) x=10.0 creates a numeric text box with a spin box
@@ -6677,7 +6677,7 @@ def g(x, y):
 - C) The function is called once and its result reused for every widget state
 - D) The output values of the widgets are passed as arguments to the function
 
-**710.** Select all that apply. Which statements about using interact as a decorator, as below, are consistent with the lecture?  *(multi-select)*
+**710.** Select all that apply. Which statements about using interact as a decorator, as below, are consistent with the lecture?  *(select all that apply)*
 
 ```python
 @widgets.interact(x=10)
@@ -6744,7 +6744,7 @@ def f(channel):
 - C) Without it, the function would run continuously while the menu is open
 - D) Without it, the viewer could only look at one channel in isolation
 
-**715.** Select all that apply. The function below is one of the notebook's highlighting examples. Which techniques does the Lecture 21 notebook use to highlight the videos of the selected month?  *(multi-select)*
+**715.** Select all that apply. The function below is one of the notebook's highlighting examples. Which techniques does the Lecture 21 notebook use to highlight the videos of the selected month?  *(select all that apply)*
 
 ```python
 @widgets.interact(month=months_dict)
@@ -6774,7 +6774,7 @@ def f(month):
 - C) Sets the title of the Matplotlib Axes that is drawn
 - D) Sets the name of the function argument that is filled
 
-**717.** Select all that apply. According to the lecture, what do you gain by creating widgets explicitly (for example widgets.Dropdown(...)) instead of using the abbreviated form of interact?  *(multi-select)*
+**717.** Select all that apply. According to the lecture, what do you gain by creating widgets explicitly (for example widgets.Dropdown(...)) instead of using the abbreviated form of interact?  *(select all that apply)*
 
 - A) Access to extra arguments such as description=
 - B) Direct mouse interaction with points inside the Matplotlib figure
@@ -6820,7 +6820,7 @@ def f(ci):
 - C) The user now types the value instead of dragging a slider
 - D) A Run Interact button is added, and the function runs only when it is clicked
 
-**721.** Select all that apply. An interact slider drives a plot whose confidence intervals are expensive to compute, so dragging the slider lags. Which remedies does the lecture give?  *(multi-select)*
+**721.** Select all that apply. An interact slider drives a plot whose confidence intervals are expensive to compute, so dragging the slider lags. Which remedies does the lecture give?  *(select all that apply)*
 
 - A) Create the slider explicitly with continuous_update=False
 - B) Wrap the slider's value in widgets.fixed
@@ -6828,7 +6828,7 @@ def f(ci):
 - D) Run the magic %matplotlib inline before the cell
 - E) Replace the slider's tuple with a dictionary of values
 
-**722.** Select all that apply. Which limitations of the ipywidgets framework does the lecture describe?  *(multi-select)*
+**722.** Select all that apply. Which limitations of the ipywidgets framework does the lecture describe?  *(select all that apply)*
 
 - A) The UI elements are outside the physical space of the visualization
 - B) Widgets cannot be connected to functions with more than one argument
@@ -6850,7 +6850,7 @@ widgets.interact(f, x=widgets.IntRangeSlider(value=[1, 5], min=0, max=100, step=
 - C) Two separate calls, one for the value of each handle
 - D) A list of every integer lying between the two handles
 
-**724.** Select all that apply. Which statements about the control created below, and the related IntText and FloatText widgets, match the lecture?  *(multi-select)*
+**724.** Select all that apply. Which statements about the control created below, and the related IntText and FloatText widgets, match the lecture?  *(select all that apply)*
 
 ```python
 widgets.interact(f, x=widgets.BoundedFloatText(min=0, max=100, step=10.0));
@@ -6862,7 +6862,7 @@ widgets.interact(f, x=widgets.BoundedFloatText(min=0, max=100, step=10.0));
 - D) The Bounded versions allow a minimum and a maximum to be set
 - E) It can only be created through the abbreviated form of interact
 
-**725.** Select all that apply. Which of these are selection widgets that the lecture demonstrates for choosing from a list of options?  *(multi-select)*
+**725.** Select all that apply. Which of these are selection widgets that the lecture demonstrates for choosing from a list of options?  *(select all that apply)*
 
 ```python
 options = ['red', 'green', 'blue', 'yellow', 'purple']
@@ -6894,7 +6894,7 @@ options = ['red', 'green', 'blue', 'yellow', 'purple']
 - C) widgets.Select: a pop-up calendar of days
 - D) widgets.ToggleButtons: a numeric spin box
 
-**728.** Select all that apply. After the code below runs, which statements about the widget object w match the lecture?  *(multi-select)*
+**728.** Select all that apply. After the code below runs, which statements about the widget object w match the lecture?  *(select all that apply)*
 
 ```python
 w = widgets.RadioButtons(options=['views', 'likes', 'comment_count'])
@@ -6951,7 +6951,7 @@ display(box, out)
 - C) It maps each argument name of f to the widget that supplies its value
 - D) It lists the default values used before the user interacts
 
-**732.** Select all that apply. The four widgets below were each created explicitly and stored in variables. Which statements about this code are true?  *(multi-select)*
+**732.** Select all that apply. The four widgets below were each created explicitly and stored in variables. Which statements about this code are true?  *(select all that apply)*
 
 ```python
 box = widgets.HBox([yaxis_widget, uncertainty_widget, ci_widget, title_widget])
@@ -6984,7 +6984,7 @@ ui = widgets.HBox([vbox_left, vbox_right])
 - C) The confidence interval slider (ci_widget)
 - D) None; all four controls sit in a single row
 
-**734.** Select all that apply. Which of the following does the lecture list as container widgets used to control the placement of other widgets?  *(multi-select)*
+**734.** Select all that apply. Which of the following does the lecture list as container widgets used to control the placement of other widgets?  *(select all that apply)*
 
 - A) widgets.GridBox
 - B) widgets.ToggleButtons
@@ -7038,7 +7038,7 @@ sns.lineplot(x='trending_date', y='views', data=df, errorbar=None)
 - C) Turns on Matplotlib's interactive figures, relying on the ipympl library
 - D) Exports the figure as a standalone web application
 
-**738.** Select all that apply. Which statements about Matplotlib's native interactivity match the Lecture 21 notebook?  *(multi-select)*
+**738.** Select all that apply. Which statements about Matplotlib's native interactivity match the Lecture 21 notebook?  *(select all that apply)*
 
 - A) It adds panning, scrolling and zooming to the figure
 - B) It behaves identically whatever the library versions and backend
@@ -7046,7 +7046,7 @@ sns.lineplot(x='trending_date', y='views', data=df, errorbar=None)
 - D) It is switched on by passing interactive=True to interact
 - E) On Jupyter Notebook older than version 7, %matplotlib notebook may be needed
 
-**739.** Select all that apply. Which statements about Voila match the lecture?  *(multi-select)*
+**739.** Select all that apply. Which statements about Voila match the lecture?  *(select all that apply)*
 
 - A) It turns Jupyter notebooks into standalone web applications
 - B) It is an IPython magic that enables zooming in Matplotlib figures
@@ -7054,7 +7054,7 @@ sns.lineplot(x='trending_date', y='views', data=df, errorbar=None)
 - D) It is run from a command line, e.g. voila your_notebook.ipynb
 - E) It saves each Matplotlib figure in a vector graphics format
 
-**740.** Select all that apply. The Jupyter Widgets documentation page shown on the Lecture 21 slides groups widgets into kinds. Which of these does it give as examples of container controls?  *(multi-select)*
+**740.** Select all that apply. The Jupyter Widgets documentation page shown on the Lecture 21 slides groups widgets into kinds. Which of these does it give as examples of container controls?  *(select all that apply)*
 
 - A) Tabs
 - B) Sliders
@@ -7122,7 +7122,7 @@ def f(month):
 - C) It shows month names and passes the month name as a string
 - D) It shows (name, number) pairs and passes the pair as a tuple
 
-**745.** Select all that apply. Which statements about the control created by this code are correct?  *(multi-select)*
+**745.** Select all that apply. Which statements about the control created by this code are correct?  *(select all that apply)*
 
 ```python
 @widgets.interact(ci=widgets.IntSlider(value=95, min=1, max=99, step=1,
@@ -7139,7 +7139,7 @@ def f(ci):
 - D) The slider is labelled 'ci', because that is the name of the function argument
 - E) The label next to the slider reads 'CI:'
 
-**746.** Select all that apply. top4_channels holds four channel names. Which statements about this code are correct?  *(multi-select)*
+**746.** Select all that apply. top4_channels holds four channel names. Which statements about this code are correct?  *(select all that apply)*
 
 ```python
 @widgets.interact(channel=['All'] + top4_channels.to_list())
@@ -7156,7 +7156,7 @@ def f(channel):
 - D) This is a filtering interaction, not a highlighting one
 - E) The channels that are not chosen stay in the plot, drawn in gray
 
-**747.** Select all that apply. Which statements about the controls produced by this code are correct?  *(multi-select)*
+**747.** Select all that apply. Which statements about the controls produced by this code are correct?  *(select all that apply)*
 
 ```python
 @widgets.interact(x=(0, 10), y=widgets.fixed(20), flag=True)
@@ -7173,7 +7173,7 @@ def f(x, y, flag):
 
 ## L22 Spatial data
 
-**748.** Select all that apply. Which statements describe a choropleth map as defined in the lecture?  *(multi-select)*
+**748.** Select all that apply. Which statements describe a choropleth map as defined in the lecture?  *(select all that apply)*
 
 - A) The space is partitioned into distinct, defined regions with clear boundaries
 - B) A dot is drawn at the centre of each region and sized by the data value
@@ -7181,7 +7181,7 @@ def f(x, y, flag):
 - D) Each region is coloured according to a quantitative variable
 - E) The regions must be redrawn as equal-area shapes before colouring
 
-**749.** Select all that apply. According to the lecture, which statements about what choropleth maps are good for are correct?  *(multi-select)*
+**749.** Select all that apply. According to the lecture, which statements about what choropleth maps are good for are correct?  *(select all that apply)*
 
 - A) They are useful for seeing spatial patterns
 - B) They are less useful for reading precise values
@@ -7245,7 +7245,7 @@ gdf.plot('normalized_athletes', cmap='YlOrRd', ax=ax)
 - C) It turns an absolute count into a relative one, so the map is not just a map of population
 - D) It fills in zero for the countries that have no athletes
 
-**757.** Select all that apply. Which statements about map projections match the lecture?  *(multi-select)*
+**757.** Select all that apply. Which statements about map projections match the lecture?  *(select all that apply)*
 
 - A) Flattening the Earth's surface is called projection
 - B) The Earth's surface is a 3D surface in a 2D space
@@ -7274,7 +7274,7 @@ gdf.plot('normalized_athletes', cmap='YlOrRd', ax=ax)
 - C) Mollweide
 - D) Lambert conformal conic
 
-**761.** Select all that apply. Which statements about the azimuthal projection match the lecture?  *(multi-select)*
+**761.** Select all that apply. Which statements about the azimuthal projection match the lecture?  *(select all that apply)*
 
 - A) It is a planar projection
 - B) It is the projection used by Google Maps
@@ -7297,7 +7297,7 @@ gdf.plot('normalized_athletes', cmap='YlOrRd', ax=ax)
 - C) It means latitude and longitude cannot be used to locate any place
 - D) It matters for the precise position of cities, roads, buildings and satellites
 
-**764.** Select all that apply. Which statements about WGS 84 (World Geodetic System) match the lecture?  *(multi-select)*
+**764.** Select all that apply. Which statements about WGS 84 (World Geodetic System) match the lecture?  *(select all that apply)*
 
 - A) It is one of the most common Earth models
 - B) It is a projection method that maps the Earth to a flat image
@@ -7313,7 +7313,7 @@ gdf.plot('normalized_athletes', cmap='YlOrRd', ax=ax)
 - C) A grid of latitude lines and a colour map for regions
 - D) A centroid for each region and a tileset for the basemap
 
-**766.** Select all that apply. After the code below, which statements about the CRS now used by gdf are correct according to the lecture?  *(multi-select)*
+**766.** Select all that apply. After the code below, which statements about the CRS now used by gdf are correct according to the lecture?  *(select all that apply)*
 
 ```python
 gdf = gdf.to_crs('EPSG:3347')
@@ -7328,7 +7328,7 @@ gdf[gdf.continent == 'North America'].plot('Athletes', cmap='YlOrRd', ax=ax)
 - D) It is the only coordinate reference system that Folium can use
 - E) It is intended for showing every continent of the world equally well
 
-**767.** Select all that apply. Which descriptions of the files that make up a shapefile are correct?  *(multi-select)*
+**767.** Select all that apply. Which descriptions of the files that make up a shapefile are correct?  *(select all that apply)*
 
 - A) .shp contains the geometrical shapes
 - B) .dbf contains the projection and coordinate reference system
@@ -7358,7 +7358,7 @@ c = type(gdf['geometry'])
 - C) DataFrame, DataFrame, Series
 - D) GeoDataFrame, DataFrame, GeoDataFrame
 
-**770.** Select all that apply. Which statements about GeoPandas match the lecture?  *(multi-select)*
+**770.** Select all that apply. Which statements about GeoPandas match the lecture?  *(select all that apply)*
 
 - A) It extends the pandas DataFrame to support geographic data
 - B) Its plots are drawn with a JavaScript backend rather than Matplotlib
@@ -7415,7 +7415,7 @@ gdf = gdf.fillna(0)
 - C) The left merge keeps only the athletes' rows; fillna then removes duplicated NOC codes
 - D) The left merge changes the coordinate reference system; fillna(0) resets it to WGS 84
 
-**775.** Select all that apply. Which statements about this call are correct?  *(multi-select)*
+**775.** Select all that apply. Which statements about this call are correct?  *(select all that apply)*
 
 ```python
 fig, ax = plt.subplots(figsize=(12, 8))
@@ -7471,7 +7471,7 @@ centroid = gdf.centroid
 - C) A list of the area of each polygon in square metres
 - D) A GeoSeries with one point per row: the centroid of each polygon
 
-**779.** Select all that apply. Before this line, gdf.crs reports WGS 84 with no projection. Which statements are true after it runs?  *(multi-select)*
+**779.** Select all that apply. Before this line, gdf.crs reports WGS 84 with no projection. Which statements are true after it runs?  *(select all that apply)*
 
 ```python
 gdf = gdf.to_crs("EPSG:3857")
@@ -7496,7 +7496,7 @@ gdf.plot()
 - C) It draws nothing until to_crs has been called with a projection
 - D) It renders the Earth as a 3D globe that can be rotated
 
-**781.** Select all that apply. With gdf read as below, which calls are paired with the correct description according to the notebook?  *(multi-select)*
+**781.** Select all that apply. With gdf read as below, which calls are paired with the correct description according to the notebook?  *(select all that apply)*
 
 ```python
 gdf = gpd.read_file('countries.shp')
@@ -7536,7 +7536,7 @@ gdf = gdf.to_crs('EPSG:3347')
 - C) Each conversion deletes all of the columns other than geometry
 - D) Each conversion halves the number of points in every polygon
 
-**784.** Select all that apply. Which statements about Folium match the lecture?  *(multi-select)*
+**784.** Select all that apply. Which statements about Folium match the lecture?  *(select all that apply)*
 
 - A) It is built upon Leaflet, an open-source JavaScript library
 - B) It is part of the Matplotlib ecosystem
@@ -7587,7 +7587,7 @@ c.add_to(fmap)
 - C) It gives the title of the legend that is drawn on the map
 - D) It says which part of the geographic data links each shape to its data
 
-**788.** Select all that apply. Which statements about this code are correct?  *(multi-select)*
+**788.** Select all that apply. Which statements about this code are correct?  *(select all that apply)*
 
 ```python
 c = folium.Choropleth(
@@ -7660,7 +7660,7 @@ df_athletes = (df[['ID', 'NOC']].groupby('NOC').nunique()
 - C) One row per NOC code, with the total number of rows (events) in a column named ID
 - D) One row per event, with the athletes sorted by their NOC code
 
-**792.** Select all that apply. gdf holds one row per country with an Athletes column. Which statements about this code are correct?  *(multi-select)*
+**792.** Select all that apply. gdf holds one row per country with an Athletes column. Which statements about this code are correct?  *(select all that apply)*
 
 ```python
 centroid = gdf.centroid
@@ -7680,7 +7680,7 @@ centroid.plot(markersize=gdf['Athletes']/10,
 - D) A country with more athletes gets a larger dot
 - E) Each dot is placed at the capital city of its country
 
-**793.** Select all that apply. gdf is the world map (one row per country, with NOC and pop_est columns) and df_athletes has the columns NOC and Athletes. Which statements about this code are correct?  *(multi-select)*
+**793.** Select all that apply. gdf is the world map (one row per country, with NOC and pop_est columns) and df_athletes has the columns NOC and Athletes. Which statements about this code are correct?  *(select all that apply)*
 
 ```python
 gdf = gdf.merge(df_athletes, on='NOC', how='left')
@@ -7695,7 +7695,7 @@ gdf['normalized_athletes'] = gdf['Athletes'] / gdf['pop_est']
 - D) normalized_athletes is the number of athletes per person
 - E) normalized_athletes is the number of athletes per square kilometre
 
-**794.** Select all that apply. A choropleth shows the total number of hospital beds in each Canadian province, drawn over a basemap with every highway and town name. Which criticisms follow from the lecture?  *(multi-select)*
+**794.** Select all that apply. A choropleth shows the total number of hospital beds in each Canadian province, drawn over a basemap with every highway and town name. Which criticisms follow from the lecture?  *(select all that apply)*
 
 - A) Totals largely reflect how many people live in each province; a relative measure such as beds per person would be better
 - B) A choropleth cannot be used for a quantitative variable such as a count
@@ -7703,7 +7703,7 @@ gdf['normalized_athletes'] = gdf['Athletes'] / gdf['pop_est']
 - D) One colour per province assumes the value is representative of the whole province, hiding variation inside it
 - E) Provinces are not defined regions, so they cannot be used for a choropleth
 
-**795.** Select all that apply. Which statements about the CRS that gdf uses after this line match the lecture?  *(multi-select)*
+**795.** Select all that apply. Which statements about the CRS that gdf uses after this line match the lecture?  *(select all that apply)*
 
 ```python
 gdf = gdf.to_crs('EPSG:3857')
@@ -7715,7 +7715,7 @@ gdf = gdf.to_crs('EPSG:3857')
 - D) It is highly accurate for the proportions of areas
 - E) Its projection is the one used by Google Maps
 
-**796.** Select all that apply. Suppose the country code column of gdf were named ISO instead of NOC. Which arguments of this call would have to change?  *(multi-select)*
+**796.** Select all that apply. Suppose the country code column of gdf were named ISO instead of NOC. Which arguments of this call would have to change?  *(select all that apply)*
 
 ```python
 c = folium.Choropleth(
@@ -7736,7 +7736,7 @@ c.add_to(fmap)
 - D) fill_color="YlOrRd"
 - E) legend_name="Number of Olympics"
 
-**797.** Select all that apply. Which pairings of a projection and its description match the lecture?  *(multi-select)*
+**797.** Select all that apply. Which pairings of a projection and its description match the lecture?  *(select all that apply)*
 
 - A) Mercator: a cylindrical projection
 - B) Mollweide: a pseudo-cylindrical projection
@@ -7754,7 +7754,7 @@ c.add_to(fmap)
 - C) at best more precise and at worst harder to print
 - D) at best neutral and at worst too colourful
 
-**799.** Select all that apply. Which reasons does the lecture give for avoiding unjustified 3D?  *(multi-select)*
+**799.** Select all that apply. Which reasons does the lecture give for avoiding unjustified 3D?  *(select all that apply)*
 
 - A) In 3D, items that are closer appear larger than items further away (perspective distortion)
 - B) 3D charts cannot be used to display categorical data
@@ -7769,7 +7769,7 @@ c.add_to(fmap)
 - C) The chart needs a logarithmic scale because the values differ so much
 - D) The pie does not start from a zero baseline, so it is truncated
 
-**801.** Select all that apply. Which statements belong to the lecture's 'eyes beat memory' guidance?  *(multi-select)*
+**801.** Select all that apply. Which statements belong to the lecture's 'eyes beat memory' guidance?  *(select all that apply)*
 
 - A) Short-term memory is a limited resource
 - B) Animating frames has a lower cognitive load than showing them all at once
@@ -7791,7 +7791,7 @@ c.add_to(fmap)
 - C) A curve that rises ever more steeply: irritation increases non-linearly with slowness
 - D) A falling curve: viewers become more patient the longer they wait
 
-**804.** Select all that apply. Which statements about the responsiveness of interactive features match the lecture?  *(multi-select)*
+**804.** Select all that apply. Which statements about the responsiveness of interactive features match the lecture?  *(select all that apply)*
 
 - A) The user should not be left wondering whether their action has completed or been registered
 - B) Visual updates should be kept to about 0.1 seconds, roughly reaction speed
@@ -7806,7 +7806,7 @@ c.add_to(fmap)
 - C) Overview, zoom and filter, details
 - D) Maintain the integrity of your data
 
-**806.** Select all that apply. Which statements match the lecture's 'overview, zoom and filter, details' guidance?  *(multi-select)*
+**806.** Select all that apply. Which statements match the lecture's 'overview, zoom and filter, details' guidance?  *(select all that apply)*
 
 - A) A zoomed out view of all the data is often a good first visualization
 - B) Details should be shown first, because an overview distracts from the story
@@ -7821,7 +7821,7 @@ c.add_to(fmap)
 - C) Overview, zoom and filter, details: begin with a zoomed out view of all the data for context
 - D) Pie charts add to 100%: show the store's share of weekly sales
 
-**808.** Select all that apply. Which statements about logarithmic scales match the lecture?  *(multi-select)*
+**808.** Select all that apply. Which statements about logarithmic scales match the lecture?  *(select all that apply)*
 
 - A) Quantitative data that spans multiple orders of magnitude can be difficult to visualize
 - B) Order of magnitude refers to the value scale of an item (10, 100, 1000, 1 million, ...)
@@ -7850,7 +7850,7 @@ c.add_to(fmap)
 - C) The line at the peak is the minimum; the line to the right is the maximum
 - D) The line at the peak is the mode; the line to the right is the first quartile
 
-**812.** Select all that apply. What does the lecture say about using log scales with different audiences?  *(multi-select)*
+**812.** Select all that apply. What does the lecture say about using log scales with different audiences?  *(select all that apply)*
 
 - A) Not everyone will be comfortable understanding a log scale
 - B) Log scales can reasonably be expected to be familiar in scientific contexts
@@ -7886,7 +7886,7 @@ c.add_to(fmap)
 - C) Like roughly two thirds of the pie
 - D) Like roughly a fifth of the pie
 
-**817.** Select all that apply. An infographic about marine debris shows a tilted 3D pie chart with exactly six slices, labelled 32%, 9%, 8%, 6%, 6% and 5%. Which problems from the lecture does it show?  *(multi-select)*
+**817.** Select all that apply. An infographic about marine debris shows a tilted 3D pie chart with exactly six slices, labelled 32%, 9%, 8%, 6%, 6% and 5%. Which problems from the lecture does it show?  *(select all that apply)*
 
 - A) The labelled percentages sum to 66%, not 100%
 - B) The x axis uses a logarithmic scale without saying so
@@ -7901,7 +7901,7 @@ c.add_to(fmap)
 - C) The y axis ought to use a logarithmic scale for dollar amounts
 - D) The value labels above the bars make the y axis redundant
 
-**819.** Select all that apply. Which statements about axis baselines match the lecture?  *(multi-select)*
+**819.** Select all that apply. Which statements about axis baselines match the lecture?  *(select all that apply)*
 
 - A) Bar plots should not start at a non-zero value
 - B) It is ok to use other scales for line plots
@@ -7909,7 +7909,7 @@ c.add_to(fmap)
 - D) Line plots must always start at zero as well
 - E) A non-zero baseline on a bar plot will cause misinterpretation
 
-**820.** Select all that apply. What does the lecture say about misleading viewers and about trust?  *(multi-select)*
+**820.** Select all that apply. What does the lecture say about misleading viewers and about trust?  *(select all that apply)*
 
 - A) Don't mislead your viewers, either intentionally or unintentionally
 - B) Trust is hard to secure and easy to lose
@@ -7917,7 +7917,7 @@ c.add_to(fmap)
 - D) If you lose trust, you lose your audience
 - E) A misread visualization costs the viewer nothing once it is corrected
 
-**821.** Select all that apply. Which items are on the lecture's list for maintaining a visualization's integrity?  *(multi-select)*
+**821.** Select all that apply. Which items are on the lecture's list for maintaining a visualization's integrity?  *(select all that apply)*
 
 - A) Ensure consistency in how area, size, scale or colour relates to the data
 - B) Always sort the categories alphabetically
@@ -7947,7 +7947,7 @@ c.add_to(fmap)
 - C) The values of the data that are plotted
 - D) The number of categories on the x axis
 
-**825.** Select all that apply. Which instructions appear in the lecture under maintaining the integrity of your data?  *(multi-select)*
+**825.** Select all that apply. Which instructions appear in the lecture under maintaining the integrity of your data?  *(select all that apply)*
 
 - A) Don't approximate
 - B) Smooth away anomalies so that the story is cleaner
@@ -7963,7 +7963,7 @@ c.add_to(fmap)
 - C) Radar plot: part-to-whole
 - D) Bubble plot: correlations
 
-**827.** Select all that apply. Which of these charts does the lecture group under distributions?  *(multi-select)*
+**827.** Select all that apply. Which of these charts does the lecture group under distributions?  *(select all that apply)*
 
 - A) Histogram
 - B) Radar plot
@@ -8007,7 +8007,7 @@ c.add_to(fmap)
 - C) Filling between line plots
 - D) Binning a histogram
 
-**833.** Select all that apply. The lecture says composition concerns the management of space. Which of the following are among its five key aspects of composition?  *(multi-select)*
+**833.** Select all that apply. The lecture says composition concerns the management of space. Which of the following are among its five key aspects of composition?  *(select all that apply)*
 
 - A) Layout
 - B) Projection
@@ -8023,7 +8023,7 @@ c.add_to(fmap)
 - C) Put the trend chart at the bottom, next to the footnotes
 - D) Shrink the trend chart so that it fits beside the legend
 
-**835.** Select all that apply. Which pieces of layout guidance come from the lecture?  *(multi-select)*
+**835.** Select all that apply. Which pieces of layout guidance come from the lecture?  *(select all that apply)*
 
 - A) Interactive controls should be located close to their functions, to minimise eye and hand distance
 - B) Legends must always be placed inside the plotting frame
@@ -8045,7 +8045,7 @@ c.add_to(fmap)
 - C) The choice of typeface used for titles and labels
 - D) The amount of empty space left between chart elements
 
-**838.** Select all that apply. Which statements about ways to organise categorical data match the lecture?  *(multi-select)*
+**838.** Select all that apply. Which statements about ways to organise categorical data match the lecture?  *(select all that apply)*
 
 - A) Alphabetical sorting is often a default choice
 - B) Alphabetical sorting might be the least interesting arrangement, or it could present a neutral, unbiased view
@@ -8081,7 +8081,7 @@ c.add_to(fmap)
 - C) They must be converted into a stacked bar chart before publication
 - D) They are acceptable only when a logarithmic scale is used
 
-**843.** Select all that apply. Which statements about sizing match the lecture?  *(multi-select)*
+**843.** Select all that apply. Which statements about sizing match the lecture?  *(select all that apply)*
 
 - A) Do not be afraid of small visualizations
 - B) Even at small resolution, variation in size, position and colour can be detected efficiently
@@ -8096,7 +8096,7 @@ c.add_to(fmap)
 - C) Layout should give every chart a different size to show its importance
 - D) A sequence of frames should always be turned into an animation
 
-**845.** Select all that apply. Which statements about fonts match the lecture?  *(multi-select)*
+**845.** Select all that apply. Which statements about fonts match the lecture?  *(select all that apply)*
 
 - A) Some fonts are more readable for text, others for numbers
 - B) Each axis label should use its own font so the labels can be told apart
@@ -8111,7 +8111,7 @@ c.add_to(fmap)
 - C) The month labels should have been rotated instead
 - D) Fonts have no effect on how a chart is read, so nothing is wrong
 
-**847.** Select all that apply. Which statements about whitespace match the lecture?  *(multi-select)*
+**847.** Select all that apply. Which statements about whitespace match the lecture?  *(select all that apply)*
 
 - A) Whitespace increases the legibility of a visualization
 - B) Whitespace is wasted space and should be kept to a minimum
@@ -8126,7 +8126,7 @@ c.add_to(fmap)
 - C) The white dividers, because they change the values the segments encode
 - D) The white dividers, because a little whitespace separates the segments clearly
 
-**849.** Select all that apply. Which points does the lecture make about accessible design?  *(multi-select)*
+**849.** Select all that apply. Which points does the lecture make about accessible design?  *(select all that apply)*
 
 - A) Use colour-blind safe colour palettes
 - B) Red-green palettes are recommended because the two hues are far apart
@@ -8155,7 +8155,7 @@ c.add_to(fmap)
 - C) Only if a viewer complains about the first version
 - D) After the story, the design and a working visualization are in place
 
-**853.** Select all that apply. Which statements about finishing touches match the lecture?  *(multi-select)*
+**853.** Select all that apply. Which statements about finishing touches match the lecture?  *(select all that apply)*
 
 - A) At the deepest level they involve tiny, precise judgments
 - B) They may mean nudging elements by a few pixels, resizing and realigning features
@@ -8170,7 +8170,7 @@ c.add_to(fmap)
 - C) A different chart type, with a new colour and font for every bar
 - D) Fewer data points, with the axis labels and the title removed
 
-**855.** Select all that apply. Which of these charts does the lecture group under comparisons?  *(multi-select)*
+**855.** Select all that apply. Which of these charts does the lecture group under comparisons?  *(select all that apply)*
 
 - A) Bar plot
 - B) Scatter plot
@@ -8179,14 +8179,14 @@ c.add_to(fmap)
 - E) Treemap
 - F) Polar plot
 
-**856.** Select all that apply. A news graphic shows a company's profit for four quarters as 3D bars with drop shadows, on a y axis that starts at 80. All quarters are visible at once. Which of the lecture's best practices does it break?  *(multi-select)*
+**856.** Select all that apply. A news graphic shows a company's profit for four quarters as 3D bars with drop shadows, on a y axis that starts at 80. All quarters are visible at once. Which of the lecture's best practices does it break?  *(select all that apply)*
 
 - A) No unjustified 3D
 - B) Pie charts add to 100%
 - C) Start bar plots from zero
 - D) Eyes beat memory
 
-**857.** Select all that apply. What does the lecture say about position and size in the layout of a visualization?  *(multi-select)*
+**857.** Select all that apply. What does the lecture say about position and size in the layout of a visualization?  *(select all that apply)*
 
 - A) Variation in position and size implies meaning
 - B) A larger chart implies greater importance
@@ -8194,7 +8194,7 @@ c.add_to(fmap)
 - D) A chart positioned on top draws extra attention
 - E) The purpose is to establish a hierarchy of meaning and importance
 
-**858.** Select all that apply. A newspaper wants a scatter plot of companies whose revenue ranges from $10 thousand to $10 billion. Which pieces of advice follow from the lecture?  *(multi-select)*
+**858.** Select all that apply. A newspaper wants a scatter plot of companies whose revenue ranges from $10 thousand to $10 billion. Which pieces of advice follow from the lecture?  *(select all that apply)*
 
 - A) A log axis for revenue may highlight features that a linear axis would squash together
 - B) Cut off the largest companies so that a linear axis works
@@ -8202,7 +8202,7 @@ c.add_to(fmap)
 - D) Human readable tick labels such as 10K, 1M and 1B can assist viewers
 - E) Log axes should never appear outside scientific papers
 
-**859.** Select all that apply. Which statements about original designs match the lecture?  *(multi-select)*
+**859.** Select all that apply. Which statements about original designs match the lecture?  *(select all that apply)*
 
 - A) The majority of visualizations are built from the standard types
 - B) Original designs have to avoid the standard types altogether
@@ -8213,7 +8213,7 @@ c.add_to(fmap)
 
 ## L24 Vector graphics
 
-**860.** Select all that apply. Which statements describe rasterized graphics?  *(multi-select)*
+**860.** Select all that apply. Which statements describe rasterized graphics?  *(select all that apply)*
 
 - A) They are pixel based
 - B) They are described by geometric shapes such as lines and text
@@ -8221,7 +8221,7 @@ c.add_to(fmap)
 - D) The colour of each pixel is specified
 - E) They have no inherent resolution
 
-**861.** Select all that apply. Which of these file types does the lecture list as rasterized graphics?  *(multi-select)*
+**861.** Select all that apply. Which of these file types does the lecture list as rasterized graphics?  *(select all that apply)*
 
 - A) jpg
 - B) svg
@@ -8244,7 +8244,7 @@ c.add_to(fmap)
 - C) Lossless reduces the pixel dimensions; lossy reduces the number of colours
 - D) Lossless applies to photographs only; lossy applies to plots and charts only
 
-**864.** Select all that apply. Which statements about lossy compression match the lecture?  *(multi-select)*
+**864.** Select all that apply. Which statements about lossy compression match the lecture?  *(select all that apply)*
 
 - A) It can introduce artefacts such as blockiness and blurring
 - B) It preserves all of the image information exactly
@@ -8259,7 +8259,7 @@ c.add_to(fmap)
 - C) As a set of sample points that are interpolated when the image is zoomed
 - D) As a description of the scene with geometrical shapes such as points, lines and text
 
-**866.** Select all that apply. Which properties of vector graphics does the lecture state?  *(multi-select)*
+**866.** Select all that apply. Which properties of vector graphics does the lecture state?  *(select all that apply)*
 
 - A) They have no inherent pixel resolution; they are resolution free
 - B) They need to be rasterized in order to be displayed on a screen
@@ -8281,7 +8281,7 @@ c.add_to(fmap)
 - C) SVG, PDF, EPS, AI
 - D) PNG, JPG, BMP, GIF
 
-**869.** Select all that apply. For which of these does the lecture recommend raster graphics?  *(multi-select)*
+**869.** Select all that apply. For which of these does the lecture recommend raster graphics?  *(select all that apply)*
 
 - A) A satellite photograph of a coastline
 - B) A bar chart of quarterly sales
@@ -8355,7 +8355,7 @@ fig.savefig('scatter-rasterized.pdf')
 - C) The points remain vectors, while the text and frame are stored as pixels
 - D) Nothing changes: rasterized=True only affects how the figure is shown in the notebook
 
-**875.** Select all that apply. Which statements about rasterized=True in the call below match the lecture?  *(multi-select)*
+**875.** Select all that apply. Which statements about rasterized=True in the call below match the lecture?  *(select all that apply)*
 
 ```python
 sns.scatterplot(x='views', y='likes', data=df, ax=ax, rasterized=True)
@@ -8475,7 +8475,7 @@ fig.savefig('lineplot.png', dpi=200)
 - C) Save the PNG first, because a PDF can be regenerated from it later
 - D) Save at 200 dpi, because that is the resolution used for printing
 
-**885.** Select all that apply. Which pieces of advice about saving visualizations match the lecture?  *(multi-select)*
+**885.** Select all that apply. Which pieces of advice about saving visualizations match the lecture?  *(select all that apply)*
 
 - A) Use vector graphics when possible; they offer the highest resolution
 - B) A vector graphic can always be converted to a rasterized form such as JPG or PNG
@@ -8497,7 +8497,7 @@ fig.savefig('lineplot.png', dpi=200)
 - C) Tracing the outlines in a photograph to obtain geometric shapes
 - D) Converting vector graphics to a pixel format, as needed to display them on a screen
 
-**888.** Select all that apply. Which statements about the file saved by this code are correct?  *(multi-select)*
+**888.** Select all that apply. Which statements about the file saved by this code are correct?  *(select all that apply)*
 
 ```python
 fig, ax = plt.subplots(figsize=(9, 6))
@@ -8513,7 +8513,7 @@ fig.savefig('scatter-dpi100.pdf', dpi=100)
 - D) Saving with dpi=600 instead would give a larger file
 - E) Each point is stored as its own vector object
 
-**889.** Select all that apply. df_master has 72,384 rows. Which statements about the PDF saved by this code match the notebook?  *(multi-select)*
+**889.** Select all that apply. df_master has 72,384 rows. Which statements about the PDF saved by this code match the notebook?  *(select all that apply)*
 
 ```python
 fig, ax = plt.subplots()
@@ -8529,7 +8529,7 @@ fig.savefig('scatter.pdf')
 - D) Passing rasterized=True to scatterplot would give a smaller file that renders quickly
 - E) It contains only the points that are visible on top
 
-**890.** Select all that apply. The same line plot is saved as a PNG and as a PDF, and you zoom far into each. Which statements are correct?  *(multi-select)*
+**890.** Select all that apply. The same line plot is saved as a PNG and as a PDF, and you zoom far into each. Which statements are correct?  *(select all that apply)*
 
 - A) The PNG looks softer or blurred, because it is resampled by interpolation
 - B) The PNG stays perfectly sharp as long as lossless compression was used
@@ -8537,7 +8537,7 @@ fig.savefig('scatter.pdf')
 - D) The PDF becomes blurred once you zoom past the dpi it was saved with
 - E) The PNG has a fixed grid of pixels that was set when it was saved
 
-**891.** Select all that apply. Which statements about the dpi argument in this call match the notebook?  *(multi-select)*
+**891.** Select all that apply. Which statements about the dpi argument in this call match the notebook?  *(select all that apply)*
 
 ```python
 fig.savefig('scatter-dpi600.pdf', dpi=600)
@@ -8563,7 +8563,7 @@ fig.savefig('scatter-print.pdf', ______)
 
 ## A1 Assignment 1
 
-**893.** Assignment 1, Question 1 asks you to re-create a scatter plot titled 'Drivers of Plastic Pollution in the Oceans'. Which statements describe the required plot? Select all that apply.  *(multi-select)*
+**893.** Assignment 1, Question 1 asks you to re-create a scatter plot titled 'Drivers of Plastic Pollution in the Oceans'. Which statements describe the required plot? Select all that apply.  *(select all that apply)*
 
 - A) The x-axis is the ratio of coastal length to area
 - B) Point size encodes the country's total plastic waste
@@ -8639,7 +8639,7 @@ for side in ['left', 'bottom', 'right']:
 - C) Dots give individual observations of two quantitative variables, with no lines between them
 - D) One line joins the values of a single quantitative variable in the order of time
 
-**902.** Which statements about connected dot plots match Assignment 1? Select all that apply.  *(multi-select)*
+**902.** Which statements about connected dot plots match Assignment 1? Select all that apply.  *(select all that apply)*
 
 - A) Each dot is the count of observations in a bin
 - B) More than two sub-categories per item is possible
@@ -8648,7 +8648,7 @@ for side in ['left', 'bottom', 'right']:
 - E) The x-axis must be a time variable
 - F) They suit pairs such as high and low values or targeted and realized values
 
-**903.** Assignment 1, Question 2 asks you to re-create the connected dot plot 'National Sleep Foundation's recommended hours of sleep'. Which of these are stated requirements? Select all that apply.  *(multi-select)*
+**903.** Assignment 1, Question 2 asks you to re-create the connected dot plot 'National Sleep Foundation's recommended hours of sleep'. Which of these are stated requirements? Select all that apply.  *(select all that apply)*
 
 - A) The age-group labels on the y-axis are ordered and positioned correctly
 - B) The x-axis uses a log scale
@@ -8670,7 +8670,7 @@ for side in ['left', 'bottom', 'right']:
 - C) ax.invert_yaxis()
 - D) ax.set_yscale('log')
 
-**906.** In the Question 2 figure, the two dots are at 14 and 17 hours for Newborns, 8 and 10 for Teenagers, 7 and 9 for both Young adults and Adults, and 7 and 8 for Older adults. Which statements are correct? Select all that apply.  *(multi-select)*
+**906.** In the Question 2 figure, the two dots are at 14 and 17 hours for Newborns, 8 and 10 for Teenagers, 7 and 9 for both Young adults and Adults, and 7 and 8 for Older adults. Which statements are correct? Select all that apply.  *(select all that apply)*
 
 - A) The recommended range moves to fewer hours as age increases
 - B) Young adults and Adults have the same recommended range
@@ -8685,7 +8685,7 @@ for side in ['left', 'bottom', 'right']:
 - C) Ratio
 - D) Ordinal
 
-**908.** df holds river-plastics.csv. Which statements about the figure produced by this snippet are correct? Select all that apply.  *(multi-select)*
+**908.** df holds river-plastics.csv. Which statements about the figure produced by this snippet are correct? Select all that apply.  *(select all that apply)*
 
 ```python
 fig, ax = plt.subplots()
@@ -8713,7 +8713,7 @@ fig.colorbar(sc, label='Rainfall [mm / year]')
 - C) Only pre-computed percentiles are provided, not the underlying earnings of individual graduates
 - D) The assignment forbids importing Seaborn, so only Matplotlib functions may be used
 
-**910.** In the "Ranking the Ivies" figure of Assignment 2, what do the parts of each box plot represent? Select all that apply.  *(multi-select)*
+**910.** In the "Ranking the Ivies" figure of Assignment 2, what do the parts of each box plot represent? Select all that apply.  *(select all that apply)*
 
 - A) The whiskers extend to the 10th and 90th percentiles
 - B) The whisker ends are marked with empty white circles
@@ -8743,7 +8743,7 @@ fig.colorbar(sc, label='Rainfall [mm / year]')
 - C) ax.plot([p10, p90], [y, y], color='black') and ax.scatter([p10, p90], [y, y], facecolors='white', edgecolors='black')
 - D) ax.plot([y, y], [p10, p90], color='black') and ax.scatter([y, y], [p10, p90], facecolors='black', edgecolors='white')
 
-**914.** Assignment 2, Question 1 lists features the re-created "Ranking the Ivies" figure must have. Select all that are required.  *(multi-select)*
+**914.** Assignment 2, Question 1 lists features the re-created "Ranking the Ivies" figure must have. Select all that are required.  *(select all that apply)*
 
 - A) Each school's box in the specific hex colour listed for it
 - B) A title in bold and in a larger font size than the sub-title
@@ -8759,7 +8759,7 @@ fig.colorbar(sc, label='Rainfall [mm / year]')
 - C) ax.grid(axis='y', color='grey', linestyle='--')
 - D) ax.tick_params('x', length=0, color='grey')
 
-**916.** Assignment 2, Question 2 re-creates "The Average Global Temperature Keeps Climbing". Select all statements that are true of the required figure.  *(multi-select)*
+**916.** Assignment 2, Question 2 re-creates "The Average Global Temperature Keeps Climbing". Select all statements that are true of the required figure.  *(select all that apply)*
 
 - A) The vertical dashed white line marks the mean deviation of the 2010s
 - B) The vertical dashed white line marks the 1951-1980 average
@@ -8789,7 +8789,7 @@ fig.colorbar(sc, label='Rainfall [mm / year]')
 - C) multiple=
 - D) cumulative=
 
-**920.** Assignment 2, Question 2 needs a light-blue background (#6EC5FA) behind the histograms and a colour from the 'coolwarm' palette for each decade. Select all statements that are correct.  *(multi-select)*
+**920.** Assignment 2, Question 2 needs a light-blue background (#6EC5FA) behind the histograms and a colour from the 'coolwarm' palette for each decade. Select all statements that are correct.  *(select all that apply)*
 
 - A) A colour taken from the palette can be passed to a histogram with color=
 - B) sns.color_palette('coolwarm', 10) returns 10 colours sampled from that palette
@@ -8797,7 +8797,7 @@ fig.colorbar(sc, label='Rainfall [mm / year]')
 - D) ax.set_facecolor('#6EC5FA') colours the background inside the axes
 - E) sns.set_palette('coolwarm') alone colours each decade by its mean temperature
 
-**921.** Which requirements does Assignment 2 place on the submitted work? Select all that apply.  *(multi-select)*
+**921.** Which requirements does Assignment 2 place on the submitted work? Select all that apply.  *(select all that apply)*
 
 - A) Each group submits a single ZIP file
 - B) Only pandas, Matplotlib and Seaborn may be imported
@@ -8806,7 +8806,7 @@ fig.colorbar(sc, label='Rainfall [mm / year]')
 - E) An attribution section must list sources and contributions of others
 - F) Written responses go in a separate PDF outside the notebook
 
-**922.** A student begins Assignment 2, Question 2 with this code, where df is temps.csv (columns Year, Jan, ..., Dec), c is a colour and ax is an Axes. Select all correct statements.  *(multi-select)*
+**922.** A student begins Assignment 2, Question 2 with this code, where df is temps.csv (columns Year, Jan, ..., Dec), c is a colour and ax is an Axes. Select all correct statements.  *(select all that apply)*
 
 ```python
 df_long = df.melt(id_vars=['Year'], var_name='Month', value_name='Temp')
@@ -8834,7 +8834,7 @@ ax.plot([0, 0], [0, 40], color='white', linestyle='--')
 - C) A bar plot variant whose bars are replaced by a grid of equally sized squares
 - D) A bar plot variant whose bars extend in either direction around some baseline value
 
-**924.** Which statements about the baseline of a diverging bar plot match the description in Assignment 3? Select all that apply.  *(multi-select)*
+**924.** Which statements about the baseline of a diverging bar plot match the description in Assignment 3? Select all that apply.  *(select all that apply)*
 
 - A) The baseline must sit at the left-hand edge of the plot
 - B) Categories on opposite sides can stand for disagreement and agreement
@@ -8849,7 +8849,7 @@ ax.plot([0, 0], [0, 40], color='white', linestyle='--')
 - C) In a separate bar drawn underneath each country's bar
 - D) At the far right, beyond the Very important segment
 
-**926.** In the Assignment 3 figure each EU country has one horizontal bar. Two pink segments extend left of a vertical dotted line under the heading NOT IMPORTANT, a grey segment straddles the line, and two teal segments extend right under the heading IMPORTANT. The x axis tick labels read 20 %, 0 %, 20 %, 40 %, 60 %, 80 %. Which statements about this figure are correct? Select all that apply.  *(multi-select)*
+**926.** In the Assignment 3 figure each EU country has one horizontal bar. Two pink segments extend left of a vertical dotted line under the heading NOT IMPORTANT, a grey segment straddles the line, and two teal segments extend right under the heading IMPORTANT. The x axis tick labels read 20 %, 0 %, 20 %, 40 %, 60 %, 80 %. Which statements about this figure are correct? Select all that apply.  *(select all that apply)*
 
 - A) Every country's bar starts at the left-hand edge of the plot
 - B) The x axis gives the number of people surveyed in each country
@@ -8891,7 +8891,7 @@ ______
 - C) ax.grid(axis='y', linestyle=':')
 - D) ax.axvline(0, color='black', linestyle=':')
 
-**930.** Which aesthetic elements does Assignment 3 ask you to reproduce in the diverging bar plot? Select all that apply.  *(multi-select)*
+**930.** Which aesthetic elements does Assignment 3 ask you to reproduce in the diverging bar plot? Select all that apply.  *(select all that apply)*
 
 - A) Horizontal guide lines across the full width
 - B) The same ordering of countries as the original
@@ -8917,7 +8917,7 @@ fig = plt.figure(
 - C) 35 squares, each standing for about nine generated images
 - D) 300 squares, each standing for one AI-generated image
 
-**932.** Which requirements does Assignment 3 set for the waffle charts of perceived gender per occupation? Select all that apply.  *(multi-select)*
+**932.** Which requirements does Assignment 3 set for the waffle charts of perceived gender per occupation? Select all that apply.  *(select all that apply)*
 
 - A) White lines separate the squares, with equal horizontal and vertical spacing
 - B) The waffles are sorted so the largest occupation comes first
@@ -8933,7 +8933,7 @@ fig = plt.figure(
 - C) A waffle chart is able to show more than three categories, where a pie chart is limited to three slices at the most
 - D) A waffle chart hides the small categories, where a pie chart exaggerates them by drawing them at the centre
 
-**934.** The Assignment 3 figure shows a row of waffles headed "High-paying occupations" (such as Architect, Lawyer, Politician, Doctor, CEO, Judge, Engineer) and a row headed "Low-paying occupations" (such as Janitor, Dishwasher, Fast-food worker, Cashier, Teacher, Social worker, Housekeeper). Dark green squares are perceived men, light green are perceived women and grey are ambiguous. Which observations match the figure? Select all that apply.  *(multi-select)*
+**934.** The Assignment 3 figure shows a row of waffles headed "High-paying occupations" (such as Architect, Lawyer, Politician, Doctor, CEO, Judge, Engineer) and a row headed "Low-paying occupations" (such as Janitor, Dishwasher, Fast-food worker, Cashier, Teacher, Social worker, Housekeeper). Dark green squares are perceived men, light green are perceived women and grey are ambiguous. Which observations match the figure? Select all that apply.  *(select all that apply)*
 
 - A) The Engineer waffle is dark green apart from two squares
 - B) Every waffle has the same split between the three colours
@@ -8951,7 +8951,7 @@ fig = plt.figure(
 - C) Radial designs are required whenever a data set has over a million rows.
 - D) Radial designs often pair well with periodic data, here a 24-hour cycle.
 
-**936.** Which statements about the data and tools for Assignment 4 are correct? Select all that apply.  *(multi-select)*
+**936.** Which statements about the data and tools for Assignment 4 are correct? Select all that apply.  *(select all that apply)*
 
 - A) The data come from the National Center for Health Statistics, part of the CDC.
 - B) The original published graphic was also drawn from the 2022 data.
@@ -8982,7 +8982,7 @@ per_minute = ...
 - C) counts * 24, multiplying by the number of hours in a day
 - D) counts / len(df), dividing by the total number of births
 
-**939.** Which statements describe the colour gradient in the Baby Spike chart of Assignment 4? Select all that apply.  *(multi-select)*
+**939.** Which statements describe the colour gradient in the Baby Spike chart of Assignment 4? Select all that apply.  *(select all that apply)*
 
 - A) Colour shows the month of the year in which the births occurred.
 - B) The gradient uses a discrete number of colours.
@@ -9032,7 +9032,7 @@ ax.plot(theta, [avg] * len(theta), color='#FFDE00')
 - C) Green, since the middle channel is the largest
 - D) Red, since only the first channel is on
 
-**944.** Which elements does Assignment 4 require in the re-created Baby Spike chart? Select all that apply.  *(multi-select)*
+**944.** Which elements does Assignment 4 require in the re-created Baby Spike chart? Select all that apply.  *(select all that apply)*
 
 - A) An angular axis located at a radius of 11 babies per minute, intersecting the peak
 - B) Dashed lines for 6 and 9 babies per minute
@@ -9040,7 +9040,7 @@ ax.plot(theta, [avg] * len(theta), color='#FFDE00')
 - D) A separate bar chart of births for each month
 - E) Circle tick marks along the axis for each hour
 
-**945.** In the Assignment 4 figure, the 24 hours run clockwise with Midnight at the top and Noon at the bottom. A yellow circle marks the average; teal and blue bands lie inside it through the night hours, and orange and red bands lie outside it during the day, with one tall spike just after 8 AM. Which readings are correct? Select all that apply.  *(multi-select)*
+**945.** In the Assignment 4 figure, the 24 hours run clockwise with Midnight at the top and Noon at the bottom. A yellow circle marks the average; teal and blue bands lie inside it through the night hours, and orange and red bands lie outside it during the day, with one tall spike just after 8 AM. Which readings are correct? Select all that apply.  *(select all that apply)*
 
 - A) Fewer babies than average are born during the night hours.
 - B) The distance from the centre shows babies born per minute.
@@ -9069,7 +9069,7 @@ theta = 2 * np.pi * minute / 1440
 - C) Seaborn
 - D) pandas
 
-**948.** In Assignment 5 Question 1, a dropdown labelled 'Origin' sits above a heat map of average diamond carat by clarity and colour. Which statements about that dropdown are correct? Select all that apply.  *(multi-select)*
+**948.** In Assignment 5 Question 1, a dropdown labelled 'Origin' sits above a heat map of average diamond carat by clarity and colour. Which statements about that dropdown are correct? Select all that apply.  *(select all that apply)*
 
 - A) 'Natural' filters to naturally occurring diamonds only
 - B) 'Lab' filters to manufactured diamonds only
@@ -9110,7 +9110,7 @@ df_hm = (df.groupby(['colour', 'clarity']).carat.mean().reset_index()
 - C) df_hm = df_hm[['SI2', 'SI1', 'VS2', 'VS1', 'VVS2', 'VVS1', 'IF']]
 - D) df_hm = df_hm.sort_values(by='IF', ascending=True)
 
-**953.** Which interactive features were required for the 'Top baby names' visualization in Assignment 5 Question 2? Select all that apply.  *(multi-select)*
+**953.** Which interactive features were required for the 'Top baby names' visualization in Assignment 5 Question 2? Select all that apply.  *(select all that apply)*
 
 - A) Toggle buttons that switch between baby boy names and baby girl names
 - B) A text box in which several names can be entered, separated by a space
@@ -9126,7 +9126,7 @@ df_hm = (df.groupby(['colour', 'clarity']).carat.mean().reset_index()
 - C) Every name that appears anywhere in names.csv
 - D) The six names currently typed into the text box
 
-**955.** In Assignment 5 Question 2, what happens when a name that is present in the data is entered in the text box? Select all that apply.  *(multi-select)*
+**955.** In Assignment 5 Question 2, what happens when a name that is present in the data is entered in the text box? Select all that apply.  *(select all that apply)*
 
 - A) Its line is drawn in one of the six specified highlight colours
 - B) Points are added along its line at each year
@@ -9134,7 +9134,7 @@ df_hm = (df.groupby(['colour', 'clarity']).carat.mean().reset_index()
 - D) It appears in the legend with a capital first letter and the rest in lowercase
 - E) Its line is replaced by a bar chart of the name's yearly counts
 
-**956.** Which stylistic requirements applied to the baby names chart in Assignment 5 Question 2? Select all that apply.  *(multi-select)*
+**956.** Which stylistic requirements applied to the baby names chart in Assignment 5 Question 2? Select all that apply.  *(select all that apply)*
 
 - A) The y-axis is inverted, so that rank 1 is at the top
 - B) Vertical grid lines are drawn at every year
@@ -9236,7 +9236,7 @@ widgets.interact(draw, origin=widgets.Dropdown(options=['All', 'Natural', 'Lab']
 - C) ax.set_yticks([1, 1000])
 - D) ax.invert_xaxis()
 
-**968.** Which requirements applied to the heat map in Assignment 5 Question 1? Select all that apply.  *(multi-select)*
+**968.** Which requirements applied to the heat map in Assignment 5 Question 1? Select all that apply.  *(select all that apply)*
 
 - A) The colour bar has a minimum of 0.5 and a maximum of 1.4
 - B) The colour map is 'mako'
@@ -9244,7 +9244,7 @@ widgets.interact(draw, origin=widgets.Dropdown(options=['All', 'Natural', 'Lab']
 - D) Colourless, internally flawless diamonds are in the top right
 - E) The dropdown lists the colour grades from D to J
 
-**969.** A solution to Assignment 5 Question 2 creates its two controls with this code, where widgets is ipywidgets. Which statements are correct? Select all that apply.  *(multi-select)*
+**969.** A solution to Assignment 5 Question 2 creates its two controls with this code, where widgets is ipywidgets. Which statements are correct? Select all that apply.  *(select all that apply)*
 
 ```python
 toggle = widgets.ToggleButtons(options=['Baby boy names', 'Baby girl names'])
@@ -9313,7 +9313,7 @@ uni.plot(ax=ax, color='#A50F15', edgecolor='black', ______)
 - C) An inset is required whenever a map of a country has a main title
 - D) The universities there are so dense that their symbols overlap at national scale
 
-**975.** Select all that apply. Which of these are stated requirements of the Assignment 6 Question 1 map?  *(multi-select)*
+**975.** Select all that apply. Which of these are stated requirements of the Assignment 6 Question 1 map?  *(select all that apply)*
 
 - A) The point size of each university is scaled to its total number of students
 - B) The universities are coloured by research funding using a sequential colour map
@@ -9363,7 +9363,7 @@ umbra_3min.plot(ax=ax, color='black', ______)
 - C) cmap='gray'
 - D) rasterized=True
 
-**980.** Select all that apply. Which of these are stated in Assignment 6 Question 3, the interactive eclipse path?  *(multi-select)*
+**980.** Select all that apply. Which of these are stated in Assignment 6 Question 3, the interactive eclipse path?  *(select all that apply)*
 
 - A) It is made with Folium, with a hint to try Folium's GeoJson() function
 - B) The tile set is 'ESRI WorldTopoMap' rather than the default OpenStreetMap
@@ -9382,7 +9382,7 @@ fmap = folium.Map(______)
 - C) location=[47, -62], zoom_start=5
 - D) key_on=[47, -62], columns=5
 
-**982.** Select all that apply. Assignment 6 draws the eclipse path twice, with GeoPandas and Matplotlib (Question 2) and with Folium (Question 3). Based on Lecture 22, which statements about the two versions are true?  *(multi-select)*
+**982.** Select all that apply. Assignment 6 draws the eclipse path twice, with GeoPandas and Matplotlib (Question 2) and with Folium (Question 3). Based on Lecture 22, which statements about the two versions are true?  *(select all that apply)*
 
 - A) The Folium map can be panned and zoomed; the GeoPandas plot is a static Matplotlib figure
 - B) Both versions are drawn onto a Matplotlib Axes object
@@ -9397,7 +9397,7 @@ fmap = folium.Map(______)
 - C) Only the .shp files can be read; a GeoJSON file must first be converted by Folium
 - D) gpd.read_file reads all three, and the .shp files work alone because .dbf and .shx are optional
 
-**984.** Select all that apply. Which statements about the Assignment 6 data sets are correct?  *(multi-select)*
+**984.** Select all that apply. Which statements about the Assignment 6 data sets are correct?  *(select all that apply)*
 
 - A) universities.geojson uses EPSG:4326, which is based on latitude and longitude
 - B) The coordinates in canada.shp are in degrees
@@ -9405,7 +9405,7 @@ fmap = folium.Map(______)
 - D) umbra_lo.shp comes from NASA and gives the Moon's shadow in intervals of 10 seconds
 - E) universities.geojson contains the boundaries of the provinces
 
-**985.** Select all that apply. Which of these are stated requirements of Assignment 6 Question 2, the GeoPandas eclipse map?  *(multi-select)*
+**985.** Select all that apply. Which of these are stated requirements of Assignment 6 Question 2, the GeoPandas eclipse map?  *(select all that apply)*
 
 - A) The shadows are drawn at 3-minute intervals
 - B) The map uses the 'ESRI WorldTopoMap' tile set

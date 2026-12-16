@@ -1,0 +1,902 @@
+[
+ {
+  "lecture": "L1",
+  "topic": "1D scatter plot",
+  "type": "mc",
+  "stem": "A chart places one marker for each study participant along a single horizontal age axis, with the marker's colour and shape showing the participant's sex. What kind of chart is this?",
+  "code": null,
+  "options": [
+   "It is a histogram, because the age axis is divided into bins and the height of each bar counts the participants in that bin.",
+   "It is a 1D scatter plot, because each individual is drawn as a marker positioned by one quantitative variable along one axis.",
+   "It is a line plot, because the markers are joined in order along the axis to show how the participants' ages change over time.",
+   "It is a heat map, because the colour of each marker encodes the value of a quantitative measurement taken from that participant."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "One marker per individual on a single axis is a 1D scatter plot. Nothing is binned, joined or colour-mapped to a quantity; the colour and shape only show a category (sex).",
+  "source": "Lecture 1 slides"
+ },
+ {
+  "lecture": "L1",
+  "topic": "CV and z-score",
+  "type": "ms",
+  "stem": "Which of the following statements about the coefficient of variation (CV) and the z-score are true?",
+  "code": null,
+  "options": [
+   "A z-score is a percentage, so a z-score of -3 means that the value is three percent below the mean of the reference data.",
+   "The CV is the standard deviation divided by the mean, multiplied by 100, so it expresses variability as a percentage of the mean.",
+   "A CV of 2% means that a measurement lies two standard deviations above the mean of the repeated measurements.",
+   "A z-score tells how many standard deviations a value lies above or below the mean of a reference set of values."
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "CV = standard deviation / mean x 100; z = (x - mean) / standard deviation. The two false options swap the meanings: a z-score is counted in standard deviations, not percent, and a CV is a percentage of the mean, not a number of standard deviations.",
+  "source": "Lecture 1 slides; Lecture 3 slides"
+ },
+ {
+  "lecture": "L1",
+  "topic": "2D scatter plots",
+  "type": "ms",
+  "stem": "A 2D scatter plot shows the variability of a measurement (y-axis) against its baseline size (x-axis), with one marker per person and marker colour showing sex. Which of the following statements are true?",
+  "code": null,
+  "options": [
+   "Each marker represents one person and is positioned by two quantitative values, one read from each axis.",
+   "Using a different colour for each sex lets the two groups be compared within the same pair of axes.",
+   "The markers must be joined by a line in order of increasing x, otherwise the chart cannot be read as a scatter plot.",
+   "A fitted straight (regression) line can be drawn over a scatter plot to summarise the overall relationship between the two variables."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "A 2D scatter plot has one marker per observation placed by two values, colour can separate groups, and a regression line can be overlaid. Scatter points are not joined; joining points is what a line plot does.",
+  "source": "Lecture 1 slides"
+ },
+ {
+  "lecture": "L1",
+  "topic": "Change over time",
+  "type": "ms",
+  "stem": "A line plot shows the percent change from baseline of several quantities, measured on the same subject at five successive timepoints. Which of the following statements are true?",
+  "code": null,
+  "options": [
+   "Every line starts at 0% at the first timepoint, because each change is measured relative to that baseline value.",
+   "The timepoints could be placed in any order along the x-axis without affecting how the trends are read.",
+   "A line that ends above zero shows a quantity that has increased since baseline, and one that ends below zero shows a decrease.",
+   "Giving each quantity its own line colour, with a matching label, lets the reader tell the lines apart."
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Percent change from baseline is zero at the baseline itself, positive for increases and negative for decreases, and each line is coloured and labelled. The timepoints must stay in time order, or the trend is meaningless.",
+  "source": "Lecture 1 slides"
+ },
+ {
+  "lecture": "L1",
+  "topic": "Histograms",
+  "type": "ms",
+  "stem": "Which of the following statements about histograms and stacked histograms are true?",
+  "code": null,
+  "options": [
+   "A histogram shows how a quantity changes over time, with time on the x-axis and one bar for each individual observation.",
+   "In a histogram, the x-axis is divided into bins of a quantitative variable and each bar's height shows the count or fraction of observations in that bin.",
+   "In a stacked histogram, the bar in each bin is split into segments placed on top of one another, one segment for each group.",
+   "In a stacked histogram, the colour of each segment encodes a continuous value that has to be read from a colour bar."
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "A histogram counts (or gives the fraction of) observations per bin; stacking puts the groups' segments on top of one another. It does not show change over time, and segment colour identifies a group, not a continuous value.",
+  "source": "Lecture 1 slides"
+ },
+ {
+  "lecture": "L1",
+  "topic": "Heat maps",
+  "type": "ms",
+  "stem": "Which of the following statements about heat maps are true?",
+  "code": null,
+  "options": [
+   "A heat map is a grid of cells in which the colour of each cell encodes a value.",
+   "A colour bar beside the grid shows the reader how the colours correspond to values.",
+   "The rows and the columns each stand for a variable or grouping, for example age bands along one side and groups along the other.",
+   "A number can be printed inside each cell to give a further quantity, such as a count, in addition to the value shown by colour."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four are true: a heat map is a grid of coloured cells read against a colour bar, its rows and columns are two variables or groupings, and a printed number can add a second quantity such as a count.",
+  "source": "Lecture 1 slides"
+ },
+ {
+  "lecture": "L1",
+  "topic": "Correlation plot",
+  "type": "mc",
+  "stem": "What is the main purpose of a correlation plot, that is, a scatter plot of two variables drawn with a fitted line and a correlation coefficient r?",
+  "code": null,
+  "options": [
+   "To show how the values of a single variable are distributed, by counting the observations that fall in each bin.",
+   "To show what share of a whole each category makes up, with all of the parts adding up to 100%.",
+   "To show how one variable changes over successive timepoints, with the points joined in time order.",
+   "To show whether, and how strongly, two quantitative variables are related to each other."
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "A correlation plot is a scatter of one variable against another with a fitted line and r, so it is about the strength of their relationship. The other options describe a histogram, a part-to-whole chart and a line plot.",
+  "source": "Lecture 1 slides"
+ },
+ {
+  "lecture": "L1",
+  "topic": "Choosing a chart",
+  "type": "ms",
+  "stem": "An analyst has a score between 0 and 1 for every image in two groups, and wants to compare how the scores of each group are spread across that range. Which of the following would be appropriate?",
+  "code": null,
+  "options": [
+   "A line plot with the image number on the x-axis and one line per group, joining the scores in the order the images were stored.",
+   "A heat map with one row per image and one column per group, in which the colour of each cell shows the group name.",
+   "A histogram with the score range divided into bins, showing for each group the fraction of its images that fall in each bin.",
+   "A correlation plot of the score against itself, with a fitted line and the correlation coefficient printed beside it."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "How values are spread over a range is a distribution question: bin the score and show the fraction of each group per bin. Storage order is not a meaningful x-axis, a heat map's colour should carry a value, and a correlation plot needs two different variables.",
+  "source": "Lecture 1 slides"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Matplotlib overview",
+  "type": "ms",
+  "stem": "Which of the following statements about Matplotlib and its place among Python plotting libraries are true?",
+  "code": null,
+  "options": [
+   "It is a high-level library built on top of seaborn, which performs the actual drawing behind the scenes.",
+   "Many higher-level visualization libraries use Matplotlib underneath to do their drawing.",
+   "It can be used to create static, animated and interactive visualizations in Python.",
+   "Nearly every component of a plot can be customized, although producing a polished plot can take a lot of manual effort."
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "Matplotlib is the base library: seaborn and many others are built on it, not the other way round. It makes static, animated and interactive plots, and everything is customizable at the cost of manual effort.",
+  "source": "Lecture 2 slides"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Figure size",
+  "type": "mc",
+  "stem": "In plt.figure(figsize=(6, 3)), what does the figsize argument specify?",
+  "code": null,
+  "options": [
+   "The number of rows and columns of Axes that the new Figure will be divided into.",
+   "The height and then the width of the Figure, both measured in pixels on the screen.",
+   "The width and then the height of the Figure, both measured in inches.",
+   "The left and bottom position of the Axes, given as fractions of the Figure's size."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "figsize is a (width, height) tuple in inches. Rows and columns belong to plt.subplots(), and fractions of the Figure belong to fig.add_axes().",
+  "source": "Lecture 2 notebook"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Choosing figure size",
+  "type": "ms",
+  "stem": "Which of the following are good things to consider when choosing the size and aspect ratio of a figure?",
+  "code": null,
+  "options": [
+   "Whether the nature of the data or the type of plot works better at one particular aspect ratio than another.",
+   "The medium it is designed for, since social media may favour tall portrait images while slide presentations often suit widescreen.",
+   "Whether other elements that will surround the figure, such as text, need to be coordinated with it.",
+   "Nothing beyond Matplotlib's default, because the default 4:3 size is the correct choice for every plot and every medium."
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "The right figure size depends on the data or plot type, the medium and the surrounding elements. The default (6.4 by 4.8 inches, 4:3) is only a starting point, not a rule.",
+  "source": "Lecture 2 notebook"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Adding an Axes",
+  "type": "ms",
+  "stem": "A Figure is created with fig = plt.figure() and an Axes is then added with fig.add_axes([0, 0.5, 1, 0.5]). Which of the following statements about this call are true?",
+  "code": null,
+  "options": [
+   "The four numbers are the width and height of the Axes in inches, followed by its row and column in a grid of subplots.",
+   "A second call to fig.add_axes() would replace this Axes, because a Figure can hold only one Axes at a time.",
+   "Axes added in this way are automatically moved by tight_layout() so that their labels always fit inside the Figure.",
+   "The four numbers give the left, bottom, width and height of the Axes as fractions of the Figure, so this Axes covers the top half."
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "add_axes takes [left, bottom, width, height] in fractions of the Figure, so [0, 0.5, 1, 0.5] is the top half. A Figure can hold several Axes, and tight_layout() does not move explicitly added Axes (it only warns).",
+  "source": "Lecture 2 notebook"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Object-oriented API",
+  "type": "ms",
+  "stem": "Which of the following statements about working with Figure and Axes objects in Matplotlib's object-oriented API are true?",
+  "code": null,
+  "options": [
+   "Because the Figure and Axes are stored in variables such as fig and ax, a plot can be built up over several notebook cells.",
+   "Figure and Axes objects can be passed around, for example returned from a function, which helps make plotting code reusable and modular.",
+   "It offers the same plotting capability as the functional API, with a close one-to-one correspondence between the two.",
+   "Functional calls generally have a counterpart method on the objects, for example plt.xlabel() corresponds to ax.set_xlabel()."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four are true. The two benefits of objects are building a plot over multiple cells and passing objects around; the two APIs have the same capability and mirror each other almost one-to-one.",
+  "source": "Lecture 2 notebook"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Functional API and cells",
+  "type": "ms",
+  "stem": "A student using the functional API runs plt.plot(...) in one Jupyter cell, then calls plt.xlabel(...) and plt.title(...) in the next cell, and finds that the original plot has no label or title. What explains this?",
+  "code": null,
+  "options": [
+   "plt.xlabel() and plt.title() must be called before plt.plot(), because labels cannot be added once a line has been drawn.",
+   "The functional API has no way of adding labels or titles; only the object-oriented API provides them.",
+   "The functional API works on a hidden current Figure and Axes, and customizations made in a later cell are not applied to the plot from the earlier cell.",
+   "Labels and titles are only drawn when the figure is saved with plt.savefig(), never when it is displayed in the notebook."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The functional API hides its Figure and Axes, so it works best when everything is in one cell; customizations in a later cell are lost. Order within a cell does not matter, and the functional API does have xlabel() and title().",
+  "source": "Lecture 2 notebook"
+ },
+ {
+  "lecture": "L2",
+  "topic": "plt.subplots()",
+  "type": "ms",
+  "stem": "Which of the following statements about plt.subplots() are true?",
+  "code": null,
+  "options": [
+   "plt.subplots(2, 1) creates two Axes stacked one above the other, because the arguments give two rows and one column.",
+   "It returns only the Axes; the Figure that contains them has to be created beforehand with plt.figure().",
+   "The two numbers in plt.subplots(2, 1) set the width and the height of the new Figure in inches.",
+   "The course recommends it as the way to create a new Figure, even for a single plot, as in fig, ax = plt.subplots()."
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "plt.subplots(nrows, ncols) returns both the Figure and its Axes, so (2, 1) is two stacked panels, and the lecture summary says to create Figures this way. Size in inches is set with figsize, not with these two numbers.",
+  "source": "Lecture 2 notebook"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Labels and legend",
+  "type": "ms",
+  "stem": "Which of the following statements about labelling a Matplotlib plot are true?",
+  "code": null,
+  "options": [
+   "The text shown in the legend comes from the label= argument given to each plotting call.",
+   "The legend is generated from the axis labels, so set_xlabel() must be called before a legend can be drawn.",
+   "set_xlim() sets the visible range of the x-axis, whereas set_xticks() sets where the tick marks are placed.",
+   "The loc= argument of legend(), for example loc='upper left', controls where the legend is placed."
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Legend entries come from label= on each plot call and loc= positions the legend; limits and tick positions are separate settings. The legend has nothing to do with the axis labels.",
+  "source": "Lecture 2 notebook"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Saving to file",
+  "type": "mc",
+  "stem": "An Axes is added with fig.add_axes([0, 0, 1, 1]) so that it fills the whole Figure. The plot looks complete in Jupyter, but the file written by fig.savefig() is missing the axis labels and tick labels. What is the main reason?",
+  "code": null,
+  "options": [
+   "The Axes box fills the entire Figure, so the labels and ticks lie outside the canvas that is saved to file.",
+   "savefig() only writes the plotted lines, so text elements have to be added to the file in a separate step.",
+   "Axis labels belong to the notebook cell rather than to the Figure object, so they are lost when the Figure is saved.",
+   "Labels are saved only if the Figure was created with the functional API instead of the object-oriented API."
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "An Axes spanning 0 to 100% of the Figure leaves no room for labels and ticks, which then sit outside the saved canvas; Jupyter shows them but the file does not. Explicitly added Axes must be positioned to leave room.",
+  "source": "Lecture 2 notebook"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Getters and setters",
+  "type": "ms",
+  "stem": "Which of the following statements about the objects and methods that sit beneath a Matplotlib Axes are true?",
+  "code": null,
+  "options": [
+   "Getter methods (get_...) read a property of an object, while setter methods (set_...) change it.",
+   "Each plotted line is its own object, and ax.get_lines() returns a list of the lines drawn on that Axes.",
+   "Tick positions cannot be set from a plain list of numbers; each tick must first be created as a separate object.",
+   "A setter such as set_color() can be called on an existing line to change how it looks after it has been drawn."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Lines are Line2D objects reached with get_lines() and changed with setters such as set_color(). Ticks are simply lists of locations and labels, set with set_xticks() and set_xticklabels().",
+  "source": "Lecture 2 notebook"
+ },
+ {
+  "lecture": "L2",
+  "topic": "gcf and gca",
+  "type": "ms",
+  "stem": "Which of the following statements about plt.gcf() and plt.gca() are true?",
+  "code": null,
+  "options": [
+   "They are required before saving, because plt.savefig() cannot write a file until both have been called.",
+   "They return the current Figure and the current Axes that the functional API is using, so these can be handled as objects.",
+   "They convert a plot made with the object-oriented API back into a set of functional API calls.",
+   "They are the only way to create a Figure and an Axes when working with the object-oriented API."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "gcf = get current Figure, gca = get current Axes: they expose the objects the functional API created under the hood. They are not needed for saving, convert nothing, and Figures are normally created with plt.subplots().",
+  "source": "Lecture 2 notebook"
+ },
+ {
+  "lecture": "L2",
+  "topic": "Anatomy of a plot",
+  "type": "ms",
+  "stem": "Which of the following correctly match a part of a plot with its meaning?",
+  "code": null,
+  "options": [
+   "Title: the text, usually placed above the plot, that tells the reader what the plot is about.",
+   "Axis label: the small marks drawn at regular positions along an axis to indicate its scale.",
+   "Legend: the key that identifies what each plotted line or series represents.",
+   "y-axis label: the text beside the vertical axis that names the quantity plotted along it."
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "The small marks along an axis are the ticks; an axis label is the text naming the quantity on that axis. Title, legend and y-axis label are matched correctly.",
+  "source": "Lecture 2 slides"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Line plots",
+  "type": "ms",
+  "stem": "Which of the following statements about line plots are true?",
+  "code": null,
+  "options": [
+   "They show the trend of the y variable with respect to the x variable.",
+   "The x variable needs to have a meaningful order, since neighbouring points are joined.",
+   "The data points are connected with lines, and sometimes smooth curves are used to connect them.",
+   "Different colours or line styles can be used to distinguish several lines drawn on the same axes."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four are what the lecture says about line plots: trend of y with regard to x, an x with a meaningful order, points connected by lines (sometimes curved), and colours or linestyles to separate multiple lines.",
+  "source": "Lecture 3 slides"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Scatter plots",
+  "type": "ms",
+  "stem": "Which of the following statements about scatter plots are true?",
+  "code": null,
+  "options": [
+   "Each marker represents a single data point, placed according to its x value and its y value.",
+   "As in a line plot, the x variable must have a meaningful order, because consecutive markers are joined together.",
+   "They are used to show the relationship between the x variable and the y variable.",
+   "Different colours or marker styles can be used to distinguish categories or groups of points."
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "A scatter plot shows the x versus y relationship with one marker per data point, and colours or marker styles separate groups. Its x need not be ordered, because the markers are not joined.",
+  "source": "Lecture 3 slides"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Line versus scatter",
+  "type": "mc",
+  "stem": "How does the purpose of a line plot differ from that of a scatter plot?",
+  "code": null,
+  "options": [
+   "A line plot compares values between separate items, while a scatter plot shows the parts that make up a whole.",
+   "A line plot shows the relationship between two unordered variables, while a scatter plot shows a trend along an ordered x-axis.",
+   "A line plot shows the trend of y along an ordered x variable, while a scatter plot shows the relationship between x and y point by point.",
+   "A line plot is used only when the x values are categories, while a scatter plot is used only when the x values are dates."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Line = trend along an ordered x; scatter = relationship between two variables, each marker a data point. The option beginning \"A line plot shows the...\" swaps the two roles, and the one about comparing separate items and parts of a whole describes bar and part-to-whole charts.",
+  "source": "Lecture 3 slides"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Z-score line plot",
+  "type": "ms",
+  "stem": "A line plot shows a daily measurement as the number of standard deviations from the average of a reference period, that is, as a z-score. Which of the following statements are true?",
+  "code": null,
+  "options": [
+   "The z-score is computed as (x - mean) / standard deviation, using the mean and standard deviation of the reference data.",
+   "A value of -2 on the y-axis means the measurement is two standard deviations below the reference mean.",
+   "For normally distributed data about 95% of values lie within two standard deviations of the mean, so a z-score far beyond that is very unusual.",
+   "A value of -6 on the y-axis means the measurement is six percent lower than the reference mean."
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "z = (x - mean) / standard deviation answers 'how many standard deviations away from the mean?'. In a normal distribution 95.45% of values fall within 2 standard deviations, so -6 is extreme; it is six standard deviations, not six percent.",
+  "source": "Lecture 3 slides"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Highlighting lines",
+  "type": "ms",
+  "stem": "A line plot contains dozens of lines, one for each player, but the story concerns only a handful of them. Which of the following would be appropriate?",
+  "code": null,
+  "options": [
+   "Give every one of the lines its own strong colour, so that all of the players stand out equally.",
+   "Draw the lines of interest in distinct colours and label them directly on the chart.",
+   "Draw the remaining lines thin and grey, so that they provide context without competing for attention.",
+   "Rearrange the dates on the x-axis so that the periods of the highlighted players come first."
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "The lecture's example colours and labels a few lines and leaves the rest as thin grey lines for context. Dozens of strong colours highlight nothing, and the x-axis of a line plot must keep its meaningful (time) order.",
+  "source": "Lecture 3 slides"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Scatter with a line",
+  "type": "ms",
+  "stem": "A chart overlays a scatter plot of yearly measurements with a moving-average line. Which of the following correctly describe what the two layers contribute?",
+  "code": null,
+  "options": [
+   "The scatter points highlight the overall trend, while the line shows each individual raw measurement.",
+   "The line highlights the overall trend, while the scatter points show the underlying data.",
+   "The line passes exactly through every point, so the two layers show the same information twice.",
+   "The line shows a second, unrelated variable, which is why it does not follow the individual points."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "When a scatter plot and a line plot are combined, the line (here a moving average) highlights the trend and the scatter highlights the underlying data. A moving average smooths the same variable; it does not pass through every point.",
+  "source": "Lecture 3 slides and notebook"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Bar plots",
+  "type": "ms",
+  "stem": "Which of the following statements about bar plots are true?",
+  "code": null,
+  "options": [
+   "The width of each bar encodes a second quantitative variable, so bars in the same plot normally differ in width.",
+   "They are used to make comparisons between multiple items, such as channels or product types.",
+   "The height or length of each bar represents its value, while the other axis is the item (categorical) axis.",
+   "A horizontal bar plot is functionally the same as a vertical one; only the orientation of the bars differs."
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "Bar plots compare items; height (vertical) or length (horizontal) carries the value and the other axis lists the items. Bar width carries no data.",
+  "source": "Lecture 3 slides"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Overlapping labels",
+  "type": "mc",
+  "stem": "A designer draws a vertical bar plot of ten channels, but the long channel names along the x-axis overlap and cannot be read. What should they do?",
+  "code": null,
+  "options": [
+   "Start the value axis at a higher number, so that the bars become shorter and leave more room for the names.",
+   "Join the tops of the bars with a line and remove the names, since the line already shows the pattern.",
+   "Sort the channels alphabetically, because names in alphabetical order no longer overlap one another.",
+   "Switch to a horizontal bar plot, for example with .barh(), so that the names are listed down the side and stay readable."
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Changing the orientation with .barh() fixes overlapping labels and loses nothing, because horizontal bars are functionally the same as vertical ones. Truncating the value axis misleads, and a line across categories is meaningless.",
+  "source": "Lecture 3 notebook"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Diverging stacked bars",
+  "type": "ms",
+  "stem": "Survey answers ranging from 'not at all important' to 'very important' are shown for each country as a diverging stacked bar plot. Which of the following statements are true?",
+  "code": null,
+  "options": [
+   "The negative answers extend to one side of a central zero line and the positive answers extend to the other side.",
+   "Every segment starts from zero, so the segments of one country overlap each other instead of sitting end to end.",
+   "The segments of each country's bar are placed end to end, and together they add up to 100% of that country's answers.",
+   "The chart is designed mainly to show how a single country's answers have changed from one year to the next."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Diverging = a 'negative' side and a 'positive' side of zero; stacked = segments end to end, adding up to 100% per country. It compares items (countries), not change over time.",
+  "source": "Lecture 3 slides"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Choosing a chart",
+  "type": "ms",
+  "stem": "An analyst has two quantitative measurements for each of 150 countries and wants to see whether the two are related, and whether the pattern differs between continents. Which of the following would be appropriate?",
+  "code": null,
+  "options": [
+   "A line plot with the country names in alphabetical order on the x-axis and one line for each measurement.",
+   "A bar plot with one bar per continent showing how many countries that continent contains.",
+   "A line plot with one line per continent, joining its countries in order of their names.",
+   "A scatter plot with one point per country, one measurement on each axis, and point colour showing the continent."
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "A relationship between two quantitative variables calls for a scatter plot, with colour to distinguish the groups. Country names have no meaningful order for a line, and a count per continent shows neither measurement.",
+  "source": "Lecture 3 slides"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Reading scatter plots",
+  "type": "ms",
+  "stem": "Which of the following statements about reading patterns in a scatter plot are true?",
+  "code": null,
+  "options": [
+   "A band of points rising from lower left to upper right suggests that y tends to increase as x increases.",
+   "A band of points falling from upper left to lower right suggests that y tends to decrease as x increases.",
+   "A roughly horizontal band of points suggests that y changes little as x changes.",
+   "Points that fall into separate clusters can reveal distinct groups in the data."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four are true: the direction of the band of points shows the kind of relationship (rising, falling or flat), and separate clusters, as in the geyser example, show distinct groups.",
+  "source": "Lecture 3 slides"
+ },
+ {
+  "lecture": "L3",
+  "topic": "Colouring groups",
+  "type": "ms",
+  "stem": "A student passes the data for four channels to a single ax.scatter() call, and all the points come out in the same colour. They want each channel in its own colour, with a legend. Which of the following would achieve this?",
+  "code": null,
+  "options": [
+   "Call ax.scatter() once for each channel with its own label=, since each call is drawn in a new colour, and then call ax.legend().",
+   "Call ax.legend() after the single scatter() call, since the legend assigns a new colour to each channel in the data.",
+   "Sort the data by channel before the single scatter() call, because Matplotlib then colours each block of rows differently.",
+   "Replace ax.scatter() with ax.bar(), because a scatter plot cannot display more than one group of points."
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "One scatter() call draws everything in one colour; one call per group gives each group a new colour, and ax.legend() lists the label= values. legend() and sorting do not assign colours.",
+  "source": "Lecture 3 notebook"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Role of data",
+  "type": "ms",
+  "stem": "The data you are working with drives many of the decisions in a visualization. Which of the following does it help to determine?",
+  "code": null,
+  "options": [
+   "The types of plot that are appropriate for displaying it.",
+   "The statistical analyses that it makes sense to use on it.",
+   "The perspective of the story that the visualization will tell.",
+   "The stylistic details that are used in the final visualization."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four: the lecture's 'working with data' slide links the data to plot types, statistical analyses to use, the perspective of the story to tell and stylistic details.",
+  "source": "Lecture 4 slides"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Raw data",
+  "type": "ms",
+  "stem": "Which of the following are advantages of keeping the raw (underlying) data instead of only a summarized version of it?",
+  "code": null,
+  "options": [
+   "It is the most detailed, granular form of the data, with every individual record still available.",
+   "It usually takes far less storage space than a summary of the same data would take.",
+   "It allows wider exploration, because many different summaries can still be computed from it.",
+   "It narrows the scope of the analysis to a few chosen statistics, which keeps the work focused."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Raw data is the most granular form and allows wider exploration, but it may be expensive to store. Reduced scope and efficient storage are properties of summarized data.",
+  "source": "Lecture 4 slides"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Continuous vs categorical",
+  "type": "mc",
+  "stem": "How does continuous data differ from categorical data?",
+  "code": null,
+  "options": [
+   "Continuous data is quantitative and can take an infinite set of values, while categorical data is qualitative and takes a finite set of values.",
+   "Continuous data is qualitative and has a natural order, while categorical data is quantitative and has no order.",
+   "Continuous data is always recorded over time, while categorical data is recorded at a single moment.",
+   "Continuous data is raw and unprocessed, while categorical data is what results from summarizing it."
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Continuous = quantitative = infinite set of values; categorical = qualitative = finite set of values. Raw versus summarized is a separate property of data.",
+  "source": "Lecture 4 slides"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Line across categories",
+  "type": "ms",
+  "stem": "An analyst plots the rating of each of 14 movies by putting the movie titles along one axis and joining the points with a line. Why is this a poor choice?",
+  "code": null,
+  "options": [
+   "A line plot cannot display more than about ten points before it becomes unreadable.",
+   "The titles are categorical, so the positions in between two titles along the line do not correspond to any meaningful value.",
+   "Ratings are categorical values, so they should never be placed on a numeric axis.",
+   "A line plot requires both axes to start at zero, which is not possible when one axis holds titles."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "A line implies in-between values, and there is nothing between two movie titles on a categorical axis; a bar per movie is the right choice. The rating itself is continuous, and line plots have no ten-point or zero-start rule.",
+  "source": "Lecture 4 slides"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Ordinal data",
+  "type": "ms",
+  "stem": "Which of the following should be treated as ordinal data?",
+  "code": null,
+  "options": [
+   "The colour of a T-shirt, recorded as red, green, blue and so on.",
+   "The size of a T-shirt, recorded as XS, S, M, L, XL or XXL.",
+   "The forecast temperature for each day of the week, in degrees Celsius.",
+   "The type of Olympic medal won, recorded as gold, silver or bronze."
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "Ordinal data is categorical data with an order: sizes run from smallest to largest and medals from highest to lowest. T-shirt colours have no order (nominal), and temperature in degrees Celsius is interval data.",
+  "source": "Lecture 4 slides"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Nominal data",
+  "type": "ms",
+  "stem": "Which of the following statements about nominal data are true?",
+  "code": null,
+  "options": [
+   "It is categorical data whose categories have no inherent order.",
+   "It may be stored with numeric labels, such as 1 = Rock, 2 = Paper, 3 = Scissors, but those numbers do not imply an order.",
+   "Once its categories are coded as numbers it becomes interval data, so differences between the codes are meaningful.",
+   "The meals on a restaurant menu and the sport events at the Olympics are examples of it."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Nominal data is categorical without order; numeric labels are only names. Coding categories as numbers does not turn them into quantitative data.",
+  "source": "Lecture 4 slides"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Ratio data",
+  "type": "ms",
+  "stem": "Which of the following statements correctly describe ratio-scale data?",
+  "code": null,
+  "options": [
+   "Temperature in degrees Celsius is a typical example, because 20 degrees is twice as hot as 10 degrees.",
+   "Its zero point means that none of the quantity is present.",
+   "It commonly takes negative values, because its zero point is chosen arbitrarily.",
+   "Ratios between values are meaningful, for example 40 years of age is twice 20 years."
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "Ratio data has a true zero (zero means no amount), meaningful ratios and, in the lecture's terms, cannot have negative values. Degrees Celsius is interval data: 20 degrees is not twice as hot as 10.",
+  "source": "Lecture 4 slides"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Textual data",
+  "type": "ms",
+  "stem": "Which of the following statements about textual data are true?",
+  "code": null,
+  "options": [
+   "It is the same as nominal data, because both are made of words instead of numbers.",
+   "It consists of human language and is unstructured.",
+   "Newspaper articles, product descriptions and speech transcripts are examples of it.",
+   "It can be transformed into structured properties, such as keyword frequencies, before it is analysed or visualized."
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "Textual data is unstructured human language that is transformed into key properties (keyword frequency) or relational characteristics (tokenization, embeddings). It is its own level of the TNOIR scale, separate from nominal categories.",
+  "source": "Lecture 4 slides"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Un-tidy tables",
+  "type": "ms",
+  "stem": "Which of the following would make a table un-tidy?",
+  "code": null,
+  "options": [
+   "A single variable is split across several columns, such as one rating column for each company.",
+   "Several variables are held in one column, with a 'variable' column naming what each row's 'value' means.",
+   "A single observation is split across several rows, each row holding only part of its values.",
+   "A single cell contains more than one value, such as a rating and a sales figure written together."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four break the tidy rules (each column is a variable, each row is an observation, each cell is a single value); they are the four un-tidy tables shown in the lecture.",
+  "source": "Lecture 4 slides"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Melt and pivot",
+  "type": "ms",
+  "stem": "Which of the following statements about the pandas methods melt() and pivot() are true?",
+  "code": null,
+  "options": [
+   "In melt(), the id_vars columns are the ones converted into key-value pairs, while the value_vars columns are left as they are.",
+   "After a melt on a unique identifier, all of the original values are still present; they are simply arranged differently.",
+   "pivot() automatically aggregates rows that share the same identifier, for example by averaging their values.",
+   "Both can be useful for rearranging a table into the layout that another library's API expects."
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "Melting keeps all the data and only rearranges it, and both methods help match another library's expected layout. The option beginning \"In melt(), the id_vars columns...\" swaps id_vars (kept) and value_vars (converted), and pivot() does not support aggregation.",
+  "source": "Lecture 4 notebook and slides"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Dangerous melt",
+  "type": "ms",
+  "stem": "A table with one row per movie is melted using only the 'Company' column as the identifier, even though many movies share the same company. What is the consequence?",
+  "code": null,
+  "options": [
+   "The values are all still present, but it is no longer possible to tell which values belong to the same movie, so pivot() cannot rebuild the table.",
+   "pandas refuses to run the melt and raises an error, because identifier columns must contain unique values.",
+   "The ratings and sales figures of movies from the same company are averaged into a single row per company.",
+   "Nothing is lost, since pivot() can always restore the original table whichever identifier was used for the melt."
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Melting on a non-unique identifier loses the association between values: every value is still there, but you cannot say which movie it belongs to, and pivot() cannot un-melt it. The melt itself runs, and nothing is averaged.",
+  "source": "Lecture 4 notebook"
+ },
+ {
+  "lecture": "L4",
+  "topic": "Star ratings",
+  "type": "mc",
+  "stem": "A survey records customer satisfaction as a rating from 1 to 5 stars. How should this variable be classified on the TNOIR scale?",
+  "code": null,
+  "options": [
+   "Ratio, because the ratings are numbers and a rating of 4 stars means twice the satisfaction of 2 stars.",
+   "Ordinal, because the ratings are categories with a clear order, even though they are written as numbers.",
+   "Nominal, because the ratings are only labels and cannot be put in any order.",
+   "Interval, because one star always represents exactly the same amount of satisfaction."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "A 1 to 5 star rating is the lecture's own example of ordinal data: ordered from least to most satisfied, but the numbers are labels, so neither differences nor ratios are meaningful.",
+  "source": "Lecture 4 slides"
+ },
+ {
+  "lecture": "A1",
+  "topic": "Log scales",
+  "type": "mc",
+  "stem": "The x-values of a scatter plot range from about 0.00001 to 1, and on an ordinary axis most points are bunched near zero. What is the main effect of switching the axis to a log scale, for example with ax.set_xscale('log')?",
+  "code": null,
+  "options": [
+   "Equal distances along the axis represent equal multiplicative steps, such as each factor of 10, so values spanning many orders of magnitude are spread out.",
+   "The values stored in the data are permanently replaced by their logarithms, so the original numbers can no longer be recovered.",
+   "The axis is reversed, so that the largest values appear on the left and the smallest values appear on the right.",
+   "Points with very small values are removed from the plot, which leaves only the largest values visible."
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "A log axis places the powers of ten at equal spacing, which spreads out data covering several orders of magnitude, as in the assignment's scatter plot. Only the axis scaling changes; the data are untouched and no points are dropped.",
+  "source": "Assignment 1, Question 1"
+ },
+ {
+  "lecture": "A1",
+  "topic": "Colour as third variable",
+  "type": "ms",
+  "stem": "In a scatter plot, each point is coloured according to a third quantitative variable, such as annual rainfall. Which of the following statements are true?",
+  "code": null,
+  "options": [
+   "The x and y positions show two variables, and the colour of each point shows a third.",
+   "A colour bar should be added and labelled, with units, so that readers can translate the colours into values.",
+   "A continuous colour map, such as Matplotlib's default 'viridis', can represent the variable, with colour changing smoothly from low to high values.",
+   "The colour bar acts as a second y-axis, from which the vertical position of each point is read."
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "Colour adds a third variable to the two positions, and the labelled colour bar (fig.colorbar()) is its key. The colour bar says nothing about a point's position; that is still read from the y-axis.",
+  "source": "Assignment 1, Question 1"
+ },
+ {
+  "lecture": "A1",
+  "topic": "Connected dot plots",
+  "type": "ms",
+  "stem": "Which of the following statements about connected dot plots are true?",
+  "code": null,
+  "options": [
+   "The line that joins an item's dots shows the difference (delta) between its values, such as between a low and a high value.",
+   "The line joins the items in time order, so its slope shows how quickly the values rise or fall over time.",
+   "Each item can have only two dots, because the plot cannot show more than two sub-categories.",
+   "Each dot is a quantitative value for one sub-category of an item, so values can be compared within an item and across items."
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "In a connected dot plot each dot is a data point and the line joins the dots of one item to show their difference, while items can also be compared with each other. The line is not a time trend, and more than two sub-categories are possible.",
+  "source": "Assignment 1, Question 2"
+ }
+]

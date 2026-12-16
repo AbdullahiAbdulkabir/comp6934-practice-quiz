@@ -1,0 +1,939 @@
+[
+ {
+  "lecture": "L5",
+  "topic": "Marimekko chart",
+  "type": "mc",
+  "stem": "What is a Marimekko (mosaic) chart?",
+  "code": null,
+  "options": [
+   "A bar plot in which every bar has the same width and the bars are sorted from the largest value to the smallest.",
+   "A histogram in which each bin is replaced by a smoothed, mirrored outline of the distribution.",
+   "A stacked bar plot in which the bars have variable widths, so the width of a bar carries information as well as its height.",
+   "A pie chart whose slices are subdivided into concentric rings, one ring for each level of a hierarchy."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The course equates a Marimekko or mosaic chart with a variable width stacked bar plot. The other options describe a sorted bar plot, a violin plot and a sunburst chart.",
+  "source": "Lecture 5 slides"
+ },
+ {
+  "lecture": "L5",
+  "topic": "Variable width bars",
+  "type": "ms",
+  "stem": "A designer builds a variable width stacked bar plot in Matplotlib by calling ax.bar(x, width=w, bottom=b, height=h) once for each segment. Which of the following statements are true?",
+  "code": null,
+  "options": [
+   "The first argument is the position of the bar's left edge by default, so a bar covering 6 to 12 on the x-axis must be placed at x = 6.",
+   "The bottom= argument sets where the bar starts on the y-axis, so one segment can be stacked on top of another.",
+   "The height= argument is the extent of the bar measured from bottom=, not the y-coordinate of the top of the bar.",
+   "The width= argument can be given a different value for each bar, which is what makes the bar widths variable."
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "bottom= is the start on y, height= is the extent from there, and width= is set per bar. By default a bar is centred on x, so a bar covering 6 to 12 is placed at the midpoint 9 with width 6.",
+  "source": "Lecture 5 notebook"
+ },
+ {
+  "lecture": "L5",
+  "topic": "Figure and axes background",
+  "type": "mc",
+  "stem": "In Matplotlib, how does fig.patch.set_facecolor() differ from ax.set_facecolor()?",
+  "code": null,
+  "options": [
+   "fig.patch.set_facecolor() sets the background colour inside the axes, while ax.set_facecolor() sets the background colour of the figure outside the axes.",
+   "fig.patch.set_facecolor() sets the background colour of the figure outside the axes, while ax.set_facecolor() sets the background colour inside the axes.",
+   "They are two names for the same setting, so calling either one colours both the figure and the plotting area.",
+   "fig.patch.set_facecolor() sets the colour of the bars drawn on the axes, while ax.set_facecolor() sets the colour of the tick labels."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "The figure patch is the background outside the axes; the axes face colour is the background inside the axes. The option beginning \"fig.patch.set_facecolor() sets the background colour...\" swaps the two.",
+  "source": "Lecture 5 notebook"
+ },
+ {
+  "lecture": "L5",
+  "topic": "Ticks and tick labels",
+  "type": "ms",
+  "stem": "Which of the following statements about customizing ticks in Matplotlib are true?",
+  "code": null,
+  "options": [
+   "Setting the tick length to 0, as in ax.tick_params('x', length=0), hides the tick marks but keeps the tick labels.",
+   "Passing an empty list to ax.set_xticks() keeps all the default ticks and removes only their labels.",
+   "Tick positions and tick labels are the same thing, so a label cannot be removed without also removing its tick.",
+   "Giving an empty string as one of the labels in ax.set_xticklabels() removes that label while its tick position is kept."
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "length=0 removes the marks and keeps the labels; an empty string removes one label and keeps its tick. An empty list in set_xticks() removes the ticks altogether, and positions and labels are set separately.",
+  "source": "Lecture 5 notebook"
+ },
+ {
+  "lecture": "L5",
+  "topic": "Drawing outside the axes",
+  "type": "ms",
+  "stem": "A designer wants to add two small arrows, made of lines, below the x-axis and outside the frame of the axes. Calls to ax.plot() with coordinates in that area show nothing. Which of the following would be appropriate?",
+  "code": null,
+  "options": [
+   "Call ax.plot() again with a larger linewidth, because lines outside the frame are drawn but are too thin to see.",
+   "Change the figure background with fig.patch.set_facecolor(), which makes lines outside the frame of the axes visible.",
+   "Add a new axes in that area of the figure with fig.add_axes(), hide its spines and ticks, and draw the lines on it.",
+   "Abandon the arrows, because nothing at all, not even text, can be placed outside the frame of an axes."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Matplotlib does not draw line plots outside the frame of the axes, so the course added a new, invisible axes with fig.add_axes() and drew the lines there. Text from ax.text() does appear outside the frame.",
+  "source": "Lecture 5 notebook"
+ },
+ {
+  "lecture": "L5",
+  "topic": "Spines",
+  "type": "ms",
+  "stem": "Which of the following statements about the spines of a Matplotlib axes are true?",
+  "code": null,
+  "options": [
+   "A spine is one of the border lines of the axes: left, bottom, right or top.",
+   "A spine can be hidden with set_visible(False), so that the border line is no longer drawn.",
+   "A spine can be moved outward, which leaves a gap between the ticks on that side and the plotting area.",
+   "Each spine can be changed separately, so the left spine can be hidden or moved while the others stay as they are."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four are true. The course moved the left spine outward to offset the y ticks from the frame, hid it, and hid all four spines of the extra axes one by one.",
+  "source": "Lecture 5 notebook"
+ },
+ {
+  "lecture": "L5",
+  "topic": "Icons from basic elements",
+  "type": "ms",
+  "stem": "A designer wants to add a sun icon and a crescent moon icon to a Matplotlib chart using only basic plotting calls. Which of the following approaches would work, as shown in the course?",
+  "code": null,
+  "options": [
+   "Draw the sun's rays with ax.text(), because line plots cannot be drawn inside the frame of an axes.",
+   "Draw the sun as a scatter plot of a single point, with short line plots arranged around it as the rays.",
+   "Draw the crescent with one scatter marker only, because two markers placed close together cannot overlap.",
+   "Draw the crescent as a circle marker with a second, offset circle on top of it in the background colour."
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "The sun was one scatter point plus short line plots as rays; the moon was a circle with an offset circle in the background colour on top, leaving a crescent. Lines can be drawn inside the frame and markers can overlap.",
+  "source": "Lecture 5 notebook"
+ },
+ {
+  "lecture": "L5",
+  "topic": "Lessons from re-creating a chart",
+  "type": "ms",
+  "stem": "Which of the following are lessons from re-creating a published chart step by step in Matplotlib?",
+  "code": null,
+  "options": [
+   "Most of the code was calls to simple functions such as text(), plot() and scatter(), plus changes to existing elements such as spines and face colours.",
+   "Most of the problems met along the way were solved by using simple Matplotlib features in a creative way.",
+   "What matters in a visualization is its final visual look, not how clean the code or implementation is.",
+   "Most visualizations are unique and rarely repeated, so hand-tuned code written for a single chart is acceptable."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four are points from the lecture summary: simple calls, creative use of simple Matplotlib, the final look matters more than clean code, and most visualizations are unique.",
+  "source": "Lecture 5 notebook"
+ },
+ {
+  "lecture": "L5",
+  "topic": "Text and labels",
+  "type": "ms",
+  "stem": "Which of the following statements about placing text and labels in Matplotlib are true?",
+  "code": null,
+  "options": [
+   "Text added with ax.text() can appear outside the frame of the axes, for example below the x-axis.",
+   "ax.text() can place text only at existing tick positions, so annotations cannot be positioned freely.",
+   "Tick labels are centred on their ticks by default, so a label that needs a different alignment can be left blank and written with ax.text() instead.",
+   "The y-axis label can be rotated to read horizontally and moved away from its default centred position."
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "ax.text() places text at any coordinates, including below the axis, which is how a differently aligned tick label was written by hand. The y label was made horizontal and moved off-centre.",
+  "source": "Lecture 5 notebook"
+ },
+ {
+  "lecture": "L5",
+  "topic": "Hatch and edge colour",
+  "type": "ms",
+  "stem": "In a stacked bar plot, a designer wants the upper segment of each bar to be filled with a line pattern instead of a solid colour, and wants a thin line separating neighbouring bars. Which of the following would be appropriate?",
+  "code": null,
+  "options": [
+   "Use hatch= to fill the upper segment with a line pattern, and edgecolor= to draw the separating line around the bars.",
+   "Use bottom=, which switches a bar from a solid fill to a striped fill when it is not zero.",
+   "Use ax.set_facecolor(), which gives each bar drawn on the axes a different fill pattern.",
+   "Use width=, because bars wider than their neighbours are drawn with a pattern and an outline automatically."
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "hatch= fills a bar with a line pattern and edgecolor= draws the line that separates the bars. bottom= and width= only position and size a bar, and ax.set_facecolor() is the background inside the axes.",
+  "source": "Lecture 5 notebook"
+ },
+ {
+  "lecture": "L6",
+  "topic": "Line plot shading",
+  "type": "mc",
+  "stem": "An analyst passes a DataFrame with many rows for each month to sns.lineplot(data=df, x='month', y='views'). What does the shaded band around the line show by default?",
+  "code": null,
+  "options": [
+   "It shows the full range from the minimum to the maximum of y at each x value.",
+   "It shows the inter-quartile range, from the 25th to the 75th percentile of y at each x value.",
+   "It shows one standard deviation above and below the sum of y at each x value.",
+   "It shows the 95% confidence interval for the average of y at each x value."
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "sns.lineplot() draws the average at each x value as the line and shades the 95% confidence interval for that average.",
+  "source": "Lecture 6 notebook"
+ },
+ {
+  "lecture": "L6",
+  "topic": "Return value",
+  "type": "mc",
+  "stem": "What does a Seaborn plotting function such as sns.lineplot() or sns.scatterplot() return?",
+  "code": null,
+  "options": [
+   "It returns a Matplotlib Axes object, so the regular Matplotlib methods can then be used on the plot.",
+   "It returns a pandas DataFrame holding the averages that were calculated for the plot.",
+   "It returns a saved image file, so the plot can no longer be changed in the notebook.",
+   "It returns nothing, so the plot can be changed only by calling the Seaborn function again."
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Seaborn functions return a Matplotlib Axes object, and all the regular Matplotlib functionality can be used with it.",
+  "source": "Lecture 6 notebook"
+ },
+ {
+  "lecture": "L6",
+  "topic": "hue and style",
+  "type": "ms",
+  "stem": "Which of the following statements about the hue= and style= parameters of sns.scatterplot() are true?",
+  "code": null,
+  "options": [
+   "hue= must be given a list of colour names, with one colour for each row of the DataFrame.",
+   "hue= names a grouping variable, and the points of each group are drawn in a different colour.",
+   "style= names a grouping variable, and the points of each group are drawn with a different marker style.",
+   "The same column can be given to both hue= and style=, so that colour and marker shape both identify the group."
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "hue= groups by colour and style= groups by marker style; the course gave the same column to both. hue= takes a grouping variable, not a list of colour names.",
+  "source": "Lecture 6 notebook"
+ },
+ {
+  "lecture": "L6",
+  "topic": "Passing data",
+  "type": "ms",
+  "stem": "Which of the following are valid ways to give the x and y data to a Seaborn function such as sns.lineplot()?",
+  "code": null,
+  "options": [
+   "Pass the DataFrame with data= and give x= and y= as the names of columns in that DataFrame.",
+   "Pass arrays of data, such as pandas Series, directly to x= and y=.",
+   "Give x= and y= as column names with no data= argument, because Seaborn finds the right DataFrame automatically.",
+   "Mix the two, for example a pandas Series for x= and a column name looked up in data= for y=."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Arguments can be column names looked up in data=, arrays such as pandas Series, or a mix of both. A column name on its own means nothing without data=.",
+  "source": "Lecture 6 notebook"
+ },
+ {
+  "lecture": "L6",
+  "topic": "Opinionated defaults",
+  "type": "ms",
+  "stem": "Seaborn's default parameters are described as 'opinionated'. What does this mean?",
+  "code": null,
+  "options": [
+   "Seaborn refuses to draw a plot until the user has set every parameter explicitly.",
+   "Seaborn's default values are fixed for every plot and cannot be overridden by the user.",
+   "Seaborn chooses recommended values by default, based on the data, instead of leaving every choice to the user.",
+   "Seaborn ignores the data and always applies the same colours and styles to every plot."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Opinionated defaults: recommended values based on the data are chosen by default. They can still be overridden, and they depend on the data.",
+  "source": "Lecture 6 slides"
+ },
+ {
+  "lecture": "L6",
+  "topic": "Seaborn versus Matplotlib",
+  "type": "ms",
+  "stem": "How does plotting with Seaborn differ from plotting directly with Matplotlib?",
+  "code": null,
+  "options": [
+   "Seaborn gives up fine-grain control completely, so a Seaborn plot can never be adjusted element by element.",
+   "Seaborn aims to keep Matplotlib's fine-grain control while removing much of the manual effort needed to make a decent-looking plot.",
+   "Matplotlib calculates averages and confidence intervals automatically, while Seaborn needs them to be calculated first with groupby().",
+   "Seaborn's plot types are unrelated to Matplotlib's, so plot types such as line and scatter plots exist only in Matplotlib."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Matplotlib offers fine-grain control but needs manual effort; Seaborn aims to retain that control without all the manual effort. The option beginning \"Matplotlib calculates averages and confidence...\" reverses the two libraries, and many Matplotlib plot types are re-defined in Seaborn.",
+  "source": "Lecture 6 slides"
+ },
+ {
+  "lecture": "L6",
+  "topic": "Customizing a Seaborn plot",
+  "type": "ms",
+  "stem": "An analyst draws a line plot with sns.lineplot() and then wants a logarithmic y-axis and a custom title. Which of the following would be appropriate?",
+  "code": null,
+  "options": [
+   "Redraw the whole plot in plain Matplotlib, because a plot made by Seaborn does not accept Matplotlib methods.",
+   "Keep the Axes object that sns.lineplot() returns and call Matplotlib methods on it, such as ax.set_yscale('log') and ax.set_title().",
+   "Create the Axes first with plt.subplots(), pass it to sns.lineplot() with ax=, and then call the Matplotlib methods on that Axes.",
+   "Pass the title to hue=, because hue= is the parameter that controls the title and the scale of the y-axis."
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "Two separate features make this work: Seaborn functions return a Matplotlib Axes, and they can draw onto an existing Axes passed with ax=. hue= is the grouping variable for colour.",
+  "source": "Lecture 6 notebook"
+ },
+ {
+  "lecture": "L6",
+  "topic": "Work Seaborn does for you",
+  "type": "ms",
+  "stem": "From a DataFrame with one row per video, an analyst wants a line plot of the average views per month with one line per channel. Which of the following would have to be done by hand to get the same plot in Matplotlib, but are handled by a single call to sns.lineplot() with hue=?",
+  "code": null,
+  "options": [
+   "Calculating the average views for each channel and month, for example with groupby() and mean().",
+   "Drawing a separate line for each channel, for example with a loop that calls ax.plot() once per channel.",
+   "Giving each line a label and adding a legend that identifies the channels.",
+   "Calculating a confidence interval for each average and drawing it as shading around the line."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four. In Matplotlib you aggregate, loop, label and call ax.legend() yourself, and the confidence shading would be extra work; Seaborn does all of it from the unaggregated DataFrame in one line.",
+  "source": "Lecture 6 notebook"
+ },
+ {
+  "lecture": "L6",
+  "topic": "Choosing groupby columns",
+  "type": "ms",
+  "stem": "An analyst wants to answer 'What is the average number of views per month for each channel?' and prepares the data with pandas before plotting it in Matplotlib. Which of the following would be appropriate?",
+  "code": null,
+  "options": [
+   "Group by the views column, then take the mean of the channel column and the month column.",
+   "Group by the month column only and take the sum of the views, since the channels are separated later by the legend.",
+   "Sort the rows by views and keep the first row for each month, since the first row holds the average.",
+   "Group by the channel column and the month column, then take the mean of the views column."
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The words 'per month' and 'per channel' say which columns go in the groupby; the average is the mean of the views within each group.",
+  "source": "Lecture 6 notebook"
+ },
+ {
+  "lecture": "L6",
+  "topic": "Legends and grouping",
+  "type": "ms",
+  "stem": "Which of the following statements about grouping and legends in Matplotlib and Seaborn are true?",
+  "code": null,
+  "options": [
+   "In Matplotlib, each ax.plot() call can be given label=, and ax.legend() then builds the legend from those labels.",
+   "In Matplotlib, passing hue= to ax.plot() splits the data into one coloured line per group.",
+   "In Seaborn, grouping with hue= adds a legend automatically, and legend=False can be passed to leave it out.",
+   "In Seaborn, a legend can appear only if ax.legend() is called after the plot has been drawn."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "label= with ax.legend() is the Matplotlib way; hue= is a Seaborn parameter that groups by colour and adds the legend itself, which legend=False turns off.",
+  "source": "Lecture 6 notebook"
+ },
+ {
+  "lecture": "L6",
+  "topic": "Seaborn overview",
+  "type": "ms",
+  "stem": "Which of the following statements about Seaborn are true?",
+  "code": null,
+  "options": [
+   "Many of Matplotlib's plot types are re-defined in Seaborn so that they are easier to create and more aesthetically pleasing.",
+   "Seaborn can draw only line plots and scatter plots; bar plots and histograms need plain Matplotlib.",
+   "Seaborn can do many transformations for you, such as averaging the rows that share the same x value.",
+   "Seaborn lets you skip many common, tedious plotting tasks while still allowing fine-grain tuning through Matplotlib."
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Seaborn re-defines many Matplotlib plot types, does transformations such as averaging, and removes tedious work while keeping Matplotlib's tuning. It also has bar plots, histograms, box plots and violin plots.",
+  "source": "Lecture 6 slides and notebook"
+ },
+ {
+  "lecture": "L6",
+  "topic": "Advantages and meanings",
+  "type": "ms",
+  "stem": "Which of the following correctly match one of Seaborn's advantages with what it means?",
+  "code": null,
+  "options": [
+   "Automatic statistical transformations: wide tables are converted into tidy tables before plotting.",
+   "Built on Matplotlib: Seaborn creates Matplotlib objects that can still be modified afterwards.",
+   "Easy to set and swap colour palettes: every colour must be typed in by hand before a plot can be drawn.",
+   "High-level interface for controlling aesthetic elements: themes set the overall look of a plot."
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "Built on Matplotlib means modifiable Matplotlib objects, and the aesthetic interface means themes. Statistical transformations means computing the mean, error bars and so on, and sensible palettes are chosen by default.",
+  "source": "Lecture 6 slides"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Summary statistics",
+  "type": "ms",
+  "stem": "An analyst looks at the summary statistics of a column of prices: count, mean, standard deviation, minimum, 25%, 50%, 75% and maximum. Which of the following statements are true?",
+  "code": null,
+  "options": [
+   "The mean can be read as the 'average' price of the items in the column.",
+   "The 25% and 75% values together give a 'typical' price range, since the middle half of the prices lies between them.",
+   "The standard deviation is a measure of the spread of the prices.",
+   "These numbers give a sense of the data, but they do not show the shape of the distribution."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four are true: mean is the average, 25% to 75% is the typical range, standard deviation is the spread, and summary statistics give a sense of the data but not its shape.",
+  "source": "Lecture 7 slides"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Calculating statistics",
+  "type": "ms",
+  "stem": "Which of the following statements about calculating summary statistics from a small set of values are true?",
+  "code": null,
+  "options": [
+   "The mean is found by dividing the sum of the values by n - 1, where n is the number of values.",
+   "The standard deviation used in the course divides the sum of squared deviations from the mean by n - 1 before taking the square root.",
+   "To find a percentile, the values are sorted first; if the rank falls between two sorted values, the result is interpolated between them.",
+   "The median is the 50th percentile, so with an even number of values it lies midway between the two middle values."
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "The mean divides by n; the standard deviation divides by n - 1. Percentiles use the sorted values and interpolate when the rank is not an integer, which puts the median of an even count midway between the two middle values.",
+  "source": "Lecture 7 slides"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Percentile calculation",
+  "type": "mc",
+  "stem": "The percentile rank is i = (P/100)(n - 1) + 1, and if i is not an integer the value is interpolated between the neighbouring sorted values. For the sorted values 2, 4, 6, 8, what is the 75th percentile?",
+  "code": null,
+  "options": [
+   "The 75th percentile is 6.",
+   "The 75th percentile is 6.5.",
+   "The 75th percentile is 7.",
+   "The 75th percentile is 8."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "i = 0.75 x (4 - 1) + 1 = 3.25, so the value is the 3rd value plus 0.25 of the gap to the 4th: 6 + 0.25 x (8 - 6) = 6.5.",
+  "source": "Lecture 7 slides"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Whiskers and outliers",
+  "type": "mc",
+  "stem": "In a standard box plot, how are the whiskers and the points drawn beyond them defined?",
+  "code": null,
+  "options": [
+   "The whiskers mark one standard deviation either side of the mean, and the points beyond them are the quartiles.",
+   "The whiskers mark the 25th and 75th percentiles, and the points beyond them are the medians of each category.",
+   "The whiskers are based on 1.5 times the inter-quartile range, and observations beyond them are drawn as individual outlier points.",
+   "The whiskers always end at the 10th and 90th percentiles, and the points beyond them show the mean."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Standard whiskers come from 1.5 x IQR, where IQR = Q3 - Q1, and the points beyond them are outliers. The 25th and 75th percentiles are the box edges.",
+  "source": "Lecture 7 slides"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Cumulative histogram",
+  "type": "ms",
+  "stem": "A histogram of counts is redrawn as a cumulative histogram (for example with cumulative=True). Which of the following statements about the cumulative version are true?",
+  "code": null,
+  "options": [
+   "Each bar shows the number of observations in its own bin plus all the bins to its left, so the bars never get shorter from left to right.",
+   "The tallest bar marks the most common values, exactly as in the ordinary histogram.",
+   "Where the bars level off, almost no observations are being added, so nearly all the values lie below that point.",
+   "The last bar reaches the total number of observations in the data."
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "A cumulative histogram adds up the counts from the left, so it rises to the total and goes flat where almost all values have been passed. The tallest bar is simply the last one, not the most common value.",
+  "source": "Lecture 7 slides"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Histogram stat options",
+  "type": "ms",
+  "stem": "The stat= parameter of sns.histplot() controls what the bar heights show. Which of the following correctly match a value of stat= with its meaning?",
+  "code": null,
+  "options": [
+   "'count': the number of observations in each bin, which is the default.",
+   "'probability': the bars are normalized so that the total area of the histogram equals 100.",
+   "'density': the bars are normalized so that the total area of the histogram equals 1.",
+   "'percent': the bars are normalized so that the bar heights sum to 100."
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "count is the default, density makes the total area 1 and percent makes the heights sum to 100. probability makes the bar heights sum to 1.",
+  "source": "Lecture 7 notebook"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Histogram bins and hue",
+  "type": "ms",
+  "stem": "Which of the following statements about sns.histplot() are true?",
+  "code": null,
+  "options": [
+   "If bins= is not given, Seaborn sets the bins automatically.",
+   "bins= can be given as a number of bins or as a list of bin edges.",
+   "With hue=, several distributions are drawn on the same axes and are layered on top of each other by default.",
+   "With hue= and multiple='stack', the histograms of the groups are stacked instead of layered."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four are true: bins are automatic unless a number or a list of edges is given, hue= draws several histograms, and multiple= is 'layer' by default and can be 'stack', 'dodge' or 'fill'.",
+  "source": "Lecture 7 notebook"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Changing the stat",
+  "type": "ms",
+  "stem": "An analyst redraws a histogram with stat='percent' instead of the default stat='count', keeping the same data and bins. What changes?",
+  "code": null,
+  "options": [
+   "The bins are recalculated, so the peaks move to different positions along the x-axis.",
+   "Only the quantitative scale on the y-axis changes; the shape of the distribution looks the same.",
+   "The histogram is smoothed into a continuous curve whose total area equals 100.",
+   "The bars are re-ordered from tallest to shortest, because percentages have no natural order."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Visually the shape of the distribution is the same; only the quantitative scale on the y-axis is different.",
+  "source": "Lecture 7 notebook"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Seaborn violin options",
+  "type": "ms",
+  "stem": "Which of the following statements about violin plots drawn with sns.violinplot() are true?",
+  "code": null,
+  "options": [
+   "By default, a miniature box plot is drawn inside each violin.",
+   "With density_norm='count', every violin is given exactly the same width, whatever its number of observations.",
+   "With hue= and split=True, the two groups are drawn as the two halves of a single violin instead of side by side.",
+   "With inner='quartiles', the violin outline is removed and only a standard box plot with outliers is left."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Seaborn puts a mini box plot inside the violin, and split=True draws two hue groups as two halves. density_norm='count' scales the width by the number of observations ('width' gives equal widths), and inner='quartiles' keeps the violin and draws quartile lines in it.",
+  "source": "Lecture 7 notebook"
+ },
+ {
+  "lecture": "L7",
+  "topic": "countplot versus barplot",
+  "type": "mc",
+  "stem": "How does sns.countplot() differ from sns.barplot()?",
+  "code": null,
+  "options": [
+   "countplot() shows the mean of a numeric column for each category, while barplot() shows the number of rows in each category.",
+   "countplot() needs the counts to be calculated first with groupby(), while barplot() counts the rows itself.",
+   "countplot() can draw only horizontal bars, while barplot() can draw only vertical bars.",
+   "countplot() shows the number of rows in each category, while barplot() shows the mean of a numeric column for each category."
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "countplot() counts the items in each category for you; barplot() shows the average of the y column per category with a 95% confidence interval. The option beginning \"countplot() shows the mean of...\" swaps them.",
+  "source": "Lecture 7 notebook"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Seaborn palettes",
+  "type": "ms",
+  "stem": "Which of the following statements about colour palettes in Seaborn are true?",
+  "code": null,
+  "options": [
+   "If no colours are specified, Seaborn raises an error, because it never chooses colours on its own.",
+   "Calling sns.color_palette() with no arguments returns the current palette.",
+   "The palette= parameter of a plotting function accepts only the names of built-in palettes, never individual colours.",
+   "The palette= parameter of a plotting function accepts a palette name, a palette object or a list of colours."
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "sns.color_palette() gives the current palette, and palette= takes a name, a palette object or a list of colours. When nothing is specified Seaborn chooses the colours itself.",
+  "source": "Lecture 7 notebook"
+ },
+ {
+  "lecture": "L7",
+  "topic": "Grouped bars versus lines",
+  "type": "ms",
+  "stem": "The average monthly views of four channels are drawn once as a grouped bar plot (sns.barplot() with hue=) and once as a line plot with one line per channel. Which of the following statements are true?",
+  "code": null,
+  "options": [
+   "Both plots show the same information: the average for every channel in every month.",
+   "The line plot makes it easier to follow how one channel changes from month to month.",
+   "The grouped bar plot is the clearer choice for following a trend, because bars cannot be compared within one month.",
+   "The grouped bar plot is more cluttered, and may be best for comparing the channels within a single month."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Both show the same averages, but the line plot is clearer for change month over month, while the cluttered grouped bars may be best for comparing channels in one month.",
+  "source": "Lecture 7 notebook"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Venn and Euler diagrams",
+  "type": "ms",
+  "stem": "Which of the following statements about Venn diagrams and Euler diagrams are true?",
+  "code": null,
+  "options": [
+   "A Venn diagram shows all possible intersections between the sets, while an Euler diagram does not show all of them.",
+   "An Euler diagram always contains more regions than a Venn diagram of the same sets.",
+   "Because a Venn diagram shows every intersection, it becomes hard to interpret beyond two or three sets.",
+   "A Venn diagram is limited to exactly three sets, while an Euler diagram can have any number of sets."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "A Venn diagram shows ALL intersections, so the number of regions grows quickly and it is hard to read beyond 2 or 3 sets; an Euler diagram does not show all intersections, so it has no more regions than the Venn diagram.",
+  "source": "Lecture 8 slides"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Venn regions",
+  "type": "mc",
+  "stem": "A Venn diagram shows all the intersections of its sets. Not counting the area outside all the sets, how many regions does a Venn diagram of 4 sets contain?",
+  "code": null,
+  "options": [
+   "It contains 8 regions, which is 2 x 4.",
+   "It contains 16 regions, which is 2^4.",
+   "It contains 15 regions, which is 2^4 - 1.",
+   "It contains 7 regions, which is 2^3 - 1."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "For n sets a Venn diagram has 2^n - 1 regions: 2^4 - 1 = 15. Seven regions is the count for 3 sets.",
+  "source": "Lecture 8 slides"
+ },
+ {
+  "lecture": "L8",
+  "topic": "What carries the value",
+  "type": "ms",
+  "stem": "Which of the following correctly describe what carries the value in a chart?",
+  "code": null,
+  "options": [
+   "In a Venn diagram, the area of each region is usually what shows the number of elements in it.",
+   "In a tree map, the area of each rectangle is proportional to its value.",
+   "In a waffle chart, the number of squares of each colour shows the size of each group.",
+   "In a donut chart, the reader interprets the arc length of each segment."
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "Tree map: area. Waffle: count of squares, each square being one unit. Donut: arc length. In a Venn diagram the size of the contained area is usually not important.",
+  "source": "Lecture 8 slides"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Parts of a dendrogram",
+  "type": "ms",
+  "stem": "Which of the following statements about the parts of a dendrogram (tree diagram) are true?",
+  "code": null,
+  "options": [
+   "The root node is the single starting point from which the whole tree descends.",
+   "The leaves, or leaf nodes, are the end points of the tree, with nothing branching off below them.",
+   "Intermediate nodes lie between the root and the leaves, at the points where the tree splits.",
+   "The branches are the lines that connect the nodes to one another."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four are true. A dendrogram is a tree diagram made of a root node, intermediate nodes, branches and leaves (leaf nodes).",
+  "source": "Lecture 8 slides"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Many parts of a whole",
+  "type": "ms",
+  "stem": "A designer wants to show the market value of several hundred companies, grouped into about ten sectors, as parts of a whole. Which of the following would be appropriate?",
+  "code": null,
+  "options": [
+   "A single pie chart with one slice per company, since a pie chart stays easy to read with hundreds of slices.",
+   "A sunburst chart, since its segments are easier to label than tree map tiles when there are hundreds of them.",
+   "A Venn diagram with one set per company, since Venn diagrams stay easy to read with many sets.",
+   "A tree map with the companies nested inside sector rectangles, since tree maps cope better than sunburst charts with many parts to the whole."
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Tree maps are better than sunburst charts for showing many parts to the whole. Pies with many slices are hard to interpret, and Venn diagrams are hard to read beyond 2 or 3 sets.",
+  "source": "Lecture 8 slides"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Reading a waffle chart",
+  "type": "mc",
+  "stem": "A waffle chart is drawn on a grid of 10 rows and 20 columns, and 50 of its squares are coloured for category A. What share of the whole does category A represent?",
+  "code": null,
+  "options": [
+   "It represents 50%, because 50 squares are coloured and a square always stands for 1%.",
+   "It represents 25%, because 50 of the 200 squares in the grid belong to category A.",
+   "It represents 5%, because the share is the number of rows divided by the number of squares.",
+   "It represents 10%, because the share is the number of columns divided by the number of squares."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Each square is one unit of the whole grid: 10 x 20 = 200 squares, and 50 / 200 = 25%. A square is 1% only when the grid has 100 squares.",
+  "source": "Lecture 8 slides"
+ },
+ {
+  "lecture": "L8",
+  "topic": "When a pie chart works",
+  "type": "ms",
+  "stem": "A dataset has three categories that make up 93%, 5% and 2% of a total, and the message is that one category dominates. Which of the following statements about using a pie chart here are true?",
+  "code": null,
+  "options": [
+   "A pie chart is a poor choice here, because a pie chart needs at least ten slices before it becomes readable.",
+   "A pie chart can work well here, because there are few slices and the message compares one dominant part with the whole.",
+   "The reader would judge the 93% slice by its length along a common baseline, exactly as in a bar chart.",
+   "The three slices together fill the whole circle, because the parts sum to 100%."
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "A pie works for one part against the whole with few slices, and its slices must sum to 100%. Pies get harder, not easier, with many slices, and they are read by angle, not by length on a baseline.",
+  "source": "Lecture 8 slides"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Sunburst tiers",
+  "type": "ms",
+  "stem": "A sunburst chart has an inner ring with segments A, B and C. In the outer ring, A is split into A1 and A2, B into B1 and B2, and C into C1 and C2. Which of the following statements are true?",
+  "code": null,
+  "options": [
+   "The outer ring is tier 1 and the inner ring is tier 2, because tiers are numbered from the outside inwards.",
+   "The segments A, B and C together add up to 100% of the whole.",
+   "The outer ring segments A1, A2, B1, B2, C1 and C2 together also add up to 100% of the whole.",
+   "A1 and A2 are nested within A, so together they cover the same share of the circle as A."
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "A + B + C = 100% and (A1 + A2) + (B1 + B2) + (C1 + C2) = 100%, with each child nested within its parent. Tier 1 is the inner ring and tier 2 the outer ring.",
+  "source": "Lecture 8 slides"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Libraries for hierarchical plots",
+  "type": "ms",
+  "stem": "Which of the following correctly match a chart type with the Python tool the course used to draw it?",
+  "code": null,
+  "options": [
+   "Pie chart: Matplotlib itself, using plt.pie() or ax.pie().",
+   "Tree map: the squarify library, whose tiling algorithm sizes each rectangle by its value.",
+   "Venn diagram: a built-in Seaborn function, sns.venn().",
+   "Waffle chart: the PyWaffle library."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Matplotlib draws pies itself, squarify draws tree maps and PyWaffle draws waffle charts. Venn diagrams used the matplotlib_venn library, not Seaborn.",
+  "source": "Lecture 8 notebook"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Too many slices",
+  "type": "ms",
+  "stem": "A designer must show the share of medal-winning athletes for 60 countries as parts of a whole, and wants to keep a pie chart. Which of the following would be appropriate?",
+  "code": null,
+  "options": [
+   "Give all 60 countries their own slice, since extra slices do not make a pie chart any harder to interpret.",
+   "Keep the largest few countries as their own slices and combine all the remaining countries into a single 'Other' slice.",
+   "Leave the small countries out and draw the pie from the rest, even though the slices then no longer represent the whole.",
+   "Draw every slice with the same angle so that all countries are visible, and state the true values in a legend."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "So many parts to the whole are hard to interpret, so the course kept the top countries and summed the rest into an 'Other' slice, which keeps the total at 100%. Dropping countries or equalising angles misrepresents the data.",
+  "source": "Lecture 8 slides and notebook"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Showing shared elements",
+  "type": "ms",
+  "stem": "An analyst has the sets of athlete IDs from three different Olympic Games and wants to show how many athletes competed at more than one of them. Which of the following would be appropriate?",
+  "code": null,
+  "options": [
+   "A three-set Venn diagram, whose overlapping regions show the athletes shared between the Games.",
+   "A waffle chart with one square for each Games, coloured by the year.",
+   "A dendrogram with the three Games as leaves, since its branches show the shared athletes.",
+   "A tree map with one rectangle for each Games, since overlapping rectangles show the shared athletes."
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Venn diagrams are particularly useful for showing intersections, and three sets is still readable. Waffle charts and tree maps show parts of a whole and a dendrogram shows a tree; none of them shows overlap.",
+  "source": "Lecture 8 slides and notebook"
+ },
+ {
+  "lecture": "L8",
+  "topic": "Choosing a donut chart",
+  "type": "ms",
+  "stem": "A designer chooses a donut chart instead of a pie chart for the same data. Which of the following are valid reasons for this choice?",
+  "code": null,
+  "options": [
+   "The donut chart lets readers compare segments far more accurately, because arc lengths are read like bars on a common baseline.",
+   "The donut chart can show several levels of a hierarchy in its single ring, which a pie chart cannot.",
+   "The hollow centre frees up space for other plot elements, such as a title or a legend.",
+   "The donut chart stays easy to read with dozens of categories, while a pie chart does not."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Functionally a donut is no different from a pie; the gain is that the centre frees up 'real estate' for other plot elements such as a title or legend. Several levels need several rings, which is a sunburst chart.",
+  "source": "Lecture 8 slides"
+ },
+ {
+  "lecture": "A2",
+  "topic": "Box plot from percentiles",
+  "type": "ms",
+  "stem": "A dataset gives only the 10th, 25th, 50th, 75th and 90th percentiles of graduate earnings for each school, not the individual earnings. Which of the following statements about drawing box plots from it are true?",
+  "code": null,
+  "options": [
+   "sns.boxplot() normally works from the underlying observations, which are not available here, so the boxes are built from the pre-computed percentiles instead.",
+   "Each box can run from the 25th to the 75th percentile, with the line inside it at the 50th percentile, which is the median.",
+   "Individual outlier points beyond the whiskers can still be plotted exactly, because they can be recovered from the five percentiles.",
+   "The whiskers can be drawn out to the 10th and 90th percentiles, which is a different convention from the standard 1.5 x IQR whiskers."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "The normal Seaborn box plot needs the underlying distribution, so here the box (25th to 75th, line at the median) and whiskers (10th and 90th) come straight from the given percentiles. Individual values cannot be recovered from summarized data.",
+  "source": "Assignment 2 handout"
+ },
+ {
+  "lecture": "A2",
+  "topic": "Reshaping wide data",
+  "type": "mc",
+  "stem": "A table has one row per year and twelve columns, one per month, each holding that month's temperature deviation. An analyst wants all the monthly deviations in a single column so they can be grouped by decade and drawn as histograms. Which reshaping is appropriate?",
+  "code": null,
+  "options": [
+   "Pivot the table from long to wide, so that each month becomes its own column.",
+   "Melt the table from wide to long with the year as the identifier, so that each row holds one year, one month and one deviation.",
+   "Group by year and keep only the mean of the twelve months, so that each year contributes one value.",
+   "Transpose the table so that the years become the columns, because a histogram takes its bins from the column names."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "melt goes from wide to long: the year stays as the identifier and the twelve month columns become one month column and one value column. The table is already wide, and averaging per year would throw away the monthly values.",
+  "source": "Assignment 2 handout"
+ },
+ {
+  "lecture": "A2",
+  "topic": "Histograms per decade",
+  "type": "ms",
+  "stem": "A figure shows one histogram of monthly temperature deviations for each decade. Each histogram is coloured from a diverging palette such as 'coolwarm' according to that decade's mean deviation from a baseline average. Which of the following are good practices for this design?",
+  "code": null,
+  "options": [
+   "Give each decade a randomly chosen colour, because colour should not carry any information about the data.",
+   "Use bins of the same width in every histogram, so that the shapes can be compared from decade to decade.",
+   "Mark the baseline average with a reference line, such as a vertical dashed line, so that shifts away from it are easy to see.",
+   "Sample each histogram's colour from the palette according to the decade's mean deviation, so that cooler decades look bluer and warmer decades redder."
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "The assignment used equal-width bins in all histograms, a vertical dashed line at the baseline average, and a colour sampled from 'coolwarm' by each decade's mean deviation. Random colours would throw that information away.",
+  "source": "Assignment 2 handout"
+ }
+]

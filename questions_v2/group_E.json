@@ -1,0 +1,1436 @@
+[
+ {
+  "lecture": "L17",
+  "topic": "Infographic definition",
+  "type": "mc",
+  "stem": "Which statement best describes an infographic?",
+  "code": null,
+  "options": [
+   "A single chart that has been enlarged and decorated so that it can be printed on a poster for a general audience.",
+   "A combination of multiple visualizations within a single composition that tells a story on a single topic or a group of related topics.",
+   "A collection of unrelated charts placed side by side, from which each viewer picks whichever one happens to interest them.",
+   "A page of explanatory text with decorative icons, from which data visualizations are deliberately left out to keep it simple."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "An infographic combines multiple visualizations in one composition to tell a story on one topic or a group of related topics. It is not one chart, not unrelated charts, and not text alone.",
+  "source": "Lecture 17 slides"
+ },
+ {
+  "lecture": "L17",
+  "topic": "When to use",
+  "type": "ms",
+  "stem": "A researcher is deciding whether to present their results as an infographic. Which of the following conditions support that choice?",
+  "code": null,
+  "options": [
+   "The medium, such as a poster, permits the space needed to tell a more complete story.",
+   "The viewers will only glance at the result for a moment as they walk past it.",
+   "The viewers will have the time to digest the story that the infographic tells.",
+   "There is a single number to report, with no related findings or context to go with it."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Use an infographic when the medium permits the space for a more complete story and the viewer has the time to digest it. A momentary glance or a single isolated number fits neither condition.",
+  "source": "Lecture 17 slides"
+ },
+ {
+  "lecture": "L17",
+  "topic": "Typical elements",
+  "type": "ms",
+  "stem": "Which of the following are typical elements of an infographic?",
+  "code": null,
+  "options": [
+   "A title for the composition as a whole.",
+   "A table of every raw data value behind each chart, so that viewers can redraw the charts themselves.",
+   "Sentences or paragraphs that explain key points or provide auxiliary context.",
+   "Additional information, such as the authors, the sources or resources to learn more."
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "The three typical elements are a title, explanatory sentences or paragraphs, and additional information (authors, sources, resources). A full table of raw values is not one of them.",
+  "source": "Lecture 17 slides"
+ },
+ {
+  "lecture": "L17",
+  "topic": "When to avoid",
+  "type": "mc",
+  "stem": "An analyst must show one key number on a small slide that the audience will see for only a few seconds. Why is an infographic a poor choice here?",
+  "code": null,
+  "options": [
+   "An infographic may contain only text, so it has no way of showing a number to the audience.",
+   "An infographic can only be printed on paper, so it can never be placed on a slide.",
+   "An infographic needs space in the medium and time from the viewer to digest a more complete story, and neither is available here.",
+   "An infographic must always be interactive, and a slide shown for a few seconds can't be interactive."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The two conditions for an infographic are space in the medium and time for the viewer. Infographics hold visualizations, can be digital, and are not required to be interactive.",
+  "source": "Lecture 17 slides"
+ },
+ {
+  "lecture": "L17",
+  "topic": "Creative but clear",
+  "type": "ms",
+  "stem": "Which of the following statements about creativity in infographics are true?",
+  "code": null,
+  "options": [
+   "Decorative effects are always worth adding, even when they make values harder to read, because the main aim is to attract attention.",
+   "Infographics can be artistic and creative in their design.",
+   "The rules of good data visualization still apply to the visualizations inside an infographic.",
+   "Visual fluff that harms data integrity or makes the data hard to interpret should be avoided."
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "Be creative but keep it clear: infographics can be artistic, yet the rules of good visualization still apply and visual fluff that harms integrity or readability should be avoided.",
+  "source": "Lecture 17 slides"
+ },
+ {
+  "lecture": "L17",
+  "topic": "Visually busy chart",
+  "type": "ms",
+  "stem": "A designer decorates a bar chart in an infographic with 3D bars, a ribbon wrapped around them and stars, and viewers can no longer compare the bar heights. Which best practice has been broken?",
+  "code": null,
+  "options": [
+   "Arrange pieces so they work together: the chart has become disconnected from the other pieces of the layout.",
+   "Use the frame to its strongest advantage: the chart now includes more categories than it should.",
+   "Include additional information: the chart no longer names its authors and sources.",
+   "Be creative but keep it clear: the decoration is visual fluff that makes the data hard to interpret."
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "This is the 'visually busy (avoid)' case: decoration that makes the data hard to read breaks 'be creative, but keep it clear'. Nothing in the scenario concerns layout, categories or sources.",
+  "source": "Lecture 17 slides"
+ },
+ {
+  "lecture": "L17",
+  "topic": "Arranging the pieces",
+  "type": "ms",
+  "stem": "Which of the following are good practices when arranging the pieces of an infographic?",
+  "code": null,
+  "options": [
+   "Keep the composition easy to navigate, so that the viewer can find their way through it.",
+   "Place every chart in its own unlinked box, so that no piece depends on or refers to any other.",
+   "Make the components fit together and complement each other, so that they add up to a complete story.",
+   "Treat the arrangement as important, while using the room there is to be creative in how the visualizations are used."
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "The arrangement is important: keep it easy to navigate, make components fit together and complement each other, and be creative in how the visualizations are used. Unlinked boxes are the 'disconnected pieces (avoid)' case.",
+  "source": "Lecture 17 slides"
+ },
+ {
+  "lecture": "L17",
+  "topic": "Disconnected pieces",
+  "type": "ms",
+  "stem": "An infographic shows a trend chart, a pie chart, a map and a bar chart in four separate boxes with nothing linking them, and readers can't tell how the charts relate. What should the designer do?",
+  "code": null,
+  "options": [
+   "Rearrange the pieces into a cohesive layout in which the components complement each other and are easy to navigate.",
+   "Add 3D effects and decorative icons to every chart so that the four boxes look more alike.",
+   "Remove the title and the explanatory text so that each of the four charts can be drawn larger.",
+   "Leave the layout as it is, because the arrangement of the pieces doesn't matter once each chart is correct."
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Disconnected pieces are to be avoided: arrange the pieces so they work together as a cohesive, complementary layout. Decoration, removing text or ignoring the arrangement do not fix it.",
+  "source": "Lecture 17 slides"
+ },
+ {
+  "lecture": "L17",
+  "topic": "Angle, frame, focus",
+  "type": "ms",
+  "stem": "Which of the following correctly match a term with its meaning in an infographic?",
+  "code": null,
+  "options": [
+   "Frame: the key element to emphasize, such as one chart that is made to stand out.",
+   "Angle: the perspective or main message that the infographic takes.",
+   "Focus: the key element to emphasize, which can guide the viewer through the infographic.",
+   "Frame: the overall structure and boundaries of the composition."
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "Angle is the perspective or main message, frame is the overall structure and boundaries, focus is the key element to emphasize. The option beginning \"Frame: the key element to...\" gives the meaning of focus under the name frame.",
+  "source": "Lecture 17 slides"
+ },
+ {
+  "lecture": "L17",
+  "topic": "Focus by colour",
+  "type": "mc",
+  "stem": "In an infographic about one city, a line chart shows the population of five cities. The city of interest is drawn in red and the other four in light grey. What is the colour mainly being used for?",
+  "code": null,
+  "options": [
+   "Focus, because the colour emphasizes one element over the others.",
+   "Frame, because the four grey cities have been excluded from the chart.",
+   "Angle, because the colour changes which type of chart is used for the data.",
+   "Navigation, because the colour lets the viewer zoom in on a single city."
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "One strong colour among grey is emphasis, which is focus. The grey cities are still in the chart, so the frame has not changed, and colour does not change the chart type or zoom.",
+  "source": "Lecture 17 slides"
+ },
+ {
+  "lecture": "L17",
+  "topic": "Best practices",
+  "type": "ms",
+  "stem": "Which of the following are best practices for infographics?",
+  "code": null,
+  "options": [
+   "Be creative, but still use compelling, clear and accessible visualizations.",
+   "Arrange the pieces so that they work together and the composition is easy to navigate.",
+   "Consider your angle, frame and focus, and use the frame to its strongest advantage.",
+   "Avoid visual fluff that harms data integrity or makes the data hard to interpret."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four are correct. They restate the three best practices: be creative but keep it clear, arrange pieces so they work together, and use angle, frame and focus.",
+  "source": "Lecture 17 slides"
+ },
+ {
+  "lecture": "L17",
+  "topic": "What to include",
+  "type": "ms",
+  "stem": "A designer is planning an infographic on how physical activity relates to well-being. Which of the following would be appropriate to include?",
+  "code": null,
+  "options": [
+   "A title for the whole composition that tells the viewer what it is about.",
+   "Short text that states the key findings and gives context for the charts.",
+   "Several visualizations, such as a bar chart and a donut chart, that together support one story.",
+   "A footer that names the sources and authors and points to where the viewer can learn more."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four are correct: multiple visualizations in one composition, plus the three typical elements (title, explanatory text, additional information such as sources and authors).",
+  "source": "Lecture 17 slides"
+ },
+ {
+  "lecture": "L17",
+  "topic": "Ease of navigation",
+  "type": "ms",
+  "stem": "An infographic numbers its sections in reading order, running from a study overview and a question through the main result to a takeaway. Which of the following statements about this design are true?",
+  "code": null,
+  "options": [
+   "The numbering is needed only because an infographic may not contain any explanatory text.",
+   "The numbering makes the infographic easier to navigate, because the viewer knows the order in which to read the pieces.",
+   "Numbered sections must always run from top to bottom, so any other reading order makes an infographic invalid.",
+   "It helps the pieces work together as one story rather than reading as disconnected charts."
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "Numbered sections serve ease of navigation and help the pieces work together. Infographics do contain explanatory text, and no fixed reading direction is required.",
+  "source": "Lecture 17 slides"
+ },
+ {
+  "lecture": "L17",
+  "topic": "Role of text",
+  "type": "mc",
+  "stem": "What is the main purpose of the sentences or paragraphs of text in an infographic?",
+  "code": null,
+  "options": [
+   "To replace the visualizations, since viewers are expected to read the text instead of the charts.",
+   "To list every data value, so that none of the charts needs axes or labels.",
+   "To credit the authors, which is the only kind of text an infographic is allowed to contain.",
+   "To explain key points or provide auxiliary context alongside the visualizations."
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "The text explains key points or provides auxiliary context. It supports the visualizations and does not replace them; author credits are a separate element (additional information).",
+  "source": "Lecture 17 slides"
+ },
+ {
+  "lecture": "L17",
+  "topic": "Infographic versus chart",
+  "type": "ms",
+  "stem": "How does an infographic differ from a single stand-alone chart?",
+  "code": null,
+  "options": [
+   "An infographic is exempt from the rules of good data visualization, because it is meant to be artistic.",
+   "An infographic can't include standard chart types such as bar charts, line charts or maps.",
+   "An infographic combines several visualizations with text in one composition to tell a more complete story, so it needs more space and more of the viewer's time.",
+   "An infographic never contains text, whereas a single chart always has a title and axis labels."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "An infographic is several visualizations in one composition telling a more complete story, which is why it needs space and viewer time. The rules of good visualization still apply and it uses ordinary chart types and text.",
+  "source": "Lecture 17 slides"
+ },
+ {
+  "lecture": "L17",
+  "topic": "Guiding the viewer",
+  "type": "ms",
+  "stem": "A designer wants viewers of an infographic to look at the main result first and then move on to the supporting pieces. Which of the following would be appropriate?",
+  "code": null,
+  "options": [
+   "Give every chart the same size, colour and weight, so that each viewer picks a starting point at random.",
+   "Use focus, for example by emphasizing the main result, to guide the viewer through the infographic.",
+   "Remove the supporting pieces, because an infographic should contain only one visualization.",
+   "Shrink the main result so that it is the last thing a viewer notices on the page."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Decide which elements should be in focus and use focus to guide the viewer through the infographic. Equal emphasis gives no guidance, and an infographic holds multiple visualizations.",
+  "source": "Lecture 17 slides"
+ },
+ {
+  "lecture": "L17",
+  "topic": "Infographic characteristics",
+  "type": "ms",
+  "stem": "Which of the following statements about infographics are true?",
+  "code": null,
+  "options": [
+   "They tell a story on a single topic or a group of related topics.",
+   "They most often take the form of a poster.",
+   "They are the best choice whenever the viewer has only a few seconds to look.",
+   "In a digital format, they may incorporate interactive elements."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Infographics tell a story on one topic or related topics, most often as a poster, and may be interactive when digital. They need a viewer who has time to digest the story.",
+  "source": "Lecture 17 slides"
+ },
+ {
+  "lecture": "L17",
+  "topic": "Visual fluff",
+  "type": "ms",
+  "stem": "Which of the following would count as visual fluff to avoid in an infographic?",
+  "code": null,
+  "options": [
+   "3D effects on a bar chart that make the heights of the bars hard to compare.",
+   "A short paragraph that gives context for the main chart.",
+   "A footer that lists the data sources and the authors.",
+   "Decorative shapes drawn across a chart that get in the way of reading the data."
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "Visual fluff is decoration that harms data integrity or makes the data hard to interpret. Context text and a sources footer are typical elements of an infographic, not fluff.",
+  "source": "Lecture 17 slides"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Justifying interactivity",
+  "type": "ms",
+  "stem": "Which of the following statements about using interactivity in a visualization are true?",
+  "code": null,
+  "options": [
+   "Not everything can, will or should be interactive.",
+   "Features of interactivity must be fundamentally justifiable: they should enhance the visualization and help the user gain the understanding you want to impart.",
+   "Whether to add interactive features is decided after the design process is over, because it is not a design decision.",
+   "Careless use of interactivity may obstruct a viewer's understanding."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Interactivity must be justified and careless use can obstruct understanding. Determining whether a visualization will benefit from interactive features is part of the design process, not something outside it.",
+  "source": "Lecture 18 slides"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Discovery and effort",
+  "type": "ms",
+  "stem": "Which of the following statements about discovery and effort in interactive visualizations are true?",
+  "code": null,
+  "options": [
+   "Interactivity can allow users to discover insights for themselves.",
+   "Interactivity is rewarding without any effort from the user, which is why it is always worth adding.",
+   "Hiding the main message behind several controls is good practice, because users value what they have to work to find.",
+   "If you have a particular interpretation to impart, it is your responsibility to make it clear."
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "Interactivity allows discovery but requires effort by the user to be rewarding. If you have a story to tell, make it clear and do not put unnecessary effort onto your users.",
+  "source": "Lecture 18 slides"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Unnecessary user effort",
+  "type": "mc",
+  "stem": "A designer has one specific story to tell with a dataset, but builds a tool with many dropdowns and sliders and expects users to find that story for themselves. What is the main problem with this?",
+  "code": null,
+  "options": [
+   "Dropdowns and sliders can't be combined in the same visualization.",
+   "It puts unnecessary effort onto the users; when there is a particular interpretation to impart, the designer is responsible for making it clear.",
+   "Interactivity can't help users discover anything, so the tool has no possible use.",
+   "The tool has too few controls; more features would make certain that the story is found."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "If you have a particular interpretation to impart, it is your responsibility to make it clear; do not put unnecessary effort onto your users. More controls would be feature creep.",
+  "source": "Lecture 18 slides"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Six interactive experiences",
+  "type": "ms",
+  "stem": "Which of the following correctly match an interactive experience with its meaning?",
+  "code": null,
+  "options": [
+   "Filtering: users include or exclude data from the display, which changes the framing.",
+   "Highlighting: visual emphasis is placed on selected data items or values of interest, which creates focus.",
+   "Annotating: users are invited to contribute their own data to the visualization.",
+   "Navigating: multiple views are accessed, or the data is explored at greater levels of detail."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Contributing data is participating. Annotating means more details about the data are offered, as 'on demand' temporary displays of information.",
+  "source": "Lecture 18 slides"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Filtering scenario",
+  "type": "ms",
+  "stem": "A dashboard has a checkbox for each of four regions. When a region is unticked, its bars are removed from the bar chart. Which interactive experience is this?",
+  "code": null,
+  "options": [
+   "Highlighting, because emphasis is placed on some items while all of the data stays on screen.",
+   "Annotating, because more details about the data are displayed temporarily on demand.",
+   "Filtering, because the user chooses what data to include in or exclude from the display.",
+   "Participating, because the user contributes new data to the visualization."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Toggle selection of categorical items that removes data from the display is filtering (it changes the framing). The data does not stay on screen, no details are added and nothing is contributed.",
+  "source": "Lecture 18 slides"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Highlighting scenario",
+  "type": "ms",
+  "stem": "A chart shows 100 names as faded grey lines. When the user types a name into a text box, that name's line is drawn in colour while every other line stays on the chart in grey. Which interactive experience is this?",
+  "code": null,
+  "options": [
+   "Highlighting, because visual emphasis is placed on the selected item while the rest remain visible.",
+   "Filtering, because the lines that were not typed are excluded from the display.",
+   "Navigating, because the user moves between multiple views of the data.",
+   "Participating, because the user contributes new data that is added to the data shown."
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "An input box that selects items to emphasize is highlighting (focus). Nothing is removed, so it is not filtering, and typing a name selects existing data rather than contributing new data.",
+  "source": "Lecture 18 slides"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Participating scenario",
+  "type": "mc",
+  "stem": "A news site asks each reader to draw a line on a map showing where they think a border ran, and then shows that line together with the lines drawn by other readers. Which interactive experience is this?",
+  "code": null,
+  "options": [
+   "Filtering, because readers choose which subset of the data to include in the display.",
+   "Annotating, because extra details are shown temporarily when a reader asks for them.",
+   "Navigating, because readers zoom and pan to reach greater levels of detail.",
+   "Participating, because readers take a contributory role in the data that is shown."
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Participatory visualizations let viewers take a contributory role in the data that is shown: each reader submits data (their line) that becomes part of the display.",
+  "source": "Lecture 18 slides"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Annotating scenario",
+  "type": "ms",
+  "stem": "A grid of circles shows how often pairs of characters appeared together. Clicking a circle makes a side panel display the two characters' names and the number of times they appeared together. Which interactive experience is this?",
+  "code": null,
+  "options": [
+   "Filtering, because the circles that were not clicked are excluded from the display.",
+   "Annotating, because more details about the selected item are displayed on demand.",
+   "Participating, because the user submits new data that is added to the grid.",
+   "Animating, because the data is shown as a sequence that changes over time."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Selecting a data item to reveal its annotation in a separate panel is one of the common elements of annotating. No data is removed, contributed or sequenced over time.",
+  "source": "Lecture 18 slides"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Animating scenario",
+  "type": "mc",
+  "stem": "A heat map has a PLAY button and a slider marked with years. Pressing PLAY steps the display through the years in sequence. Which interactive experience is this?",
+  "code": null,
+  "options": [
+   "Highlighting, because emphasis is placed on selected items of interest.",
+   "Participating, because the user submits data that is added to the display.",
+   "Animating, because temporal data is presented as a transition over time.",
+   "Annotating, because a popup with further details appears on demand."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Play/pause buttons and a slider that sets the position in time are the common elements of animating, which presents the transition of temporal data over time.",
+  "source": "Lecture 18 slides"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Navigating scenario",
+  "type": "ms",
+  "stem": "An interactive map lets the user drag to pan around it and press + and - buttons to zoom from a whole country down to individual streets. Which interactive experience is this?",
+  "code": null,
+  "options": [
+   "Highlighting, because emphasis is placed on selected values while the rest fade.",
+   "Navigating, because the user gets round the limits of space by exploring greater levels of detail.",
+   "Participating, because the user contributes data that is added to the map.",
+   "Animating, because time-series data is displayed using animated sequencing."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Panning and zooming in or out of a scaled level of detail are navigating, which overcomes the limitations of space.",
+  "source": "Lecture 18 slides"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Filtering experience",
+  "type": "ms",
+  "stem": "Which of the following statements about filtering are true?",
+  "code": null,
+  "options": [
+   "It keeps all of the data on screen and only changes which items are emphasized.",
+   "It lets users specify what data to include or exclude, so that they view subsets of the data.",
+   "It changes the framing of what data is presented.",
+   "Toggle or dropdown selection of categorical items, and sliders that set a range of quantitative values, are common ways to provide it."
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "Filtering includes or excludes data (framing), commonly through toggles, dropdowns and range sliders. Keeping everything on screen and changing emphasis is highlighting.",
+  "source": "Lecture 18 slides"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Highlighting experience",
+  "type": "ms",
+  "stem": "Which of the following statements about highlighting are true?",
+  "code": null,
+  "options": [
+   "It adds visual emphasis to selected data items or values of interest.",
+   "It removes the data that is not selected from the display, so that only the selection remains.",
+   "It creates focus, which can be thought of as dialing up the volume on part of the visualization.",
+   "It can also be used to highlight links across multiple panels."
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Highlighting adds emphasis (focus, 'dialing up the volume') and can link multiple panels. Removing unselected data is filtering.",
+  "source": "Lecture 18 slides"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Annotating experience",
+  "type": "ms",
+  "stem": "Which of the following statements about annotating as an interactive experience are true?",
+  "code": null,
+  "options": [
+   "It gives users 'on demand', temporary displays of information.",
+   "Mouse-over popup dialogs are a common way to provide it.",
+   "Selecting a data item can reveal its annotation in a separate panel.",
+   "Buttons or toggle controls can be used to turn annotations on or off."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four are correct: annotating is 'on demand' temporary information, provided by mouse-over popups, selection that reveals a separate panel, or buttons and toggles that turn annotations on and off.",
+  "source": "Lecture 18 slides"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Animating experience",
+  "type": "ms",
+  "stem": "Which of the following statements about animating are true?",
+  "code": null,
+  "options": [
+   "It uses temporal data to present the transition of the data over time.",
+   "Play/pause buttons and stop, reset or speed buttons are common controls for it.",
+   "A slider can let the user adjust the position in time.",
+   "Every animation counts as interactive, because the display is moving."
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "Animated experiences show temporal data over time with play/pause, stop/reset/speed buttons and time sliders. Many animations are not interactive.",
+  "source": "Lecture 18 slides"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Navigating experience",
+  "type": "ms",
+  "stem": "Which of the following statements about navigating are true?",
+  "code": null,
+  "options": [
+   "It invites users to submit their own data through buttons, toggles or input boxes.",
+   "It overcomes the limitations of space by letting users access multiple views or explore greater levels of detail.",
+   "It places visual emphasis on selected values while the rest of the data fades into the background.",
+   "Panning or scrolling, zooming in and out, and moving through a sequence of panels or pages are common ways to provide it."
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "Navigating overcomes the limits of space through panning or scrolling, zooming and sequences of panels or pages. Submitting data is participating; emphasis is highlighting.",
+  "source": "Lecture 18 slides"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Four considerations",
+  "type": "ms",
+  "stem": "Which of the following are considerations when deciding whether to make a visualization interactive?",
+  "code": null,
+  "options": [
+   "The medium: digital does not automatically imply interactive.",
+   "The visualization type: some types are inherently more visually complex, so filtering or highlighting may be sensible to provide clarity.",
+   "Feature creep: just because you can add a feature does not mean you should.",
+   "Distraction: you should not get distracted by features that are cool or fancy."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four are correct. These are the four considerations: medium, visualization type, avoiding feature creep, and not being distracted by cool or fancy features.",
+  "source": "Lecture 18 slides"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Complex chart types",
+  "type": "ms",
+  "stem": "A chord diagram of flows between 20 countries has many chords that cross each other, and readers find it hard to follow. Which of the following would be appropriate?",
+  "code": null,
+  "options": [
+   "Let the user filter the display to a subset of the countries, so that fewer chords are shown at once.",
+   "Add animated 3D rotation because it looks impressive, whether or not it helps the reader.",
+   "Let the user highlight one country's chords, for example on mouseover, so that they stand out from the rest.",
+   "Do nothing, because interactivity is never appropriate for chord diagrams or Sankey diagrams."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Chord and Sankey diagrams often have lines that cross, so allowing filtering and/or highlighting may be sensible to provide clarity. Features added only because they look cool are to be avoided.",
+  "source": "Lecture 18 slides"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Filtering versus highlighting",
+  "type": "mc",
+  "stem": "How does filtering differ from highlighting?",
+  "code": null,
+  "options": [
+   "Filtering keeps all of the data on screen and emphasizes some of it, while highlighting removes data from the display.",
+   "Filtering can only be done with sliders, while highlighting can only be done by moving the mouse over the data.",
+   "Filtering includes or excludes data from the display (framing), while highlighting keeps the data on screen and emphasizes some of it (focus).",
+   "There is no difference; the two terms are interchangeable names for the same experience."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Filtering changes the framing by including or excluding data; highlighting creates focus by emphasizing selected data. The option beginning \"Filtering keeps all of the...\" swaps the two, and both can use several kinds of control.",
+  "source": "Lecture 18 slides"
+ },
+ {
+  "lecture": "L18",
+  "topic": "What interactivity allows",
+  "type": "ms",
+  "stem": "Which of the following can interactivity allow in a visualization?",
+  "code": null,
+  "options": [
+   "Changing the angle, frame or focus of the visualization.",
+   "Guaranteeing that every viewer reaches the intended interpretation without any effort.",
+   "Facilitating manipulation, such as letting the user choose which variables are placed on the axes.",
+   "Dynamic displays, such as animation, smooth transitions and real-time updates as new data arrives."
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Interactivity can change angle, frame and focus, facilitate manipulation and give dynamic displays. It guarantees nothing: it requires effort by the user, and careless use may obstruct understanding.",
+  "source": "Lecture 18 slides"
+ },
+ {
+  "lecture": "L18",
+  "topic": "Elements versus experiences",
+  "type": "ms",
+  "stem": "Which of the following are interactive elements (the controls themselves) rather than interactive experiences?",
+  "code": null,
+  "options": [
+   "A dropdown menu, from which the user picks one of the listed options.",
+   "Filtering, in which data is included in or excluded from the display.",
+   "Annotating, in which more details about the data are offered on demand.",
+   "Mouse hover, in which moving the pointer over a mark triggers a response."
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "Dropdown and mouse hover are interactive elements (with button, slider, selection, pan, checkbox, radio button, input box and scrollbar). Filtering and annotating are experiences: what a control lets the user do.",
+  "source": "Lecture 18 slides"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Plotly Express and Plotly",
+  "type": "mc",
+  "stem": "How does Plotly Express relate to Plotly?",
+  "code": null,
+  "options": [
+   "Plotly Express is a lower-level library that Plotly is built on.",
+   "Plotly Express is a separate library built on Matplotlib, with no connection to Plotly.",
+   "Plotly Express is an extension of Seaborn that adds interactivity to Seaborn plots.",
+   "Plotly Express is a high-level API to Plotly, in the way that Seaborn is a high-level interface to Matplotlib."
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Plotly Express is 'the Seaborn of Plotly': a high-level API on top of Plotly, which is built on Javascript. It is not built on Matplotlib or Seaborn.",
+  "source": "Lecture 19 slides and notebook"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Plotly and Plotly Express",
+  "type": "ms",
+  "stem": "Which of the following statements about Plotly and Plotly Express are true?",
+  "code": null,
+  "options": [
+   "Plotly is a data visualization library built on Javascript, and it is comprehensive in the way Matplotlib is.",
+   "Plotly Express is built on Matplotlib, just as Seaborn is.",
+   "Plotly Express has a syntax similar to Seaborn's: a DataFrame is passed and columns are named for x, y and other data.",
+   "Plotly Express offers a wider range of plot types than Seaborn does."
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Plotly is Javascript-based and comprehensive like Matplotlib; Plotly Express has Seaborn-like syntax and more plot types. Plotly Express is built on Plotly, not on Matplotlib.",
+  "source": "Lecture 19 slides and notebook"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Plotly Express features",
+  "type": "ms",
+  "stem": "Which of the following are features of Plotly Express?",
+  "code": null,
+  "options": [
+   "Close integration with pandas, so that a DataFrame can be passed and its columns used for the plot.",
+   "Sensible default values that can be overridden, and uniform colour handling.",
+   "Automatic hover (mouse-over) labels and interactive animations.",
+   "Exportation of figures to Javascript/HTML, so that they can be used on the web."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four are correct. Together with the high-level one-line API, these are the listed features of Plotly Express.",
+  "source": "Lecture 19 slides and notebook"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Syntax versus Seaborn",
+  "type": "ms",
+  "stem": "Which of the following correctly match a Plotly Express argument with its Seaborn equivalent?",
+  "code": null,
+  "options": [
+   "symbol= in Plotly Express is used in the same way as data= in Seaborn.",
+   "color= in Plotly Express is used in the same way as hue= in Seaborn.",
+   "data_frame= in Plotly Express is used in the same way as data= in Seaborn.",
+   "range_x= in Plotly Express is used in the same way as hue= in Seaborn."
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "x=, y=, data_frame= and color= are used like Seaborn's x, y, data and hue. symbol= sets the marker symbol and range_x= sets the x-axis limits.",
+  "source": "Lecture 19 slides and notebook"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Built-in interactivity",
+  "type": "ms",
+  "stem": "A scatter plot is made with px.scatter(x=..., y=..., data_frame=df, color='group'). With no further code, which of the following can a viewer do?",
+  "code": null,
+  "options": [
+   "Type a new group name into the legend to add rows to the DataFrame.",
+   "Hover over a point to see its values and the group it belongs to.",
+   "Click a group in the legend to turn that group on or off.",
+   "Pan around the plot and zoom in or out."
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "A Plotly Express scatter plot has hover labels, a legend whose entries can be clicked on and off, and pan and zoom, all by default. The viewer cannot edit the data through the legend.",
+  "source": "Lecture 19 slides and notebook"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Axis ranges",
+  "type": "ms",
+  "stem": "What do range_x= and range_y= do in a call such as px.scatter(..., range_x=[0, 100], range_y=[0, 50])?",
+  "code": null,
+  "options": [
+   "They delete from the DataFrame every row whose values fall outside the given ranges.",
+   "They set the smallest and largest marker sizes used for the points.",
+   "They set the limits of the x and y axes, given as a minimum and a maximum.",
+   "They set how many tick marks are drawn along the x and y axes."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "range_x= and range_y= set the axis limits and take the minimum and maximum values. They do not change the data, the markers or the ticks.",
+  "source": "Lecture 19 slides and notebook"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Hover labels",
+  "type": "ms",
+  "stem": "Which of the following statements about hover labels in Plotly Express are true?",
+  "code": null,
+  "options": [
+   "hover_name= adds a title to the hover popup, taken from the column that is named.",
+   "Nothing is shown on mouse-over by default; hover labels appear only once hover_data= is supplied.",
+   "hover_data= can take a list of column names, so that several more pieces of data are added to the popup.",
+   "hover_data= accepts only one column name, so at most one extra value can ever be shown."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Hover labels are automatic. hover_name= gives the popup a title and hover_data= adds further data, as a list of columns (or a dictionary of True/False values for finer control).",
+  "source": "Lecture 19 slides and notebook"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Animation frames",
+  "type": "mc",
+  "stem": "In a call such as px.histogram(x=..., data_frame=df, animation_frame='month'), what does animation_frame= do?",
+  "code": null,
+  "options": [
+   "It sets the number of frames per second at which the figure is drawn.",
+   "It creates an interactive animation across the named variable, with a frame for each of its values.",
+   "It saves the figure to the working folder as a video file.",
+   "It splits the figure into a grid of static panels, one per value, with no animation."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Plotly can create interactive animations across a specified variable: animation_frame= names that variable and the figure steps through its values.",
+  "source": "Lecture 19 slides and notebook"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Export to HTML",
+  "type": "ms",
+  "stem": "Which of the following statements about fig.write_html() are true?",
+  "code": null,
+  "options": [
+   "It works only if the kaleido package has been installed.",
+   "It exports the figure as standalone Javascript/HTML that needs neither Python nor Jupyter to be viewed.",
+   "The exported file includes the data, the visual style and all the interactive features.",
+   "The result can be opened in a browser, or embedded in HTML and put on a website."
+  ],
+  "answer": [
+   1,
+   2,
+   3
+  ],
+  "explanation": "write_html() gives standalone Javascript/HTML with the data, style and interactivity included, ready for a browser or a website. kaleido is needed for static image export with write_image(), not for HTML.",
+  "source": "Lecture 19 slides and notebook"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Static image export",
+  "type": "ms",
+  "stem": "An analyst needs a static PDF or PNG of a Plotly figure for a printed report. Which of the following is correct?",
+  "code": null,
+  "options": [
+   "Call fig.write_html(), which writes a static PDF of the figure.",
+   "Call fig.write_image(), which requires the kaleido package to be installed.",
+   "Call fig.savefig(), because a Plotly figure is a Matplotlib figure underneath.",
+   "It can't be done, because Plotly figures can only be exported as interactive HTML."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Static images (png, pdf) are saved with fig.write_image(), which needs the kaleido package. write_html() gives interactive HTML and savefig() belongs to Matplotlib.",
+  "source": "Lecture 19 slides and notebook"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Sunbursts and treemaps",
+  "type": "ms",
+  "stem": "Which of the following statements about sunburst charts and treemaps in Plotly Express are true?",
+  "code": null,
+  "options": [
+   "px.sunburst() and px.treemap() both take a path= argument that sets the hierarchy.",
+   "Sunburst charts, which are hierarchical pie charts, were difficult to make with Matplotlib but are easy with Plotly Express.",
+   "Neither can show more than one level, so each level of a hierarchy needs its own separate chart.",
+   "Plotly Express makes treemaps natively, and they are interactive."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Both functions take path= for the hierarchy and both show several levels. Sunbursts were difficult in Matplotlib; Plotly Express makes them and treemaps natively and interactively.",
+  "source": "Lecture 19 slides and notebook"
+ },
+ {
+  "lecture": "L19",
+  "topic": "The path argument",
+  "type": "ms",
+  "stem": "In px.sunburst(data_frame=df, path=['region', 'country'], values='sales'), what does path= specify?",
+  "code": null,
+  "options": [
+   "The location on disk where the finished chart will be saved.",
+   "The column whose numbers set the size of each segment.",
+   "The order in which the segments are drawn during an animation.",
+   "The hierarchy of the chart, as a list of the variables used for each level."
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "path= sets the hierarchy and accepts a list of the variables to be used for each level. The segment sizes come from values=.",
+  "source": "Lecture 19 slides and notebook"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Polar plots",
+  "type": "ms",
+  "stem": "Which of the following statements about polar plots in Plotly Express are true?",
+  "code": null,
+  "options": [
+   "px.line_polar() can be used to make a radar plot, which is in many ways like a circular line plot.",
+   "px.bar_polar() makes a circular bar plot.",
+   "px.line_polar() can draw only one line, so groups can't be told apart by colour.",
+   "Instead of x= and y=, these functions take r= and theta= for the radius and the angle."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "line_polar() makes radar plots and bar_polar() circular bar plots, both with r= and theta=. color= works as in other Plotly Express functions, so several lines can be drawn.",
+  "source": "Lecture 19 slides and notebook"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Closing a radar plot",
+  "type": "mc",
+  "stem": "With Matplotlib, a radar plot had to be closed by adding a duplicate of the first data point. How does px.line_polar() handle this?",
+  "code": null,
+  "options": [
+   "Passing line_close=True closes the loop, so no duplicate point is needed.",
+   "The loop can't be closed at all, so a gap between the last and first points always remains.",
+   "The angles must first be converted from category names to radians, which closes the loop as a side effect.",
+   "The loop closes only if px.bar_polar() is called first on the same data."
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "Plotly Express has a convenient line_close= option that closes the loop, so the duplicate data point needed in Matplotlib is no longer necessary.",
+  "source": "Lecture 19 slides and notebook"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Heat maps",
+  "type": "ms",
+  "stem": "Which of the following statements about making heat maps with Plotly Express are true?",
+  "code": null,
+  "options": [
+   "px.density_heatmap() takes column names for x, y and z and can aggregate the values, for example with histfunc='avg'.",
+   "px.density_heatmap() needs the data pivoted into a matrix first, while px.imshow() takes column names for x, y and z.",
+   "px.imshow() can display only photographs, so it can't be used for a heat map.",
+   "px.imshow() treats its input as a 2D pixel display, so the data must first be arranged in the shape of the heat map, for example with pivot()."
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "density_heatmap() works from column names and aggregates; imshow() is a 2D pixel display, so, as with Seaborn, the data must be pivoted into the heat map's shape first. The option beginning \"px.density_heatmap() needs the data pivoted...\" swaps the two.",
+  "source": "Lecture 19 slides and notebook"
+ },
+ {
+  "lecture": "L19",
+  "topic": "pandas plotting backend",
+  "type": "ms",
+  "stem": "Which of the following statements about the pandas .plot() method are true?",
+  "code": null,
+  "options": [
+   "It was the main plotting tool in the course, because it gives a better experience than Seaborn.",
+   "By default it uses Matplotlib to draw the plot.",
+   "It is tied to Matplotlib, and no other library can be set as its backend.",
+   "Plotly can be set as its backend with pd.set_option('plotting.backend', 'plotly')."
+  ],
+  "answer": [
+   1,
+   3
+  ],
+  "explanation": "pandas .plot() uses Matplotlib by default and can be switched to Plotly. It was not covered in the course because Seaborn offers a much better experience for Matplotlib-based plots.",
+  "source": "Lecture 19 slides and notebook"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Plot types",
+  "type": "ms",
+  "stem": "Which of the following can be created with a single Plotly Express function call?",
+  "code": null,
+  "options": [
+   "Scatter plots and line plots, with px.scatter() and px.line().",
+   "Histograms, box plots and violin plots, with px.histogram(), px.box() and px.violin().",
+   "Sunburst charts and treemaps, with px.sunburst() and px.treemap().",
+   "Choropleth maps and pie charts, with px.choropleth() and px.pie()."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four are correct. Plotly Express is a high-level API with one-line functions for nearly all the standard visualization types.",
+  "source": "Lecture 19 slides and notebook"
+ },
+ {
+  "lecture": "L19",
+  "topic": "Sharing a figure",
+  "type": "ms",
+  "stem": "An analyst wants to share an interactive scatter plot with a colleague who doesn't have Python installed. What should they do?",
+  "code": null,
+  "options": [
+   "Export it with fig.write_html() and send the file, which opens in a browser with its interactive features.",
+   "Export a PNG with fig.write_image(), because a static image keeps the hover labels.",
+   "Ask the colleague to install Jupyter, because a Plotly figure can't be viewed outside a notebook.",
+   "Send the DataFrame as a CSV, because a Plotly figure can't be exported at all."
+  ],
+  "answer": [
+   0
+  ],
+  "explanation": "The HTML export is standalone Javascript that needs neither Python nor Jupyter and keeps all the interactive features. A static image has no hover labels.",
+  "source": "Lecture 19 slides and notebook"
+ },
+ {
+  "lecture": "L20",
+  "topic": "What Dash is",
+  "type": "mc",
+  "stem": "What is Dash?",
+  "code": null,
+  "options": [
+   "A Matplotlib extension that adds sliders and buttons to static figures.",
+   "A Javascript library whose dashboards must be written in Javascript rather than in Python.",
+   "A library for creating web-based dashboards in Python that combine Plotly visualizations with HTML elements.",
+   "A tool that converts a Seaborn figure into a PDF report."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "Dash is a library for creating Plotly dashboards: it combines Plotly visualizations with HTML elements and gives a way to build web-based dashboards in Python.",
+  "source": "Lecture 20 notebook"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Three components",
+  "type": "ms",
+  "stem": "Which of the following are components of a basic Dash dashboard?",
+  "code": null,
+  "options": [
+   "The Dash object, which is the dashboard itself.",
+   "The layout, which contains the components of the dashboard.",
+   "The callback function, which connects widgets to the visualizations.",
+   "A kaleido export step, which must run before the dashboard can be shown."
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "A basic Dash dashboard has three components: the Dash object, the layout and the callback function. kaleido is only for exporting static images of Plotly figures.",
+  "source": "Lecture 20 notebook"
+ },
+ {
+  "lecture": "L20",
+  "topic": "html versus dcc",
+  "type": "ms",
+  "stem": "Which of the following statements about html components and dcc components in Dash are true?",
+  "code": null,
+  "options": [
+   "html supplies the dropdowns and sliders, while dcc supplies the headers and tables.",
+   "html supplies HTML elements such as html.Div, a container, and html.H1, a level 1 header.",
+   "dcc (Dash core components) is what Dash calls its widgets, such as dropdown menus, sliders and text input boxes.",
+   "A layout may contain html components or dcc components, but never a mix of the two."
+  ],
+  "answer": [
+   1,
+   2
+  ],
+  "explanation": "html gives HTML elements (Div, H1, Table) and dcc gives the widgets (Dropdown, Slider, Input) and the Graph. The layout is a mix of html components and dcc widgets.",
+  "source": "Lecture 20 notebook"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Input and Output",
+  "type": "ms",
+  "stem": "Which of the following statements about Input and Output in a Dash callback are true?",
+  "code": null,
+  "options": [
+   "Each one refers to a component by its id, together with a specific field of that component such as value or figure.",
+   "An Output passes data into the callback function, and an Input receives whatever the function returns.",
+   "For an Input, the data in the named field is passed as an argument of the callback function.",
+   "For an Output, the named field is set from what the callback function returns."
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "Input and Output each name a component id and a field. Inputs pass that field's data into the function as an argument; Outputs set that field from the return. The option beginning \"An Output passes data into...\" reverses the roles.",
+  "source": "Lecture 20 notebook"
+ },
+ {
+  "lecture": "L20",
+  "topic": "How a callback runs",
+  "type": "mc",
+  "stem": "In the Dash callback below, what happens when the user selects a new item in the dropdown?",
+  "code": "@callback(\n    Output('graph-content', 'figure'),\n    Input('dropdown-selection', 'value')\n)\ndef update_graph(yaxis):\n    ...",
+  "options": [
+   "update_graph is called with yaxis set to the graph's figure, and what it returns becomes the dropdown's value.",
+   "Nothing happens until the app is restarted, because a callback runs only once, when the app starts.",
+   "update_graph is called with yaxis set to the dropdown's value, and what it returns is used to set the figure of the graph.",
+   "The whole layout is deleted and rebuilt from scratch, and update_graph is not called."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "The Input names the dropdown's value, which is passed in as the argument yaxis; the Output names the graph's figure, which is set from the function's return.",
+  "source": "Lecture 20 notebook"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Component ids",
+  "type": "ms",
+  "stem": "A Dash layout gives its dropdown the id 'dropdown-selection' and its graph the id 'graph-content'. Which of the following statements about these ids are true?",
+  "code": null,
+  "options": [
+   "They are reserved keywords, and Dash recognises a dropdown or a graph only under these exact names.",
+   "They are just names the programmer chooses, like variable names, and the callback's Input and Output use them to refer to the components.",
+   "They set the text that each component displays on the screen.",
+   "They must match the names of columns in the DataFrame being plotted."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "There is nothing special about the ids: they are names we choose, like variable names, and the callback's Input and Output reference them.",
+  "source": "Lecture 20 notebook"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Component fields",
+  "type": "ms",
+  "stem": "Which of the following correctly match a Dash component with the field that a callback reads or sets?",
+  "code": null,
+  "options": [
+   "dcc.Graph: the figure field, which holds the Plotly figure it displays.",
+   "html.H1: the children field, which holds the text it displays.",
+   "dcc.Dropdown: the value field, which holds the current selection.",
+   "dcc.Input: the value field, which holds the text in the text box."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four are correct: figure for a dcc.Graph, children for an html.H1, and value for a dropdown or a text box.",
+  "source": "Lecture 20 notebook"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Multiple widgets",
+  "type": "ms",
+  "stem": "A dashboard has a dropdown and a text box that both affect what is displayed. Which of the following statements about connecting multiple widgets are true?",
+  "code": null,
+  "options": [
+   "Several widgets can be added to the layout, and each is connected to its own argument of the callback function.",
+   "A dashboard may have only one Input, so a second widget needs a second Dash object.",
+   "One callback can have more than one Output, for example the text of a header and the figure of a graph.",
+   "The order of the returned values doesn't matter, because Dash matches them to the Outputs by their type."
+  ],
+  "answer": [
+   0,
+   2
+  ],
+  "explanation": "Multiple widgets are added to the layout and connected to respective arguments of one callback, which can also have several Outputs. Returned values are matched to the Outputs in the order they are listed.",
+  "source": "Lecture 20 notebook"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Dash core components",
+  "type": "ms",
+  "stem": "Which of the following widgets are offered as Dash core components?",
+  "code": null,
+  "options": [
+   "Dropdown menus, created with dcc.Dropdown(), for choosing from a list of options.",
+   "Sliders and range sliders, created with dcc.Slider() and dcc.RangeSlider().",
+   "Text input boxes, created with dcc.Input(), for typing in text.",
+   "Checkboxes, created with dcc.Checklist(), for ticking one or more items."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four are correct. Dash core components also include buttons, date pickers, upload/download dialogs, tabs and more.",
+  "source": "Lecture 20 notebook"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Dropdown properties",
+  "type": "ms",
+  "stem": "Which of the following correctly match a dcc.Dropdown property with what it does?",
+  "code": null,
+  "options": [
+   "multi=True allows multiple selections from the list of options.",
+   "value= takes a dictionary of CSS values that set how the dropdown looks.",
+   "clearable=True adds a small x that clears a selection.",
+   "searchable=True enables searching in the list of options."
+  ],
+  "answer": [
+   0,
+   2,
+   3
+  ],
+  "explanation": "multi, clearable and searchable are described correctly. The dictionary of CSS values goes to style=; value= is the dropdown's selected value.",
+  "source": "Lecture 20 notebook"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Default layout",
+  "type": "mc",
+  "stem": "How does Dash position the components of a layout by default?",
+  "code": null,
+  "options": [
+   "In a single horizontal row, from left to right.",
+   "In vertical order, one below another, similar to ipywidgets.",
+   "In a grid that is chosen automatically to fit the width of the browser window.",
+   "With the graph always at the top and the widgets below it, whatever the order in the code."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "Dash positions things in vertical order by default, similar to ipywidgets. Any other arrangement needs an HTML-style layout.",
+  "source": "Lecture 20 notebook"
+ },
+ {
+  "lecture": "L20",
+  "topic": "HTML-style layouts",
+  "type": "ms",
+  "stem": "A designer wants a dropdown and a text box side by side above a graph in a Dash dashboard. Which of the following statements are true?",
+  "code": null,
+  "options": [
+   "Positioning components in anything other than the default vertical order generally needs some form of HTML-style layout.",
+   "It can't be done, because Dash components can only ever be stacked vertically.",
+   "The order of the values returned by the callback decides where the components appear on the page.",
+   "One way is an html.Table made of rows (html.Tr) that hold cells (html.Td), with CSS widths set through style=."
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "Positioning generally requires an HTML-style layout, for example a Table of rows (Tr) and cells (Td) with CSS widths. The callback's return order maps values to Outputs; it has nothing to do with position.",
+  "source": "Lecture 20 notebook"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Running outside Jupyter",
+  "type": "ms",
+  "stem": "Which of the following are part of running a Dash dashboard outside a Jupyter notebook?",
+  "code": null,
+  "options": [
+   "Copy the code that creates the dashboard into a Python script.",
+   "Include the import statements and the data reading in that script.",
+   "Run the script, for example with python app.py.",
+   "Open a browser and go to the address that the running script prints."
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explanation": "All four are correct: copy the dashboard code (with imports and data reading) into a script, run it, and open the printed address in a browser.",
+  "source": "Lecture 20 notebook"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Dash summary",
+  "type": "ms",
+  "stem": "Which of the following statements about Dash are true?",
+  "code": null,
+  "options": [
+   "Because Plotly runs on Javascript, Dash dashboards are well suited to the web.",
+   "Getting the full power of Dash requires familiarity with HTML and CSS.",
+   "A Dash dashboard can be displayed only inside a Jupyter notebook.",
+   "The style= argument of a component takes a dictionary of CSS values, for example to centre a header or set a width."
+  ],
+  "answer": [
+   0,
+   1,
+   3
+  ],
+  "explanation": "Dash is good for web-based dashboards and needs HTML/CSS familiarity for its full power; style= takes a dictionary of CSS values. A dashboard can be run from a Python script and opened in a browser.",
+  "source": "Lecture 20 notebook"
+ },
+ {
+  "lecture": "L20",
+  "topic": "Highlighting in Dash",
+  "type": "ms",
+  "stem": "In a Dash example, a dropdown with multi=True lets the user pick one or more months. Points from the selected months are drawn large, and all the other points stay on the scatter plot but are drawn small. Which interactive experience does this provide?",
+  "code": null,
+  "options": [
+   "Filtering, because the points from months that are not selected are excluded from the display.",
+   "Participating, because the user contributes new data points to the scatter plot.",
+   "Animating, because the months are shown one after another as a sequence over time.",
+   "Highlighting, because all the data stays on screen and the selected items are given visual emphasis."
+  ],
+  "answer": [
+   3
+  ],
+  "explanation": "Nothing is removed: the selection only changes the size of the points, which is visual emphasis on selected items (highlighting, focus). Filtering would take the other months off the chart.",
+  "source": "Lecture 20 notebook"
+ },
+ {
+  "lecture": "L20",
+  "topic": "dcc.Input versus Input",
+  "type": "ms",
+  "stem": "How does dcc.Input differ from Input in Dash?",
+  "code": null,
+  "options": [
+   "Input is a text box widget placed in the layout, while dcc.Input is used in the callback decorator to name a component field.",
+   "They are two names for the same object, and either can be used in the layout or in the callback.",
+   "dcc.Input is a text box widget placed in the layout, while Input is used in the callback decorator to name the component field whose data is passed to the function.",
+   "dcc.Input accepts only numbers, while Input accepts only text."
+  ],
+  "answer": [
+   2
+  ],
+  "explanation": "dcc.Input() is the text input box widget; Input(id, field) in the callback decorator names a component's field to pass into the function. The option beginning \"Input is a text box...\" swaps them.",
+  "source": "Lecture 20 notebook"
+ },
+ {
+  "lecture": "A5",
+  "topic": "Inverted rank axis",
+  "type": "mc",
+  "stem": "A line chart shows the popularity rank of baby names over time, and its y-axis is inverted. Why?",
+  "code": null,
+  "options": [
+   "Because a rank is measured on a ratio scale, whose zero must be placed at the top of the axis.",
+   "So that rank 1, the most popular, is at the top, and a name that becomes more popular moves up the chart.",
+   "So that names with poor ranks fall outside the plotting area and are hidden.",
+   "Because line plots can only draw integer values in descending order."
+  ],
+  "answer": [
+   1
+  ],
+  "explanation": "With ranks, 1 is the best value, so the axis is inverted to put rank 1 at the top. Ranks are ordinal, and inverting the axis hides nothing.",
+  "source": "Assignment 5 handout"
+ },
+ {
+  "lecture": "A5",
+  "topic": "Filter versus highlight",
+  "type": "ms",
+  "stem": "An interactive heat map has a dropdown (Natural, Lab, All) that redraws the map using only diamonds of the chosen origin. A line chart of baby names has a text box, and any name typed into it gets a coloured line over the grey lines of all the names. Which of the following statements are true?",
+  "code": null,
+  "options": [
+   "The dropdown provides filtering: it changes which data is included in the display.",
+   "The text box provides filtering: names that are not typed are removed from the chart.",
+   "The dropdown provides annotating: it shows temporary extra details about one cell of the heat map.",
+   "The text box provides highlighting: all the lines stay on the chart and the typed names are emphasized."
+  ],
+  "answer": [
+   0,
+   3
+  ],
+  "explanation": "The dropdown includes or excludes data (filtering, with 'All' applying no filter). The text box keeps every line and emphasizes the typed names (highlighting).",
+  "source": "Assignment 5 handout"
+ },
+ {
+  "lecture": "A5",
+  "topic": "Grey lines as focus",
+  "type": "ms",
+  "stem": "In an interactive chart of baby name ranks, every name is drawn as a faded grey line, the names the user chooses are drawn in colour with a point at each year, and toggle buttons switch between boy names and girl names. Which of the following statements about this design are true?",
+  "code": null,
+  "options": [
+   "Greying out the lines that are not selected creates focus on the chosen names.",
+   "Because the grey lines stay visible, the chosen names can still be read against all the other names.",
+   "The toggle buttons change which data is shown, boy names or girl names, which is a change of framing.",
+   "Colouring the chosen names is a form of filtering, because a grey line no longer counts as data on display."
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explanation": "Colour against grey is focus (highlighting), and the grey lines remain on display as context, so nothing is filtered by the colouring. Switching between boy and girl names changes what data is included, which is framing.",
+  "source": "Assignment 5 handout"
+ }
+]
