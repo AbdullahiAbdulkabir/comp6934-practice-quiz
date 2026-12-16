@@ -100,7 +100,7 @@ def write_pdf(questions, out_path, title="COMP 6934 practice question bank", int
     counts = {l: sum(1 for q in questions if q["lecture"] == l) for l in lecs}
     n_ms = sum(1 for q in questions if q["type"] == "ms")
     parts = ["<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>%s</title>" % e(title),
-             "<style>%s%s</style></head><body>" % (PRINT_CSS, "" if len(questions) > 150 else ".lec { break-before: auto; margin-top: 14pt; }"),
+             "<style>%s%s</style></head><body>" % (PRINT_CSS, "" if len(questions) > 500 else ".lec { break-before: auto; margin-top: 14pt; }" + ("" if len(questions) <= 150 else " @page { margin: 14mm 14mm 15mm 14mm; } body { font-size: 9.6pt; line-height: 1.33; } .q { margin-bottom: 8pt; } ol.opts li { margin: 0.5pt 0; }")),
              "<div class='cover'><h1>%s</h1>" % e(title),
              "<p>Introduction to Data Visualization. %s</p>" % e(intro),
              "<p>%d questions: %d with one answer and %d select-all-that-apply. Part 1 has the questions; Part 2 has the answer key with explanations, using the same numbers.</p>"

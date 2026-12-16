@@ -795,7 +795,7 @@
   "code": null,
   "options": [
    "In melt(), the id_vars columns are the ones converted into key-value pairs, while the value_vars columns are left as they are.",
-   "After a melt on a unique identifier, all of the original values are still present; they are simply arranged differently.",
+   "After melting every value column on a unique identifier, all of the original values are still present; they are simply arranged differently.",
    "pivot() automatically aggregates rows that share the same identifier, for example by averaging their values.",
    "Both can be useful for rearranging a table into the layout that another library's API expects."
   ],
