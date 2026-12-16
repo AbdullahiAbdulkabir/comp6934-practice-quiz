@@ -1,0 +1,233 @@
+<section class="lec" id="L21">
+<h2><span class="tag">L21</span> ipywidgets</h2>
+<p class="gist">ipywidgets (interactive Python widgets) is a library for adding interactive elements to a Jupyter notebook. Its <code>interact</code> function hooks widgets to a function: the widget values are passed as the function's arguments.</p>
+<h3>Key ideas</h3>
+<ul>
+<li><code>interact</code> takes the function, then its arguments as keywords. As a decorator it may read better but must sit with the function declaration; good for prototyping.</li>
+<li>Abbreviated form: <code>interact</code> infers the widget from the value's type. Integer or float: slider. Boolean: checkbox. String: text box. List: drop-down menu. Dictionary: drop-down showing the labels (keys) and passing the values.</li>
+<li>A slider from one number x defaults to the range [-x, 3x]. A tuple (min, max) sets the range; a triple (min, max, step) adds the increment.</li>
+<li>Filtering example (top 4 YouTube channels, likes against comment_count): a channel drop-down shows one channel in isolation, so <code>'All'</code> is added. Four channels have 16 combinations, so one checkbox per channel is used instead. Colours then change because differently filtered data reaches Seaborn; the fix is an explicit palette.</li>
+<li>Highlighting example: a dictionary maps month names to numbers; a <code>sizes</code> column (2 for the selected month, else 1) feeds <code>size=</code>, or the selected month is drawn in colour and the rest in gray.</li>
+<li>Explicit widgets (<code>widgets.IntSlider</code>, <code>FloatSlider</code>, <code>Checkbox</code>, <code>Dropdown</code>, <code>Text</code>) take extra arguments, such as <code>description=</code> for the label, and open up many more widget types. Radio buttons suit 'All' plus four channels but are too cluttered for twelve months.</li>
+<li>Dragging a slider calls the function for many in-between values, so expensive code lags. Two remedies: <code>continuous_update=False</code> or <code>interact_manual</code>.</li>
+<li>A stored widget (<code>w = widgets.RadioButtons(...)</code>) is hooked to nothing until passed to <code>interact</code>. It has one state even if displayed several times: do not reuse widgets. Widgets also have events (keyboard input, mouse clicks) and a customisable look (HTML/CSS territory).</li>
+<li><code>interact</code> stacks widgets one on top of the other. For other placement: create each widget explicitly, put them in a container, connect with <code>interactive_output</code>, then <code>display</code>. Containers nest and can hold the output too (controls beside the figure).</li>
+<li>Limitation: the UI elements are outside the visualization, so users do not interact directly with its elements; mouse-over, panning and scrolling inside a Matplotlib figure are hard to create.</li>
+<li>Matplotlib's own interactivity adds panning, scrolling and zooming; it relies on the <code>ipympl</code> library and varies with versions and backend.</li>
+<li>Voil&#224; turns a notebook into a standalone web application: it pre-calculates all cells and presents the results as a formatted webpage.</li>
+<li>Slide (Jupyter Widgets documentation): basic form controls (sliders, checkboxes, text inputs); container controls (tabs, accordions, horizontal and vertical layout boxes, grid layouts); advanced controls (maps, 2d and 3d visualizations, datagrids).</li>
+</ul>
+<h3>Terms to know</h3>
+<dl>
+<dt>Filtering</dt><dd>Selecting the data that is displayed: what is in frame.</dd>
+<dt>Highlighting</dt><dd>Which data elements or values are given emphasis.</dd>
+</dl>
+<h3>Code to recognise</h3>
+<pre><code>from ipywidgets import interact, interact_manual   # ipywidgets itself is imported as widgets
+interact(f, x=10);             # integer slider from -10 to 30
+interact(f, x=(10, 100, 5));   # slider 10 to 100, step 5
+interact(f, x={'Orange': 1, 'Yellow': 2, 'Green': 3, 'Red': 4});  # choosing Green passes 3
+
+@interact(x=True, y=widgets.fixed(20))   # checkbox for x; no widget for y, always 20
+def g(x, y): ...
+
+@interact(ci=widgets.IntSlider(value=95, min=1, max=99, step=1, continuous_update=False))
+def f(ci): ...                 # runs only when the mouse is released
+
+@interact_manual(ci=(1, 99, 1))   # interact plus a Run Interact button
+def f(ci): ...
+
+box = widgets.HBox([yaxis_widget, uncertainty_widget, ci_widget, title_widget])  # one row
+out = widgets.interactive_output(f, {'yaxis': yaxis_widget, 'uncertainty': uncertainty_widget,
+                                     'ci': ci_widget, 'title': title_widget})  # argument name: widget
+display(box, out)              # renders controls and output
+c.on_click(clicked)            # c is a widgets.Button: run clicked on each click</code></pre>
+<table class="api">
+<tr><th>Call</th><th>What it does</th></tr>
+<tr><td><code>RadioButtons</code>, <code>ToggleButtons</code>, <code>SelectionSlider</code>, <code>Select</code> (<code>options=</code>)</td><td>Pick one item from a list.</td></tr>
+<tr><td><code>SelectMultiple(options=options)</code></td><td>Pick several items.</td></tr>
+<tr><td><code>IntRangeSlider(value=[1,5], min=0, max=100, step=2)</code></td><td>Two buttons set a minimum and maximum; passes a tuple (also <code>FloatRangeSlider</code>).</td></tr>
+<tr><td><code>IntText</code>, <code>FloatText</code></td><td>Numeric text box with a spin box (<code>step=</code>); <code>BoundedIntText</code>, <code>BoundedFloatText</code> add <code>min=</code>, <code>max=</code>.</td></tr>
+<tr><td><code>DatePicker()</code>, <code>ColorPicker()</code></td><td>Pop-up date selection; colour dialog.</td></tr>
+<tr><td><code>VBox</code>, <code>HBox</code>, <code>GridBox</code>, <code>Tab</code>, <code>Accordion</code></td><td>Containers: vertical, horizontal, grid, tabbed, expandable/collapsible.</td></tr>
+<tr><td><code>TwoByTwoLayout(top_left=, bottom_left=, top_right=, bottom_right=)</code></td><td>Convenience layout.</td></tr>
+<tr><td><code>%matplotlib widget</code> / <code>%matplotlib inline</code></td><td>Matplotlib interactivity on / off (<code>%matplotlib notebook</code> before Jupyter Notebook 7).</td></tr>
+<tr><td><code>voila your_notebook.ipynb</code></td><td>Runs the notebook with Voil&#224; (command line).</td></tr>
+</table>
+<h3>Easy to confuse</h3>
+<ul class="traps">
+<li>A list gives a drop-down, a tuple a slider range; a dictionary gives a drop-down, never radio buttons.</li>
+<li><code>continuous_update=False</code> waits for the mouse release; <code>interact_manual</code> for a button click; <code>widgets.fixed</code> removes the control.</li>
+<li><code>IntSlider</code> passes one number, <code>IntRangeSlider</code> a tuple. <code>Select</code> picks one, <code>SelectMultiple</code> several.</li>
+<li><code>interact</code> builds and stacks widgets itself; <code>interactive_output</code> connects widgets you created.</li>
+<li>Radio buttons, range sliders and numeric text boxes are never inferred.</li>
+</ul>
+</section>
+
+<section class="lec" id="L22">
+<h2><span class="tag">L22</span> Spatial Data</h2>
+<p class="gist">Choropleth maps colour defined regions by a quantitative variable. Flattening the Earth needs an Earth model and a projection, which shape the map; GeoPandas (Matplotlib) and Folium (JavaScript) draw them.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Choropleth: space is partitioned into distinct, defined regions with a clear boundary (countries, provinces, cities) that together form the entire landscape; each region is coloured according to a quantitative variable.</li>
+<li>Useful for spatial patterns (feeling tone), less useful for reading precise values. Value labels are an option if regions are few and space permits; a detailed background map may be an option, but omit geographic details that add no value (e.g. roads).</li>
+<li>Examples: New York Times household emissions around New York (green below, orange above the national average); Berliner Morgenpost European population (blue decline, orange growth).</li>
+<li>Granularity: each data value is assumed representative for the whole of its region; a county-wise US map (Bureau of Labor Statistics data) shows variation the coarser map hides.</li>
+<li>Relative vs absolute: avoid displaying data that is the consequence of population. Texas slide: the crossed map lights only the big-city counties, like the population density map; the ticked map is relative. Notebook: <code>Athletes / pop_est</code>.</li>
+<li>Projection is flattening the Earth's surface (a 2D surface in 3D space); there are many ways, and mapping to flat Cartesian coordinates can introduce errors. Families: cylindrical, conic, planar (slide: a bulb inside the globe projects onto a cylinder, cone or plane, which is cut and laid flat).</li>
+<li>Mercator: cylindrical, cylinder unrolled flat; Antarctica exaggerated. Web Mercator: Google Maps. Mollweide: pseudo-cylindrical, high accuracy for proportions of areas, compressed near the poles, used for the all-sky cosmic microwave background. Azimuthal: planar, all points at proportionally correct distances from a chosen centre; inner regions reasonably accurate, outer severely distorted; UN flag.</li>
+<li>The Earth is not a perfect sphere: equatorial radius 6378.137 km, polar 6356.752 km (oblate ellipsoid). The ~0.4% difference matters for precise positions of cities, roads, buildings, satellites. Key questions: which geometric shape; centre as geometric centre or centre of mass.</li>
+<li>Slides: two steps, choose a coordinate reference system (Earth model), then a projection mapping the 3D model to the 2D image; often mixed under one identifier. Notebook: a CRS is a 3D Earth model plus a projection method.</li>
+<li>With only WGS 84 as CRS, latitude and longitude are plotted directly into an x-y plane. <code>to_crs</code> changes the <code>geometry</code> values; repeated changes may introduce errors. EPSG:3347 looks reasonable for North America because it is intended for Canada.</li>
+<li>Shapefile: <code>.shp</code> geometrical shapes; <code>.shx</code> index into the .shp; <code>.dbf</code> quantitative data; <code>.prj</code> (optional) projection and CRS. GeoJSON is another format.</li>
+<li>GeoDataFrame and GeoSeries are pandas DataFrame and Series subclasses with a special <code>geometry</code> column (polygonal shapes). Column selections including <code>geometry</code> return a GeoDataFrame, otherwise a DataFrame; <code>gdf['geometry']</code> is a GeoSeries. Plots are built on Matplotlib.</li>
+<li>Folium is built on Leaflet (open-source JavaScript), outside the Matplotlib ecosystem. Default tiles: OpenStreetMap (<code>tiles="Cartodb Positron"</code> is another). Pans and zooms like Google Maps. Only uses EPSG:4326.</li>
+</ul>
+<h3>Terms to know</h3>
+<dl>
+<dt>WGS 84 (World Geodetic System)</dt><dd>Common Earth model: an ellipsoid with corrections from local gravity (satellites, ground-based measurements, Doppler); used by GPS; globally consistent to within 1 m.</dd>
+<dt>EPSG:3857</dt><dd>WGS 84 + Web Mercator.</dd>
+<dt>EPSG:3347</dt><dd>North American Datum (NAD 83; better accuracy for North America) + Lambert conformal conic; used by Statistics Canada for maps of Canada.</dd>
+<dt>ESRI:54009 / ESRI:54032</dt><dd>Mollweide / azimuthal equidistant.</dd>
+<dt>Proportional symbol map</dt><dd>Map with a dot per region sized by the quantitative value: a scatterplot drawn over the map.</dd>
+</dl>
+<h3>Code to recognise</h3>
+<pre><code>path = geodatasets.get_path('ny bb')    # downloads if needed, returns the local file path
+gdf = geopandas.read_file('countries.shp')
+gdf.to_file('countries-write.geojson', driver='GeoJSON')   # writes GeoJSON
+
+ax = gdf.plot()                         # just the map
+ax.set_xlim((-180, -40)); ax.set_ylim((0, 90))   # Matplotlib Axes: zoom to North America
+
+gdf = gdf.merge(df_athletes, on='NOC', how='left')   # keeps every country
+gdf = gdf.fillna(0)                     # never competed (Greenland): 0
+gdf['normalized_athletes'] = gdf['Athletes'] / gdf['pop_est']
+gdf.plot('normalized_athletes', cmap='YlOrRd', ax=ax)   # choropleth coloured by that column
+
+centroid = gdf.centroid                 # GeoSeries of points
+gdf.plot(ax=ax, color='white', edgecolor='black')       # underlying map
+centroid.plot(markersize=gdf['Athletes']/10, color='#bb0000', edgecolor='black', ax=ax)  # sized dots
+
+gdf = gdf.to_crs("EPSG:3857")           # still WGS 84, now Web Mercator
+
+fmap = folium.Map(location=[47.6, -52.7], zoom_start=11)   # centre, starting zoom
+c = folium.Choropleth(geo_data=gdf, name="choropleth", data=gdf,
+    columns=["NOC", "Athletes"],        # identifier column, value column
+    key_on="feature.properties.NOC",    # links shapes to data; starts with feature.
+    fill_color="YlOrRd", legend_name="Number of Olympics")
+c.add_to(fmap)</code></pre>
+<table class="api">
+<tr><th>Call</th><th>What it does</th></tr>
+<tr><td><code>gdf.crs</code></td><td>Shows the current CRS.</td></tr>
+<tr><td><code>gdf.to_file('countries-write.shp')</code></td><td>Writes a shapefile.</td></tr>
+</table>
+<h3>Easy to confuse</h3>
+<ul class="traps">
+<li>Mercator cylindrical; Mollweide pseudo-cylindrical; azimuthal planar; Lambert conformal conic conic.</li>
+<li>Area proportions: Mollweide. Distances from a centre: azimuthal.</li>
+<li>Canada slide: EPSG:3857 has a straight southern border and vertical boundaries; in EPSG:3347 the border curves and boundaries fan out.</li>
+<li>WGS 84 is an Earth model, not a projection.</li>
+<li><code>geo_data=</code> shapes; <code>data=</code> values; <code>fill_color=</code> a colour map name.</li>
+<li>Only <code>.prj</code> is optional.</li>
+</ul>
+</section>
+
+<section class="lec" id="L23">
+<h2><span class="tag">L23</span> Composition and Finishing Touches</h2>
+<p class="gist">Best practices for honest, readable visualizations, standard chart types by task, and the last design stage: composition, accessibility, finishing touches.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>No unjustified 3D: mostly at best unnecessary, at worst hugely distorting. People judge lengths best in planar space. Example: 3D budget pie.</li>
+<li>Eyes beat memory: short-term memory is limited, so switching between concurrently displayed views has far lower cognitive load than comparing to a previous view. Prefer side-by-side displays to interactive switching, and a sequence of frames to animation.</li>
+<li>Interactivity should be responsive: irritation increases non-linearly with latency. Users should not wonder whether their action registered. Visual updates about 0.1 seconds (reaction speed); larger tasks a few seconds.</li>
+<li>Overview, zoom and filter, details: a zoomed out view of all the data is often a good first visualization; zooming and filtering then give specific quantitative details.</li>
+<li>Logarithmic scale, for data spanning multiple orders of magnitude: each major tick is a factor of 10, not an equal interval. With bars from 10 to 1,000,000 a linear axis shows only the largest. YouTube views histogram: bell-shaped on a log axis, mean of log at the peak, actual mean to its right.</li>
+<li>Log axes may highlight important features and are familiar in scientific contexts, but consider non-technical audiences. Human readable tick labels: 10K, 100K, 1M, 10M.</li>
+<li>Averages with a bar plot: viewers judge a value more likely part of the distribution if it lies within the bar; plot the actual distributions if possible.</li>
+<li>Pie charts must add to 100%: if pieces sum to 65%, a 32% piece looks like half, not a third (example: marine debris pie).</li>
+<li>Start bar plots from zero: a non-zero baseline causes misinterpretation; other scales are ok for line or scatter plots. Example: "Retail Sales Are Up 14%" bars on an axis starting at 500.</li>
+<li>Visualization integrity: don't mislead, intentionally or unintentionally. Trust is hard to secure and easy to lose; lose trust, lose your audience. Also: consistency in how area, size, scale or colour relates to the data; appropriate aspect ratio for line plots (affects perceived steepness).</li>
+<li>Examples: "Gun deaths in Florida" (inverted y axis: a rise looks like a fall); average-rank bars where 1 is MOST important, so the tallest bar is least important.</li>
+<li>Data integrity: don't approximate, fudge numbers or make up data; double check the source and that the data makes sense given the field.</li>
+<li>Standard types. Trends: line. Correlations: scatter, bubble. Comparisons: bar, heat map, radar, polar. Distributions: histogram, box, violin, strip, swarm, rug, contour. Part-to-whole: pie, treemap, sunburst. Hierarchies: treemap, sunburst, dendrogram, Venn. Connections: Sankey, chord. Spatial: choropleth.</li>
+<li>Original designs: standard types are building blocks, a base class to extend. Examples: swarm + box (Shirley Wu); filling between line plots (New York night lengths); KDE plot (Guardian).</li>
+<li>Layout: position and size imply meaning. Larger implies greater importance; on top draws extra attention; purpose: a hierarchy of meaning and importance. Controls close to their functions (minimise eye and hand distance); legends must not hide elements (consider outside the frame); annotations top to bottom in order of importance; titles and headers at top, footnotes and methods at bottom.</li>
+<li>Arrangement (ordering and direction of displayed data): alphabetical (often the default; least interesting, or neutral and unbiased); chronological (patterns over time); locational (relative location relationships, when not using a spatial map); ordinal (inherent ordering); ranked (most common and useful: largest or smallest seen directly). Overlapping lines need extra attention to avoid visual clutter.</li>
+<li>Sizing: do not be afraid of small visualizations; variation in size, position and colour is still detected; the tradeoff is text size. Example: "Coral Cities" grid of 40 cities.</li>
+<li>Fonts: some are more readable for text, others for numbers. Size, bold, italics and capitalization suggest greater importance. Limit font changes.</li>
+<li>Whitespace increases legibility; dense packing is visual clutter. Empty space is like punctuation (a momentary pause); larger regions create impact.</li>
+<li>Accessible design: white divider lines between stacked bars; colour-blind safe palettes (Okabe-Ito, not red-green); dyslexia affects 3-7% of the population (clear simple fonts, good spacing, high contrast); shorter labels instead of rotated text. One slide ticks two bars and crosses two circles.</li>
+<li>Finishing touches come after identifying the story, deciding the design and implementing a working visualization: tiny, precise judgments on the final composition (nudging by a few pixels, resizing, realigning). Hard work, but they increase impact. Before/after: legend outside the plot, more whitespace, consistent typography.</li>
+</ul>
+<h3>Terms to know</h3>
+<dl>
+<dt>Order of magnitude</dt><dd>The value scale of an item (10, 100, 1000, 1 million).</dd>
+<dt>Perspective distortion</dt><dd>In 3D, closer items appear larger.</dd>
+<dt>Composition</dt><dd>The final aspects of the design; the management of space. Five aspects: layout, arrangement, sizing, fonts, whitespace.</dd>
+</dl>
+<h3>Easy to confuse</h3>
+<ul class="traps">
+<li>Layout: position and size of charts. Arrangement: order of the data.</li>
+<li>Treemap and sunburst sit under both part-to-whole and hierarchies; heat map and radar are comparisons.</li>
+</ul>
+</section>
+
+<section class="lec" id="L24">
+<h2><span class="tag">L24</span> Vector Graphics</h2>
+<p class="gist">Raster graphics store a colour for every pixel; vector graphics store geometric shapes and are resolution free. Matplotlib saves both, and can rasterize chosen elements inside a vector file.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Rasterized graphics are pixel based: a grid of square pixels with the colour of each specified (jpg, png, bmp, gif). Zooming loses detail because the image is resampled using interpolation, looking softer or blurred.</li>
+<li>Raster compression: lossless preserves all image information; lossy removes some, which can introduce artefacts (blockiness, blurring), especially in fine details and edges.</li>
+<li>Vector graphics describe a scene with geometrical shapes (a square with specified size and colour; a triangle with size, rotation and colour; points, lines, text). Formats: SVG, PDF, EPS, AI, storing geometric descriptions (shapes, paths, text, styles) rather than pixels.</li>
+<li>They have no inherent pixel resolution (resolution free). Displays have pixels (e.g. 1920 x 1080), so vector graphics are rasterized to be displayed: only the portion viewed, at the highest resolution possible for the device. Implication: infinite zoom.</li>
+<li>Raster for continuous, real-world imagery: natural scenes and photographs (landscapes, people, objects); complex continuous detail (textures, shading); imaging data (medical images, satellite imagery).</li>
+<li>Vector for geometric structure: plots and charts (line, bar, scatter, pie); diagrams and illustrations (flowcharts, networks); clean shapes, lines and text (logos, icons); scalable graphics for multiple sizes (slides, print).</li>
+<li>Use vector when possible (highest resolution). Vector converts to raster (JPG, PNG) but not the reverse. Save both a vector and a pixel file, ideally code and data too. Vector files can be tweaked in a vector graphics editor for finishing touches (adjust styles, refine labels, improve layout, add annotations).</li>
+<li>Matplotlib saves vector types (PDF, SVG, EPS) and can rasterize some elements within a vector file: big file size savings for very large datasets (millions of points) while keeping the benefits of vector graphics.</li>
+<li>Notebook: a scatter of 72,384 videos stores position, size and colour of every point, even hidden overlapping ones, so the PDF was 25x larger than the PNG and expensive to draw. Rasterized, even 100x more data gave a PDF of about 60 kB.</li>
+<li>dpi (dots per inch) sets the pixel resolution of rasterized content: about 600 for high-quality printing, 100-200 for everyday use. A 9x6 inch figure is 900x600 pixels at dpi 100 and 5,400x3,600 at 600; the 600 dpi file was about 10x larger.</li>
+</ul>
+<h3>Terms to know</h3>
+<dl>
+<dt>Rasterization</dt><dd>Converting vector graphics to a pixel format, as needed for display on a screen.</dd>
+<dt>Artefacts</dt><dd>Blockiness or blurring from lossy compression.</dd>
+<dt>Resolution free</dt><dd>No inherent pixel resolution; no image specified resolution.</dd>
+</dl>
+<h3>Code to recognise</h3>
+<pre><code>plt.gcf().canvas.get_supported_filetypes()   # file types Matplotlib can save, vector and rasterized
+fig.savefig('lineplot.pdf')                  # vector file
+fig.savefig('scatter.png')                   # rasterized file
+
+df = pd.concat([df_master] * 100)            # dataset 100x larger
+fig, ax = plt.subplots(figsize=(9,6))        # 9x6 inches
+sns.scatterplot(x='views', y='likes', data=df, ax=ax, rasterized=True)  # points saved as pixels
+fig.savefig('scatter-rasterized.pdf')        # text and frame box remain vectors
+fig.savefig('scatter-dpi100.pdf', dpi=100)   # rasterized part 900x600 pixels
+fig.savefig('scatter-dpi600.pdf', dpi=600)   # 5,400x3,600 pixels, larger file</code></pre>
+<table class="api">
+<tr><th>Call</th><th>What it does</th></tr>
+<tr><td><code>rasterized=True</code></td><td>Saves those points, lines or other plot elements in a pixelated way; Seaborn passes it to the underlying Matplotlib function.</td></tr>
+<tr><td><code>dpi=</code></td><td>Pixels = inches x dpi.</td></tr>
+</table>
+<h3>Easy to confuse</h3>
+<ul class="traps">
+<li>Raster: jpg, png, bmp, gif. Vector: SVG, PDF, EPS, AI.</li>
+<li>Zoom blur comes from interpolation; blockiness from lossy compression. Lossless removes nothing.</li>
+<li>Many points enlarge the vector file, not the raster one; <code>rasterized=True</code> fixes that, <code>dpi</code> only sets the resolution of rasterized content.</li>
+<li>Photographs, medical and satellite images: raster. Plots, diagrams, logos: vector.</li>
+</ul>
+</section>
+
+<section class="asg" id="A6">
+<h2><span class="tag">A6</span> Assignment 6: Mapping Canadian Universities and the 2024 Total Solar Eclipse</h2>
+<p class="gist">Re-create three maps: a GeoPandas proportional symbol map of Canadian universities by student population, a GeoPandas and Matplotlib map of the April 8, 2024 eclipse shadow over Atlantic Canada, and an interactive Folium version of that path.</p>
+<h3>What it exercised</h3>
+<ul>
+<li>Reading GeoJSON and shapefiles into GeoPandas.</li>
+<li>Reconciling coordinate reference systems: universities in EPSG:4326 (latitude and longitude), Canada in EPSG:3347 (North American Datum, Lambert conformal conic, metres); Q2 uses the CRS of <code>umbra_lo.shp</code>.</li>
+<li>Q1: point size scaled to total students; Canada pale yellow (#FFFFE5), universities red (#A50F15), province and territory borders highlighted; inset zoom on seven Southern Ontario universities (high density); titles for map and inset.</li>
+<li>Q2: NASA umbra rows are 10 seconds apart but drawn at 3-minute intervals; land #9B9E7F; partially transparent black shadows with timestamp text (17:01 to 17:16); title. Shadows are not perfect circles because of the Earth's curvature.</li>
+<li>Q3: Folium, hint <code>GeoJson()</code>; tile set "ESRI WorldTopoMap"; partially transparent grey shadows; initially centred on the Atlantic provinces.</li>
+</ul>
+</section>

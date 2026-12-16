@@ -1,0 +1,208 @@
+<section class="lec" id="L9">
+<h2><span class="tag">L9</span> Visualization Design Process</h2>
+<p class="gist">The four-stage design process, what a good process provides, formulating the brief, and the editorial choices that make a chart relevant to its audience.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Opens with Dwight Eisenhower: "Plans are useless, but planning is indispensable."</li>
+<li>Diagram: Spark of Curiosity &rarr; Wrangling Data &rarr; Experimentation &rarr; Finished Product / Deliverable. Black arrows run forward; blue arrows loop back to earlier stages.</li>
+<li>"Perfect does not exist in data visualization": only good and bad solutions under constraints (shortcomings in data, deadlines / time restrictions, technical limitations, audience knowledge of the subject).</li>
+<li>A process is a framework of thinking and decision-making, not instructions followed without thought. It organizes activities into manageable chunks tackled in the right order. Quality decision making determines successful and failed visualizations. Every project is different; the process remains the same.</li>
+<li>Four stages: (1) formulating your brief: planning, defining, initiating; (2) working with data: gathering, handling, preparing; (3) establishing your editorial thinking: defining your story and what you will show your audience; (4) developing the design solution: implementing and delivering.</li>
+<li>Six elements of a good process: <strong>reduces the randomness of your approach</strong> (a connected system of thinking that incrementally leads to a solution); <strong>adaptability</strong> (cushions revised requirements, additional data or a shift in creative direction: pivot, revisit decisions, redo activities); <strong>time management</strong> (anticipate how much time to allocate to activities); <strong>documentation</strong> (notes, assumptions log, plan, next steps, and attributions: dataset name, source / link, author / organization, date accessed, license / usage terms); <strong>discipline</strong> (do not be precious: kill what is not working; do not be stubborn: sunk cost fallacy); <strong>reflect on your process</strong> (what worked well, what to do differently, learn from others).</li>
+<li>Brief: identify the originating curiosity. Visualizations are not created just because the data is present; they tell the story in the data because there is a need to hear it (the why). Ask why a requester wants it, not just what: the root desire gives the correct solution, not just the expected one.</li>
+<li>Project circumstances: people involved (stakeholders with a vested interest in the outcomes, the audience who will view and use the visualization, team members), constraints, deliverables.</li>
+<li>Constraints: <strong>timescales</strong> (deadlines, milestones, revisions); <strong>pressures</strong> (stakeholder expectations, competing priorities, limited time / people / budget, political, regulatory, legal or ethical); <strong>design</strong> (audience expertise, clarity, accessibility, branding or style guidelines, chart types, space or size); <strong>technological</strong> (software, data format and quality, hardware, platform, security and privacy).</li>
+<li>Deliverables: setting where the work is viewed (meeting, report, website); medium (slides, web, print, dashboard); how many; how frequently (one-off, recurring, real-time, ongoing).</li>
+<li>Editorial thinking is "deciding what you will show, not how you will build it": identify key messages, choose what to include, keep it focused.</li>
+<li>Relevancy is your why: a relevant visualization is useful to your audience and answers the originating curiosity; just turning data into a visualization has no relevance. Venn diagram: relevancy is the overlap of what is useful for your audience to understand and what is possible for you to show.</li>
+<li>Three phases of understanding: <strong>perceiving</strong> (what do I see, how is the data represented), <strong>interpreting</strong> (what does it mean, what is interesting, unexpected, important; depends on the audience's subject knowledge), <strong>comprehending</strong> (what does it mean to me, what have I learned, what do I feel, what do I now do). You control perceiving and interpreting, with limited control over comprehending: "One person's 'wow' is another person's 'I knew that' is another person's 'I don't care.'"</li>
+<li>Two design characteristics you influence: experience (exploratory or explanatory) and tone (reading or feeling). Most visualizations you make are explanatory with a reading tone.</li>
+<li>Slide examples: Forbes 100 highest-paid athletes from two angles (sorted bar chart: income disparity between the top few and the rest; photo grid with an empty Female panel: no females in the top 100); 20-bar "Sales by Product" vs "Top 5 Products Drive 70% of Sales" (relevancy); immigration tree rings (feeling tone).</li>
+</ul>
+<h3>Terms to know</h3>
+<dl>
+<dt>Angle</dt><dd>The viewpoint or story you take (100 holiday photographs: don't show them all).</dd>
+<dt>Frame</dt><dd>The boundaries and context you show: what to include or leave out (top 10? outliers?). Key motive: remove clutter.</dd>
+<dt>Focus</dt><dd>The key part of the data you highlight, using colour, size or annotations.</dd>
+<dt>Explanatory</dt><dd>Has a take-away message; a focus on specific elements guides viewers; for when you have something to say.</dd>
+<dt>Exploratory</dt><dd>Viewers discover and form their own interpretations; no defined conclusion; often interactive; assumes a better-equipped audience.</dd>
+<dt>Reading tone</dt><dd>Easy to determine the magnitude of and relationships between values ("What is the size of that value?"); ubiquitous in scientific and analytic plots.</dd>
+<dt>Feeling tone</dt><dd>A general sense of major patterns, "at-a-glance"; for strong emotions or inherently imprecise concepts.</dd>
+</dl>
+<h3>Easy to confuse</h3>
+<ul class="traps">
+<li>"Framing is about balancing the clutter of your content. Focus is about balancing the volume of your chosen content."</li>
+<li>The Spark-of-Curiosity diagram is not the four numbered stages.</li>
+<li>Stakeholders have an interest in the outcome; the audience views and uses it.</li>
+</ul>
+</section>
+
+<section class="lec" id="L10">
+<h2><span class="tag">L10</span> Flow Plots</h2>
+<p class="gist">Flow plots show quantities moving between categories or stages: Sankey diagrams join nodes with bands whose thickness is the flow value, and chord diagrams show flows between items on a circle.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Recap slide: relationships (scatter, bar, line), trends (line), distributions (histogram, box, violin), hierarchy (treemap, waffle, sunburst, dendrogram, Venn), part-to-whole (pie, donut, treemap, sunburst, waffle).</li>
+<li>Sankey diagram: flows between nodes, thickness &prop; value. Shown on Minard's 1869 map of the French army in Russia, 1812&ndash;1813 (band width = men remaining: 422,000, then 100,000 at Moscow, 10,000 returning). Matthew Sankey's "original": "The Thermal Efficiency of Steam-Engines".</li>
+<li>Energy Sankey annotations: a two-sided parallel display, inputs (time 1) left, outputs (time 2) right; should try minimizing crossing of flows.</li>
+<li>Matplotlib builds Sankey diagrams layer by layer with the Sankey class (notebook: cumbersome, manual). SankeyFlow has a simpler API but is restricted to left &rarr; right flows; it takes (source, target, value) tuples and can determine the nodes itself.</li>
+<li>Olympics example: flows08 = [10899, -3581, -7318], flows12 = [6936, 3581, -3629, -6888], flows16 = [7247, 3629, -11179]. Positive = inflow, negative = outflow; connected flows match (-3581 with +3581). It neglects athletes in 2008 and 2016 but not 2012.</li>
+<li>Chord diagram = donut + Sankey: a Sankey embedded inside a donut chart, showing the flow between each item. Input: an adjacency matrix (notebook: matrix of fluxes, a lookup table), one row per item.</li>
+<li>Phone-brand chord (Nadieh Bremer): directed chords; thickness = percentage who switched; a tapered chord shows asymmetry (12% Nokia &rarr; Samsung, 2% back).</li>
+<li>Migration chord (notebook): chords bidirectional by default; self-connected chords are migration within a region (about half of Asia's).</li>
+</ul>
+<h3>Terms to know</h3>
+<dl>
+<dt>Node</dt><dd>A category or stage that flows enter and leave.</dd>
+<dt>Layer</dt><dd>One <code>.add()</code> call: a list of signed flows.</dd>
+<dt>Adjacency matrix</dt><dd>Square table of flow values between every pair of items.</dd>
+</dl>
+<h3>Code to recognise</h3>
+<pre><code>from matplotlib.sankey import Sankey
+out_continue08 = len(athletes2008.intersection(athletes2012))  # in both
+outgoing08 = len(athletes2008.difference(athletes2012))        # 2008 only
+flows08 = [incoming08, -1 * out_continue08, -1 * outgoing08]
+
+sankey = Sankey(ax=ax, scale=0.001)     # scale shrinks ~10000 flows
+sankey.add(flows=flows08, trunklength=10, orientations=[0, 0, 1],
+           pathlengths=[1, 1, 5], labels=['Start', 'Continue', 'Finish'])
+sankey.add(flows=flows12, prior=0, connect=(1, 1), trunklength=10,
+           orientations=[-1, 0, 0, 1], pathlengths=[5, 1, 1, 5],
+           labels=['Start', '', 'Continue', 'Finish'])
+sankey.finish();
+
+flows = list(df[['Source', 'Target', 'Value']].dropna().reset_index(drop=True)
+             .itertuples(index=False, name=None))
+s = sankeyflow.Sankey(flows=flows)
+s.draw(ax)
+
+df = pd.read_csv('migration.csv', index_col='origin')   # regions as index
+chord_diagram(df, ax=ax, names=df.columns, directed=True)</code></pre>
+<table class="api"><tr><th>Call</th><th>What it does</th></tr>
+<tr><td><code>Sankey(scale=, ax=)</code></td><td>Matplotlib Sankey object on an existing Axes; <code>scale</code> reduces the drawn size.</td></tr>
+<tr><td><code>.add(flows=, orientations=)</code></td><td>Adds one layer. Per flow: 0 = left or right, 1 = to/from top, -1 = to/from bottom.</td></tr>
+<tr><td><code>prior=0, connect=(1, 1)</code></td><td>Connect to layer index 0: its flow 1 joins this layer's flow 1 (indices start at 0).</td></tr>
+<tr><td><code>sankey.finish()</code></td><td>Completes the diagram.</td></tr>
+<tr><td><code>chord_diagram(df, ax=, names=)</code></td><td>Plots the flux matrix with item labels. <code>directed=True</code>: one direction per chord. <code>cmap=</code>, <code>chord_colors=</code>: colours. <code>pad=</code>: separation between items.</td></tr>
+</table>
+<h3>Easy to confuse</h3>
+<ul class="traps">
+<li>Sankey: flows between successive stages. Chord: flows between every pair of items on a circle, including an item with itself.</li>
+<li><code>matplotlib.sankey.Sankey</code> takes signed flow lists per layer; <code>sankeyflow.Sankey</code> takes tuples and is drawn with <code>s.draw(ax)</code>.</li>
+<li><code>prior</code> is a layer index; <code>connect</code> is a pair of flow indices, so <code>connect=(2, 1)</code> joins the third flow of the prior layer to the second of this one.</li>
+<li>Minard's map introduces the idea; the steam-engine diagram is the "original" Sankey.</li>
+</ul>
+</section>
+
+<section class="lec" id="L11">
+<h2><span class="tag">L11</span> Radial Designs: Radar and Polar Plots</h2>
+<p class="gist">Radial designs place data by angle and distance from a centre. Radar and polar plots suit periodic data such as hours or weekdays; in Matplotlib they are drawn on Axes with a polar projection.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Cartesian designs: scatter, line, bar. Radial designs: pie, sunburst, chord.</li>
+<li>Polar coordinates: (x, y) becomes (r, &theta;), with r = &radic;(x&sup2; + y&sup2;) and &theta; = tan^-1(y / x).</li>
+<li>Radar plot from a bar chart of n categories: category i sits on a spoke at &theta;_i = (i / n) &times; 360&deg;, its value y_i is the distance from the centre, and the points are joined.</li>
+<li>Polar plot: each bar becomes a wedge of radius y_i, so area &prop; y_i&sup2; (twice the value, four times the area). With an inner hole of radius y_0, area &prop; (y_i + y_0)&sup2; &minus; y_0&sup2; = y_i (y_i + 2y_0).</li>
+<li>Radar examples: Global Competitiveness Report (12 pillars scored 1 to 7, Canada vs Europe and North America); "Learning Around the Clock" (24 hours, two semesters, a butterfly-like pattern with peaks at 12 PM and 9 PM).</li>
+<li>Polar examples: Florence Nightingale's "Diagram of the Causes of Mortality in the Army in the East" (one wedge per month; blue = preventible zymotic diseases, red = wounds, black = all other causes; areas measured from the centre).</li>
+<li>Matplotlib and Seaborn have NO intrinsic radar or polar plotting functions. Instead specify the coordinate system: projection = rectilinear (ordinary x/y Axes) or projection = polar. Polar Axes show 0&deg; at the right and 90&deg; at the top.</li>
+<li>On polar Axes x is the angle (theta) and y is the radius. Angles are in radians: 0 to 2&pi; (about 6.28).</li>
+<li>Day of week is periodic, so a radar plot may be a good choice. The line stops at Sunday because the link to Monday is not in the data: repeat the first data point at angle 2&pi; to close the loop.</li>
+<li><code>sns.lineplot</code> works on polar Axes; <code>sns.barplot</code> does not work well; <code>ax.bar</code> works well. Polar plotting is a manual process without robust documentation.</li>
+</ul>
+<h3>Terms to know</h3>
+<dl>
+<dt>Radar plot</dt><dd>Values as distances along evenly spaced spokes, joined by a line.</dd>
+<dt>Polar plot (circular bar plot)</dt><dd>A bar chart in polar coordinates: one wedge per category.</dd>
+</dl>
+<h3>Code to recognise</h3>
+<pre><code>df['publish_dayofweek'] = df.publish_time.dt.dayofweek           # 0 = Monday ... 6 = Sunday
+df_nba['angle'] = df_nba['publish_dayofweek'] / 7 * 2 * 3.14159  # radians
+
+fig, ax = plt.subplots(subplot_kw=dict(projection='polar'))     # polar Axes
+sns.lineplot(x='angle', y='count', data=df_nba, ax=ax)           # radar chart
+ax.set_xticks([x / 7 * 2.0 * 3.14159 for x in range(7)])         # angular ticks
+ax.set_xticklabels(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'])
+ax.set_ylim((0, 25))                                             # radial range
+
+df_nba.loc[7, :] = df_nba.loc[0]          # repeat Monday as row 7
+df_nba.loc[7, 'angle'] = 2.0 * 3.14159    # at 2 pi: closes the loop
+
+ax.bar(df_nba['angle'], df_nba['count'])  # polar chart (circular bar plot)
+ax.set_yticklabels('')                    # no radial labels</code></pre>
+<table class="api"><tr><th>Call</th><th>What it does</th></tr>
+<tr><td><code>plt.subplots(subplot_kw=dict(projection='polar'))</code></td><td>Creates Axes in polar coordinates; without it they are rectilinear.</td></tr>
+<tr><td><code>sns.lineplot(x='angle', y='count', hue='channel_title', ax=ax)</code></td><td>Radar line on polar Axes; <code>hue</code> draws one line per channel (NBA, SPORTSNET).</td></tr>
+<tr><td><code>ax.bar(angles, values)</code></td><td>One bar per angle, extending outwards by its value.</td></tr>
+</table>
+<h3>Easy to confuse</h3>
+<ul class="traps">
+<li>Radar plot joins the points with a line; polar plot draws a separate wedge or bar per category.</li>
+<li>Radians, not degrees: multiplying by 360 puts points at the wrong angles.</li>
+<li>The polar slide's handwriting shows &theta;_i with the fraction inverted (n / i); the radar slide's i / n gives evenly spaced categories.</li>
+<li>Weekdays run counter-clockwise by default; the notebook suggests reversing them to clockwise.</li>
+</ul>
+</section>
+
+<section class="lec" id="L12">
+<h2><span class="tag">L12</span> Distributions Again</h2>
+<p class="gist">Four more Seaborn distribution plots. Rug, strip and swarm plots draw every data point; boxen plots add boxes to the box plot so the tails of a large data set can be seen.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Rug plot (barcode plot): each data point is a small tick / short line on a quantitative axis. Usually found along the bottom, paired with other distribution plots (density curve, violin). Tick height has no meaning.</li>
+<li>Strip plot: a 1D scatter plot. Random noise / jitter is added along the y-axis to avoid overlapping points; multiple categories use multiple strips. Examples: Avengers characters' appearances over time (WSJ), "The Spells of Harry Potter".</li>
+<li>Swarm plot: a strip plot with points spaced more evenly above and below a baseline so none overlap. Examples: Chicago household income by race/ethnicity with median lines; Reuters "737 MAX 9 aircraft" by airline.</li>
+<li>Boxen plot (enhanced box plot, letter-value plot): a box plot with more levels of boxes at further quantiles. It conveys more about the shape of the distribution, particularly in the tails.</li>
+<li>Box i encompasses (1 &minus; 2^(-i)) &times; 100% of the data: 50%, 75%, 87.5%, 93.75%, 96.875% for i = 1 to 5. Each adds 2^(-i) &times; 100%, half of the remaining data.</li>
+<li>Box i runs from the 2^(-(i+1)) &times; 100 percentile to the (1 &minus; 2^(-(i+1))) &times; 100 percentile: box 1 is 25th to 75th, box 2 is 12.5th to 87.5th.</li>
+<li>Boxen plots work well with a large number of data points, or a narrow inter-quartile range compared to the full range. A box plot of all used-car prices is a thin box with many "outlier" points; the slide's t distributions (n = 10,000) show the same.</li>
+<li>Strip and swarm plots integrate well with box and violin plots on the same Axes. All four functions take the usual <code>x=</code>, <code>y=</code>, <code>data=</code>, <code>hue=</code>, <code>palette=</code>.</li>
+</ul>
+<h3>Terms to know</h3>
+<dl>
+<dt>Jitter</dt><dd>Random offset around a strip plot's baseline, for visual clarity only.</dd>
+<dt>Letter-value plot</dt><dd>Another name for the boxen plot.</dd>
+</dl>
+<h3>Code to recognise</h3>
+<pre><code>df_cars = df[(df.year == 2013) &amp; (df.brand.isin(['BMW', 'Hyundai']))]
+
+fig, ax = plt.subplots()
+sns.violinplot(x='price', data=df_cars, ax=ax)
+sns.rugplot(x='price', data=df_cars, ax=ax)        # ticks on the same Axes
+
+sns.stripplot(x='price', data=df_cars, jitter=0.05)
+sns.swarmplot(x='price', data=df_cars, y='brand',   # one swarm per brand
+              hue='transmission', palette='Set2')
+sns.swarmplot(x='price', y='brand', data=df_cars, color='black', ax=ax)  # over violins
+
+sns.boxplot(x='price', data=df)
+sns.boxenplot(x='price', data=df, width_method='exponential', k_depth='full', ax=ax)</code></pre>
+<table class="api"><tr><th>Call</th><th>What it does</th></tr>
+<tr><td><code>sns.rugplot()</code></td><td>A tick per data value; works with <code>hue=</code>.</td></tr>
+<tr><td><code>sns.stripplot(jitter=)</code></td><td>1D scatter; <code>jitter</code> adjusts the spread around the baseline.</td></tr>
+<tr><td><code>sns.swarmplot()</code></td><td>Points spaced to avoid overlapping.</td></tr>
+<tr><td><code>sns.boxenplot(width_method=)</code></td><td>Box width. <code>exponential</code>: proportional to the number of data points in the box. <code>linear</code>: reduced by a constant linear factor each step. <code>area</code>: proportional to the percentage of data covered.</td></tr>
+<tr><td><code>sns.boxenplot(k_depth=)</code></td><td>Number of boxes. <code>tukey</code>: all except the last 5&ndash;8 data points. <code>proportion</code>: up to 0.7% of the data. <code>trustworthy</code>: while the 95% CI of each quantile does not overlap the next. <code>full</code>: all boxes.</td></tr>
+</table>
+<h3>Easy to confuse</h3>
+<ul class="traps">
+<li>Rug = ticks on the axis; strip = jittered dots that can overlap; swarm = dots arranged so none overlap. A boxen plot does not draw every point.</li>
+<li>Tick height and distance from the baseline carry no meaning.</li>
+<li><code>width_method</code> sets box widths; <code>k_depth</code> sets how many boxes.</li>
+<li>Box 2 covers 75% of the data but ends at the 12.5th and 87.5th percentiles.</li>
+</ul>
+</section>
+
+<section class="asg" id="A3">
+<h2><span class="tag">A3</span> Assignment 3: EU Citizens on AI and the Gender Bias of Generative AI</h2>
+<p class="gist">Re-create two figures using only pandas, Matplotlib, Seaborn and PyWaffle: a diverging bar plot of an EU survey on AI (eu-ai.csv) and waffle charts of perceived gender in AI-generated images per occupation (gen-ai.csv).</p>
+<h3>What it exercised</h3>
+<ul>
+<li>Diverging bar plot: bars extend in either direction around a baseline, commonly zero, or another value such as a mean.</li>
+<li>One horizontal bar per country: "Not very" and "Not at all" important to the left, "Fairly" and "Very" to the right, "Don't know" centred across zero.</li>
+<li>Required details: white gaps between categories, guide lines on the left only, a vertical dotted baseline, given country order and hex colours.</li>
+<li>Waffle charts: one 20 &times; 15 waffle per occupation, each square one image; true squares with equal white spacing; men at the bottom, ambiguous on top.</li>
+<li>High-paying and low-paying rows, legend above, a curved arrow noting all but two "Engineer" images were of perceived men.</li>
+<li>Written answers: why diverging beats a single-direction stacked bar; why waffles beat a pie chart per occupation.</li>
+</ul>
+</section>

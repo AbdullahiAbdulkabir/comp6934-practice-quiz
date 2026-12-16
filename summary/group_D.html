@@ -1,0 +1,187 @@
+<section class="lec" id="L13">
+<h2><span class="tag">L13</span> Kernel Density Estimation</h2>
+<p class="gist">Estimating the probability distribution behind a sample: first with a histogram, then with a smooth kernel density estimate (KDE) whose shape depends on the bandwidth. A two-dimensional KDE is drawn as a contour plot.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>PMF example: x = 2.3, 5.1, 6, 9 with p = 1/4, 1/2, 1/8, 1/8. They add to 1, and an impossible x has p(x) = 0.</li>
+<li>PDF: P(X = x) at one exact value is 0; over a tiny width ε it is about ε·p(x). Example p(x) = x²/3 on −1 ≤ x ≤ 2, 0 elsewhere: total area 9/9 = 1, and P(0 ≤ X ≤ 1) = 1/9.</li>
+<li>Distributions shown: Gaussian (normal), exponential, uniform, log-normal, gamma, Weibull, beta (U-shaped), mixture of Gaussians (two peaks, bimodal).</li>
+<li>Gaussian N(x; μ, σ²) = 1/√(2πσ²) · exp(−(x−μ)²/(2σ²)). Figure with μ = 0 and σ = 0.5, 1, 3, 5: smaller σ is taller and narrower (peak about 0.8 for σ = 0.5, 0.4 for σ = 1).</li>
+<li>Histogram: unknown density, then sample, then bin and count. Normalized so the heights sum to 1, it is the same as a PMF. Too few bins (<code>bins=6</code>) give a coarse view that may miss features; with too many (<code>bins=250</code>) the shape is lost to the raw data. Slide example: The Pudding's foundation lightness histograms for four countries.</li>
+<li>KDE: p(x) = (1/n) Σ K_h(x − x_i), usually with the Gaussian kernel N(x; x_i, h²). One bump is centred on each data point and the bumps are added. Slide: six samples (−2.1 to 6.2) give six dashed bumps and a two-peaked sum.</li>
+<li>The bandwidth h controls the degree of smoothing: increasing h = increasing smoothness. Too small: jagged, individual points visible because neighbouring kernels do not overlap enough. Too large: the shape is lost as all points blend, and impossible values (negative prices) get density.</li>
+<li>Seaborn uses a Gaussian kernel, computed by <code>scipy.stats.gaussian_kde()</code>. Violin plots already use KDE and take the same <code>bw_method</code> and <code>bw_adjust</code>.</li>
+<li>Contour line: joins points where f(x, y) has one value, e.g. 0.1. Christchurch topographic map: lines packed tightly on the hills. A two-peaked surface gives two nests of closed curves. Gradient descent figure: an orange zig-zag from "initialization" to the "minima".</li>
+<li>Multivariate Gaussian N(x; μ, Σ): mean vector μ, covariance matrix Σ. Drawn with μ = [0.5, 0.5], Σ = [[0.2, 0], [0, 0.2]]; peak at (0.5, 0.5).</li>
+<li>Notebook (Toyota cars): the 2D KDE of price and mileage shows two peaks, both near 10,000 miles, at prices near 10,000 and 22,000, not obvious in the scatterplot. With <code>hue</code>, one is mainly manual cars, the other automatic.</li>
+</ul>
+<h3>Terms to know</h3>
+<dl>
+<dt>Probability mass function (PMF)</dt><dd>p(x) = P(X = x) for a discrete random variable; the values sum to 1.</dd>
+<dt>Probability density function (PDF)</dt><dd>For a continuous random variable: p(x) ≥ 0, total area 1, and P(x1 ≤ X ≤ x2) is the area between x1 and x2.</dd>
+</dl>
+<h3>Code to recognise</h3>
+<pre><code>df = df[(df.brand == 'Toyota') &amp; (df.transmission.isin(['Manual', 'Automatic']))]  # two conditions joined with &amp;
+
+sns.histplot(x='price', data=df, kde=True)       # histogram with a KDE curve over it
+sns.kdeplot(x='price', data=df)                  # 1D KDE, Scott's method
+sns.kdeplot(x='price', data=df, bw_method=0.05)  # number = the bandwidth itself; small, so jagged
+sns.kdeplot(x='price', data=df, bw_method=0.5, clip=(0, 80000))  # cut the curve off outside 0 to 80000
+sns.kdeplot(x='price', data=df, bw_adjust=3, fill=True)          # 3 x the default bandwidth: smoother
+
+sns.kdeplot(x='price', y='mileage', data=df, fill=True, levels=6)  # x and y: contours; shaded, 6 levels
+sns.kdeplot(x='price', y='mileage', data=df, hue='transmission')   # one set of contours per category</code></pre>
+<table class="api"><tr><th>Call</th><th>What it does</th></tr>
+<tr><td><code>histplot(stat='density')</code></td><td>Bar heights set so the area of the histogram equals 1.</td></tr>
+<tr><td><code>histplot(stat='probability')</code></td><td>Bar heights (not area) add to 1; suits a histogram's discrete bins.</td></tr>
+<tr><td><code>bw_method=</code></td><td>Method for auto-determining the bandwidth, Scott's by default; or a number for a specific value.</td></tr>
+<tr><td><code>bw_adjust=</code></td><td>Multiplicative factor on the bandwidth from <code>bw_method</code>; 1 by default.</td></tr>
+<tr><td><code>cut=</code></td><td>Truncates the KDE automatically, based on this value and the bandwidth.</td></tr>
+<tr><td><code>clip=</code></td><td>Truncates the KDE to the range given by a tuple.</td></tr>
+</table>
+<h3>Easy to confuse</h3>
+<ul class="traps">
+<li>PMF: discrete, sums to 1. PDF: continuous, area 1; its height is not a probability and can exceed 1 (the beta curve reaches about 2).</li>
+<li><code>bw_method</code> chooses the bandwidth; <code>bw_adjust</code> multiplies it. <code>cut</code> and <code>clip</code> only truncate the curve.</li>
+</ul>
+</section>
+
+<section class="lec" id="L14">
+<h2><span class="tag">L14</span> Colour</h2>
+<p class="gist">How colours are specified (colour models) and how to pick colours for quantitative, categorical and ordinal data, with the mistakes to avoid.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Colours help organize your display (clusters in three colours), provide meaning to your data (Treatment and Control lines) and imply significance (red and blue heat-map cells).</li>
+<li>Three main types of colour model: additive (RGB), subtractive (CMYK), intuitive or perceptual (HSL).</li>
+<li>Additive (light, digital displays): R + G = yellow, G + B = cyan, R + B = magenta, all three = white; absence of colour is black. (0, 0, 0) is black, (255, 255, 255) white. Each colour is a combination of R, G, B values.</li>
+<li>Hex <code>#RRGGBB</code>: two hex digits per channel, 00 to FF = 256 values. A to F mean 10 to 15; value = first digit × 16 + second: 40 = 64, 80 = 128, C0 = 192, FF = 255. <code>#FFFF00</code> is yellow (255, 255, 0); <code>#880088</code> is purple (136, 0, 136).</li>
+<li>Subtractive (ink, printing): cyan absorbs red, magenta absorbs green, yellow absorbs blue. C + Y = green, M + Y = red, C + M = blue, C + M + Y = black; no ink = white. K (black) is added for deeper blacks and detail.</li>
+<li>Other perceptual models: HSV (value), HSB (brightness), HCL (chroma, luminance). At H = 240° (blue): S = 0% is grey, S = 100% pure blue; L = 25% is dark, 75% light.</li>
+<li>Quantitative data: varying the lightness of a single hue (a converging scale) is typically the approach; the aim is to discern whether a colour is a larger or smaller value than another. Colours are often divided into discrete classes (0–20, 20–40 …) to maximize efficiency of judging absolute values. Example: New York Times map of change in insured Americans.</li>
+<li>Diverging scale: lightness of two hues varied to show values changing in two directions either side of some specific value, often positive/negative around zero, but possibly an average or other meaningful value. Berliner Morgenpost map: orange = new residents, blue = native Berliners, darker = higher proportion; the pale "zero point" is where the hues diverge. NPR virus map: blue "None" against six reds, a non-symmetric diverging scale.</li>
+<li>Scale range: taking it from the observed data (42 to 83) gives contrast, but an outlier (99) may stretch the colour scale beyond meaning. The full observable range (0 to 100) makes cells look alike. Class intervals can be equal (0–10, 10–20 …) or unequal (0–20, 20–60, 60–80 …).</li>
+<li>Rainbow scale: using hue for quantitative data is a common mistake. It can cause misinterpretation. It is not inherently wrong (the data may be faithfully represented), but the visuals are misleading, which is poor design. Colour associations (red = hot, blue = cold) may attach meaning where none is present. Australian temperature map: cold hues (purple, magenta) can be confused as hot hues. US evapotranspiration map: a hue change between neighbouring classes can be confused as a strong gradient; the grey version is marked right.</li>
+<li>Categorical data: variation in hue is typically the approach. Avoid lightness (hard to distinguish categories). Maximum about 10–12 hues. With many categories: interactivity, filter or group differently, or add texture/patterns. New York Times executive-pay bars: single-hue converging scale marked wrong, different hues right.</li>
+<li>Ordinal data (Low &lt; Medium &lt; High) is ordered, so colour can work as for quantitative data: converging (Very low … Very high) or diverging (Strongly disagree … Neutral … Strongly agree).</li>
+<li>Focus: a brighter or bolder category stands out; grey, the unsaturated form of a hue, de-emphasizes. Examples: Brazilian Amazon pie (Amazon 49% darker), Financial Times Alastair Cook line chart (other batsmen grey), "Fewer Women Run Big Companies than Men Named John" (only "All women" coloured).</li>
+<li>Colour-blindness: alternative hues for green and for red, plus symbols (cross, tick), textures, marker shapes and line styles.</li>
+<li>Palette sources: ColorBrewer (number of data classes; nature of data: sequential, diverging, qualitative); Matplotlib perceptually uniform sequential colormaps viridis, plasma, inferno, magma, cividis; Seaborn palettes deep, muted, pastel, bright, dark, colorblind.</li>
+</ul>
+<h3>Terms to know</h3>
+<dl>
+<dt>Hue</dt><dd>The "colour", an angle: 0° red, 60° yellow, 120° green, 180° cyan, 240° blue, 300° magenta, 360° red.</dd>
+<dt>Saturation</dt><dd>"Colourfulness" of the hue: 0% no colour, 100% pure colour.</dd>
+<dt>Lightness</dt><dd>"Contrast" of the hue: 0% black, 50% mid tone, 100% white.</dd>
+<dt>Converging (sequential) scale</dt><dd>One hue running from light to dark.</dd>
+<dt>Diverging scale</dt><dd>Two hues that darken away from a central value.</dd>
+</dl>
+<h3>Easy to confuse</h3>
+<ul class="traps">
+<li>Additive: light, all three = white, none = black. Subtractive: ink, all three = black, none = white.</li>
+<li>Yellow, cyan and magenta are mixtures in RGB but primaries in CMYK.</li>
+<li>Lightness for quantitative and ordinal data; hue for nominal categories.</li>
+<li>Hex 88 is 136, not 88.</li>
+<li>Colour model types (additive, subtractive, perceptual) and ColorBrewer data types (sequential, diverging, qualitative).</li>
+</ul>
+</section>
+
+<section class="lec" id="L15">
+<h2><span class="tag">L15</span> Annotations</h2>
+<p class="gist">The text and guide marks around a chart, and how much of each to use for a given audience and purpose. The opening xkcd comic mocks "someone who doesn't label her axes".</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Nine common annotation devices, labelled on the "Monthly Sales (Jan – Jun)" chart: title, axes labels, legend, callouts, guidelines/gridlines, user guide, captions, footnotes, fonts. There, "Peak: 85" with an arrow is a callout, the "How to Read" box is the user guide, the sentence under the plot is the caption, and "Source: Company Report, 2025" is a footnote.</li>
+<li>Title styles: descriptive ("Monthly Sales from January to June"), statement ("Sales Peaked in April, Then Declined"), question ("Why Did Sales Drop After April?"), artistic ("The April High").</li>
+<li>Published titles: statement = Financial Times "Alastair Cook towers above all other English test batsmen"; question = Bloomberg "What's Really Warming the World?"; descriptive = "An Interactive Visualization of Every Line in Hamilton"; artistic = National Geographic "Migration Waves".</li>
+<li>Axes labels: bare ticks are marked wrong; "Sales (in 000s)" and "Month" fix it. Tick labels in scientific notation (0.3, 0.6 … with "1e6") are hard to parse; 300K, 600K … 1.8M are easier to interpret (VikatanTV YouTube scatter of Likes against Views).</li>
+<li>Legends: traditional (separate box or row), in title (coloured names inside the title), in-place (labels beside the lines), legend as another chart (bar chart of total sales in matching colours). Washington Post life-expectancy scatter = traditional; Financial Times cricket chart = in-place.</li>
+<li>Chart guidelines: tick marks, y-axis gridlines, x- and y-axis gridlines, reference line (dashed line at 60). Crowding of tick marks is marked wrong. Reference lines: diagonal "240:1 views:likes" on the YouTube scatter; dashed "1 billion people" line on the plug-types bars. "Ranking the Ivies" box plots use dotted gridlines.</li>
+<li>User guides could be a paragraph of text or just a few short words; the level of instruction depends on your audience and the assumptions you can make about their knowledge or ability. Examples: interactivity box (Hover: see value, Drag: pan view, Scroll: zoom, Reset: original view); Scientific American satellites chart (dot size = mass, colour = category, symbol = class, shade = launch date); Migration Waves key (black = emigration higher, white = immigration higher); UK skills taxonomy prompt "Enter your job title".</li>
+<li>Captions: bottom, side or top; an explanatory caption can use bold font ("overall upward trend"). Captions in scientific papers can be quite explanatory (Popuri et al. 2018). The United States, China and Haiti notes on the Washington Post scatter are callouts.</li>
+<li>Footnotes hold: data sources for your raw data; credits (authors, main contributors, methods of contact); attribution (recognize others' work or ideas); usage information (copyright or confidentiality); time/date stamps (moment of production). Example: Source: Company sales data (2025). Credit: DIAG Visualization Team. Attribution: Inspired by Tufte (2001). Usage: © 2025 DIAG. Updated: Jun 30, 2025.</li>
+<li>Fonts: choice affects legibility and coordination with the visualization. Bold, italicized or larger fonts add emphasis. Avoid changing fonts too often (visual complexity). Emphasis is lost if everything is emphasized. Bloomberg "Working Women Misrepresented Across the Board": only DOCTOR is bold.</li>
+<li>General advice. Audience: familiarity with the chart type (how hard is it to learn?), knowledge of the subject matter, ability to interpret the meaning of the data. Tone: for reading, use more annotations for precise value reading. Focus: are there particular items that need to be emphasized? Purpose: explanatory = more annotations to achieve the intended message; exploratory = user guides and light annotations (e.g. guidelines) to support exploration.</li>
+</ul>
+<h3>Terms to know</h3>
+<dl>
+<dt>User guide</dt><dd>Instructions on how to read the plot or use interactivity features, if present.</dd>
+<dt>Callout</dt><dd>A note tied by an arrow or line to one point of the chart.</dd>
+<dt>Caption</dt><dd>Sentences beside the chart that describe or explain it.</dd>
+<dt>Footnote</dt><dd>A convenient place to share useful information (metadata).</dd>
+<dt>Reference line</dt><dd>One line marking a value or ratio to compare against.</dd>
+</dl>
+<h3>Easy to confuse</h3>
+<ul class="traps">
+<li>Descriptive says what is plotted; statement says the finding; question asks; artistic claims nothing.</li>
+<li>Caption explains the chart; callout points at one spot; footnote holds metadata; user guide says how to read or interact.</li>
+<li>Source = where the data came from; credit = who made it; attribution = whose work or ideas it draws on.</li>
+<li>Gridlines repeat at every tick; a reference line is a single line.</li>
+<li>In title (names inside the title) and in-place (names beside the lines).</li>
+<li>Explanatory: more annotations. Exploratory: user guide and light annotations.</li>
+<li>On the horizontal Ivies and plug-types charts the slide notes call the vertical dotted lines y-axis gridlines, because the values run along y.</li>
+</ul>
+</section>
+
+<section class="lec" id="L16">
+<h2><span class="tag">L16</span> Heat and Cluster Maps</h2>
+<p class="gist">A heat map colours the cells of a table formed by two categorical axes; a cluster map adds dendrograms. Seaborn needs the data already arranged in the shape of the picture.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Heat maps have two categorical axes that form a tabular layout of value pairs; each cell is coloured to indicate its value, with a colour bar as key. They mainly give an overall sense of patterns or the order of magnitude, less so for reading specific values.</li>
+<li>Examples: UK average daily births by day and month (darkest in late September; blank cells for dates that do not exist); Piero Zagami's grid of sized circles; Wall Street Journal Avengers matrix (colour = common appearances, 1 to 300; Scarlet Witch and Beast, 43); Popuri et al. 2018, with counts printed in the cells.</li>
+<li>The pattern is strongly affected by the choice of colour palette (same data converging and diverging) and the sorting of values along each axis (unsorted and sorted). Nominal categories have no inherent order, so they can be re-ordered (contrast ordinal data). Experiment to find the heat map that remains faithful to the data and presents the clearest story.</li>
+<li>In a cluster map the pattern is reinforced by the hierarchical clustering shown in the dendrogram, which allows deeper analysis. Example: a gene-expression clustergram on a green, black, red scale.</li>
+<li>Notebook: average used-car price per brand and year, 2009 to 2019 (11 years). Steps: filter, <code>groupby</code> mean, <code>pivot</code>, plot.</li>
+<li><code>heatmap()</code> and <code>clustermap()</code> do not follow the <code>x=</code>, <code>y=</code>, <code>data=</code> syntax: the table must already match the heat map and is passed to <code>data=</code>. They take <code>cmap=</code>, not <code>palette=</code>.</li>
+<li>Brands start in alphabetical order; sorted into ranked order, the heat map clearly shows that higher-end brands sell for higher values.</li>
+<li><code>clustermap()</code> clusters the items along both axes: Mercedes, Audi and BMW form one cluster (high-end), the other brands a second. The dendrogram comes from SciPy and can be drawn alone.</li>
+</ul>
+<h3>Terms to know</h3>
+<dl>
+<dt>Cluster map / clustergram</dt><dd>A heat map with a dendrogram along one or both axes.</dd>
+<dt>Dendrogram</dt><dd>Shows the hierarchical connections between the items of the heat map.</dd>
+<dt>Palette and colour map</dt><dd>Palette: a list of specific colours (discrete). Colour map: a continuous change in colour.</dd>
+<dt><code>linkage</code></dt><dd>Clustering algorithm that creates clusters based on their quantitative values.</dd>
+</dl>
+<h3>Code to recognise</h3>
+<pre><code>df_hm = df[(df.year &gt;= 2009) &amp; (df.year &lt;= 2019)]   # both end years kept
+df_hm = df_hm[['brand', 'year', 'price']].groupby(['brand', 'year']).mean().reset_index()
+# long table: one row per brand and year; reset_index() makes brand, year columns again
+df_hm = df_hm.pivot(index='brand', columns='year', values='price')
+# matrix: a row per brand, a column per year, mean price in the cells
+
+ax = sns.heatmap(data=df_hm, cmap='mako')    # table goes to data=; no x= or y=
+ax.set_xlabel('')                            # empty string removes the axis label
+ax.set_title('Used Car Prices')
+df_hm = df_hm.sort_values(by=2019, ascending=False)  # rows ordered by the 2019 column, highest first
+sns.clustermap(data=df_hm, cmap='mako')      # heat map plus dendrograms
+
+from scipy.cluster.hierarchy import dendrogram, linkage
+Z = linkage(df_hm, 'single')                 # cluster the rows (brands)
+dendrogram(Z, labels=df_hm.index, orientation="right");  # tree alone, brands as labels, drawn sideways</code></pre>
+<table class="api"><tr><th>Call</th><th>What it does</th></tr>
+<tr><td><code>pivot(index=, columns=, values=)</code></td><td>Re-arranges the data into the matrix shape: <code>index</code> gives the rows, <code>columns</code> the column headers, <code>values</code> the cells.</td></tr>
+<tr><td><code>sns.clustermap(data=, cmap=)</code></td><td>Adds hierarchical clustering to the heat map.</td></tr>
+</table>
+<h3>Easy to confuse</h3>
+<ul class="traps">
+<li>After <code>groupby</code> the table is still long (brand, year, price). Only after <code>pivot</code> does it fit a heat map.</li>
+<li><code>by=2019</code> is a column label; it sorts rows and does not filter.</li>
+<li>The dendrogram, not the colour bar or printed numbers, makes a cluster map.</li>
+<li>Nominal axes (brands) can be re-ordered freely; ordinal ones cannot.</li>
+</ul>
+</section>
+
+<section class="asg" id="A4">
+<h2><span class="tag">A4</span> Assignment 4: The Baby Spike, A Radial Visualization of Birth Times</h2>
+<p class="gist">Re-create in Matplotlib an emulation of Nadieh Bremer and Zan Armstrong's radial chart of babies born per minute over the 24-hour day, using births.csv (every US birth in 2022, from the National Center for Health Statistics). The original used 2014 data; births spike just after 8am.</p>
+<h3>What it exercised</h3>
+<ul>
+<li>Radial design: pairs well with periodic data, here the 24-hour cycle.</li>
+<li>Preprocessing: average ≈ 7 babies per minute = total births (3.67 million) ÷ (1440 minutes × 365 days); per-minute values are normalized by dividing by 365.</li>
+<li><code>fill_between()</code> colours the region between the actual data and the average line: blue gradient below the average, red above, in discrete colours with a constant step; every 3 steps = a 25% change from the average.</li>
+<li>Yellow average line (#FFDE00); dashed lines at 6 and 9.</li>
+<li>Angular axis at a radius of 11 babies per minute, intersecting the peak, with circle tick marks for each hour.</li>
+<li>All labels and annotations present. Imports limited to pandas, Matplotlib, Seaborn, math or NumPy.</li>
+</ul>
+</section>

@@ -1,0 +1,280 @@
+<section class="lec" id="L5">
+<h2><span class="tag">L5</span> Matplotlib Customizations</h2>
+<p class="gist">In Matplotlib every element of a figure can be changed by hand. The lecture shows this by re-creating, step by step, the Reuters "Journey into sleep" chart of recommended hours of sleep by age.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Slide "In Matplotlib everything is customizable!": complete control over the visualization; all elements can be modified, <strong>but customization is manual</strong>; really creative designs are possible, <strong>but they require trial and error</strong>.</li>
+<li>The Reuters chart is a <strong>Marimekko or mosaic chart, which the slide equates with a variable width stacked bar plot</strong>. x is age, y is hours of sleep (0 to 24). Dark solid is ASLEEP, the hatched band is the recommended range, the rest is AWAKE. A dashed line at age 18 separates "Sleep per 24 hours including naps" from "Per night".</li>
+<li>Data: <code>sleep.csv</code>, National Sleep Foundation (USA). "Young adults" and "Adults" are merged by editing <code>Max age</code>. Each age bracket gets two bars, a solid one from 0 to the lower recommendation and a hatched one from lower to upper, centred on the bracket midpoint and as wide as the bracket.</li>
+<li>Five steps: (1) base image, (2) background and x/y axes, (3) text, (4) sun and moon, (5) age arrows.</li>
+<li>The colours were grabbed from the original image with a standard image editor and written as hex codes.</li>
+<li>Step 2 tweaks: x tick length 0 (labels stay, marks go); tick labels are centred on the tick by default, wrong for "65 and older", so that label is left blank and written with <code>ax.text</code>; the y label is made horizontal and moved off-centre; the left spine is moved outward so the y ticks sit away from the frame.</li>
+<li>Sun: a scatter plot of one point plus 24 short line plots as rays. Moon: a scatter circle with a second, offset circle in the background colour on top, leaving a crescent.</li>
+<li>Matplotlib will not draw line plots outside the frame of the axes, so the "Age" arrows below the x-axis go on a new, invisible axes made with <code>fig.add_axes</code>. Each arrow is a line plus a scatter marker (<code>'&lt;'</code> or <code>'&gt;'</code>). Text from <code>ax.text</code> does appear outside the frame.</li>
+<li>Summary: most of the code is calls to <code>text()</code>, <code>plot()</code> and <code>scatter()</code>, plus changes to existing elements (spines, facecolors). Problems were solved by using simple Matplotlib creatively. The final visual look matters, not how clean the code is, because most visualizations are unique (rarely repeatable). Minor differences from the original remain.</li>
+</ul>
+<h3>Terms to know</h3>
+<dl>
+<dt>Marimekko / mosaic chart</dt><dd>Variable width stacked bar plot.</dd>
+<dt>Spine</dt><dd>A border line of the axes (left, bottom, right, top); can be moved or hidden.</dd>
+<dt>Hatch</dt><dd>Line pattern filling a bar, set with <code>hatch=</code>.</dd>
+</dl>
+<h3>Code to recognise</h3>
+<pre><code>df['x_pos'] = (df['Max age'] + df['Min age']) / 2   # midpoint of the bracket
+df['x_width'] = df['Max age'] - df['Min age']       # span of the bracket
+
+for index, row in df.iterrows():
+    ax.bar(row['x_pos'], width=row['x_width'],
+           bottom=row['start'], height=row['lower'] - row['start'],   # solid: 0 up to lower
+           color="#051b2c", edgecolor="#4789be")    # edgecolor: separating line between bars
+    ax.bar(row['x_pos'], width=row['x_width'],
+           bottom=row['lower'], height=row['upper'] - row['lower'],   # hatched: lower up to upper
+           hatch="///////", color="#4789be")
+
+fig.patch.set_facecolor("#0c3759")                  # background OUTSIDE the axes
+ax.set_facecolor("#4789be")                         # background INSIDE the axes
+ax.set_ylabel('Hours\nof sleep', rotation='horizontal', color='#f3e2c0', fontweight='bold')
+ax.yaxis.set_label_coords(-0.07, 0.58)              # y label off-centre
+ax.set_xticks([1, 6, 12, 18, 65])
+ax.set_xticklabels(['1', '6', '12', '18', ''])      # tick at 65 kept, label blank
+ax.set_yticks(range(0, 25))                         # tick every hour; labels only at 0, 6, 8, 10, 12, 18, 24
+ax.tick_params('x', length=0, labelcolor='#f3e2c0') # no tick marks, labels kept
+ax.text(65, -0.85, '65 and older', color='#f3e2c0') # data coordinates, below the axis
+ax.spines['left'].set_position(('outward', 8))      # y ticks offset from the frame
+ax.spines['left'].set_visible(False)                # spine line hidden
+ax.plot([18, 18], [0, 24], color='white', linestyle='--', linewidth=1)  # x list, y list: vertical dashed line
+
+ax.scatter(42.5, 5, marker='o', s=400, color='#6ebeec')   # moon base
+ax.scatter(43, 5.3, marker='o', s=400, color='#051b2c')   # offset circle, background colour
+
+ax_age = fig.add_axes((0.4, 0, 0.32, 0.1))          # extra axes: left, bottom, width, height
+ax_age.set_facecolor("#0c3759")                     # matches figure background
+for side in ['left', 'bottom', 'right', 'top']:
+    ax_age.spines[side].set_visible(False)
+ax_age.set_xticks([])                               # empty list: no ticks
+ax_age.scatter(0.2, 0.45, color='#f3e2c0', linewidth=0.5, marker='&lt;', s=8)  # arrowhead</code></pre>
+<table class="api"><tr><th>Call</th><th>What it does</th></tr>
+<tr><td><code>ax.bar(x, width=, bottom=, height=)</code></td><td>Bar centred at x; <code>bottom</code> is its start on y, <code>height</code> its extent from there.</td></tr>
+<tr><td><code>fig.add_axes((l, b, w, h))</code></td><td>Adds another axes to the same figure.</td></tr>
+</table>
+<h3>Easy to confuse</h3>
+<ul class="traps">
+<li><code>fig.patch.set_facecolor</code> is outside the axes; <code>ax.set_facecolor</code> is inside.</li>
+<li><code>height=</code> is an extent from <code>bottom=</code>, not the top coordinate.</li>
+<li><code>x_pos</code> is the midpoint, not the left edge: bracket 6 to 12 gives x_pos 9, x_width 6.</li>
+<li><code>length=0</code> removes tick marks, keeps labels; an empty string in <code>set_xticklabels</code> removes a label, keeps its tick.</li>
+<li><code>ax.text</code> can write below the axis; <code>ax.plot</code> cannot draw there.</li>
+</ul>
+</section>
+
+<section class="lec" id="L6">
+<h2><span class="tag">L6</span> Seaborn</h2>
+<p class="gist">Seaborn is a high-level interface for statistical plots built on top of Matplotlib. It aims to keep fine-grain control without all the manual effort. The notebook covers <code>lineplot()</code> and <code>scatterplot()</code> on trending YouTube videos (<code>CA_videos.csv</code>, top 4 channels).</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Slide diagram: top box "seaborn: High-level interface for statistical plots (built on top of Matplotlib)", arrow down to "matplotlib: Core plotting library". Notes: Matplotlib offers fine-grain control, but manual effort is required to make "decent" visualizations; Seaborn aims to retain fine-grain control without all the manual effort; many Matplotlib plot types are re-defined to be easier to create and more aesthetically pleasing.</li>
+<li>Six advantages, each with a handwritten note:
+<ol>
+<li>Close integration with pandas: can directly pass column names.</li>
+<li>Default parameters are opinionated: recommended values based on the data are chosen by default.</li>
+<li>Automatically apply statistical transformations: computes mean, error bars etc.</li>
+<li>Easy to set and swap color palettes: "sensible" color palettes chosen by default.</li>
+<li>High-level interface for controlling aesthetic elements: themes.</li>
+<li>Built on Matplotlib: creates modifiable Matplotlib objects.</li>
+</ol></li>
+<li>The alias <code>sns</code> began as an inside joke: Samuel Norman Seaborn, a character from The West Wing. Lesson: choose names carefully, they are hard to change.</li>
+<li>Question plotted: "What are the average number of views per month for our top channels?" The words "per month" and "per channel" tell you which columns go in the groupby.</li>
+<li>Matplotlib version: groupby and mean, a loop over channels with <code>ax.plot(..., label=channel)</code>, then <code>ax.legend()</code>. Seaborn draws the same plot in one line from the unaggregated DataFrame.</li>
+<li>Seaborn calculated the averages itself and added shading, which is the <strong>95% confidence interval for the average</strong>.</li>
+<li>Two integration features: (1) Seaborn functions <strong>return a Matplotlib Axes object</strong>, so regular Matplotlib methods work on it; (2) Seaborn can <strong>draw onto an existing Axes</strong> passed with <code>ax=</code>.</li>
+<li>Arguments can be column names looked up in <code>data=</code>, arrays such as pandas Series, or a mix. Seaborn works well with tidy data.</li>
+<li><code>scatterplot()</code> has the same benefits; <code>style=</code> adds marker styles per group.</li>
+<li>Summary: Seaborn still allows all the fine-grain Matplotlib tuning, lets you skip many common, tedious tasks, creates plots with a nice aesthetic and can do many transformations for you.</li>
+</ul>
+<h3>Terms to know</h3>
+<dl>
+<dt>Opinionated defaults</dt><dd>Recommended values, based on the data, chosen by default.</dd>
+<dt>Statistical transformation</dt><dd>What Seaborn computes for you before plotting: mean, error bars etc.</dd>
+<dt><code>hue</code></dt><dd>Grouping variable that produces lines of different colours.</dd>
+</dl>
+<h3>Code to recognise</h3>
+<pre><code>df = pd.read_csv('CA_videos.csv', parse_dates=['trending_date', 'publish_time'])
+df['trending_month'] = df.trending_date.dt.month    # .dt works: column was parsed as datetime
+
+top4_channels = df[['video_id', 'channel_title']].groupby('channel_title').nunique() \
+    .reset_index().sort_values(by='video_id', ascending=False).head(4).channel_title
+                                                    # 4 channels with most distinct trending videos
+df = df[df.channel_title.isin(top4_channels)]
+
+# Matplotlib: aggregate yourself, loop, label, legend
+df_m = df[['channel_title', 'trending_month', 'views']].groupby(['channel_title', 'trending_month']).mean().reset_index()
+for channel in top4_channels:
+    df_tmp = df_m[df_m.channel_title == channel]
+    ax.plot(df_tmp.trending_month, df_tmp.views, label=channel)   # label= feeds the legend
+ax.legend()
+
+# Seaborn: line = mean, shaded band = 95% confidence interval
+sns.lineplot(x='trending_month', y='views', hue='channel_title', data=df)
+
+ax = sns.lineplot(x='trending_month', y='views', data=df, hue='channel_title', legend=False)  # returns an Axes
+ax.set_yscale('log')                                # ordinary Matplotlib method
+
+fig, ax = plt.subplots(figsize=(7,5))
+sns.lineplot(x=df.trending_month, y='views', data=df, hue=df.channel_title, ax=ax)  # mix of arrays and data keys
+
+ax = sns.scatterplot(x='views', y='likes', data=df, hue='channel_title', style='channel_title', ax=ax)
+ax.set_xscale('log'); ax.set_yscale('log')          # colour and marker both show the channel</code></pre>
+<table class="api"><tr><th>Call</th><th>What it does</th></tr>
+<tr><td><code>x=</code>, <code>y=</code></td><td>A column of the DataFrame or an array of data.</td></tr>
+<tr><td><code>data=</code></td><td>A pandas DataFrame the other arguments can reference.</td></tr>
+<tr><td><code>hue=</code> / <code>style=</code></td><td>Grouping variable for colour / for marker style.</td></tr>
+<tr><td><code>ax=</code></td><td>Existing Matplotlib Axes to draw onto.</td></tr>
+<tr><td><code>legend=False</code></td><td>No legend.</td></tr>
+</table>
+<h3>Easy to confuse</h3>
+<ul class="traps">
+<li>In <code>lineplot</code> the line is the mean and the band is its 95% confidence interval, not a sum or the raw rows.</li>
+<li><code>hue=</code> is colour; <code>style=</code> is marker shape.</li>
+<li>Returning an Axes and accepting <code>ax=</code> are two separate features.</li>
+<li><code>nunique()</code> on <code>video_id</code> counts distinct videos, not views.</li>
+<li>Note pairings: palettes go with "sensible by default", aesthetic elements with "themes", built on Matplotlib with "modifiable Matplotlib objects".</li>
+<li><code>label=</code> is Matplotlib's legend argument; <code>hue=</code> is Seaborn only.</li>
+</ul>
+</section>
+
+<section class="lec" id="L7">
+<h2><span class="tag">L7</span> Distributions, Histograms, Box plots, Violin plots</h2>
+<p class="gist">Summary statistics give a sense of the data but not its shape. Histograms, box plots and violin plots show the distribution, on a used car sales dataset (slides) and YouTube data with Seaborn (notebook).</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Worked example: 12, 30, 25, 15, 18, 22, 34, 40, sorted first, n = 8. Mean = 196/8 = 24.5. Standard deviation (the "spread" of values) = square root of the sum of (x_i - mean)^2 over <strong>n - 1</strong> = sqrt(656/7) = 9.68.</li>
+<li>Percentile rank: <code>i = (P/100)(n - 1) + 1</code>. Integer i: value is x_i. Otherwise split i into integer part k and decimal part d and interpolate: x_k + d(x_k+1 - x_k). 25% (first quartile): i = 2.75, 15 + 0.75(18 - 15) = 17.25. 50% (median): i = 4.5, 23.5. 75% (third quartile): i = 6.25, 30 + 0.25(34 - 30) = 31.</li>
+<li>Used car sales dataset (99187 rows): the mean price, 16805, is the "average" price; the 25% to 75% rows (9999 to 20870, median 14495) give the "typical" price range.</li>
+<li><strong>Histogram</strong>: similar to a bar plot, but the x-axis is also quantitative, cut into discrete quantitative bins.</li>
+<li>Bin size, Hyundai prices: $8000 bins (20 bins) are coarse, not enough detail; $1600 bins (100 bins) are "optimal" and show two distinct peaks; $160 bins (1000 bins) are fine, too much detail, noisy.</li>
+<li>The cumulative histogram of Hyundai prices goes flat: almost all cars are below about $38K.</li>
+<li>"Foundation Lightness Around the World" (The Pudding): US bestsellers have the most variety, Nigeria focuses on darker shades, Japan and India mainly have lighter shades.</li>
+<li><strong>Box plot</strong>: box from Q1 (25th percentile) to Q3 (75th), line at the median, whiskers based on 1.5 x IQR (IQR = Q3 - Q1), points beyond are outliers. Excellent for comparing distributions of multiple categorical items.</li>
+<li>"Ranking the Ivies" (Washington Post): annual earnings 10 years after starting school. Whiskers end in circles at the 10th and 90th percentiles; box 25th to 75th; line at the median. Rows run from top earners (Harvard) to bottom earners (Brown).</li>
+<li><strong>Violin plot</strong>: a smoothed version of a histogram, mirrored. Like box plots, excellent for comparing multiple categories, but it shows the shape (Hyundai's two peaks): "violin plot = box plot + histogram plot". National Geographic's "Migration Waves" uses non-mirrored violins. In Seaborn a box plot is sometimes plotted inside the violin.</li>
+<li>Notebook: histograms show one distribution at a time; box and violin plots show several. In the NBA box plot February is wide; March and December are narrow because they have the fewest trending videos.</li>
+<li>Average views of 4 channels as grouped bars or lines: same information, but the line plot is clearer month over month; the bar plot is cluttered and may be best for comparing channels in one month.</li>
+<li>Most Seaborn functions share <code>x=</code>, <code>y=</code>, <code>data=</code>, <code>hue=</code>, <code>palette=</code>.</li>
+</ul>
+<h3>Terms to know</h3>
+<dl>
+<dt>Distribution</dt><dd>The spread of values of a quantitative variable.</dd>
+<dt>IQR</dt><dd>Inter-quartile range, Q3 - Q1.</dd>
+</dl>
+<h3>Code to recognise</h3>
+<pre><code>sns.barplot(x='trending_month', y='views', data=df_nba)    # bar = MEAN views per month, error bar = 95% CI
+df_nba[['trending_month', 'views']].groupby('trending_month').mean().reset_index()  # checks the bar heights
+sns.countplot(x='trending_month', data=df_nba)             # number of videos per month
+
+sns.histplot(x='views', data=df_nba, stat='percent')       # same shape, only the y scale changes
+sns.histplot(x='views', data=df_two, hue='channel_title', bins=40)                    # two histograms, layered
+sns.histplot(x='views', data=df_two, hue='channel_title', bins=40, multiple='stack')  # stacked instead
+
+sns.boxplot(x='trending_month', y='views', data=df_two, hue='channel_title')   # two boxes per month
+
+sns.violinplot(x='trending_quarter', y='views', data=df_nba, density_norm='count')
+sns.violinplot(x='trending_quarter', y='views', data=df_two, inner='quartiles')  # quartile lines, not a mini box plot
+sns.violinplot(x='trending_quarter', y='views', data=df_two, hue='channel_title', split=True)  # two halves of one violin
+
+sns.color_palette()                                        # the current palette
+sns.set_palette("Set1")                                    # sets a palette
+sns.boxplot(x='trending_month', y='views', data=df_nba, palette='hls',
+            hue='trending_month', legend=False)            # palette= will require hue=</code></pre>
+<table class="api"><tr><th>Call</th><th>What it does</th></tr>
+<tr><td><code>.hist(x, bins=n)</code></td><td>Matplotlib. <code>bins</code>: number of bins or a list of bin edges (variable widths). <code>density=True</code> normalizes area to 1; <code>cumulative=True</code> plots the cumulative distribution.</td></tr>
+<tr><td><code>sns.histplot()</code></td><td><code>bins</code>: a number, a list of bin edges or a built-in automatic rule (automatic if omitted). Also on the slide: <code>binwidth</code>, <code>hue</code>, <code>multiple</code>, <code>element</code>, <code>stat</code>, <code>cumulative</code>.</td></tr>
+<tr><td><code>stat=</code></td><td><code>count</code> (default); <code>frequency</code>: count divided by bin width; <code>probability</code>: heights sum to 1; <code>percent</code>: heights sum to 100; <code>density</code>: total area equals 1.</td></tr>
+<tr><td><code>multiple=</code></td><td><code>layer</code> (default), <code>stack</code>, <code>dodge</code>, <code>fill</code>.</td></tr>
+<tr><td><code>.boxplot(x)</code>, <code>.violinplot(x)</code></td><td>Matplotlib: several categories by passing x as a list of distributions.</td></tr>
+<tr><td><code>sns.boxplot()</code>, <code>sns.violinplot()</code></td><td>Categories from the <code>x=</code> and <code>y=</code> columns of <code>data=</code>; <code>hue=</code> adds nested grouping; swap x and y for horizontal or vertical.</td></tr>
+<tr><td><code>density_norm=</code></td><td><code>area</code>: same area; <code>count</code>: width scaled by number of observations; <code>width</code>: same width.</td></tr>
+<tr><td><code>palette=</code></td><td>Palette name, palette object or list of colours.</td></tr>
+</table>
+<h3>Easy to confuse</h3>
+<ul class="traps">
+<li>Standard deviation divides by n - 1; the mean by n.</li>
+<li><code>barplot</code> is the mean per category; <code>countplot</code> is the number of rows per category.</li>
+<li><code>density</code> (area = 1), <code>probability</code> (heights sum to 1), <code>percent</code> (heights sum to 100).</li>
+<li>Standard box plot: whiskers from 1.5 x IQR, outliers drawn. "Ranking the Ivies": whiskers at the 10th and 90th percentiles.</li>
+</ul>
+</section>
+
+<section class="lec" id="L8">
+<h2><span class="tag">L8</span> Hierarchical Plots</h2>
+<p class="gist">Charts for parts of a whole and for nested or overlapping groups. The notebook builds pie, tree map, waffle and Venn charts on Matplotlib with Olympic athlete data.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Overview slide, seven types: pie chart, donut chart, sunburst chart, Venn diagram, tree map, waffle chart, dendrogram.</li>
+<li><strong>Pie chart</strong> (top 5 countries by medal-winning athletes, 2016 Olympics; USA 211 of 694 = 30.4%). Slices <strong>must sum to 100%, otherwise we have a corrupted plot</strong>. It is visually easier to compare ONE OR MORE vs ALL than ONE vs ONE. Notebook: pies are for part-to-whole comparison and are not as good as bar plots for direct comparison between items.</li>
+<li>Top 20 countries pie: "Is angle A greater than angle B?" Angles are harder to gauge visually than lengths, and so many parts to the whole are hard to interpret. Bar charts may be better than pie charts for comparing many items.</li>
+<li>A pie that works: "Loggerhead Nests Most Common on North Florida Coast" (93%, 5%, 2%) shows one dominant species.</li>
+<li><strong>Donut chart</strong> = "hollowed out" pie chart. You interpret arc lengths instead of angles, but functionally there is no difference from a pie. The centre frees up "real estate" for other plot elements, e.g. title, legend.</li>
+<li><strong>Sunburst chart</strong> = donut charts extended for hierarchical data. Root in the centre, tier 1 is the inner ring (A, B, C), tier 2 the outer ring (A1, A2, ...). A + B + C = 100% and (A1 + A2) + (B1 + B2) + (C1 + C2) = 100%. For m &lt; n, tier m is the parent and tier n the child, nested within its parent. Example: The Guardian, "Which companies caused global warming?", four tiers.</li>
+<li><strong>Venn diagram</strong>: overlapping circles or any shape showing relationships between multiple items. Particularly useful for showing intersections; the size of the contained area is usually not important. It shows ALL intersections, so n sets give <code>2^n - 1</code> regions (4 sets: 15; 7 sets: 127). An <strong>Euler diagram</strong> does NOT show all intersections. Hard to interpret beyond 2 or 3 sets.</li>
+<li><strong>Tree map</strong>: the area of each rectangle is proportional to its value; tier 1 groups are subdivided into tier 2. Finviz stock map: better than sunburst charts for showing many parts to the whole. Nathan Yau's degree map: use colour to highlight particular tiles. Piero Zagami's "The global economic cancer burden": a creative way to compare two different tree maps. Rules: rectangles MUST be scaled consistently; the tiling algorithm gives less freedom to arrange items; NO meaningful sort order of values within each tier.</li>
+<li><strong>Waffle chart</strong>: each square represents a unit; the groups sum to 100%. Bloomberg example on Stable Diffusion images, perceived gender by occupation, 300 squares each: architect 237/300 = 79% man, 56/300 = 18.7% woman, 7/300 = 2.3% ambiguous. Notebook: similar to tree maps, but shows the percentages of how an item breaks down into constituent categories.</li>
+<li><strong>Dendrogram</strong> = tree diagram: root node, intermediate nodes, branches, leaves (leaf nodes). Examples: NESTA skills tree with a bar plot at the leaves; Mike Bostock's Flare data visualization library class hierarchy; Stefanie Posavec's "Literary Organism" (part, chapters, paragraphs, sentences, words).</li>
+<li>Libraries: Matplotlib itself for pies (<code>plt.pie()</code>, <code>ax.pie()</code>); <code>matplotlib_venn</code> for Venn diagrams; <code>squarify</code> for tree maps; <code>PyWaffle</code> for waffle maps. Hierarchy in a squarify tree map needs nested calls that subdivide each rectangle.</li>
+</ul>
+<h3>Terms to know</h3>
+<dl>
+<dt>Tier</dt><dd>A level of the hierarchy; the lower-numbered tier is the parent.</dd>
+<dt>Euler diagram</dt><dd>Like a Venn diagram, but not all intersections are shown.</dd>
+</dl>
+<h3>Code to recognise</h3>
+<pre><code>df = df[(df.Year == 2016) &amp; (df.Medal.notna())]        # 2016 rows with a medal
+counts = df[['NOC', 'ID']].drop_duplicates().groupby('NOC').count() \
+    .sort_values(by='ID', ascending=False).reset_index()   # each athlete counted once
+df2 = counts.head(8).copy()                            # top 8 countries
+df2.loc[8, :] = ["Other", counts['ID'][8:].sum()]      # 9th row: the rest, summed
+
+ax.pie(df2.ID, labels=df2.NOC,                         # wedge sizes, labels
+       explode=[0, 0, 0, 0, 0, 0, 0, 0, 0.1],          # one offset per wedge: "Other" pulled out
+       labeldistance=0.7)                              # labels inside the pie
+
+squarify.plot(df2.ID, label=df2.NOC, color=sns.color_palette('Set3'), ax=ax)  # rectangles fill the area
+ax.set_xticks([]); ax.set_yticks([])
+
+pywaffle.Waffle.make_waffle(rows=30, columns=26,       # 30 x 26 = 780 squares
+                            values=df2.ID, labels=df2.NOC.to_list(),
+                            title={'label': '...', 'loc': 'left'},   # title text, left aligned
+                            ax=ax, vertical=True, cmap_name='Set3')
+
+athletes2016 = set(df[df.Year == 2016].ID)             # each athlete ID once
+venn.venn2(subsets = (athletes2016, athletes2012), set_labels=('2016', '2012'))
+venn.venn3(subsets = (athletes2016, athletes2012, athletes2008),
+           set_labels=('2016', '2012', '2008'), ax=ax)  # three sets on an existing Axes</code></pre>
+<table class="api"><tr><th>Call</th><th>What it does</th></tr>
+<tr><td><code>squarify.plot(sizes, label=, ax=)</code></td><td>Tree map, rectangles sized by value.</td></tr>
+<tr><td><code>Waffle.make_waffle(rows=, columns=, values=, labels=)</code></td><td>Waffle chart on a rows by columns grid.</td></tr>
+</table>
+<h3>Easy to confuse</h3>
+<ul class="traps">
+<li>Venn shows all intersections (<code>2^n - 1</code>, not 2^n); Euler does not.</li>
+<li>Donut: a pie with a hole. Sunburst: several rings, inner ring is the parent tier.</li>
+<li>What carries the value: pie angle, donut arc length, tree map area, waffle count of squares. Venn area usually carries nothing.</li>
+<li>Many parts of a whole: tree map over sunburst, bar chart over pie.</li>
+<li><code>labels=</code> for pie and waffle, <code>label=</code> for squarify, <code>set_labels=</code> for Venn.</li>
+</ul>
+</section>
+
+<section class="asg" id="A2">
+<h2><span class="tag">A2</span> Assignment 2: Ivy League Graduate Earnings and Rising Global Temperatures</h2>
+<p class="gist">Re-create two published charts with pandas, Matplotlib and Seaborn only: the Washington Post "Ranking the Ivies" box plots from <code>college-earnings.csv</code> and Bloomberg's "The Average Global Temperature Keeps Climbing" histograms from <code>temps.csv</code> (50 marks each).</p>
+<h3>What it exercised</h3>
+<ul>
+<li>Q1: box plots built from pre-computed percentiles (10th, 25th, 50th, 75th, 90th), because the underlying distribution, the normal input for Seaborn box plots, is not available.</li>
+<li>Box from 25th to 75th percentile, line at the median, whiskers to the 10th and 90th percentiles ending in empty white circles.</li>
+<li>Rows ranked by median; one given hex colour per school.</li>
+<li>Left-justified title and sub-title, title larger and bold; grey dotted guide lines at the x ticks.</li>
+<li>Q2: one histogram per decade of monthly temperature deviations from the 1951-1980 average. <code>temps.csv</code> has a row per year and a column per month, so reshaping may be needed.</li>
+<li>Background <code>#6EC5FA</code>; <code>'coolwarm'</code> palette, each histogram's colour chosen from its decade's mean deviation (2010s roughly +0.8 degrees C). Hint: <code>sns.color_palette()</code> makes a palette for sampling colours.</li>
+<li>Black outline on each histogram, bins of equal width, vertical dashed white line at the 1951-1980 average, title, text annotations, tick labels.</li>
+<li>Submission: one ZIP per group, cells run top to bottom, attribution section.</li>
+</ul>
+</section>

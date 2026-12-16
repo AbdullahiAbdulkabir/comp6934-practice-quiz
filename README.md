@@ -6,6 +6,7 @@ Self-made practice questions for COMP 6934 Introduction to Data Visualization, c
 - `bank.html` is the first, larger drill bank: 985 questions with more detail and more code than the course quizzes ask for. `question_bank.md` is the same set in printable form.
 - `questions_v2/` and `questions/` hold the two question sets as JSON.
 - `python3 build_quiz.py` rebuilds the pages from the JSON files.
+- `summary/` holds the revision notes for each lecture as HTML sections, and `python3 build_summary.py` turns them into `course_summary.pdf` (needs Google Chrome for the PDF step).
 
 Both pages are single files with no dependencies; open them in a browser.
 

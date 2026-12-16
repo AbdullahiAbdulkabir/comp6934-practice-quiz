@@ -1,0 +1,246 @@
+<section class="lec" id="L1">
+<h2><span class="tag">L1</span> Introduction</h2>
+<p class="gist">The instructor's medical-imaging research (CT body composition, early diagnosis of Alzheimer's disease) shows the basic chart types at work. The lecture then sets out the course goals, materials and rules.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Images shown: MRI (brain; tumour), PET (glucose map of the brain), CT, OCT (retinal layers, retinal vasculature). Clinicians use them for <strong>diagnosis</strong> (disease? sub-type, stage?), <strong>prognosis</strong> (survivability? recovery time?), <strong>treatment planning</strong> (surgery? chemo- or radio-therapy?) and <strong>monitoring</strong> (improve or worsen? rate of progress or decline?).</li>
+<li>Pipeline: images → CNN segmentation of a 3D CT scan (a stack of 2D slices) → measurements (volumes, z-scores) → machine learning to predict disease and/or health outcomes.</li>
+<li>Precision study: 30 individuals scanned 3 to 6 times using low-dose CT in a day. "Age and Sex Distribution" is a <strong>1D scatter plot</strong>: one marker per person on a single Age axis (red circles, blue plus signs).</li>
+<li>"Volume CV vs. Baseline Volume" figures are <strong>2D scatter plots</strong>: x = baseline volume (cm³), y = coefficient of variation (%), blue × = M, red × = F. Notes: CV is higher for lower leg muscle; CV is higher for IMAT (axis to about 11%; SAT about 2%, VAT about 8%); "we have 3–5 litres of skin".</li>
+<li>"Test-retest Whole Body Muscle Volume versus L3mid Cross-sectional Area": scatter plot; x = muscle area in a 2D slice from the middle of the L3 vertebra, y = whole-body muscle volume. One person's repeat scans share a colour and a dashed connecting line. The grey straight "Global Regression" line is y = 135.06x + 2370.54.</li>
+<li>Longitudinal study: one patient at baseline, 3 months, 6 months, 1 year, 2 years (timepoints 1 to 5). <strong>Line plots</strong> of percent change from baseline for 11 tissues; every line starts at 0% and is labelled in its own colour. Volume up: skeletal muscle, the five adipose tissues, aortic calcification; down: kidneys, liver, spleen. Radiodensity (HU) up: the five adipose tissues, liver, left kidney; down: skeletal muscle, spleen, right kidney, AOC. Skeletal muscle: 10.8% volume increase below 27 HU after 2 years. A four-panel slide repeats the chart for four patients, each with its own y-range.</li>
+<li>Alzheimer's: progressive neurodegeneration causing increasing loss of cognitive functions; tau tangles and amyloid plaques; enlarged ventricles and cortical thinning on MRI; hypometabolism on FDG-PET.</li>
+<li>Data: N = 2984 FDG-PET and MRI images from 1294 subjects in 7 stratified groups. DAT−: sNC 753, uNC 110, sMCI 881. DAT+: pNC 58, pMCI 486, eDAT 232, sDAT 464. A classifier trained on sNC and sDAT gives each image an FDG-PET DAT score (FPDS) from 0 to 1.</li>
+<li>"Z-scape": a <strong>heatmap</strong>; rows = brain ROIs, columns = patients grouped by diagnosis, colour = z-score from −5 to 5.</li>
+<li>FPDS charts. <strong>Histogram ≡ bar plot</strong>: x = FPDS bins, y = fraction of images; sNC piles up near 0, sDAT near 1. The five in-between groups: a <strong>stacked histogram</strong>. <strong>Heatmaps</strong> of age band (or time to conversion) against group: colour = FPDS or accuracy (0 to 1), printed number = count of images, blank = no images. <strong>Correlation plot</strong>: scatter of FPDS against t-tau/Aβ1-42 with a fitted line, r and p; best correlation is uNC, r = 0.3005.</li>
+<li>Learning goals: (1) learn to use Python/Jupyter, with examples and theory for standard plot types; (2) learn visual perception principles and design heuristics for effective visualizations (both: lectures); (3) build standard visualizations, matching chart type to data type (assignments); (4) independently select, construct and refine a set of visualizations for a real dataset (project). Logos: python, jupyter, matplotlib, seaborn, plotly, pandas.</li>
+<li>Rules: textbook Andy Kirk, "Data Visualisation: A Handbook for Data Driven Design" (3rd edition). 10 quizzes, individual; 6 assignments and the project, in groups. Grading on a curve; no individual exceptions, deferred quizzes or late submissions. Cheating: 0 mark, department head notified.</li>
+<li>Project: 1-page proposal (ungraded); final report with introduction, questions, at least 5 distinct plot types, story-driven plots (each supports a specific point and has a caption or text) and conclusions; LaTeX, 12pt, 8 pages plus title page, Python code submitted.</li>
+</ul>
+<h3>Terms to know</h3>
+<dl>
+<dt>Coefficient of variation (CV)</dt><dd>standard deviation / mean × 100; a small CV means the repeat scans agree closely.</dd>
+<dt>SKM; SAT, VAT, IMAT, EpAT, ParaAT</dt><dd>skeletal muscle; subcutaneous, visceral, intermuscular (also written intramuscular), epicardial and paracardial adipose tissue.</dd>
+<dt>AOC, SPL, LKID, RKID</dt><dd>aortic calcification, spleen, left and right kidney.</dd>
+<dt>HU</dt><dd>the unit of CT radiodensity.</dd>
+<dt>NC, MCI, DAT</dt><dd>normal control, mild cognitive impairment, dementia of Alzheimer's type (current diagnosis).</dd>
+<dt>s, u, p, e</dt><dd>stable, unstable, progressive, early (longitudinal diagnosis shift).</dd>
+</dl>
+<h3>Easy to confuse</h3>
+<ul class="traps">
+<li>CV = std / mean × 100; a z-score is (x − μ) / σ (Lecture 3).</li>
+<li>Histogram (bars side by side per bin), stacked histogram (segments on top of one another), heatmap (grid of coloured cells: number = count, colour = measure).</li>
+<li>Skeletal muscle: volume up, radiodensity down. Liver: volume down, radiodensity up.</li>
+</ul>
+</section>
+
+<section class="lec" id="L2">
+<h2><span class="tag">L2</span> Matplotlib</h2>
+<p class="gist">Matplotlib is the base plotting library that many other Python libraries build on. The lecture covers the parts of a plot, the Figure and Axes objects, and the functional and object-oriented APIs.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Landscape slide: libraries cluster around Matplotlib (seaborn, pandas, cartopy, networkx, scikit-plot), javascript (plotly, bokeh), d3js (vega, altair) and OpenGL. Notes: 1 Matplotlib, 2 plotly, 3 bokeh; OpenGL = low-level graphics; scikit-plot = machine learning; pandas = structured/tabular (e.g. CSV) data manipulation; many high-level viz libs use Matplotlib.</li>
+<li>pyviz.org: matplotlib has 23k stars, 438 contributors and 1M conda downloads a month, ahead of plotly.py (577k) and bokeh (481k).</li>
+<li>"Matplotlib is a comprehensive library for creating static, animated, and interactive visualizations in Python." "Matplotlib makes easy things easy and hard things possible." Name: Mat = MATLAB-style API, lib = library. Pro: every component is customizable. Con: "decent" plots might take a lot of manual effort.</li>
+<li>Anatomy of a plot ("Student Interest Through the Term"): title, legend, x-axis label, y-axis label, x-axis ticks, y-axis ticks.</li>
+<li><strong>Figure</strong>: a "container" for everything in the plot. <strong>Axes</strong> ("axis" on the slide): holds all the elements of one plot. A Figure can hold several Axes: multiple plots in a figure.</li>
+<li><strong>Functional API</strong>: the legacy way; global functions acting on a hidden Figure and Axes. <strong>Object-oriented API</strong>: you create Figure and Axes explicitly and call object methods. Same capability, 1-to-1 correspondence.</li>
+<li>Benefit 1 of objects: a plot can be built up over multiple notebook cells, because fig and ax are variables; functional customizations made in a later cell are lost. Benefit 2: objects can be passed around (a function can return fig, ax), giving reusable, modular code.</li>
+<li>Figure size: default 6.4 by 4.8 inches (4:3). Choose by the aspect ratio that suits the data or plot type, the medium (social media prefers portrait, PowerPoint works well widescreen) and surrounding elements such as text.</li>
+<li>An Axes added to fill 0 to 100% of the Figure leaves labels and ticks outside the saved canvas: Jupyter shows them, the saved file does not. <code>tight_layout()</code> will not move explicitly added Axes (it only warns); Axes from <code>plt.subplots()</code> are extended so Matplotlib can adjust them.</li>
+<li>Lines are <code>Line2D</code> objects. Ticks have no object type: lists of locations (floats) and labels (strings).</li>
+<li>Summary: functional API for simple tasks and quick exploration; object-oriented API preferred for any complex task; create Figures with <code>plt.subplots()</code>.</li>
+</ul>
+<h3>Terms to know</h3>
+<dl>
+<dt>pyplot</dt><dd>the Matplotlib submodule with the plotting functionality, almost universally loaded as <code>plt</code>.</dd>
+<dt>Getter and setter methods</dt><dd><code>get_...</code> reads a property, <code>set_...</code> changes it.</dd>
+</dl>
+<h3>Code to recognise</h3>
+<pre><code>import matplotlib.pyplot as plt
+df = df[df.channel_title == 'Marvel Entertainment'].sort_values(by='views')
+
+# Functional API: all in one cell
+plt.figure(figsize=(6,3))                    # (width, height) in inches
+plt.plot(df['views'], df['likes'], color='red', linewidth=2, linestyle='dashed', label='Views')
+plt.plot(df['views'], df['comment_count'], color='purple', linewidth=2, linestyle='dotted', label='Comments')
+                                             # second call = second line on the same plot
+plt.xlabel('Views')
+plt.title('Trending Marvel Entertainment Videos')
+plt.legend(loc='upper left')                 # legend text comes from label=
+plt.xlim((0, df['views'].max()))             # visible x-range
+plt.ylim((0, 650000))
+
+# Object-oriented API
+fig = plt.figure(figsize=(6,4))
+ax1 = fig.add_axes([0, 0.5, 1, 0.5])         # [left, bottom, width, height]: top half
+ax2 = fig.add_axes([0, 0, 1, 0.5])           # bottom half
+
+fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(6,4))   # 2 rows, 1 column: ax1 above ax2
+ax1.plot(df['views'], df['likes'], label="Likes", color='red', linewidth=2, linestyle='solid')
+ax2.plot(df['views'], df['comment_count'], label="Comments", color='purple', linewidth=2, linestyle='dashed')
+ax1.set_ylabel('Likes')
+ax2.set_xlabel('Views')
+ax1.set_xticks([0, 0.5e7, 1e7, 1.5e7, 2e7])               # where the ticks sit
+ax1.set_xticklabels(['0', '5M', '10M', '15M', '20M'])     # text shown at them
+fig.tight_layout()                           # fit all content inside the Figure
+fig.savefig('my_plot.pdf')
+
+lines = ax.get_lines()                       # list of Line2D, one per plotted line
+lines[0].set_color('orange')                 # recolours the first line only
+fig = plt.gcf(); ax = plt.gca()              # current Figure / Axes of the functional API, same cell only</code></pre>
+<table class="api"><tr><th>Call</th><th>What it does</th></tr>
+<tr><td><code>plt.figure(figsize=(w, h))</code></td><td>Creates a Figure; inches, width first.</td></tr>
+<tr><td><code>fig.add_axes([l, b, w, h])</code></td><td>Adds an Axes; fractions of the figure width and height.</td></tr>
+<tr><td><code>plt.subplots(nrows, ncols)</code></td><td>Returns a Figure and a grid of Axes.</td></tr>
+<tr><td><code>plt.xlabel / ylabel / title / xlim / ylim</code></td><td>On an Axes: <code>set_xlabel</code>, <code>set_ylabel</code>, <code>set_title</code>, <code>set_xlim</code>, <code>set_ylim</code>.</td></tr>
+<tr><td><code>plt.plot / legend / savefig</code></td><td>Same names on objects: <code>ax.plot</code>, <code>ax.legend</code>, <code>fig.savefig</code>.</td></tr>
+<tr><td><code>ax.get_xticks()</code>, <code>ax.get_xticklabels()</code></td><td>Read tick locations and labels.</td></tr>
+</table>
+<h3>Easy to confuse</h3>
+<ul class="traps">
+<li>Figure (whole image) and Axes (one plot): a Figure holds Axes, never the reverse.</li>
+<li><code>plt.xlabel()</code> becomes <code>ax.set_xlabel()</code>; there is no <code>ax.xlabel()</code> or <code>ax.set_legend()</code>.</li>
+<li><code>figsize</code>: inches, (width, height). <code>add_axes</code>: fractions, [left, bottom, width, height].</li>
+<li><code>plt.subplots(2, 1)</code> is two rows: stacked panels, not side by side.</li>
+<li><code>set_xlim</code> sets the visible range, <code>set_xticks</code> the tick positions, <code>set_xticklabels</code> the tick text.</li>
+<li><code>tight_layout()</code> rearranges; <code>savefig()</code> writes the file.</li>
+<li><code>plt.gcf()</code> returns the Figure, <code>plt.gca()</code> the Axes.</li>
+</ul>
+</section>
+
+<section class="lec" id="L3">
+<h2><span class="tag">L3</span> Line, Scatter and Bar Plots</h2>
+<p class="gist">The three basic plot types: many other plots are derived from them and they do the "heavy lifting" for most data visualization needs.</p>
+<h3>Key ideas</h3>
+<ul>
+<li><strong>Line plot</strong>: shows the <em>trend</em> of y with regard to x. Points are connected with lines, sometimes curved. x needs to have a meaningful order. Colours or linestyles distinguish multiple lines.</li>
+<li>Financial Times (John Burn-Murdoch), "Alastair Cook towers above all other English test batsmen": cumulative runs in test matches by date. Cook's line visually "towers"; a few players are coloured and labelled on the chart with their averages (Cook 44.9, Root 50.9); the other, not so popular players are thin grey lines.</li>
+<li>The Economist, "Antarctic sea-ice extent, standard deviations relative to 1991-2020", five-day moving average: the y-axis is a z-score, z = (x − μ) / σ, "how many σ away from μ?". Data from 1991-2020 was used to compute μ (mean) and σ (std). Faint lines are 1979-2020; 2021, 2022 and 2023 are highlighted; 2023 falls to about −6 in July. Gaussian (normal) distribution: 68.27% within ±1σ, 95.45% within ±2σ, 99.73% within ±3σ.</li>
+<li>Aspect ratio can greatly influence a line plot: in a narrow frame the slope appears steeper (✗), in a wide frame flatter (✗); the square frame is ✓.</li>
+<li><strong>Scatter plot</strong>: shows the x vs y <em>relationship</em>; each marker is a data point. x need not be ordered. Colours or marker styles distinguish categories or groups.</li>
+<li>NPR: x = average income for the top 1%, y = average income for the bottom 90%, one labelled point per year. "Between 1930 and 1970s, only the bottom 90% saw their incomes rise" (points climb); "After 1980, only the top 1% saw their incomes rise" (points move right).</li>
+<li>Washington Post: x = percentage of healthy years, y = life expectancy; each point is a country, colour = continent.</li>
+<li>Old Faithful geyser: x = eruption duration, y = waiting time between eruptions (dependent variable as y). Two clusters: shorter span and more frequent; longer span and less frequent.</li>
+<li>Combining scatter with line: NASA temperature anomaly, 1880-2020, grey points plus a black moving-average line. The line highlights the trend, the scatter the underlying data.</li>
+<li><strong>Bar plot</strong>: comparison between multiple items. Height or length represents the value; the other axis is the "item" (categorical) axis. Horizontal is functionally the same as vertical.</li>
+<li>Bar examples: "2023 Top YouTube Channels (by Number of Days with a Trending Video)", NBA first; MrBeast and Tom Scott have the same number. "Population using plug types" (#DayDohViz): C about 2 billion, D above 1.5 billion, only one tick mark (1 billion people). EU survey on AI: a <strong>diverging + stacked bar plot</strong>, "negative" side left of 0%, "positive" side right, segments add up to 100%.</li>
+<li>Bar rules: the value axis starts from 0 (an axis starting at 150 is ✗). Use quantitative ("ranked") ordering, not alphabetical; sort the data before plotting. If labels overlap, use horizontal bars.</li>
+</ul>
+<h3>Terms to know</h3>
+<dl>
+<dt>Moving average</dt><dd>the smoothed line through noisy points (NASA chart; five-day in the sea-ice chart).</dd>
+</dl>
+<h3>Code to recognise</h3>
+<pre><code>df_videocounts = df[['video_id', 'channel_title']].drop_duplicates().groupby('channel_title').count().reset_index().sort_values(by='video_id', ascending=False)
+# drop_duplicates(): each video once; count(): unique videos per channel; most videos first
+top_channels = df_videocounts['channel_title'].head(4)
+df['video_id'].value_counts()                # rows per video = days it was trending
+
+fig, ax = plt.subplots()
+ax.scatter(df[df.channel_title.isin(top_channels)].views, df[df.channel_title.isin(top_channels)].comment_count)
+                                             # four channels in one call: one colour
+ax.scatter(df[df.channel_title == 'NBA'].views, df[df.channel_title == 'NBA'].comment_count, marker='.', label='NBA')
+ax.scatter(df[df.channel_title == 'FORMULA 1'].views, df[df.channel_title == 'FORMULA 1'].comment_count, marker='s', label='FORMULA 1')
+                                             # one call per group: new colour each call
+ax.set_xlim((0, 1e7))
+ax.legend()                                  # lists the label= values
+
+ax.scatter(df[df.video_id == '-VSq4JcmCCI'].views, df[df.video_id == '-VSq4JcmCCI'].likes, s=500, marker='o')   # large circles
+ax.plot(df[df.video_id == '-VSq4JcmCCI'].views, df[df.video_id == '-VSq4JcmCCI'].likes)   # line through the same points
+
+top10_channels = df_videocounts.head(10)
+ax.bar(top10_channels.channel_title, top10_channels.video_id)     # vertical: labels overlap
+ax.barh(top10_channels.channel_title, top10_channels.video_id)    # horizontal: readable
+top10_channels = top10_channels.sort_values(by='video_id')        # ascending: largest bar ends at the top of barh</code></pre>
+<table class="api"><tr><th>Call</th><th>What it does</th></tr>
+<tr><td><code>ax.plot(x, y)</code></td><td>Line plot.</td></tr>
+<tr><td><code>ax.scatter(x, y)</code></td><td>Scatter plot; circles by default.</td></tr>
+<tr><td><code>marker=</code></td><td>Point shape: '.', 'o', '^', 'v', 's' (square), '*' (star).</td></tr>
+<tr><td><code>s=</code></td><td>Point size: one number for all points, or a list for individual sizes.</td></tr>
+<tr><td><code>ax.bar(labels, values)</code></td><td>Vertical bars.</td></tr>
+<tr><td><code>ax.barh(labels, values)</code></td><td>Horizontal bars.</td></tr>
+</table>
+<h3>Easy to confuse</h3>
+<ul class="traps">
+<li>Line = trend, ordered x, points joined. Scatter = relationship, x need not be ordered, points not joined. Bar = comparison between items.</li>
+<li><code>s=</code> is size; <code>marker=</code> is shape; <code>marker='s'</code> is a square.</li>
+<li><code>value_counts()</code> on video_id gives trending days per video; the drop_duplicates and groupby chain gives unique videos per channel.</li>
+<li>A z-score of −6 is six standard deviations below the mean, not 6 percent.</li>
+<li>Diverging (two sides of zero) and stacked (segments end to end): the EU chart is both.</li>
+</ul>
+</section>
+
+<section class="lec" id="L4">
+<h2><span class="tag">L4</span> Data</h2>
+<p class="gist">What data is, its properties (raw or summarized, continuous or categorical), its types on the TNOIR scale and the tidy-data rules for handling it.</p>
+<h3>Key ideas</h3>
+<ul>
+<li>Data is any sort of recorded information, anything that is stored: exam scores, census, medical lab results and images, sales info.</li>
+<li>The data drives four choices: plot types, statistical analyses to use, perspective of the story to tell, stylistic details.</li>
+<li><strong>Raw (underlying) data</strong>: most detailed, granular form; allows for wider exploration; may be expensive to store. <strong>Summarized data</strong>: provides different data characteristics; may reduce scope of analysis; may provide efficient storage. Raw to summarized is possible (✓), summarized back to raw is not (✗). Example: 14 superhero movies become one row per Company with Movie Count (DC 5, Marvel 9), Minimum Rating, Maximum Rating, Total Worldwide Gross.</li>
+<li><strong>Derived data</strong>: raw data → transform → derived data: range (min-max), distribution (mean/std), percentage, time elapsed, tokens.</li>
+<li><strong>Continuous</strong> = quantitative = infinite set of values (Rating, Gross Worldwide). <strong>Categorical</strong> = qualitative = finite set of values (Original Title, Company).</li>
+<li>"Recent Superhero Movies": a horizontal bar per movie is ✓. A line joining the movie titles is ✗: in-between values on the categorical axis do not make sense.</li>
+<li><strong>TNOIR</strong>: Textual (human language, unstructured), Nominal (categorical data without order), Ordinal (categorical data with order), Interval (continuous data without true zero), Ratio (continuous data with true zero). Stanley Stevens originally developed the NOIR scale in 1946.</li>
+<li>Textual: newspaper articles, product descriptions, speech transcripts. Transform it into key properties (e.g. keyword frequency) or relational characteristics (e.g. LLM tokenization and embeddings).</li>
+<li>Nominal (qualitative): gender of a survey participant, meals on a restaurant menu, sport events in the Olympics, T-shirt colours. It may use numeric labels (1 = Rock, 2 = Paper, 3 = Scissors), but those labels have no order.</li>
+<li>Ordinal (qualitative) = nominal data + a notion of order: T-shirt sizes XS to XXL, Olympic medals, satisfaction rating of 1 to 5 stars.</li>
+<li>Interval (quantitative): forecasted temperature (°C), latitude and longitude. Consecutive values are separated by equal and consistent amounts, so differences are meaningful. It can have negative values, 0 is not a true zero, and ratios are not meaningful: 20°C is not twice as hot as 10°C.</li>
+<li>Ratio (quantitative): age in years, forecasted rainfall (mm), number of sales of a book, distance of the winning long jump (m). Zero means no amount, ratios are meaningful (40 years is twice 20 years), and it cannot have negative values.</li>
+<li><strong>Tidy data</strong>: each column is a variable, each row is an observation, each cell is a single value. Untidy movie tables: a variable split across multiple columns (Marvel Rating, DC Rating, ...); multiple variables in a single column (a variable column beside a value column); observations split across multiple rows; a cell containing multiple values ("7.3 / 1346913161").</li>
+<li>Tidy data was originally popularized by the R programming language. In pandas, <code>melt</code> goes to un-tidy and <code>pivot</code> un-melts to tidy; <code>pivot</code> does not support data aggregation. Both can also rearrange data to match the API of another library.</li>
+<li>Dangerous melt: melting on an identifier that is not unique (Company) loses information. All values are still present, but you can no longer tell which movie has the rating 8.7, and <code>pivot</code> cannot un-melt it.</li>
+</ul>
+<h3>Terms to know</h3>
+<dl>
+<dt>id_vars</dt><dd>identifier columns that <code>melt</code> keeps as they are.</dd>
+<dt>value_vars</dt><dd>columns that <code>melt</code> converts into key-value pairs: new <code>variable</code> (key) and <code>value</code> columns.</dd>
+</dl>
+<h3>Code to recognise</h3>
+<pre><code>df = pd.read_csv('marvel-dc-movies.csv')     # 14 rows: Original Title, Company, Rating, Gross Worldwide
+
+df.melt(id_vars=['Gross Worldwide'], value_vars=['Original Title', 'Company', 'Rating'])
+# Gross Worldwide stays; the other three become (variable, value) rows; same data, arranged differently
+
+df2 = df.melt(id_vars=['Original Title'], value_vars=['Company', 'Rating', 'Gross Worldwide']).sort_values(by='Original Title')
+# columns: Original Title, variable, value; 14 x 3 = 42 rows
+df2[df2.variable == 'Gross Worldwide'].value # the gross of each movie
+
+ax.scatter(df['Rating'], df['Gross Worldwide'])   # easy on tidy df: x and y are separate columns;
+                                                  # in df2 both sit in one 'value' column
+
+df_melt = df.melt(id_vars=['Original Title'], value_vars=['Company', 'Rating', 'Gross Worldwide'])
+df_melt.pivot(index=['Original Title'], columns='variable', values='value').reset_index()
+# index= identifier variables used when melting; columns= column with the key names; values= column with the values
+# pivot() puts the identifiers in the index; reset_index() makes them regular columns again
+
+df_melt = df.melt(id_vars=['Company'], value_vars=['Original Title', 'Rating', 'Gross Worldwide'])
+df_melt.pivot(index='Company', columns='variable', values='value')   # Company is not unique: cannot un-melt</code></pre>
+<table class="api"><tr><th>Call</th><th>What it does</th></tr>
+<tr><td><code>df.melt(id_vars=[...], value_vars=[...])</code></td><td>Unpivots from wide to long format.</td></tr>
+<tr><td><code>df.pivot(index=, columns=, values=)</code></td><td>Un-melts: one new column per key.</td></tr>
+</table>
+<h3>Easy to confuse</h3>
+<ul class="traps">
+<li>Nominal (no order) and ordinal (order): T-shirt colours are nominal, T-shirt sizes ordinal; Olympic sport events nominal, Olympic medals ordinal.</li>
+<li>Temperature in °C and latitude/longitude are interval; rainfall, age, sales and distance are ratio.</li>
+<li>Numeric labels do not make data quantitative: a 1 to 5 star rating is ordinal.</li>
+<li>"Variable split across multiple columns" and "multiple variables in a single column" are opposite problems.</li>
+</ul>
+</section>
+
+<section class="asg" id="A1">
+<h2><span class="tag">A1</span> Assignment 1: Plastic Waste on the World and Recommended Hours of Sleep</h2>
+<p class="gist">Re-create two given figures with Matplotlib: a scatter plot from river-plastics.csv (Question 1, 45 marks) and a connected dot plot from sleep.csv plus a written answer (Question 2, 55 marks).</p>
+<h3>What it exercised</h3>
+<ul>
+<li>Derived columns: x = coast length / area; y = ME / MPW as a percentage (ME = mismanaged plastic waste emitted into the oceans, MPW = total mismanaged plastic waste).</li>
+<li>Colour as a third variable: points coloured by rainfall, default 'viridis' map, <code>fig.colorbar()</code> labelled "Rainfall [mm / year]".</li>
+<li>Log scale on both axes (<code>ax.set_xscale('log')</code>, <code>ax.set_yscale('log')</code>).</li>
+<li>Reading: a higher coast-to-area ratio and more rainfall go with a larger share of waste reaching the oceans.</li>
+<li>Connected dot plot: quantitative values per item with a secondary categorical breakdown; a line joins each item's dots and shows their difference (delta), e.g. high and low values.</li>
+<li>Styling: dots in '#051B2C' and '#4789BE'; age groups ordered Newborns (top) to Older adults; x ticks above the plot (<code>ax.xaxis.tick_top()</code>); left, bottom and right spines (frame borders) removed.</li>
+<li>Written part: the recommended range falls from 14–17 hours (Newborns) to 7–8 (Older adults).</li>
+</ul>
+</section>

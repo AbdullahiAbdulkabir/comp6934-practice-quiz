@@ -1,0 +1,94 @@
+<p class="note"><strong>Exam:</strong> Thursday 17 December 2026, 11:00 to 13:00, EN-2006, on D2L through Respondus LockDown Browser. Closed book, multiple choice and multi-select, Lectures 1 to 24. Questions draw on lectures, assignments and quizzes: concepts, reading a diagram, reading code. Code questions assume <code>pd</code>, <code>np</code>, <code>plt</code>, <code>sns</code>, <code>gpd</code>, <code>folium</code>, <code>widgets</code> (ipywidgets) and <code>Waffle</code> (pywaffle) are imported. Everything below is taken from the slides, notebooks and assignment sheets; Lecture 25 is not examined and is left out.</p>
+
+<h2 class="part" style="break-before: auto">Read this first: the course on three pages</h2>
+
+<section>
+<h3>Which chart for which job (Lecture 23 grouping)</h3>
+<table>
+<tr><th>Job</th><th>Chart types</th><th>What to remember</th></tr>
+<tr><td>Trends</td><td>line</td><td>x must have a meaningful order; aspect ratio changes the perceived slope.</td></tr>
+<tr><td>Correlations</td><td>scatter, bubble</td><td>Each marker is a data point; x need not be ordered; dependent variable on y.</td></tr>
+<tr><td>Comparisons</td><td>bar, heat map, radar, polar</td><td>Bars start from zero, ranked not alphabetical, horizontal if labels overlap. Heat map: overall pattern, not exact values.</td></tr>
+<tr><td>Distributions</td><td>histogram, box, violin, strip, swarm, rug, contour</td><td>Histogram shows one distribution; box and violin compare several. Violin = box plot + histogram (a mirrored KDE). Boxen for large data and long tails.</td></tr>
+<tr><td>Part-to-whole</td><td>pie, treemap, sunburst (also donut, waffle)</td><td>Pie must sum to 100%; angles are harder to judge than lengths; many parts: treemap or bar.</td></tr>
+<tr><td>Hierarchies</td><td>treemap, sunburst, dendrogram, Venn</td><td>Sunburst: inner ring is the parent tier. Venn shows all 2^n - 1 intersections; Euler does not.</td></tr>
+<tr><td>Connections</td><td>Sankey, chord</td><td>Sankey: band thickness = flow value between stages. Chord = donut + Sankey, from an adjacency matrix.</td></tr>
+<tr><td>Spatial</td><td>choropleth (also proportional symbol map)</td><td>Regions coloured by a quantitative value; show relative values (per person), not ones that just follow population.</td></tr>
+</table>
+</section>
+
+<section>
+<h3>Lists to know by heart</h3>
+<ul>
+<li><strong>Data types, TNOIR (L4):</strong> Textual, Nominal (no order), Ordinal (order), Interval (no true zero, ratios meaningless: temperature in &deg;C, latitude), Ratio (true zero: age, rainfall). Stevens, 1946.</li>
+<li><strong>Tidy data (L4):</strong> each column a variable, each row an observation, each cell a single value. <code>melt</code> goes wide to long; <code>pivot</code> undoes it and does not aggregate.</li>
+<li><strong>Design process, four stages (L9):</strong> formulating your brief; working with data; establishing your editorial thinking; developing the design solution.</li>
+<li><strong>Good process, six elements (L9):</strong> reduces randomness, adaptability, time management, documentation, discipline, reflection.</li>
+<li><strong>Editorial thinking (L9, L17, L18):</strong> angle = the viewpoint or message; frame = what is included or left out; focus = what is emphasised. Filtering changes the frame; highlighting creates focus.</li>
+<li><strong>Experience and tone (L9):</strong> explanatory (a take-away message) or exploratory (viewers find their own); reading tone (precise values) or feeling tone (at-a-glance patterns).</li>
+<li><strong>Three phases of understanding (L9):</strong> perceiving, interpreting, comprehending. You control the first two.</li>
+<li><strong>Colour models (L14):</strong> additive RGB (light; all = white), subtractive CMYK (ink; all = black), perceptual HSL (hue, saturation, lightness).</li>
+<li><strong>Colour by data type (L14):</strong> quantitative and ordinal: lightness of one hue (converging) or two hues around a midpoint (diverging). Nominal: different hues, at most about 10 to 12. Rainbow hue for quantitative data is a common mistake. Grey de-emphasises.</li>
+<li><strong>Nine annotation devices (L15):</strong> title, axes labels, legend, callouts, guidelines/gridlines, user guide, captions, footnotes, fonts.</li>
+<li><strong>Title styles (L15):</strong> descriptive, statement, question, artistic. <strong>Legend styles:</strong> traditional, in title, in-place, legend as another chart.</li>
+<li><strong>Infographic (L17):</strong> several visualizations in one composition telling one story. Three typical elements: title, explanatory text, additional information (authors, sources). Three best practices: be creative but clear; arrange pieces to work together; use angle, frame and focus.</li>
+<li><strong>Six interactive experiences (L18):</strong> filtering, highlighting, participating, annotating, animating, navigating. <strong>Four considerations:</strong> medium, visualization type, avoid feature creep, don't get distracted by fancy features.</li>
+<li><strong>Composition, five aspects (L23):</strong> layout, arrangement, sizing, fonts, whitespace. <strong>Arrangements:</strong> alphabetical (default), chronological, locational, ordinal, ranked (most useful).</li>
+<li><strong>Integrity checklist (L23):</strong> no unjustified 3D; bars from zero; pies sum to 100%; sensible aspect ratio for lines; consistent use of area, size, scale and colour; eyes beat memory; overview first, then zoom and filter, then details.</li>
+<li><strong>Raster and vector (L24):</strong> raster = pixels (jpg, png, bmp, gif), blurs on zoom; vector = shapes (SVG, PDF, EPS, AI), resolution free. Vector converts to raster, not the reverse.</li>
+</ul>
+</section>
+
+<section>
+<h3>Numbers that turn up in options</h3>
+<ul class="cols">
+<li>Default Matplotlib figure: 6.4 by 4.8 inches (L2).</li>
+<li><code>figsize</code> is (width, height) in inches; <code>add_axes</code> is [left, bottom, width, height] in fractions (L2).</li>
+<li>Gaussian: 68.27% within 1 sigma, 95.45% within 2, 99.73% within 3 (L3).</li>
+<li>Seaborn line band and bar error bar: 95% confidence interval of the mean (L6, L7).</li>
+<li>Box plot whiskers: 1.5 x IQR, IQR = Q3 - Q1 (L7).</li>
+<li>Standard deviation divides by n - 1 (L7).</li>
+<li>Venn regions: 2^n - 1 (L8).</li>
+<li>Boxen box i holds (1 - 2^-i) x 100%: 50, 75, 87.5, 93.75 (L12).</li>
+<li>Larger KDE bandwidth = smoother curve (L13).</li>
+<li>Hex pairs: 00 to FF = 0 to 255; <code>#FFFF00</code> is yellow (L14).</li>
+<li>Polar Axes use radians: 0 to 2 pi (L11).</li>
+<li>Polar wedge area grows with the value squared (L11).</li>
+<li>Slider from one number x: range -x to 3x (L21).</li>
+<li>Earth radii: 6378.137 km equatorial, 6356.752 km polar (L22).</li>
+<li>Responsive updates: about 0.1 seconds (L23).</li>
+<li>dpi: about 600 for print, 100 to 200 everyday; pixels = inches x dpi (L24).</li>
+</ul>
+</section>
+
+<section class="keep">
+<h3>Same idea, three libraries</h3>
+<table>
+<tr><th>Idea</th><th>Matplotlib</th><th>Seaborn</th><th>Plotly Express</th></tr>
+<tr><td>Built on</td><td>the core plotting library</td><td>Matplotlib</td><td>Plotly (JavaScript)</td></tr>
+<tr><td>Passing data</td><td>arrays or columns: <code>ax.plot(df.x, df.y)</code></td><td><code>x='col', y='col', data=df</code></td><td><code>x='col', y='col', data_frame=df</code></td></tr>
+<tr><td>Colour per group</td><td>one call per group with <code>label=</code>, then <code>ax.legend()</code></td><td><code>hue=</code></td><td><code>color=</code></td></tr>
+<tr><td>Marker per group</td><td><code>marker=</code> in each call</td><td><code>style=</code></td><td><code>symbol=</code></td></tr>
+<tr><td>Colours</td><td><code>color=</code>, <code>cmap=</code></td><td><code>palette=</code> (discrete); <code>cmap=</code> for heatmap and clustermap</td><td>uniform colour handling</td></tr>
+<tr><td>Aggregation</td><td>you do it: <code>groupby().mean()</code></td><td>automatic: mean and 95% CI</td><td><code>histfunc=</code>, <code>histnorm=</code></td></tr>
+<tr><td>Axis limits</td><td><code>ax.set_xlim()</code>, <code>ax.set_ylim()</code></td><td>returns an Axes: same Matplotlib methods</td><td><code>range_x=</code>, <code>range_y=</code></td></tr>
+<tr><td>Saving</td><td><code>fig.savefig('f.pdf')</code></td><td>as Matplotlib</td><td><code>fig.write_html()</code>; <code>fig.write_image()</code> needs kaleido</td></tr>
+<tr><td>Interactivity</td><td>needs ipywidgets or ipympl</td><td>as Matplotlib</td><td>hover, pan, zoom and legend toggling built in</td></tr>
+</table>
+</section>
+
+<section class="keep">
+<h3>Which function draws what</h3>
+<table class="lib">
+<tr><th>Library</th><th>Functions seen in the course</th></tr>
+<tr><td>Matplotlib (<code>ax.</code>)</td><td><code>plot</code> line, <code>scatter</code>, <code>bar</code> / <code>barh</code>, <code>hist</code>, <code>boxplot</code>, <code>violinplot</code>, <code>pie</code>, <code>fill_between</code>, <code>text</code>; <code>plt.subplots(subplot_kw=dict(projection='polar'))</code> for radar and polar plots; <code>matplotlib.sankey.Sankey</code>.</td></tr>
+<tr><td>Seaborn (<code>sns.</code>)</td><td><code>lineplot</code>, <code>scatterplot</code>, <code>barplot</code> (mean per category), <code>countplot</code> (rows per category), <code>histplot</code>, <code>kdeplot</code>, <code>boxplot</code>, <code>violinplot</code>, <code>boxenplot</code>, <code>rugplot</code>, <code>stripplot</code>, <code>swarmplot</code>, <code>heatmap</code>, <code>clustermap</code>.</td></tr>
+<tr><td>Add-ons on Matplotlib</td><td><code>squarify.plot</code> treemap; <code>Waffle.make_waffle</code> waffle; <code>venn2</code> / <code>venn3</code> (matplotlib_venn); <code>sankeyflow.Sankey</code>; <code>chord_diagram</code>; SciPy <code>linkage</code> + <code>dendrogram</code>.</td></tr>
+<tr><td>Plotly Express (<code>px.</code>)</td><td><code>scatter</code>, <code>line</code>, <code>bar</code>, <code>pie</code>, <code>histogram</code>, <code>box</code>, <code>violin</code>, <code>strip</code>, <code>sunburst</code>, <code>treemap</code>, <code>density_contour</code>, <code>density_heatmap</code>, <code>imshow</code>, <code>line_polar</code> (radar), <code>bar_polar</code>, <code>choropleth</code>.</td></tr>
+<tr><td>Dash</td><td><code>Dash(__name__)</code>; <code>app.layout</code> of <code>html.</code> elements and <code>dcc.</code> widgets (<code>Dropdown</code>, <code>Slider</code>, <code>Input</code>, <code>Checklist</code>, <code>Graph</code>); <code>@callback(Output(id, field), Input(id, field))</code>; <code>app.run()</code>.</td></tr>
+<tr><td>ipywidgets</td><td><code>interact(f, x=...)</code> infers the widget: number = slider, bool = checkbox, string = text box, list or dict = drop-down. <code>interact_manual</code>, <code>widgets.fixed</code>, <code>HBox</code> / <code>VBox</code>, <code>interactive_output</code>, <code>display</code>.</td></tr>
+<tr><td>GeoPandas</td><td><code>read_file</code>, <code>gdf.plot(column, cmap=)</code> choropleth, <code>gdf.centroid</code>, <code>gdf.crs</code>, <code>gdf.to_crs('EPSG:3857')</code>, <code>gdf.merge(df, on=, how='left')</code>, <code>to_file</code>.</td></tr>
+<tr><td>Folium</td><td><code>folium.Map(location=[lat, lon], zoom_start=)</code>; <code>folium.Choropleth(geo_data=, data=, columns=, key_on=, fill_color=)</code>; <code>.add_to(fmap)</code>. Built on Leaflet; EPSG:4326 only.</td></tr>
+<tr><td>pandas</td><td><code>read_csv(parse_dates=)</code>, boolean filters joined with <code>&amp;</code>, <code>isin</code>, <code>groupby().mean().reset_index()</code>, <code>sort_values(by=, ascending=)</code>, <code>head</code>, <code>drop_duplicates</code>, <code>value_counts</code>, <code>nunique</code>, <code>melt</code>, <code>pivot</code>.</td></tr>
+</table>
+</section>
